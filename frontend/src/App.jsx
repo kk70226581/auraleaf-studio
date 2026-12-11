@@ -1,7 +1,9 @@
 import { Routes, Route } from 'react-router-dom'
 import { useState } from 'react'
+import { ArrowUp } from 'lucide-react'
 import Header, { Brand, links } from './components/Header'
 import Hero from './sections/Hero'
+import VisualStrip from './sections/VisualStrip'
 import Portfolio from './sections/Portfolio'
 import {
   About,
@@ -13,6 +15,7 @@ import {
 } from './sections/Studio'
 import Contact from './sections/Contact'
 import { useCatalog } from './hooks/useCatalog'
+
 function Homepage() {
   const { services, projects, testimonials, founder, process } = useCatalog(),
     [service, choose] = useState('')
@@ -24,6 +27,7 @@ function Homepage() {
       <Header />
       <main id="main">
         <Hero />
+        <VisualStrip projects={projects} />
         <About founder={founder} />
         <Services services={services} choose={choose} />
         <Portfolio projects={projects} />
@@ -35,9 +39,12 @@ function Homepage() {
       </main>
       <footer>
         <div className="wrap footer-grid">
-          <div>
+          <div className="footer-brand">
             <Brand />
-            <p>Independent branding, visual storytelling and digital design.</p>
+            <p>
+              Independent branding, visual storytelling and digital design —
+              thoughtfully crafted for brands with a story.
+            </p>
           </div>
           <div>
             <h3>Explore</h3>
@@ -67,12 +74,16 @@ function Homepage() {
         </div>
         <div className="wrap footnote">
           <span>© {new Date().getFullYear()} Auraleaf Studio</span>
-          <a href="#home">Back to top</a>
+          <a className="back-top" href="#home">
+            <span>Back to top</span>
+            <ArrowUp size={14} aria-hidden="true" />
+          </a>
         </div>
       </footer>
     </>
   )
 }
+
 export default function App() {
   return (
     <Routes>
@@ -82,7 +93,7 @@ export default function App() {
         element={
           <main className="wrap section">
             <h1>Page unavailable</h1>
-            <a className="btn dark" href="/">
+            <a className="btn primary" href="/">
               Return home
             </a>
           </main>

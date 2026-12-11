@@ -59,7 +59,9 @@
       "images": [
         "/media/jhbh-handloom.webp",
         "/media/jhbh-independence.webp",
-        "/media/jhbh-royal-fables-billboard.webp"
+        "/media/jhbh-royal-fables-billboard.webp",
+        "/media/royal-fables-invitation-still.webp",
+        "/media/royal-fables-postcard-still.webp"
       ],
       "featured": true,
       "displayOrder": 1
@@ -71,7 +73,8 @@
       "description": "Countdown artwork and exhibition promotion for Sankalp Women’s Socio-Cultural Organisation.",
       "coverImage": "/media/harmony-exhibition.webp",
       "images": [
-        "/media/harmony-exhibition.webp"
+        "/media/harmony-exhibition.webp",
+        "/media/harmony-exhibition-film-still.webp"
       ],
       "featured": true,
       "displayOrder": 2
@@ -108,7 +111,8 @@
       "description": "A father and daughter’s filmed moment becomes a black-and-white illustrated story.",
       "coverImage": "/media/father-daughter-storytelling-poster.webp",
       "images": [
-        "/media/father-daughter-storytelling-poster.webp"
+        "/media/father-daughter-storytelling-poster.webp",
+        "/media/father-daughter-storytelling-still.webp"
       ],
       "featured": false,
       "displayOrder": 5
@@ -120,7 +124,8 @@
       "description": "Custom anniversary merchandise translating a 25-year journey into a keepsake.",
       "coverImage": "/media/anniversary-tshirt-original-poster.webp",
       "images": [
-        "/media/anniversary-tshirt-original-poster.webp"
+        "/media/anniversary-tshirt-original-poster.webp",
+        "/media/anniversary-tshirt-original-still.webp"
       ],
       "featured": false,
       "displayOrder": 6
