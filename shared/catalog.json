@@ -1,0 +1,150 @@
+{
+  "services": [
+    {
+      "title": "Brand Identity & Logo Design",
+      "description": "Logos, visual direction and supporting assets that give your brand a recognisable identity.",
+      "image": "/media/auraleaf-logo.webp",
+      "slug": "brand-identity-logo-design",
+      "displayOrder": 1,
+      "isActive": true
+    },
+    {
+      "title": "Social Media Design",
+      "description": "Branded posts, carousels and campaign artwork for the way your audience meets you online.",
+      "image": "/media/jhbh-handloom.webp",
+      "slug": "social-media-design",
+      "displayOrder": 2,
+      "isActive": true
+    },
+    {
+      "title": "Promotional Design",
+      "description": "Flyers, posters and digital banners built around a clear campaign message.",
+      "image": "/media/jhbh-royal-fables-billboard.webp",
+      "slug": "promotional-design",
+      "displayOrder": 3,
+      "isActive": true
+    },
+    {
+      "title": "Event & Exhibition Design",
+      "description": "Invitations, countdowns and event artwork that carry a visual idea from announcement to venue.",
+      "image": "/media/harmony-exhibition.webp",
+      "slug": "event-exhibition-design",
+      "displayOrder": 4,
+      "isActive": true
+    },
+    {
+      "title": "Video Flyers & Reels",
+      "description": "Animated flyers, short promotional films and reels shaped for social platforms.",
+      "image": "/media/father-daughter-storytelling-poster.webp",
+      "slug": "video-flyers-reels",
+      "displayOrder": 5,
+      "isActive": true
+    },
+    {
+      "title": "Social Media Creative Management",
+      "description": "Ongoing creative support to keep your visual identity consistent across social channels.",
+      "image": "/media/jhbh-independence.webp",
+      "slug": "social-media-creative-management",
+      "displayOrder": 6,
+      "isActive": true
+    }
+  ],
+  "projects": [
+    {
+      "title": "Jewellery House by Harshitah",
+      "slug": "jewellery-house-by-harshitah",
+      "category": "Social Media & Campaigns",
+      "description": "A campaign drawing on Assam’s handloom traditions and cultural celebrations, with a billboard for Royal Fables.",
+      "coverImage": "/media/jhbh-handloom.webp",
+      "images": [
+        "/media/jhbh-handloom.webp",
+        "/media/jhbh-independence.webp",
+        "/media/jhbh-royal-fables-billboard.webp"
+      ],
+      "featured": true,
+      "displayOrder": 1
+    },
+    {
+      "title": "Harmony Exhibition 2026",
+      "slug": "harmony-exhibition-2026",
+      "category": "Events & Exhibitions",
+      "description": "Countdown artwork and exhibition promotion for Sankalp Women’s Socio-Cultural Organisation.",
+      "coverImage": "/media/harmony-exhibition.webp",
+      "images": [
+        "/media/harmony-exhibition.webp"
+      ],
+      "featured": true,
+      "displayOrder": 2
+    },
+    {
+      "title": "Bhajan Jamming 2026",
+      "slug": "bhajan-jamming-2026",
+      "category": "Events & Exhibitions",
+      "description": "Two invitations to a devotional music evening, designed for ABMMS in Sivasagar and Nav Chetna Sangh and Round Table in Dibrugarh.",
+      "coverImage": "/media/bhajan-jamming-poster.webp",
+      "images": [
+        "/media/bhajan-jamming-poster.webp",
+        "/media/bhajan-jamming-landscape.webp"
+      ],
+      "featured": true,
+      "displayOrder": 3
+    },
+    {
+      "title": "Sawan Mela 2026",
+      "slug": "sawan-mela-2026",
+      "category": "Events & Exhibitions",
+      "description": "Outdoor promotion for ABMMS, Sivasagar, at the town’s clock tower.",
+      "coverImage": "/media/sawan-mela.webp",
+      "images": [
+        "/media/sawan-mela.webp"
+      ],
+      "featured": false,
+      "displayOrder": 4
+    },
+    {
+      "title": "Father–Daughter Storytelling",
+      "slug": "father-daughter-storytelling",
+      "category": "Creative Storytelling",
+      "description": "A father and daughter’s filmed moment becomes a black-and-white illustrated story.",
+      "coverImage": "/media/father-daughter-storytelling-poster.webp",
+      "images": [
+        "/media/father-daughter-storytelling-poster.webp"
+      ],
+      "featured": false,
+      "displayOrder": 5
+    },
+    {
+      "title": "25th Anniversary Customised T-Shirt Design",
+      "slug": "25th-anniversary-customised-t-shirt-design",
+      "category": "Branding & Custom Merchandise",
+      "description": "Custom anniversary merchandise translating a 25-year journey into a keepsake.",
+      "coverImage": "/media/anniversary-tshirt-original-poster.webp",
+      "images": [
+        "/media/anniversary-tshirt-original-poster.webp"
+      ],
+      "featured": false,
+      "displayOrder": 6
+    }
+  ],
+  "process": [
+    {
+      "title": "Understand",
+      "description": "We listen to the story behind the brand, the people it speaks to and the ambitions that give the project its direction."
+    },
+    {
+      "title": "Shape",
+      "description": "We explore type, colour, composition and imagery, then refine those ideas into a visual direction."
+    },
+    {
+      "title": "Craft",
+      "description": "We carry that direction through each piece of artwork so every touchpoint feels connected."
+    }
+  ],
+  "founder": {
+    "name": "Rekha Bukhredia",
+    "role": "Founder & Creative Designer",
+    "description": "Rekha leads every project personally, from the first conversation and concept direction through to the final artwork. Her practice spans brand identities, campaigns and social creative.",
+    "linkedin": "https://www.linkedin.com/in/rekha-bukhredia-10944428b"
+  },
+  "testimonials": []
+}
