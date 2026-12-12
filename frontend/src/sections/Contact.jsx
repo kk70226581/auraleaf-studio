@@ -5,17 +5,12 @@ import {
   Instagram,
   Linkedin,
   Mail,
+  MessageCircle,
   Phone,
   Send,
 } from 'lucide-react'
 
-export default function Contact({
-  services,
-  service,
-  setService,
-  techTopic,
-  clearTechTopic,
-}) {
+export default function Contact({ services, service, setService }) {
   const [busy, setBusy] = useState(false),
     [notice, setNotice] = useState('')
 
@@ -38,7 +33,6 @@ export default function Contact({
       if (result.status !== 201) throw new Error()
       form.reset()
       setService('')
-      clearTechTopic?.()
       setNotice('Your test enquiry has been saved.')
     } catch (error) {
       const response = error.response
@@ -103,8 +97,19 @@ export default function Contact({
             </a>
             <div className="channel-row">
               <a
+                className="channel-mini wa"
+                href="https://wa.me/919101480274?text=Hello%20Auraleaf%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20project."
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MessageCircle size={15} aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
+              <a
                 className="channel-mini"
                 href="https://www.instagram.com/auraleafstudio"
+                target="_blank"
+                rel="noreferrer"
               >
                 <Instagram size={15} aria-hidden="true" />
                 <span>@auraleafstudio</span>
@@ -112,6 +117,8 @@ export default function Contact({
               <a
                 className="channel-mini"
                 href="https://www.linkedin.com/in/rekha-bukhredia-10944428b"
+                target="_blank"
+                rel="noreferrer"
               >
                 <Linkedin size={15} aria-hidden="true" />
                 <span>Rekha Bukhredia</span>
@@ -145,21 +152,6 @@ export default function Contact({
             Use sample details for this preview. Submissions require test
             storage. No email is sent.
           </p>
-
-          {techTopic && (
-            <div className="selected-topic-banner">
-              <span>
-                <strong>Technical capability selected:</strong> {techTopic}
-              </span>
-              <button
-                type="button"
-                onClick={clearTechTopic}
-                aria-label="Clear selected technical capability"
-              >
-                Clear
-              </button>
-            </div>
-          )}
 
           <div className="quick-pick">
             <span className="quick-pick-label">
@@ -244,11 +236,7 @@ export default function Contact({
             <label className="wide">
               Project description
               <textarea
-                key={techTopic || 'empty-topic'}
                 name="message"
-                defaultValue={
-                  techTopic ? `Interested in: ${techTopic}\n\n` : ''
-                }
                 placeholder="Share your audience, deliverables, format and target dates..."
                 required
                 minLength={10}

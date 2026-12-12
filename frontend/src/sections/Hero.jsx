@@ -50,8 +50,8 @@ const slides = [
 const intentLinks = [
   { label: 'Brand Logo', href: '#services' },
   { label: 'Social Campaign', href: '#portfolio' },
-  { label: 'Web & AI Apps', href: '#systems' },
-  { label: 'WhatsApp & CRM Automation', href: '#systems' },
+  { label: 'Event & Exhibition', href: '#portfolio' },
+  { label: 'Video & Reels', href: '#services' },
 ]
 
 export default function Hero() {

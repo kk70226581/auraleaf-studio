@@ -7,7 +7,7 @@ import {
 } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 
-export const links = ['Home', 'About', 'Services', 'Systems', 'Portfolio', 'Contact']
+export const links = ['Home', 'About', 'Services', 'Portfolio', 'Contact']
 
 export function Brand() {
   return (

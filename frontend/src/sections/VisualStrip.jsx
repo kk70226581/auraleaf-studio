@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Expand, ArrowUpRight } from 'lucide-react'
+import { Expand } from 'lucide-react'
 import { Preview } from './Portfolio'
 
 const galleryWorks = [
@@ -88,43 +88,11 @@ const filmStills = [
   },
 ]
 
-const techVisuals = [
-  {
-    src: '/media/tech-web-dev.jpg',
-    title: 'Web & AI Engineering',
-    tag: 'Websites, Apps & Testing',
-    alt: 'Minimalist laptop and glass UI architecture over emerald marble',
-  },
-  {
-    src: '/media/tech-ai-automation.jpg',
-    title: 'AI Chatbots & Workflows',
-    tag: 'Intelligent Automation',
-    alt: 'Sculptural frosted emerald nodes connected by gold filaments',
-  },
-  {
-    src: '/media/tech-social-automation.jpg',
-    title: 'Social & WhatsApp Flows',
-    tag: 'IG, FB & WhatsApp Automation',
-    alt: 'Dark emerald smartphone with golden messaging workflow icons',
-  },
-  {
-    src: '/media/tech-crm-api.jpg',
-    title: 'CRM, APIs & Databases',
-    tag: 'Lead Pipelines & Support',
-    alt: 'Layered glass database and API pipeline cards with gold connectors',
-  },
-]
-
 export default function VisualStrip({ projects = [] }) {
   const [collection, setCollection] = useState('Film stills')
   const [selection, setSelection] = useState(null)
 
-  const items =
-    collection === 'Film stills'
-      ? filmStills
-      : collection === 'Print & campaigns'
-        ? galleryWorks
-        : techVisuals
+  const items = collection === 'Film stills' ? filmStills : galleryWorks
 
   return (
     <section
@@ -137,7 +105,7 @@ export default function VisualStrip({ projects = [] }) {
           <div>
             <div className="eyebrow">
               <i />
-              Visual archive · 18 Curated Frames
+              Visual archive · 14 Curated Frames
             </div>
             <h2 id="archive-title">
               The studio <em>edit.</em>
@@ -148,49 +116,20 @@ export default function VisualStrip({ projects = [] }) {
             role="group"
             aria-label="Artwork collection"
           >
-            {['Film stills', 'Print & campaigns', 'AI & Web systems'].map(
-              (label) => (
-                <button
-                  key={label}
-                  aria-pressed={collection === label}
-                  onClick={() => setCollection(label)}
-                >
-                  {label}
-                </button>
-              ),
-            )}
+            {['Film stills', 'Print & campaigns'].map((label) => (
+              <button
+                key={label}
+                aria-pressed={collection === label}
+                onClick={() => setCollection(label)}
+              >
+                {label}
+              </button>
+            ))}
           </div>
         </div>
 
-        <div
-          className={`archive-grid${collection === 'AI & Web systems' ? ' is-tech' : ''}`}
-        >
+        <div className="archive-grid">
           {items.map((item) => {
-            if (collection === 'AI & Web systems') {
-              return (
-                <a
-                  key={item.src}
-                  href="#systems"
-                  className="archive-print"
-                  aria-label={'Explore ' + item.title}
-                >
-                  <span className="archive-image archive-tech-img">
-                    <img
-                      src={item.src}
-                      alt={item.alt || item.title}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span className="archive-expand">
-                      <ArrowUpRight size={16} />
-                    </span>
-                  </span>
-                  <small>{item.tag}</small>
-                  <strong>{item.title}</strong>
-                </a>
-              )
-            }
-
             const project = projects.find(
               (p) =>
                 p.slug === item.slug ||

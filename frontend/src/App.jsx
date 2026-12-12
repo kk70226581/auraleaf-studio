@@ -2,9 +2,9 @@ import { Routes, Route } from 'react-router-dom'
 import { useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 import Header, { Brand, links } from './components/Header'
+import StudioAssistant from './components/StudioAssistant'
 import Hero from './sections/Hero'
 import VisualStrip from './sections/VisualStrip'
-import DigitalSystems from './sections/DigitalSystems'
 import Portfolio from './sections/Portfolio'
 import {
   About,
@@ -19,15 +19,7 @@ import { useCatalog } from './hooks/useCatalog'
 
 function Homepage() {
   const { services, projects, testimonials, founder, process } = useCatalog(),
-    [service, choose] = useState(''),
-    [techTopic, setTechTopic] = useState('')
-
-  function handleSelectCapability(title) {
-    setTechTopic(title)
-    if (!service && services[0]) {
-      choose(services[0].slug)
-    }
-  }
+    [service, choose] = useState('')
 
   return (
     <>
@@ -40,27 +32,26 @@ function Homepage() {
         <VisualStrip projects={projects} />
         <About founder={founder} />
         <Services services={services} choose={choose} />
-        <DigitalSystems onSelectCapability={handleSelectCapability} />
         <Portfolio projects={projects} />
         <Process process={process} />
         <Why />
         <Testimonials items={testimonials} />
         <FAQ />
-        <Contact
-          services={services}
-          service={service}
-          setService={choose}
-          techTopic={techTopic}
-          clearTechTopic={() => setTechTopic('')}
-        />
+        <Contact services={services} service={service} setService={choose} />
       </main>
+      <StudioAssistant
+        services={services}
+        projects={projects}
+        founder={founder}
+        onChooseService={choose}
+      />
       <footer>
         <div className="wrap footer-grid">
           <div className="footer-brand">
             <Brand />
             <p>
-              Independent branding, visual storytelling, web engineering and AI
-              automation — thoughtfully crafted for modern businesses.
+              Independent branding, visual storytelling and digital design —
+              thoughtfully crafted for brands with a story.
             </p>
           </div>
           <div>
@@ -78,7 +69,6 @@ function Homepage() {
                 {s.title}
               </a>
             ))}
-            <a href="#systems">AI &amp; Web Engineering</a>
           </div>
           <div>
             <h3>Connect</h3>
@@ -86,6 +76,7 @@ function Homepage() {
               studioauraleaf@gmail.com
             </a>
             <a href="tel:+919101480274">+91 91014 80274</a>
+            <a href="https://wa.me/919101480274">WhatsApp</a>
             <a href="https://www.instagram.com/auraleafstudio">Instagram</a>
             <a href={founder.linkedin}>LinkedIn</a>
           </div>
