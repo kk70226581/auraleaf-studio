@@ -3,13 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
-  CheckCircle2,
-  Compass,
   Film,
-  Layers,
-  Maximize2,
-  MessageSquareHeart,
   Minus,
   Palette,
   Plus,
@@ -17,91 +11,59 @@ import {
   Ticket,
 } from 'lucide-react'
 
-const serviceMeta = {
-  'brand-identity-logo-design': {
-    idealFor: 'New businesses, rebrands & artisanal labels',
-    deliverables: ['Monogram & Wordmark', 'Colour & Type System', 'Stationery Assets'],
-  },
-  'social-media-design': {
-    idealFor: 'Seasonal launches, festivals & product stories',
-    deliverables: ['Campaign Posts', 'Editorial Carousels', 'Story Series'],
-  },
-  'promotional-design': {
-    idealFor: 'Exhibitions, retail drops & outdoor visibility',
-    deliverables: ['Event Flyers', 'Print Posters', 'Outdoor Billboards'],
-  },
-  'event-exhibition-design': {
-    idealFor: 'Cultural showcases, galas & community events',
-    deliverables: ['Countdown Artwork', 'Formal Invitations', 'Venue Signage'],
-  },
-  'video-flyers-reels': {
-    idealFor: 'High-engagement social announcements & narratives',
-    deliverables: ['Animated Flyers', 'Short Promo Films', 'Storytelling Reels'],
-  },
-  'social-media-creative-management': {
-    idealFor: 'Brands seeking consistent monthly art direction',
-    deliverables: ['Monthly Creative', 'Visual Consistency', 'Campaign Planning'],
-  },
+const serviceVisuals = {
+  'brand-identity-logo-design': '/media/auraleaf-logo.webp',
+  'social-media-design': '/media/studio-founder-desk.jpg',
+  'promotional-design': '/media/service-brand-craft.jpg',
+  'event-exhibition-design': '/media/portfolio-studio-mood.jpg',
+  'video-flyers-reels': '/media/hero-atelier.jpg',
+  'social-media-creative-management': '/media/studio-founder-desk.jpg',
 }
 
 const ecosystemNodes = [
   {
     id: 'identity',
-    title: 'Brand Identity & Monograms',
-    subtitle: 'Marks, typography & visual systems',
-    image: '/media/auraleaf-logo.webp',
+    title: 'Brand Identity',
+    subtitle: 'Monograms, typography & visual systems',
     icon: Palette,
-    href: '#services',
-    pathD: 'M 450 155 C 330 155, 290 72, 165 72',
-    cx: 165,
-    cy: 72,
+    pathD: 'M 450 145 C 330 145, 290 66, 170 66',
+    cx: 170,
+    cy: 66,
   },
   {
     id: 'campaigns',
-    title: 'Cultural & Social Campaigns',
-    subtitle: 'Handloom, heritage & seasonal stories',
-    image: '/media/jhbh-handloom.webp',
+    title: 'Cultural Campaigns',
+    subtitle: 'Handloom, heritage & seasonal narratives',
     icon: Sparkles,
-    href: '#portfolio',
-    pathD: 'M 450 155 C 570 155, 610 72, 735 72',
-    cx: 735,
-    cy: 72,
+    pathD: 'M 450 145 C 570 145, 610 66, 730 66',
+    cx: 730,
+    cy: 66,
   },
   {
     id: 'exhibitions',
-    title: 'Events & Exhibitions',
-    subtitle: 'Invitations, countdowns & billboards',
-    image: '/media/harmony-exhibition.webp',
+    title: 'Exhibitions & Events',
+    subtitle: 'Invitations, signage & outdoor displays',
     icon: Ticket,
-    href: '#portfolio',
-    pathD: 'M 450 175 C 330 175, 290 258, 165 258',
-    cx: 165,
-    cy: 258,
+    pathD: 'M 450 165 C 330 165, 290 244, 170 244',
+    cx: 170,
+    cy: 244,
   },
   {
     id: 'reels',
-    title: 'Video Flyers & Storytelling',
-    subtitle: 'Animated reels & custom keepsakes',
-    image: '/media/anniversary-tshirt-original-poster.webp',
+    title: 'Motion & Storytelling',
+    subtitle: 'Short-form films, reels & keepsakes',
     icon: Film,
-    href: '#portfolio',
-    pathD: 'M 450 175 C 570 175, 610 258, 735 258',
-    cx: 735,
-    cy: 258,
+    pathD: 'M 450 165 C 570 165, 610 244, 730 244',
+    cx: 730,
+    cy: 244,
   },
-]
-
-const processIcons = [Compass, Layers, Sparkles]
-const processDetails = [
-  { share: 'Your brand story & goals', get: 'Clear creative brief & scope' },
-  { share: 'Feedback on directions', get: 'Refined type, palette & layouts' },
-  { share: 'Final milestone sign-off', get: 'Print, venue & social-ready files' },
 ]
 
 export function About({ founder }) {
   const [activeNode, setActiveNode] = useState(0)
   const [mounted, setMounted] = useState(false)
   const reduce = useReducedMotion()
+
   useEffect(() => {
     setMounted(true)
   }, [])
@@ -109,127 +71,54 @@ export function About({ founder }) {
   return (
     <section className="about section" id="about">
       <div className="wrap">
-        <div className="section-head">
-          <div>
+        <div className="about-split">
+          <div className="about-photo-wrap">
+            <img
+              src="/media/studio-founder-desk.jpg"
+              loading="lazy"
+              alt="Auraleaf Studio material palette of emerald, sand and gold linen alongside handmade paper and brass dividers"
+            />
+          </div>
+
+          <div className="about-content">
             <div className="eyebrow">
               <i />
-              About the studio
+              <span>About the studio</span>
             </div>
             <h2>
               Every brand has <em>a story.</em>
             </h2>
-          </div>
-          <p className="section-intro">
-            Thoughtful design, visual storytelling and founder-led care across
-            every print, exhibition and digital touchpoint.
-          </p>
-        </div>
-
-        <div className="about-grid-rich">
-          <div className="about-left-stack">
-            <motion.div
-              className="bento-card bento-manifesto"
-              initial={reduce ? false : { y: 14 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45 }}
-            >
-              <span className="bento-kicker">Studio Manifesto</span>
-              <p className="lead">
-                We bring yours into focus through thoughtful design, visual
-                storytelling and a considered eye for detail.
-              </p>
-              <p className="bento-body">{founder.description}</p>
-            </motion.div>
-
-            <motion.div
-              className="bento-card bento-founder"
-              initial={reduce ? false : { y: 14 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: 0.06 }}
-            >
-              <div className="founder-top">
-                <div>
-                  <span className="bento-kicker light">Founder-Led Practice</span>
-                  <h3>{founder.name}</h3>
-                  <p className="founder-role">{founder.role}</p>
-                </div>
-                <a className="founder-link" href={founder.linkedin}>
-                  <span>LinkedIn</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              </div>
-              <ul className="founder-list">
-                <li>Direct creative direction from first conversation to print</li>
-                <li>Seamless visual unity from small invites to outdoor billboards</li>
-              </ul>
-            </motion.div>
-          </div>
-
-          {/* 3-Image Layered Visual Collage */}
-          <div className="about-collage" aria-label="Studio artwork collage">
-            <motion.figure
-              className="collage-main"
-              whileHover={reduce ? undefined : { y: -4 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-            >
-              <img
-                src="/media/jhbh-royal-fables-billboard.webp"
-                loading="lazy"
-                alt="Jewellery House by Harshitah’s Royal Fables billboard"
-              />
-              <figcaption>
-                <small>Outdoor Campaign</small>
-                <strong>Royal Fables · Hyatt Regency</strong>
-              </figcaption>
-            </motion.figure>
-
-            <motion.figure
-              className="collage-sub sub-one"
-              whileHover={reduce ? undefined : { y: -6, rotate: -1 }}
-              transition={{ type: 'spring', stiffness: 280, damping: 20 }}
-            >
-              <img
-                src="/media/jhbh-independence.webp"
-                loading="lazy"
-                alt="When India Came to Assam cultural tribute poster"
-              />
-              <figcaption>Cultural Tribute</figcaption>
-            </motion.figure>
-
-            <motion.figure
-              className="collage-sub sub-two"
-              whileHover={reduce ? undefined : { y: -6, rotate: 1 }}
-              transition={{ type: 'spring', stiffness: 280, damping: 20 }}
-            >
-              <img
-                src="/media/bhajan-jamming-landscape.webp"
-                loading="lazy"
-                alt="Bhajan Jamming event invitation design"
-              />
-              <figcaption>Event Invitation</figcaption>
-            </motion.figure>
+            <p className="lead">
+              We bring yours into focus through thoughtful design, visual
+              storytelling and a considered eye for detail.
+            </p>
+            <p className="about-body">{founder.description}</p>
+            <a className="founder-row" href={founder.linkedin}>
+              <span>
+                <strong>{founder.name}</strong>
+                <small>{founder.role}</small>
+              </span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
           </div>
         </div>
 
-        {/* Interactive Brand Ecosystem Diagram */}
-        <div className="ecosystem-box">
+        <div className="ecosystem-section">
           <div className="ecosystem-head">
             <div>
-              <span className="bento-kicker">Interactive Studio Diagram</span>
-              <h3>How Auraleaf Connects Your Brand</h3>
+              <span className="eco-kicker">Studio Ecosystem</span>
+              <h3>One narrative, four visual expressions</h3>
             </div>
             <p>
-              Hover or tap any branch to trace how one core story expands into
-              four cohesive visual channels.
+              Select any discipline to trace how a single brand direction flows
+              across print, digital and spatial touchpoints.
             </p>
           </div>
 
           <div className="ecosystem-diagram">
             <svg
               className="ecosystem-svg"
-              viewBox="0 0 900 330"
+              viewBox="0 0 900 310"
               fill="none"
               aria-hidden="true"
             >
@@ -239,22 +128,21 @@ export function About({ founder }) {
                   <g key={node.id}>
                     <path
                       d={node.pathD}
-                      stroke={isActive ? '#a37b36' : '#cfc9b6'}
-                      strokeWidth={isActive ? 2.5 : 1.5}
-                      strokeDasharray={isActive ? 'none' : '5 5'}
+                      stroke={isActive ? '#b88b3e' : '#e0ddd3'}
+                      strokeWidth={isActive ? 2 : 1.2}
                     />
                     {isActive && (
                       <>
                         <motion.path
                           d={node.pathD}
-                          stroke="#173026"
-                          strokeWidth="2.5"
+                          stroke="#111c17"
+                          strokeWidth="2"
                           initial={reduce ? false : { pathLength: 0 }}
                           animate={{ pathLength: 1 }}
-                          transition={{ duration: 0.65, ease: 'easeOut' }}
+                          transition={{ duration: 0.6, ease: 'easeOut' }}
                         />
                         {mounted && !reduce && (
-                          <circle r="4.5" fill="#d49b3b">
+                          <circle r="4" fill="#b88b3e">
                             <animateMotion
                               dur="2.2s"
                               repeatCount="indefinite"
@@ -267,8 +155,8 @@ export function About({ founder }) {
                     <circle
                       cx={node.cx}
                       cy={node.cy}
-                      r={isActive ? 6 : 4}
-                      fill={isActive ? '#a37b36' : '#9ca39b'}
+                      r={isActive ? 5 : 3.5}
+                      fill={isActive ? '#b88b3e' : '#b7b3a8'}
                     />
                   </g>
                 )
@@ -290,33 +178,24 @@ export function About({ founder }) {
                       onFocus={() => setActiveNode(idx)}
                       onClick={() => setActiveNode(idx)}
                     >
-                      <img
-                        className="eco-thumb"
-                        src={node.image}
-                        alt=""
-                        loading="lazy"
-                      />
-                      <div className="eco-node-text">
-                        <span className="eco-tag">
-                          <Icon size={13} aria-hidden="true" />
-                          0{idx + 1}
-                        </span>
+                      <span className="eco-node-icon" aria-hidden="true">
+                        <Icon size={16} />
+                      </span>
+                      <span className="eco-node-text">
                         <strong>{node.title}</strong>
                         <small>{node.subtitle}</small>
-                      </div>
+                      </span>
                     </button>
                   )
                 })}
               </div>
 
-              {/* Center Hub with preserved Auraleaf Monogram */}
               <div className="eco-hub">
-                <div className="eco-hub-ring" aria-hidden="true" />
                 <div className="eco-hub-core">
                   <span className="monogram eco-monogram">
                     <img src="/media/auraleaf-logo.webp" alt="" />
                   </span>
-                  <strong>Auraleaf Hub</strong>
+                  <strong>Auraleaf</strong>
                   <small>{ecosystemNodes[activeNode].title}</small>
                 </div>
               </div>
@@ -335,20 +214,13 @@ export function About({ founder }) {
                       onFocus={() => setActiveNode(idx)}
                       onClick={() => setActiveNode(idx)}
                     >
-                      <img
-                        className="eco-thumb"
-                        src={node.image}
-                        alt=""
-                        loading="lazy"
-                      />
-                      <div className="eco-node-text">
-                        <span className="eco-tag">
-                          <Icon size={13} aria-hidden="true" />
-                          0{idx + 1}
-                        </span>
+                      <span className="eco-node-icon" aria-hidden="true">
+                        <Icon size={16} />
+                      </span>
+                      <span className="eco-node-text">
                         <strong>{node.title}</strong>
                         <small>{node.subtitle}</small>
-                      </div>
+                      </span>
                     </button>
                   )
                 })}
@@ -364,80 +236,54 @@ export function About({ founder }) {
 export function Services({ services, choose }) {
   const [selected, setSelected] = useState(0)
   const current = services[selected]
-  const isMonogram = current?.image?.includes('auraleaf-logo')
-  const meta = serviceMeta[current?.slug] || { idealFor: '', deliverables: [] }
+  const visual = serviceVisuals[current?.slug] || current?.image
+  const isMonogram = visual?.includes('auraleaf-logo')
 
   return (
-    <section className="section wrap" id="services">
-      <div className="section-head">
-        <div>
-          <div className="eyebrow">
-            <i />
-            Capabilities &amp; Services
+    <section className="services section" id="services">
+      <div className="wrap">
+        <div className="section-head">
+          <div>
+            <div className="eyebrow">
+              <i />
+              <span>Services</span>
+            </div>
+            <h2>
+              What we <em>do.</em>
+            </h2>
           </div>
-          <h2>
-            What we <em>do.</em>
-          </h2>
+          <p className="section-intro">
+            Six focused disciplines designed to carry a cohesive creative
+            voice across print, digital and physical spaces.
+          </p>
         </div>
-        <p className="section-intro">
-          Click or hover any service to preview real artwork, included
-          deliverables and ideal use-cases.
-        </p>
-      </div>
 
-      <div className="service-grid">
-        <div className="service-art-wrap">
-          <div className="service-stage">
+        <div className="service-grid">
+          <div className="service-art-wrap">
             <div className={`service-art${isMonogram ? ' is-monogram' : ''}`}>
-              <span className="specimen-index" aria-hidden="true">
-                0{selected + 1} / 0{services.length}
-              </span>
               <AnimatePresence mode="wait">
                 <motion.img
                   key={selected}
-                  src={current?.image}
+                  src={visual}
                   alt={current?.title + ' preview'}
                   loading="lazy"
-                  initial={{ opacity: 0.2, scale: 0.96 }}
+                  initial={{ opacity: 0.25, scale: 1.02 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0.2, scale: 0.98 }}
-                  transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                  exit={{ opacity: 0.25 }}
+                  transition={{ duration: 0.3 }}
                 />
               </AnimatePresence>
             </div>
-            <div className="stage-details">
-              <div className="stage-details-head">
-                <small>Ideal For</small>
-                <strong>{meta.idealFor}</strong>
-              </div>
-              <div className="stage-chips">
-                {meta.deliverables.map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </div>
-            </div>
           </div>
-        </div>
 
-        <div className="service-list">
-          {services.map((s, i) => {
-            const active = selected === i
-            const rowMeta = serviceMeta[s.slug] || { deliverables: [] }
-            return (
-              <div
-                className={`service-row${active ? ' is-open' : ''}`}
-                key={s.slug}
-              >
-                <div className="service-row-head">
-                  <img
-                    className="service-mini-thumb"
-                    src={s.image}
-                    alt=""
-                    loading="lazy"
-                  />
-                  <span className="service-num" aria-hidden="true">
-                    0{i + 1}
-                  </span>
+          <div className="service-list">
+            {services.map((s, i) => {
+              const active = selected === i
+              return (
+                <div
+                  className={`service-row${active ? ' is-open' : ''}`}
+                  key={s.slug}
+                >
                   <button
                     onMouseEnter={() => setSelected(i)}
                     onFocus={() => setSelected(i)}
@@ -445,38 +291,40 @@ export function Services({ services, choose }) {
                     aria-expanded={active}
                     aria-label={s.title}
                   >
-                    <span>{s.title}</span>
-                    <span className="service-toggle-icon" aria-hidden="true">
-                      {active ? <Minus size={17} /> : <Plus size={17} />}
+                    <span className="service-title-wrap">
+                      <span className="service-num" aria-hidden="true">
+                        0{i + 1}
+                      </span>
+                      <span>{s.title}</span>
                     </span>
+                    {active ? (
+                      <Minus size={18} aria-hidden="true" />
+                    ) : (
+                      <Plus size={18} aria-hidden="true" />
+                    )}
                   </button>
-                </div>
-                {active && (
-                  <motion.div
-                    className="service-panel"
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.22 }}
-                  >
-                    <p>{s.description}</p>
-                    <div className="panel-chips">
-                      {rowMeta.deliverables.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </div>
-                    <a
-                      className="textlink link-arrow"
-                      href="#contact"
-                      onClick={() => choose(s.slug)}
+                  {active && (
+                    <motion.div
+                      className="service-panel"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.22 }}
                     >
-                      <span>Enquire about this service</span>
-                      <ArrowRight size={14} aria-hidden="true" />
-                    </a>
-                  </motion.div>
-                )}
-              </div>
-            )
-          })}
+                      <p>{s.description}</p>
+                      <a
+                        className="textlink link-arrow"
+                        href="#contact"
+                        onClick={() => choose(s.slug)}
+                      >
+                        <span>Enquire about this service</span>
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </a>
+                    </motion.div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>
@@ -487,13 +335,12 @@ export function Process({ process }) {
   const reduce = useReducedMotion()
   return (
     <section className="process section">
-      <div className="process-glow" aria-hidden="true" />
       <div className="wrap">
         <div className="section-head dark-head">
           <div>
             <div className="eyebrow">
               <i />
-              Workflow Architecture Diagram
+              <span>Creative process</span>
             </div>
             <h2>
               From first conversation
@@ -501,81 +348,28 @@ export function Process({ process }) {
             </h2>
           </div>
           <p className="section-intro">
-            Follow our three-step visual workflow from initial story discovery
-            to multi-format campaign delivery.
+            A calm, structured rhythm from story discovery through refined
+            visual execution.
           </p>
         </div>
 
-        {/* Visual Flow Connector Diagram */}
-        <div className="process-diagram-bar" aria-hidden="true">
-          <div className="flow-node">01 Brief</div>
-          <motion.div
-            className="flow-line"
-            initial={reduce ? false : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          />
-          <div className="flow-node">02 Concept</div>
-          <motion.div
-            className="flow-line"
-            initial={reduce ? false : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-          />
-          <div className="flow-node">03 Artwork</div>
-          <motion.div
-            className="flow-line"
-            initial={reduce ? false : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          />
-          <div className="flow-node highlight">
-            <CheckCircle2 size={14} />
-            <span>Launch Ready</span>
-          </div>
-        </div>
-
         <div className="steps">
-          {process.map((p, i) => {
-            const Icon = processIcons[i % processIcons.length]
-            const detail = processDetails[i % processDetails.length]
-            return (
-              <motion.article
-                key={p.title}
-                className="step-card"
-                initial={reduce ? false : { y: 16 }}
-                whileInView={{ y: 0 }}
-                whileHover={reduce ? undefined : { y: -5 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ delay: i * 0.08, duration: 0.4 }}
-              >
-                <div className="step-card-top">
-                  <span className="step-icon" aria-hidden="true">
-                    <Icon size={18} />
-                  </span>
-                  <span className="step-num" aria-hidden="true">
-                    0{i + 1}
-                  </span>
-                </div>
-                <small>Phase 0{i + 1}</small>
-                <h3>{p.title}</h3>
-                <p>{p.description}</p>
-                <div className="step-io">
-                  <div>
-                    <span>You share</span>
-                    <strong>{detail.share}</strong>
-                  </div>
-                  <div>
-                    <span>You receive</span>
-                    <strong>{detail.get}</strong>
-                  </div>
-                </div>
-              </motion.article>
-            )
-          })}
+          {process.map((p, i) => (
+            <motion.article
+              key={p.title}
+              className="step-item"
+              initial={reduce ? false : { y: 14 }}
+              whileInView={{ y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ delay: i * 0.08, duration: 0.4 }}
+            >
+              <span className="step-num" aria-hidden="true">
+                0{i + 1}
+              </span>
+              <h3>{p.title}</h3>
+              <p>{p.description}</p>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>
@@ -583,26 +377,19 @@ export function Process({ process }) {
 }
 
 export function Why() {
-  const reduce = useReducedMotion()
   const items = [
-    {
-      icon: MessageSquareHeart,
-      title: 'A direct conversation',
-      body: 'Work with Rekha from the first brief through the final artwork.',
-      tag: 'Personal Direction',
-    },
-    {
-      icon: BookOpen,
-      title: 'Rooted in your story',
-      body: 'The people, places and details behind your brand guide the visual direction.',
-      tag: 'Narrative First',
-    },
-    {
-      icon: Maximize2,
-      title: 'Care in every format',
-      body: 'Type, spacing and imagery receive the same attention on a small invitation as on a billboard.',
-      tag: 'Scalable Craft',
-    },
+    [
+      'A direct conversation',
+      'Work with Rekha from the first brief through the final artwork.',
+    ],
+    [
+      'Rooted in your story',
+      'The people, places and details behind your brand guide the visual direction.',
+    ],
+    [
+      'Care in every format',
+      'Type, spacing and imagery receive the same attention on a small invitation as on a billboard.',
+    ],
   ]
 
   return (
@@ -610,39 +397,23 @@ export function Why() {
       <div className="why-sticky">
         <div className="eyebrow">
           <i />
-          Why Auraleaf
+          <span>Why Auraleaf</span>
         </div>
         <h2>
           A personal <em>approach.</em>
         </h2>
-        <p className="why-sub">
-          Boutique creative care with one unified vision — clear communication,
-          heritage sensitivity and precision across every scale.
-        </p>
       </div>
-      <div className="why-cards">
-        {items.map(({ icon: Icon, title, body, tag }, idx) => (
-          <motion.article
-            key={title}
-            className="why-card"
-            initial={reduce ? false : { y: 14 }}
-            whileInView={{ y: 0 }}
-            whileHover={reduce ? undefined : { y: -3 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ delay: idx * 0.06, duration: 0.35 }}
-          >
-            <div className="why-card-head">
-              <span className="why-icon" aria-hidden="true">
-                <Icon size={18} />
-              </span>
-              <span className="why-tag">{tag}</span>
-              <span className="why-num" aria-hidden="true">
-                0{idx + 1}
-              </span>
+      <div className="why-list">
+        {items.map(([title, body], idx) => (
+          <article key={title} className="why-row">
+            <span className="why-num" aria-hidden="true">
+              0{idx + 1}
+            </span>
+            <div>
+              <h3>{title}</h3>
+              <p>{body}</p>
             </div>
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </motion.article>
+          </article>
         ))}
       </div>
     </section>
@@ -673,38 +444,34 @@ const questions = [
 ]
 
 export function FAQ() {
-  const [open, setOpen] = useState(0)
+  const [open, setOpen] = useState(-1)
   return (
     <section className="faq section">
       <div className="wrap why">
         <div className="why-sticky">
           <div className="eyebrow">
             <i />
-            FAQ
+            <span>FAQ</span>
           </div>
           <h2>
             A few <em>questions.</em>
           </h2>
-          <p className="why-sub">
-            Everything you need to know before starting a project conversation.
-          </p>
         </div>
         <div className="faq-list">
           {questions.map(([q, a], i) => {
             const isOpen = open === i
             return (
-              <div className={`faq-card${isOpen ? ' is-open' : ''}`} key={q}>
+              <div className={`faq-row${isOpen ? ' is-open' : ''}`} key={q}>
                 <button
                   aria-expanded={isOpen}
                   onClick={() => setOpen(isOpen ? -1 : i)}
                 >
-                  <span className="faq-q">{q}</span>
-                  <span
-                    className={`faq-toggle${isOpen ? ' open' : ''}`}
-                    aria-hidden="true"
-                  >
-                    <Plus size={18} />
-                  </span>
+                  <span>{q}</span>
+                  {isOpen ? (
+                    <Minus size={18} aria-hidden="true" />
+                  ) : (
+                    <Plus size={18} aria-hidden="true" />
+                  )}
                 </button>
                 <AnimatePresence initial={false}>
                   {isOpen && (
@@ -712,7 +479,7 @@ export function FAQ() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.24 }}
                       style={{ overflow: 'hidden' }}
                     >
                       <p className="faq-a">{a}</p>
@@ -736,7 +503,7 @@ export function Testimonials({ items }) {
     <section className="wrap section testimonials">
       <div className="eyebrow">
         <i />
-        Client testimonials
+        <span>Client testimonials</span>
       </div>
       <motion.blockquote
         key={i}

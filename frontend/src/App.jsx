@@ -4,7 +4,6 @@ import { ArrowUp } from 'lucide-react'
 import Header, { Brand, links } from './components/Header'
 import StudioAssistant from './components/StudioAssistant'
 import Hero from './sections/Hero'
-import VisualStrip from './sections/VisualStrip'
 import Portfolio from './sections/Portfolio'
 import {
   About,
@@ -29,7 +28,6 @@ function Homepage() {
       <Header />
       <main id="main">
         <Hero />
-        <VisualStrip projects={projects} />
         <About founder={founder} />
         <Services services={services} choose={choose} />
         <Portfolio projects={projects} />

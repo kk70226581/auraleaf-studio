@@ -1,10 +1,5 @@
 import { useEffect, useState } from 'react'
-import {
-  AnimatePresence,
-  motion,
-  useScroll,
-  useSpring,
-} from 'framer-motion'
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 
 export const links = ['Home', 'About', 'Services', 'Portfolio', 'Contact']
@@ -29,14 +24,14 @@ export default function Header() {
 
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 220,
+    stiffness: 240,
     damping: 32,
     restDelta: 0.001,
   })
 
   useEffect(() => {
     function scroll() {
-      setSolid(scrollY > 24)
+      setSolid(scrollY > 20)
       const current = links
         .map((l) => document.getElementById(l.toLowerCase()))
         .filter(
@@ -80,14 +75,14 @@ export default function Header() {
                 href={'#' + id}
                 onClick={() => setOpen(false)}
               >
+                <span>{l}</span>
                 {isCurrent && (
-                  <motion.span
-                    layoutId="nav-active-pill"
-                    className="nav-pill-bg"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  <motion.i
+                    layoutId="nav-underline"
+                    className="nav-line"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
-                <span className="nav-label">{l}</span>
               </a>
             )
           })}
@@ -117,10 +112,10 @@ export default function Header() {
           <motion.nav
             id="mobile-nav"
             aria-label="Mobile navigation"
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.98 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
           >
             {links.map((l) => (
               <a

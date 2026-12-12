@@ -285,23 +285,13 @@ export default function StudioAssistant({
       </AnimatePresence>
 
       <div className="assistant-launchers">
-        <a
-          className="wa-fab"
-          href={`https://wa.me/919101480274?text=${whatsappText}`}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Message on WhatsApp"
-          title="Message on WhatsApp"
-        >
-          <MessageCircle size={18} aria-hidden="true" />
-        </a>
         <button
           type="button"
           className="assistant-fab"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          <Sparkles size={16} aria-hidden="true" />
+          <Sparkles size={15} aria-hidden="true" />
           <span>{open ? 'Close Guide' : 'Studio Guide'}</span>
         </button>
       </div>

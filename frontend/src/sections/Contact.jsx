@@ -56,57 +56,39 @@ export default function Contact({ services, service, setService }) {
         <div className="contact-info">
           <div className="eyebrow">
             <i />
-            Project enquiries
+            <span>Project enquiries</span>
           </div>
           <h2>
             Let’s Create Something <em>Meaningful Together.</em>
           </h2>
           <p className="contact-intro">
             Tell us what you have in mind — from an emerging brand identity to
-            a seasonal campaign, cultural exhibition or short-form reel.
+            a seasonal campaign or exhibition launch.
           </p>
 
-          <div className="contact-channels">
-            <a className="channel-card" href="mailto:studioauraleaf@gmail.com">
-              <span className="channel-icon" aria-hidden="true">
-                <Mail size={16} />
-              </span>
-              <span>
-                <small>Studio Email</small>
-                <strong>studioauraleaf@gmail.com</strong>
-              </span>
-              <ArrowUpRight
-                size={16}
-                className="channel-arrow"
-                aria-hidden="true"
-              />
+          <div className="contact-links">
+            <a className="contact-row" href="mailto:studioauraleaf@gmail.com">
+              <Mail size={16} aria-hidden="true" />
+              <span>studioauraleaf@gmail.com</span>
+              <ArrowUpRight size={15} className="row-arrow" aria-hidden="true" />
             </a>
-            <a className="channel-card" href="tel:+919101480274">
-              <span className="channel-icon" aria-hidden="true">
-                <Phone size={16} />
-              </span>
-              <span>
-                <small>Phone Calls</small>
-                <strong>+91 91014 80274</strong>
-              </span>
-              <ArrowUpRight
-                size={16}
-                className="channel-arrow"
-                aria-hidden="true"
-              />
+            <a className="contact-row" href="tel:+919101480274">
+              <Phone size={16} aria-hidden="true" />
+              <span>+91 91014 80274</span>
+              <ArrowUpRight size={15} className="row-arrow" aria-hidden="true" />
             </a>
-            <div className="channel-row">
+            <a
+              className="contact-row"
+              href="https://wa.me/919101480274?text=Hello%20Auraleaf%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20project."
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MessageCircle size={16} aria-hidden="true" />
+              <span>Chat on WhatsApp</span>
+              <ArrowUpRight size={15} className="row-arrow" aria-hidden="true" />
+            </a>
+            <div className="contact-socials">
               <a
-                className="channel-mini wa"
-                href="https://wa.me/919101480274?text=Hello%20Auraleaf%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20project."
-                target="_blank"
-                rel="noreferrer"
-              >
-                <MessageCircle size={15} aria-hidden="true" />
-                <span>WhatsApp</span>
-              </a>
-              <a
-                className="channel-mini"
                 href="https://www.instagram.com/auraleafstudio"
                 target="_blank"
                 rel="noreferrer"
@@ -115,7 +97,6 @@ export default function Contact({ services, service, setService }) {
                 <span>@auraleafstudio</span>
               </a>
               <a
-                className="channel-mini"
                 href="https://www.linkedin.com/in/rekha-bukhredia-10944428b"
                 target="_blank"
                 rel="noreferrer"
@@ -125,38 +106,16 @@ export default function Contact({ services, service, setService }) {
               </a>
             </div>
           </div>
-
-          <div className="roadmap-card" aria-label="Typical project journey">
-            <small className="roadmap-kicker">What Happens Next</small>
-            <ol className="roadmap-steps">
-              <li>
-                <b>01</b>
-                <span>We review your brief, goals &amp; existing assets</span>
-              </li>
-              <li>
-                <b>02</b>
-                <span>We align on creative direction, scope &amp; timeline</span>
-              </li>
-              <li>
-                <b>03</b>
-                <span>Iterative milestones from concept to final delivery</span>
-              </li>
-            </ol>
-          </div>
         </div>
 
         <form className="contact-card" onSubmit={submit}>
           <p className="prototype">
-            <strong>Prototype enquiry form</strong>
-            <br />
-            Use sample details for this preview. Submissions require test
-            storage. No email is sent.
+            <strong>Prototype enquiry form</strong> — Use sample details for
+            this preview. Submissions require test storage. No email is sent.
           </p>
 
           <div className="quick-pick">
-            <span className="quick-pick-label">
-              Quick-select a service (1 tap):
-            </span>
+            <span className="quick-pick-label">Select a service:</span>
             <div className="quick-pick-chips">
               {services.map((s) => {
                 const active = service === s.slug
@@ -168,7 +127,7 @@ export default function Contact({ services, service, setService }) {
                     className={active ? 'active' : undefined}
                     onClick={() => setService(s.slug)}
                   >
-                    {active && <Check size={13} aria-hidden="true" />}
+                    {active && <Check size={12} aria-hidden="true" />}
                     <span>{s.title}</span>
                   </button>
                 )
@@ -237,7 +196,7 @@ export default function Contact({ services, service, setService }) {
               Project description
               <textarea
                 name="message"
-                placeholder="Share your audience, deliverables, format and target dates..."
+                placeholder="Share your audience, deliverables and target dates..."
                 required
                 minLength={10}
                 maxLength={4000}
