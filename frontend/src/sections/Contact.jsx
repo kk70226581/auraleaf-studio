@@ -9,7 +9,13 @@ import {
   Send,
 } from 'lucide-react'
 
-export default function Contact({ services, service, setService }) {
+export default function Contact({
+  services,
+  service,
+  setService,
+  techTopic,
+  clearTechTopic,
+}) {
   const [busy, setBusy] = useState(false),
     [notice, setNotice] = useState('')
 
@@ -32,6 +38,7 @@ export default function Contact({ services, service, setService }) {
       if (result.status !== 201) throw new Error()
       form.reset()
       setService('')
+      clearTechTopic?.()
       setNotice('Your test enquiry has been saved.')
     } catch (error) {
       const response = error.response
@@ -111,6 +118,24 @@ export default function Contact({ services, service, setService }) {
               </a>
             </div>
           </div>
+
+          <div className="roadmap-card" aria-label="Typical project journey">
+            <small className="roadmap-kicker">What Happens Next</small>
+            <ol className="roadmap-steps">
+              <li>
+                <b>01</b>
+                <span>We review your brief, goals &amp; existing assets</span>
+              </li>
+              <li>
+                <b>02</b>
+                <span>We align on creative direction, scope &amp; timeline</span>
+              </li>
+              <li>
+                <b>03</b>
+                <span>Iterative milestones from concept to final delivery</span>
+              </li>
+            </ol>
+          </div>
         </div>
 
         <form className="contact-card" onSubmit={submit}>
@@ -120,6 +145,21 @@ export default function Contact({ services, service, setService }) {
             Use sample details for this preview. Submissions require test
             storage. No email is sent.
           </p>
+
+          {techTopic && (
+            <div className="selected-topic-banner">
+              <span>
+                <strong>Technical capability selected:</strong> {techTopic}
+              </span>
+              <button
+                type="button"
+                onClick={clearTechTopic}
+                aria-label="Clear selected technical capability"
+              >
+                Clear
+              </button>
+            </div>
+          )}
 
           <div className="quick-pick">
             <span className="quick-pick-label">
@@ -204,7 +244,11 @@ export default function Contact({ services, service, setService }) {
             <label className="wide">
               Project description
               <textarea
+                key={techTopic || 'empty-topic'}
                 name="message"
+                defaultValue={
+                  techTopic ? `Interested in: ${techTopic}\n\n` : ''
+                }
                 placeholder="Share your audience, deliverables, format and target dates..."
                 required
                 minLength={10}

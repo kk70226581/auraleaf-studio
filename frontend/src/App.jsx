@@ -4,6 +4,7 @@ import { ArrowUp } from 'lucide-react'
 import Header, { Brand, links } from './components/Header'
 import Hero from './sections/Hero'
 import VisualStrip from './sections/VisualStrip'
+import DigitalSystems from './sections/DigitalSystems'
 import Portfolio from './sections/Portfolio'
 import {
   About,
@@ -18,7 +19,16 @@ import { useCatalog } from './hooks/useCatalog'
 
 function Homepage() {
   const { services, projects, testimonials, founder, process } = useCatalog(),
-    [service, choose] = useState('')
+    [service, choose] = useState(''),
+    [techTopic, setTechTopic] = useState('')
+
+  function handleSelectCapability(title) {
+    setTechTopic(title)
+    if (!service && services[0]) {
+      choose(services[0].slug)
+    }
+  }
+
   return (
     <>
       <a className="skip" href="#main">
@@ -30,20 +40,27 @@ function Homepage() {
         <VisualStrip projects={projects} />
         <About founder={founder} />
         <Services services={services} choose={choose} />
+        <DigitalSystems onSelectCapability={handleSelectCapability} />
         <Portfolio projects={projects} />
         <Process process={process} />
         <Why />
         <Testimonials items={testimonials} />
         <FAQ />
-        <Contact services={services} service={service} setService={choose} />
+        <Contact
+          services={services}
+          service={service}
+          setService={choose}
+          techTopic={techTopic}
+          clearTechTopic={() => setTechTopic('')}
+        />
       </main>
       <footer>
         <div className="wrap footer-grid">
           <div className="footer-brand">
             <Brand />
             <p>
-              Independent branding, visual storytelling and digital design —
-              thoughtfully crafted for brands with a story.
+              Independent branding, visual storytelling, web engineering and AI
+              automation — thoughtfully crafted for modern businesses.
             </p>
           </div>
           <div>
@@ -61,6 +78,7 @@ function Homepage() {
                 {s.title}
               </a>
             ))}
+            <a href="#systems">AI &amp; Web Engineering</a>
           </div>
           <div>
             <h3>Connect</h3>

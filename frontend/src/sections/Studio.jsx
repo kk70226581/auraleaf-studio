@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowRight,
@@ -100,7 +100,11 @@ const processDetails = [
 
 export function About({ founder }) {
   const [activeNode, setActiveNode] = useState(0)
+  const [mounted, setMounted] = useState(false)
   const reduce = useReducedMotion()
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   return (
     <section className="about section" id="about">
@@ -240,14 +244,25 @@ export function About({ founder }) {
                       strokeDasharray={isActive ? 'none' : '5 5'}
                     />
                     {isActive && (
-                      <motion.path
-                        d={node.pathD}
-                        stroke="#173026"
-                        strokeWidth="2.5"
-                        initial={reduce ? false : { pathLength: 0 }}
-                        animate={{ pathLength: 1 }}
-                        transition={{ duration: 0.65, ease: 'easeOut' }}
-                      />
+                      <>
+                        <motion.path
+                          d={node.pathD}
+                          stroke="#173026"
+                          strokeWidth="2.5"
+                          initial={reduce ? false : { pathLength: 0 }}
+                          animate={{ pathLength: 1 }}
+                          transition={{ duration: 0.65, ease: 'easeOut' }}
+                        />
+                        {mounted && !reduce && (
+                          <circle r="4.5" fill="#d49b3b">
+                            <animateMotion
+                              dur="2.2s"
+                              repeatCount="indefinite"
+                              path={node.pathD}
+                            />
+                          </circle>
+                        )}
+                      </>
                     )}
                     <circle
                       cx={node.cx}

@@ -919,15 +919,18 @@ header.solid {
 .archive-switch button { padding:10px 0;color:#d5dccf;font-size:1rem }
 .archive-switch button[aria-pressed=true] { color:#fff9ea;box-shadow:0 2px var(--gold-soft) }
 .archive-grid { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px clamp(10px,1.5vw,26px) }
-.archive-print { text-align:left;align-self:start }
-.archive-image { display:block;position:relative;overflow:hidden;background:#27382d;aspect-ratio: .72 }
+.archive-grid.is-tech { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.archive-image.archive-tech-img { aspect-ratio:1.22 }
+.archive-print { text-align:left;align-self:start;transition:transform .28s ease }
+.archive-print:hover { transform:translateY(-4px) }
+.archive-image { display:block;position:relative;overflow:hidden;background:#27382d;aspect-ratio: .72;border-radius:16px;border:1px solid #ffffff1c }
 .archive-image img { width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s }
 .archive-print:hover img { transform:scale(1.035) }
 .archive-expand { position:absolute;right:8px;bottom:8px;background:#18291ee0;color:#fff;border:1px solid #ffffff70;width:32px;height:32px;display:grid;place-items:center;border-radius:50% }
 .archive-print small { display:block;color:#d7c69f;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.08em;font-size:.75rem }
 .archive-print strong { display:block;color:var(--paper);font:500 clamp(1.35rem,1.8vw,2rem)/1.08 var(--serif) }
-@media(max-width:900px){.archive-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.archive-image{aspect-ratio:.85}.archive-grid .archive-print:first-child{grid-column:1/-1}.archive-grid .archive-print:first-child .archive-image{aspect-ratio:1.65}.archive-grid .archive-print:first-child img{object-position:center 60%}}
+@media(max-width:900px){.archive-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.archive-grid.is-tech{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.archive-grid,.archive-grid.is-tech{grid-template-columns:repeat(2,minmax(0,1fr))}.archive-image{aspect-ratio:.85}.archive-grid .archive-print:first-child{grid-column:1/-1}.archive-grid .archive-print:first-child .archive-image{aspect-ratio:1.65}.archive-grid .archive-print:first-child img{object-position:center 60%}}
 
 /* Shared Section Spacing */
 .section,
@@ -1513,6 +1516,353 @@ header.solid {
 
 .service-panel .textlink {
   margin-top: 16px;
+}
+
+/* Digital, AI & Automation Systems */
+.systems {
+  background: var(--paper-soft);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.systems-showcase {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  margin-top: 40px;
+  align-items: stretch;
+}
+
+.systems-visual {
+  display: grid;
+}
+
+.systems-photo-frame {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--ink-deep);
+  min-height: 440px;
+  box-shadow: 0 24px 52px #0f221a1f;
+}
+
+.systems-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.systems-photo-overlay {
+  position: absolute;
+  inset: auto 16px 16px 16px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: #0d1e17e0;
+  border: 1px solid #ffffff24;
+  backdrop-filter: blur(14px);
+  color: #f8f5ec;
+}
+
+.systems-photo-overlay small {
+  display: block;
+  color: var(--gold-soft);
+  font-size: 0.65rem;
+}
+
+.systems-photo-overlay h3 {
+  color: #fffdf7;
+  margin: 5px 0 8px;
+}
+
+.systems-photo-overlay p {
+  color: #cedad2;
+  font-size: 0.92rem;
+}
+
+.systems-tabs {
+  display: grid;
+  gap: 12px;
+}
+
+.sys-tab {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  text-align: left;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.sys-tab:hover,
+.sys-tab.active {
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px #17302610;
+  transform: translateY(-2px);
+}
+
+.sys-tab.active {
+  background: #fffdf7;
+}
+
+.sys-tab-thumb {
+  width: 68px;
+  height: 68px;
+  border-radius: 13px;
+  object-fit: cover;
+  flex: none;
+  border: 1px solid var(--rule);
+}
+
+.sys-tab-body small {
+  display: block;
+  font-size: 0.62rem;
+  color: var(--gold-ink);
+}
+
+.sys-tab-body strong {
+  display: block;
+  font: 500 1.2rem/1.2 var(--serif);
+  color: var(--ink);
+  margin: 2px 0 8px;
+}
+
+.sys-tab-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sys-tab-pills span {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--paper-soft);
+  border: 1px solid var(--rule);
+  font-size: 0.72rem;
+  color: var(--ink);
+}
+
+/* Interactive Automation Pipeline Diagram */
+.pipeline-box {
+  margin-top: 38px;
+  border-radius: 28px;
+  padding: clamp(24px, 3vw, 38px);
+  background: linear-gradient(155deg, #162e24 0%, #0d1e17 100%);
+  border: 1px solid #2b4c3d;
+  color: #f8f5ec;
+  box-shadow: 0 26px 56px #0b19132e;
+}
+
+.pipeline-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.pipeline-head h3 {
+  color: #fffdf7;
+}
+
+.pipeline-head p {
+  max-width: 390px;
+  color: #c8d5cd;
+  font-size: 0.94rem;
+}
+
+.pipeline-svg {
+  width: 100%;
+  height: 36px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pipe-node {
+  border-radius: 20px;
+  padding: 18px;
+  text-align: left;
+  background: #ffffff0a;
+  border: 1px solid #ffffff1c;
+  display: flex;
+  flex-direction: column;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.pipe-node:hover,
+.pipe-node.active {
+  background: #ffffff15;
+  border-color: var(--gold-soft);
+  transform: translateY(-3px);
+}
+
+.pipe-step {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.45rem;
+  color: var(--gold-soft);
+}
+
+.pipe-node strong {
+  display: block;
+  font: 500 1.2rem/1.2 var(--serif);
+  color: #fffdf7;
+  margin: 4px 0 8px;
+}
+
+.pipe-node p {
+  font-size: 0.86rem;
+  color: #cedad2;
+  margin-bottom: 14px;
+}
+
+.pipe-out {
+  margin-top: auto;
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #e2c58d1f;
+  border: 1px solid #e2c58d4d;
+  color: var(--gold-soft);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+/* 9-Capability Matrix */
+.cap-matrix-head {
+  margin-top: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.cap-card {
+  border-radius: 22px;
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 28px #17302607;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cap-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 20px 40px #17302612;
+}
+
+.cap-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.cap-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--paper-soft);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.cap-cat {
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--gold-ink);
+}
+
+.cap-thumb {
+  margin-left: auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+}
+
+.cap-card h4 {
+  margin: 0 0 8px;
+  font: 500 1.24rem/1.22 var(--serif);
+  color: var(--ink);
+}
+
+.cap-card p {
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.cap-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+
+.cap-link:hover {
+  color: var(--gold-ink);
+}
+
+.selected-topic-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #edf2ee;
+  border: 1px solid #b5c6ba;
+  font-size: 0.84rem;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.selected-topic-banner button {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  font-size: 0.76rem;
+  font-weight: 500;
 }
 
 /* Portfolio */
@@ -2162,6 +2512,48 @@ header.solid {
   border-color: var(--ink);
 }
 
+.roadmap-card {
+  margin-top: 22px;
+  max-width: 440px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  box-shadow: 0 12px 28px #17302607;
+}
+
+.roadmap-kicker {
+  display: block;
+  color: var(--gold-ink);
+  font-size: 0.65rem;
+  margin-bottom: 12px;
+}
+
+.roadmap-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.roadmap-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.roadmap-steps b {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--gold-ink);
+  flex: none;
+}
+
 .contact-card {
   border-radius: 26px;
   background: var(--card);
@@ -2512,6 +2904,16 @@ dialog::backdrop {
   .about-grid-rich {
     grid-template-columns: 1fr;
   }
+  .systems-showcase {
+    grid-template-columns: 1fr;
+  }
+  .pipeline-svg {
+    display: none;
+  }
+  .pipeline-grid,
+  .cap-grid {
+    grid-template-columns: 1fr 1fr;
+  }
   .ecosystem-svg {
     display: none;
   }
@@ -2651,8 +3053,13 @@ dialog::backdrop {
   .service-grid,
   .projects,
   .why,
-  .contact-grid {
+  .contact-grid,
+  .pipeline-grid,
+  .cap-grid {
     grid-template-columns: 1fr;
+  }
+  .systems-photo-frame {
+    min-height: 360px;
   }
   .service-art-wrap,
   .why-sticky {
