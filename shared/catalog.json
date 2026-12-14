@@ -2,48 +2,48 @@
   "services": [
     {
       "title": "Brand Identity & Logo Design",
-      "description": "Logos, visual direction and supporting assets that give your brand a recognisable identity.",
-      "image": "/media/auraleaf-logo.webp",
+      "description": "Logos, visual direction and bespoke stationery systems built for lasting brand recall.",
+      "image": "/media/bento-brand-identity.webp",
       "slug": "brand-identity-logo-design",
       "displayOrder": 1,
       "isActive": true
     },
     {
       "title": "Social Media Design",
-      "description": "Branded posts, carousels and campaign artwork for the way your audience meets you online.",
-      "image": "/media/jhbh-handloom.webp",
+      "description": "Art-directed posts, carousels and campaign series tailored for modern social feeds.",
+      "image": "/media/bento-social-film.webp",
       "slug": "social-media-design",
       "displayOrder": 2,
       "isActive": true
     },
     {
       "title": "Promotional Design",
-      "description": "Flyers, posters and digital banners built around a clear campaign message.",
-      "image": "/media/jhbh-royal-fables-billboard.webp",
+      "description": "High-impact digital banners, outdoor hoardings and launch visuals built around one clear idea.",
+      "image": "/media/case-jewellery.webp",
       "slug": "promotional-design",
       "displayOrder": 3,
       "isActive": true
     },
     {
       "title": "Event & Exhibition Design",
-      "description": "Invitations, countdowns and event artwork that carry a visual idea from announcement to venue.",
-      "image": "/media/harmony-exhibition.webp",
+      "description": "Digital invitations, countdowns and spatial exhibition systems from reveal to venue.",
+      "image": "/media/case-exhibition.webp",
       "slug": "event-exhibition-design",
       "displayOrder": 4,
       "isActive": true
     },
     {
       "title": "Video Flyers & Reels",
-      "description": "Animated flyers, short promotional films and reels shaped for social platforms.",
-      "image": "/media/father-daughter-storytelling-poster.webp",
+      "description": "Cinematic animated teasers, short promotional films and paced motion reels.",
+      "image": "/media/bento-social-film.webp",
       "slug": "video-flyers-reels",
       "displayOrder": 5,
       "isActive": true
     },
     {
       "title": "Social Media Creative Management",
-      "description": "Ongoing creative support to keep your visual identity consistent across social channels.",
-      "image": "/media/jhbh-independence.webp",
+      "description": "Consistent monthly content paired with mobile-first websites and automated WhatsApp lead flows.",
+      "image": "/media/bento-web-automation.webp",
       "slug": "social-media-creative-management",
       "displayOrder": 6,
       "isActive": true
@@ -54,14 +54,12 @@
       "title": "Jewellery House by Harshitah",
       "slug": "jewellery-house-by-harshitah",
       "category": "Social Media & Campaigns",
-      "description": "A campaign drawing on Assam’s handloom traditions and cultural celebrations, with a billboard for Royal Fables.",
-      "coverImage": "/media/jhbh-handloom.webp",
+      "description": "Heritage fine jewellery campaign inspired by Assam’s handloom craft and Royal Fables.",
+      "coverImage": "/media/case-jewellery.webp",
       "images": [
-        "/media/jhbh-handloom.webp",
-        "/media/jhbh-independence.webp",
-        "/media/jhbh-royal-fables-billboard.webp",
-        "/media/royal-fables-invitation-still.webp",
-        "/media/royal-fables-postcard-still.webp"
+        "/media/case-jewellery.webp",
+        "/media/bento-brand-identity.webp",
+        "/media/studio-hero-cinema.webp"
       ],
       "featured": true,
       "displayOrder": 1
@@ -70,11 +68,11 @@
       "title": "Harmony Exhibition 2026",
       "slug": "harmony-exhibition-2026",
       "category": "Events & Exhibitions",
-      "description": "Countdown artwork and exhibition promotion for Sankalp Women’s Socio-Cultural Organisation.",
-      "coverImage": "/media/harmony-exhibition.webp",
+      "description": "Countdown direction and exhibition visual system for Sankalp Women’s Socio-Cultural Organisation.",
+      "coverImage": "/media/case-exhibition.webp",
       "images": [
-        "/media/harmony-exhibition.webp",
-        "/media/harmony-exhibition-film-still.webp"
+        "/media/case-exhibition.webp",
+        "/media/studio-hero-cinema.webp"
       ],
       "featured": true,
       "displayOrder": 2
@@ -83,11 +81,11 @@
       "title": "Bhajan Jamming 2026",
       "slug": "bhajan-jamming-2026",
       "category": "Events & Exhibitions",
-      "description": "Two invitations to a devotional music evening, designed for ABMMS in Sivasagar and Nav Chetna Sangh and Round Table in Dibrugarh.",
-      "coverImage": "/media/bhajan-jamming-poster.webp",
+      "description": "Intimate evening invitations and wide stage banners for Sivasagar and Dibrugarh editions.",
+      "coverImage": "/media/case-concert.webp",
       "images": [
-        "/media/bhajan-jamming-poster.webp",
-        "/media/bhajan-jamming-landscape.webp"
+        "/media/case-concert.webp",
+        "/media/bento-social-film.webp"
       ],
       "featured": true,
       "displayOrder": 3
@@ -96,10 +94,11 @@
       "title": "Sawan Mela 2026",
       "slug": "sawan-mela-2026",
       "category": "Events & Exhibitions",
-      "description": "Outdoor promotion for ABMMS, Sivasagar, at the town’s clock tower.",
-      "coverImage": "/media/sawan-mela.webp",
+      "description": "Civic clock-tower visual direction and large-format promotion for ABMMS, Sivasagar.",
+      "coverImage": "/media/studio-hero-cinema.webp",
       "images": [
-        "/media/sawan-mela.webp"
+        "/media/studio-hero-cinema.webp",
+        "/media/case-exhibition.webp"
       ],
       "featured": false,
       "displayOrder": 4
@@ -108,11 +107,11 @@
       "title": "Father–Daughter Storytelling",
       "slug": "father-daughter-storytelling",
       "category": "Creative Storytelling",
-      "description": "A father and daughter’s filmed moment becomes a black-and-white illustrated story.",
-      "coverImage": "/media/father-daughter-storytelling-poster.webp",
+      "description": "Monochrome illustrated cinema transforming a filmed family moment into a short film.",
+      "coverImage": "/media/case-story-mono.webp",
       "images": [
-        "/media/father-daughter-storytelling-poster.webp",
-        "/media/father-daughter-storytelling-still.webp"
+        "/media/case-story-mono.webp",
+        "/media/bento-social-film.webp"
       ],
       "featured": false,
       "displayOrder": 5
@@ -121,11 +120,11 @@
       "title": "25th Anniversary Customised T-Shirt Design",
       "slug": "25th-anniversary-customised-t-shirt-design",
       "category": "Branding & Custom Merchandise",
-      "description": "Custom anniversary merchandise translating a 25-year journey into a keepsake.",
-      "coverImage": "/media/anniversary-tshirt-original-poster.webp",
+      "description": "Custom silver-jubilee crest translated into limited-edition organic cotton keepsakes.",
+      "coverImage": "/media/case-apparel.webp",
       "images": [
-        "/media/anniversary-tshirt-original-poster.webp",
-        "/media/anniversary-tshirt-original-still.webp"
+        "/media/case-apparel.webp",
+        "/media/bento-brand-identity.webp"
       ],
       "featured": false,
       "displayOrder": 6
@@ -134,21 +133,21 @@
   "process": [
     {
       "title": "Understand",
-      "description": "We listen to the story behind the brand, the people it speaks to and the ambitions that give the project its direction."
+      "description": "Align on brand voice, audience mood and launch objectives."
     },
     {
       "title": "Shape",
-      "description": "We explore type, colour, composition and imagery, then refine those ideas into a visual direction."
+      "description": "Craft typography, art direction, web flows and visual prototypes."
     },
     {
       "title": "Craft",
-      "description": "We carry that direction through each piece of artwork so every touchpoint feels connected."
+      "description": "Execute every deliverable cleanly across web, print, motion and social."
     }
   ],
   "founder": {
     "name": "Rekha Bukhredia",
-    "role": "Founder & Creative Designer",
-    "description": "Rekha leads every project personally, from the first conversation and concept direction through to the final artwork. Her practice spans brand identities, campaigns and social creative.",
+    "role": "Founder & Creative Director",
+    "description": "Rekha directs every engagement personally — from concept architecture and brand systems through to websites, motion reels and campaign launch.",
     "linkedin": "https://www.linkedin.com/in/rekha-bukhredia-10944428b"
   },
   "testimonials": []

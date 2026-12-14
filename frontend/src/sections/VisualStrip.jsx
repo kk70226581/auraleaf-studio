@@ -2,97 +2,72 @@ import { useState } from 'react'
 import { Expand } from 'lucide-react'
 import { Preview } from './Portfolio'
 
-const galleryWorks = [
-  {
-    src: '/media/jhbh-handloom.webp',
-    title: 'Crafted by Hand',
-    tag: 'Assam Handloom Campaign',
-  },
-  {
-    src: '/media/harmony-exhibition.webp',
-    title: 'Harmony Exhibition',
-    tag: 'Event & Exhibition',
-  },
-  {
-    src: '/media/jhbh-royal-fables-billboard.webp',
-    title: 'Royal Fables Billboard',
-    tag: 'Outdoor Luxury Campaign',
-  },
-  {
-    src: '/media/bhajan-jamming-poster.webp',
-    title: 'Bhajan Jamming · Sivasagar',
-    tag: 'Devotional Event Invite',
-  },
-  {
-    src: '/media/jhbh-independence.webp',
-    title: 'When India Came to Assam',
-    tag: 'Independence Tribute',
-  },
-  {
-    src: '/media/sawan-mela.webp',
-    title: 'Sawan Mela 2026',
-    tag: 'Civic Clock-Tower Display',
-  },
-  {
-    src: '/media/bhajan-jamming-landscape.webp',
-    title: 'Bhajan Jamming · Dibrugarh',
-    tag: 'Wide Event Banner',
-  },
-  {
-    src: '/media/anniversary-tshirt-original-poster.webp',
-    title: '25th Anniversary Keepsake',
-    tag: 'Custom Merchandise',
-  },
-  {
-    src: '/media/father-daughter-storytelling-poster.webp',
-    title: 'Father–Daughter Story',
-    tag: 'Illustrated Storytelling',
-  },
-]
-
-const filmStills = [
-  {
-    src: '/media/royal-fables-invitation-still.webp',
-    slug: 'jewellery-house-by-harshitah',
-    title: 'Royal Fables invitation',
-    tag: 'Jewellery House by Harshitah',
-    alt: 'A gold ring with a red gemstone beneath the Royal Fables invitation lettering',
-  },
-  {
-    src: '/media/harmony-exhibition-film-still.webp',
-    slug: 'harmony-exhibition-2026',
-    title: 'Inside Harmony',
-    tag: 'Harmony Exhibition',
-    alt: 'An arched exhibition entrance framed by warm gold light',
-  },
-  {
-    src: '/media/father-daughter-storytelling-still.webp',
-    slug: 'father-daughter-storytelling',
-    title: 'A father and daughter',
-    tag: 'Illustrated storytelling',
-    alt: 'A father and daughter on a park bench in a black-and-white comic sequence',
-  },
-  {
-    src: '/media/anniversary-tshirt-original-still.webp',
-    slug: '25th-anniversary-customised-t-shirt-design',
-    title: 'An anniversary in print',
-    tag: 'Custom merchandise',
-    alt: 'Gold monogram and travel illustrations printed on black anniversary T-shirts',
-  },
-  {
-    src: '/media/royal-fables-postcard-still.webp',
-    slug: 'jewellery-house-by-harshitah',
-    title: 'The thank-you postcard',
-    tag: 'Jewellery House by Harshitah',
-    alt: 'A cream Royal Fables thank-you postcard against draped fabric',
-  },
-]
+const visualCollections = {
+  'Studio & Digital': [
+    {
+      src: '/media/studio-hero-cinema.webp',
+      slug: 'sawan-mela-2026',
+      title: 'Atelier Workspace',
+      tag: 'Digital & Direction',
+    },
+    {
+      src: '/media/bento-web-automation.webp',
+      slug: 'jewellery-house-by-harshitah',
+      title: 'Connected Web Architecture',
+      tag: 'Web & Automation',
+    },
+    {
+      src: '/media/bento-brand-identity.webp',
+      slug: '25th-anniversary-customised-t-shirt-design',
+      title: 'Embossing & Packaging Craft',
+      tag: 'Brand Systems',
+    },
+    {
+      src: '/media/bento-social-film.webp',
+      slug: 'father-daughter-storytelling',
+      title: 'Social & Motion Rig',
+      tag: 'Content Production',
+    },
+  ],
+  'Campaign Worlds': [
+    {
+      src: '/media/case-jewellery.webp',
+      slug: 'jewellery-house-by-harshitah',
+      title: 'Royal Fables Heritage',
+      tag: 'Jewellery House by Harshitah',
+    },
+    {
+      src: '/media/case-exhibition.webp',
+      slug: 'harmony-exhibition-2026',
+      title: 'Architectural Exhibition',
+      tag: 'Harmony Exhibition',
+    },
+    {
+      src: '/media/case-concert.webp',
+      slug: 'bhajan-jamming-2026',
+      title: 'Acoustic Stage Dusk',
+      tag: 'Bhajan Jamming',
+    },
+    {
+      src: '/media/case-story-mono.webp',
+      slug: 'father-daughter-storytelling',
+      title: 'Monochrome Story Study',
+      tag: 'Illustrated Storytelling',
+    },
+    {
+      src: '/media/case-apparel.webp',
+      slug: '25th-anniversary-customised-t-shirt-design',
+      title: 'Jubilee Crest Apparel',
+      tag: 'Custom Merchandise',
+    },
+  ],
+}
 
 export default function VisualStrip({ projects = [] }) {
-  const [collection, setCollection] = useState('Film stills')
+  const [collection, setCollection] = useState('Campaign Worlds')
   const [selection, setSelection] = useState(null)
 
-  const items = collection === 'Film stills' ? filmStills : galleryWorks
+  const items = visualCollections[collection] || visualCollections['Campaign Worlds']
 
   return (
     <section
@@ -105,7 +80,7 @@ export default function VisualStrip({ projects = [] }) {
           <div>
             <div className="eyebrow">
               <i />
-              Visual archive · 14 Curated Frames
+              <span>Visual Index · Curated Plates</span>
             </div>
             <h2 id="archive-title">
               The studio <em>edit.</em>
@@ -116,9 +91,10 @@ export default function VisualStrip({ projects = [] }) {
             role="group"
             aria-label="Artwork collection"
           >
-            {['Film stills', 'Print & campaigns'].map((label) => (
+            {Object.keys(visualCollections).map((label) => (
               <button
                 key={label}
+                type="button"
                 aria-pressed={collection === label}
                 onClick={() => setCollection(label)}
               >
@@ -130,16 +106,12 @@ export default function VisualStrip({ projects = [] }) {
 
         <div className="archive-grid">
           {items.map((item) => {
-            const project = projects.find(
-              (p) =>
-                p.slug === item.slug ||
-                p.coverImage === item.src ||
-                p.images?.includes(item.src),
-            )
+            const project = projects.find((p) => p.slug === item.slug) || projects[0]
             if (!project) return null
             return (
               <button
-                key={item.src}
+                key={item.src + item.title}
+                type="button"
                 className="archive-print"
                 onClick={() => setSelection({ project, image: item.src })}
                 aria-label={'View ' + item.title}
@@ -147,7 +119,7 @@ export default function VisualStrip({ projects = [] }) {
                 <span className="archive-image">
                   <img
                     src={item.src}
-                    alt={item.alt || item.title}
+                    alt={item.title}
                     loading="lazy"
                     decoding="async"
                   />
@@ -164,18 +136,7 @@ export default function VisualStrip({ projects = [] }) {
 
         {selection && (
           <Preview
-            project={
-              selection.project.images?.includes(selection.image) ||
-              selection.project.coverImage === selection.image
-                ? selection.project
-                : {
-                    ...selection.project,
-                    images: [
-                      ...(selection.project.images || []),
-                      selection.image,
-                    ],
-                  }
-            }
+            project={selection.project}
             initialImage={selection.image}
             onClose={() => setSelection(null)}
           />

@@ -7,6 +7,7 @@ import Hero from './sections/Hero'
 import Portfolio from './sections/Portfolio'
 import {
   About,
+  BentoCapabilities,
   Services,
   Process,
   Why,
@@ -64,9 +65,10 @@ function HomePage({ catalog, service, setService, goToContact }) {
   return (
     <>
       <Hero />
+      <BentoCapabilities />
       <Portfolio projects={projects} />
-      <About founder={founder} />
       <Services services={services} choose={goToContact} />
+      <About founder={founder} />
       <Process process={process} />
       <Why />
       <Testimonials items={testimonials} />

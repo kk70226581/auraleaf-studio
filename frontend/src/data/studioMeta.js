@@ -17,193 +17,286 @@ export function buildWhatsappUrl(message) {
 
 export const heroSlides = [
   {
-    src: '/media/hero-atelier.webp',
-    plate: 'Plate I · Atelier & Identity',
-    title: 'Brand Identity & Print Craft',
-    subtitle: 'Tactile cotton stationery, marks & art direction',
-    alt: 'Warm sunlit travertine studio tabletop with cotton paper cards, brushed gold wax seal and eucalyptus sprig',
+    src: '/media/studio-hero-cinema.webp',
+    plate: '01 · Studio & Digital Craft',
+    title: 'Websites, Identities & Automation',
+    subtitle: 'Full-stack web design, custom branding & smart lead workflows',
+    alt: 'Dark architectural creative studio desk in twilight with illuminated laptop wireframe, brass lamp and material swatches',
+    to: '/services',
+  },
+  {
+    src: '/media/case-jewellery.webp',
+    plate: '02 · Heritage Luxury Campaign',
+    title: 'Jewellery House by Harshitah',
+    subtitle: 'Campaign direction, fine jewellery film & outdoor hoardings',
+    alt: 'Indian heritage gold cuff set with a red tourmaline gemstone and uncut diamonds resting on deep emerald velvet',
+    to: '/portfolio/jewellery-house-by-harshitah',
+  },
+  {
+    src: '/media/bento-web-automation.webp',
+    plate: '03 · Connected Digital Systems',
+    title: 'Interactive Web & Automation',
+    subtitle: 'WhatsApp quick-connect, CRM routing & fast mobile builds',
+    alt: 'Smoked obsidian glass layers linked by fine champagne-gold spline paths',
+    to: '/services/social-media-creative-management',
+  },
+]
+
+export const studioShowreel = [
+  {
+    id: 'jhbh-reel',
+    title: 'Royal Fables Campaign Film',
+    client: 'Jewellery House by Harshitah',
+    src: '/media/royal-fables-invitation.mp4',
+    poster: '/media/case-jewellery.webp',
+    slug: 'jewellery-house-by-harshitah',
+  },
+  {
+    id: 'harmony-reel',
+    title: 'Harmony Exhibition Reveal',
+    client: 'Sankalp Socio-Cultural Organisation',
+    src: '/media/harmony-exhibition-film.mp4',
+    poster: '/media/case-exhibition.webp',
+    slug: 'harmony-exhibition-2026',
+  },
+  {
+    id: 'story-reel',
+    title: 'Father–Daughter Illustrated Film',
+    client: 'Creative Storytelling',
+    src: '/media/father-daughter-storytelling.mp4',
+    poster: '/media/case-story-mono.webp',
+    slug: 'father-daughter-storytelling',
+  },
+  {
+    id: 'anniversary-reel',
+    title: '25th Anniversary Keepsake',
+    client: 'Custom Apparel & Crest',
+    src: '/media/anniversary-tshirt-original.mp4',
+    poster: '/media/case-apparel.webp',
+    slug: '25th-anniversary-customised-t-shirt-design',
+  },
+]
+
+export const bentoShowcase = [
+  {
+    id: 'web-automation',
+    span: 'bento-wide',
+    num: '01',
+    tag: 'Digital Architecture',
+    title: 'Website Design & Business Automation',
+    caption: 'Custom React/web platforms wired with WhatsApp flows & instant lead routing.',
+    image: '/media/bento-web-automation.webp',
+    to: '/services/social-media-creative-management',
+  },
+  {
+    id: 'brand-craft',
+    span: 'bento-std',
+    num: '02',
+    tag: 'Identity Systems',
+    title: 'Brand Identity & Packaging',
+    caption: 'Monograms, foil seals, colour systems & bespoke collateral.',
+    image: '/media/bento-brand-identity.webp',
     to: '/services/brand-identity-logo-design',
   },
   {
-    src: '/media/service-brand-craft.webp',
-    plate: 'Plate II · Surface & Form',
-    title: 'Packaging & Visual Systems',
-    subtitle: 'Emerald presentation craft & cohesive unboxing',
-    alt: 'Matte deep emerald presentation boxes and ivory textured archival sleeves in warm studio light',
-    to: '/services/promotional-design',
+    id: 'social-motion',
+    span: 'bento-std',
+    num: '03',
+    tag: 'Content & Reels',
+    title: 'Monthly Social Content & Motion',
+    caption: 'Editorial carousels, cinema reels & steady campaign direction.',
+    image: '/media/bento-social-film.webp',
+    to: '/services/video-flyers-reels',
   },
   {
-    src: '/media/portfolio-studio-mood.webp',
-    plate: 'Plate III · Spaces & Shows',
-    title: 'Exhibitions & Spatial Stories',
-    subtitle: 'From formal invitations to architectural venues',
-    alt: 'Minimalist sunlit gallery interior with plaster walls, bronze vessel and emerald marble plinth',
-    to: '/portfolio/harmony-exhibition-2026',
+    id: 'exhibition-spaces',
+    span: 'bento-wide',
+    num: '04',
+    tag: 'Cultural & Spatial',
+    title: 'Exhibitions, Launches & City Campaigns',
+    caption: 'Digital invitations through illuminated venue installations.',
+    image: '/media/case-exhibition.webp',
+    to: '/services/event-exhibition-design',
   },
 ]
 
 export const serviceDetails = {
   'brand-identity-logo-design': {
-    visual: '/media/auraleaf-logo.webp',
-    idealFor: 'New ventures, boutique labels & brand refreshes',
-    deliverables: ['Monogram & Wordmark', 'Colour & Typography', 'Brand Stationery'],
+    visual: '/media/bento-brand-identity.webp',
+    idealFor: 'New ventures, luxury labels & brand refreshes',
+    deliverables: ['Monogram & Wordmark', 'Packaging & Print', 'Visual Guidelines'],
     summary:
-      'Distinctive visual marks, editorial colour languages and stationery crafted for effortless recognition across print and digital touchpoints.',
+      'Distinctive visual marks, packaging craft and refined typography designed for effortless brand recognition.',
     relatedSlug: 'jewellery-house-by-harshitah',
   },
   'social-media-design': {
-    visual: '/media/studio-founder-desk.webp',
-    idealFor: 'Product launches, heritage stories & festive campaigns',
-    deliverables: ['Branded Posts', 'Editorial Carousels', 'Story Layouts'],
+    visual: '/media/bento-social-film.webp',
+    idealFor: 'Product launches, lookbooks & seasonal campaigns',
+    deliverables: ['Editorial Carousels', 'Campaign Art Direction', 'Story Templates'],
     summary:
-      'Cohesive post series, storytelling carousels and seasonal launches tailored to hold attention in crowded social feeds.',
+      'Cohesive post architecture and visual storytelling shaped to elevate brand authority across social feeds.',
     relatedSlug: 'jewellery-house-by-harshitah',
   },
   'promotional-design': {
-    visual: '/media/service-brand-craft.webp',
-    idealFor: 'Exhibitions, retail announcements & outdoor visibility',
-    deliverables: ['Flyers & Posters', 'Outdoor Billboards', 'Digital Banners'],
+    visual: '/media/case-jewellery.webp',
+    idealFor: 'Retail launches, outdoor hoardings & flagship announcements',
+    deliverables: ['Outdoor Billboards', 'Launch Posters', 'Digital Banners'],
     summary:
-      'High-impact hoardings, exhibition posters and campaign announcements designed with clear typography from pocket screens to city streets.',
+      'Bold campaign key visuals scaling seamlessly from high-resolution mobile stories to large outdoor displays.',
     relatedSlug: 'sawan-mela-2026',
   },
   'event-exhibition-design': {
-    visual: '/media/portfolio-studio-mood.webp',
-    idealFor: 'Lifestyle exhibitions, cultural evenings & community gatherings',
-    deliverables: ['Countdown Series', 'Formal Invitations', 'Venue Signage'],
+    visual: '/media/case-exhibition.webp',
+    idealFor: 'Cultural exhibitions, concerts & curated showcases',
+    deliverables: ['Countdown Series', 'Digital Invitations', 'Venue Graphics'],
     summary:
-      'Unified visual suites carrying one atmosphere from first announcement and digital RSVP through to venue banners.',
+      'End-to-end visual direction uniting invitations, teasers and physical exhibition signage under one signature aesthetic.',
     relatedSlug: 'harmony-exhibition-2026',
   },
   'video-flyers-reels': {
-    visual: '/media/hero-atelier.webp',
-    idealFor: 'Event teasers, storytelling moments & social announcements',
-    deliverables: ['Animated Flyers', 'Short Promo Films', 'Social Reels'],
+    visual: '/media/case-story-mono.webp',
+    idealFor: 'Brand films, event teasers & visual reels',
+    deliverables: ['Animated Flyers', 'Campaign Films', 'Vertical Reels'],
     summary:
-      'Paced motion storytelling, animated invitations and editorial reels bringing warmth and movement to digital campaigns.',
+      'Rhythmic motion direction and cinematic storytelling engineered to turn static briefs into captivating reels.',
     relatedSlug: 'father-daughter-storytelling',
   },
   'social-media-creative-management': {
-    visual: '/media/jhbh-handloom-print.webp',
-    idealFor: 'Brands seeking steady monthly direction & digital presence',
+    visual: '/media/bento-web-automation.webp',
+    idealFor: 'Growing businesses needing Web, Social & Automation together',
     deliverables: [
       'Website Design',
       'Monthly Social Content',
-      'Business Automation',
+      'WhatsApp & Lead Automation',
     ],
     summary:
-      'Ongoing monthly creative direction paired with fast, mobile-first website design and practical WhatsApp, social and enquiry workflow setup.',
+      'Modern responsive website architecture paired with monthly creative content and practical customer follow-up automation.',
     relatedSlug: 'jewellery-house-by-harshitah',
   },
 }
 
 export const projectCovers = {
   'jewellery-house-by-harshitah': {
-    src: '/media/jhbh-royal-fables-billboard.webp',
+    src: '/media/case-jewellery.webp',
     pos: 'center center',
-    extra: [
-      '/media/royal-fables-invitation-still.webp',
-      '/media/royal-fables-postcard-still.webp',
-    ],
-    deliverables: ['Billboard & Outdoor', 'Heritage Carousel Series', 'Invitation Film', 'Thank-You Postcard'],
+    extra: ['/media/bento-brand-identity.webp', '/media/studio-hero-cinema.webp'],
+    deliverables: ['Billboard & Outdoor', 'Heritage Campaign Direction', 'Invitation Film', 'Editorial Visuals'],
     context: 'Jewellery & Heritage Campaign',
   },
   'harmony-exhibition-2026': {
-    src: '/media/harmony-exhibition-film-still.webp',
-    pos: 'center 32%',
-    extra: ['/media/harmony-exhibition.webp'],
-    deliverables: ['Countdown Artwork', 'Exhibition Film', 'Promotional Identity'],
+    src: '/media/case-exhibition.webp',
+    pos: 'center center',
+    extra: ['/media/studio-hero-cinema.webp'],
+    deliverables: ['Countdown Series', 'Exhibition Reveal Film', 'Spatial Visual System'],
     context: 'Sankalp Women’s Socio-Cultural Organisation',
   },
   'bhajan-jamming-2026': {
-    src: '/media/bhajan-jamming-landscape.webp',
+    src: '/media/case-concert.webp',
     pos: 'center center',
-    extra: ['/media/bhajan-jamming-poster.webp'],
-    deliverables: ['Digital Invitation', 'Wide Event Banner', 'City Adaptation'],
+    extra: ['/media/bento-social-film.webp'],
+    deliverables: ['Digital Invitation', 'Stage Banner Direction', 'Multi-City Edition'],
     context: 'ABMMS Sivasagar · Nav Chetna Sangh & Round Table Dibrugarh',
   },
   'sawan-mela-2026': {
-    src: '/media/sawan-mela.webp',
-    pos: 'center 45%',
-    extra: [],
-    deliverables: ['Civic Clock-Tower Display', 'Outdoor Campaign Artwork'],
+    src: '/media/studio-hero-cinema.webp',
+    pos: 'center center',
+    extra: ['/media/case-exhibition.webp'],
+    deliverables: ['Civic Clock-Tower Display', 'Outdoor Campaign Direction'],
     context: 'ABMMS · Sivasagar Clock Tower',
   },
   'father-daughter-storytelling': {
-    src: '/media/father-daughter-storytelling-still.webp',
-    pos: 'center 12%',
-    extra: [],
-    deliverables: ['Illustrated Story Film', 'Monochrome Comic Frames', 'Social Cutdown'],
-    context: 'Illustrated Narrative Reel',
+    src: '/media/case-story-mono.webp',
+    pos: 'center center',
+    extra: ['/media/bento-social-film.webp'],
+    deliverables: ['Illustrated Story Film', 'Monochrome Frames', 'Social Cutdown'],
+    context: 'Monochrome Narrative Reel',
   },
   '25th-anniversary-customised-t-shirt-design': {
-    src: '/media/anniversary-tshirt-original-still.webp',
-    pos: 'center 48%',
-    extra: ['/media/anniversary-tshirt-original-poster.webp'],
-    deliverables: ['Monogram Crest', 'Custom Print Merchandise', 'Keepsake Film'],
-    context: 'Bespoke Milestone Merchandise',
+    src: '/media/case-apparel.webp',
+    pos: 'center center',
+    extra: ['/media/bento-brand-identity.webp'],
+    deliverables: ['Silver Jubilee Crest', 'Apparel Print System', 'Keepsake Film'],
+    context: 'Bespoke Milestone Apparel',
   },
 }
 
 export const projectFilms = {
   'jewellery-house-by-harshitah': {
     src: '/media/royal-fables-invitation.mp4',
-    poster: '/media/royal-fables-invitation-still.webp',
+    poster: '/media/case-jewellery.webp',
     label: 'Watch Campaign Film',
   },
   'harmony-exhibition-2026': {
     src: '/media/harmony-exhibition-film.mp4',
-    poster: '/media/harmony-exhibition-film-still.webp',
+    poster: '/media/case-exhibition.webp',
     label: 'Watch Exhibition Film',
   },
   'father-daughter-storytelling': {
     src: '/media/father-daughter-storytelling.mp4',
-    poster: '/media/father-daughter-storytelling-still.webp',
+    poster: '/media/case-story-mono.webp',
     label: 'Watch Story Film',
   },
   '25th-anniversary-customised-t-shirt-design': {
     src: '/media/anniversary-tshirt-original.mp4',
-    poster: '/media/anniversary-tshirt-original-still.webp',
+    poster: '/media/case-apparel.webp',
     label: 'Watch Keepsake Film',
   },
 }
 
+export const manifestoWords = [
+  {
+    key: 'clarity',
+    word: 'Clarity',
+    line: 'We strip away visual noise until every headline, frame and interaction serves a clear purpose.',
+  },
+  {
+    key: 'craft',
+    word: 'Craft',
+    line: 'Type hierarchy, cinema pacing and interactive polish executed at the exact same standard across web and print.',
+  },
+  {
+    key: 'momentum',
+    word: 'Momentum',
+    line: 'Connecting design with fast websites, social consistency and automated WhatsApp enquiry capture.',
+  },
+]
+
 export const occasions = [
-  'Fine Jewellery & Handloom Labels',
-  'Lifestyle & Socio-Cultural Exhibitions',
-  'Devotional & Community Gatherings',
-  'Milestone Celebrations & Websites',
+  'Fine Jewellery & Fashion Houses',
+  'Fast Websites & Automation',
+  'Cultural Exhibitions & Gatherings',
+  'Milestone Films & Keepsakes',
 ]
 
 export const processBullets = [
-  ['Clarify audience & brief', 'Align on target dates', 'Audit existing brand assets'],
-  ['Refine type & palette', 'Craft visual concepts', 'Review together directly'],
-  ['Deliver print & web suites', 'Adapt across social formats', 'Prepare launch-ready files'],
+  ['Clarify brand goals', 'Map deliverables & scope', 'Align launch timeline'],
+  ['Prototype visual mood', 'Direct type & imagery', 'Refine interactive flows'],
+  ['Ship web & launch files', 'Adapt reels & social sets', 'Connect WhatsApp flows'],
 ]
 
 export const whyItems = [
   [
-    'Direct founder collaboration',
-    'Work directly with Rekha Bukhredia from concept brief through final artwork — zero agency handoffs.',
+    'Founder-led direction',
+    'Direct collaboration with Rekha Bukhredia from strategy to launch — zero watered-down handoffs.',
   ],
   [
-    'Cultural & tactile grounding',
-    'Local craft, occasion nuance and audience context guide every typographic and visual decision.',
+    'Design meets engineering',
+    'Luxury editorial sensibility paired cleanly with modern React builds, speed and automation.',
   ],
   [
-    'Precision across every scale',
-    'An intimate mobile reel receives the exact same care in spacing and hierarchy as an outdoor hoarding.',
+    'Built for attention & conversion',
+    'Every page, reel and visual campaign guides visitors effortlessly toward WhatsApp, call or enquiry.',
   ],
 ]
 
 export const studioFaqs = [
   [
     'What can I commission?',
-    'Brand identity, social campaigns, website design, monthly social content, business automation, event promotion and short-form reels.',
+    'Brand identity, website design, monthly social content, WhatsApp & workflow automation, event campaigns and short-form motion reels.',
   ],
   [
     'What should I include in my brief?',
-    'Tell us about your audience, needed deliverables, existing brand assets and your target launch date.',
+    'Share your brand goal, needed formats, target launch window and any reference links or existing visual assets.',
   ],
   [
     'How long will my project take?',
@@ -211,14 +304,14 @@ export const studioFaqs = [
   ],
   [
     'How are revisions handled?',
-    'Structured feedback rounds and approval stages are agreed together when planning your project brief.',
+    'Structured feedback rounds and approval checkpoints are aligned upfront before production starts.',
   ],
   [
-    'Do you design for both print and social platforms?',
-    'Yes. Campaigns seamlessly bridge Instagram carousels, reels, digital invites, websites, flyers and large outdoor hoardings.',
+    'Do you design for both web and social platforms?',
+    'Yes. Engagements regularly span responsive websites, Instagram visuals, reels and physical print or exhibition pieces.',
   ],
   [
-    'How can I arrange a consultation?',
-    'Message directly on WhatsApp (+91 91014 80274), call, email studioauraleaf@gmail.com, or submit the enquiry brief.',
+    'How do I start today?',
+    'Tap WhatsApp (+91 91014 80274), call directly, email studioauraleaf@gmail.com, or complete the brief below.',
   ],
 ]

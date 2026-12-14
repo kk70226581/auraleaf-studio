@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, Check, Minus, Plus } from 'lucide-react'
 import {
+  bentoShowcase,
   buildWhatsappUrl,
+  manifestoWords,
   occasions,
   processBullets,
   serviceDetails,
@@ -11,19 +13,95 @@ import {
   whyItems,
 } from '../data/studioMeta'
 
+export function BentoCapabilities() {
+  const reduce = useReducedMotion()
+  return (
+    <section id="capabilities" className="wrap section bento-section">
+      <div className="section-head dark-head">
+        <div>
+          <div className="eyebrow">
+            <i />
+            <span>Studio Capabilities</span>
+          </div>
+          <h2>
+            Built for visual <em>impact &amp; growth.</em>
+          </h2>
+        </div>
+        <p className="section-intro">
+          Four interconnected practices spanning web platforms, brand identity,
+          monthly social reels and automation.
+        </p>
+      </div>
+
+      <div className="bento-grid">
+        {bentoShowcase.map((tile, i) => (
+          <motion.div
+            key={tile.id}
+            className={`bento-card ${tile.span}`}
+            initial={reduce ? false : { y: 18 }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, delay: i * 0.06 }}
+          >
+            <Link to={tile.to} className="bento-link">
+              <img src={tile.image} alt={tile.title} loading="lazy" />
+              <div className="bento-scrim" aria-hidden="true" />
+              <div className="bento-content">
+                <div className="bento-top">
+                  <small>{tile.tag}</small>
+                  <span className="bento-num">{tile.num}</span>
+                </div>
+                <div className="bento-bottom">
+                  <h3>{tile.title}</h3>
+                  <p>{tile.caption}</p>
+                  <span className="bento-cta">
+                    <span>Explore discipline</span>
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </span>
+                </div>
+              </div>
+            </Link>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export function About({ founder }) {
+  const [activeKey, setActiveKey] = useState(manifestoWords[0].key)
+  const activeStatement =
+    manifestoWords.find((m) => m.key === activeKey) || manifestoWords[0]
+
   return (
     <section className="about section" id="about">
       <div className="wrap about-split">
         <div className="about-photo-wrap">
           <img
-            src="/media/studio-founder-desk.webp"
+            src="/media/studio-hero-cinema.webp"
             loading="lazy"
-            alt="Auraleaf Studio material palette of emerald, sand and gold linen alongside handmade paper and brass dividers"
+            alt="Auraleaf Studio dark emerald marble workspace in twilight lighting"
           />
-          <span className="about-photo-caption">
-            Material studies · Hand-selected paper, fabric &amp; brass
-          </span>
+          <div className="about-manifesto-card">
+            <div className="manifesto-tabs" role="tablist" aria-label="Studio philosophy">
+              {manifestoWords.map((item) => {
+                const isActive = item.key === activeKey
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={isActive ? 'active' : undefined}
+                    onClick={() => setActiveKey(item.key)}
+                  >
+                    {item.word}
+                  </button>
+                )
+              })}
+            </div>
+            <p>{activeStatement.line}</p>
+          </div>
         </div>
 
         <div className="about-content">
@@ -32,16 +110,12 @@ export function About({ founder }) {
             <span>The Atelier</span>
           </div>
           <h2>
-            Every brand holds <em>a signature story.</em>
+            Vision shaped by <em>founder focus.</em>
           </h2>
-          <p className="lead">
-            Founded and led personally by {founder.name} — turning brand heritage,
-            occasions and digital presence into quiet visual distinction.
-          </p>
-          <p className="about-body">{founder.description}</p>
+          <p className="lead">{founder.description}</p>
 
           <div className="about-occasions">
-            <small>Who We Collaborate With</small>
+            <small>Core Focus Areas</small>
             <ul>
               {occasions.map((item) => (
                 <li key={item}>
@@ -66,7 +140,7 @@ export function About({ founder }) {
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
             <Link className="textlink" to="/about">
-              <span>Studio Philosophy</span>
+              <span>About Studio</span>
               <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
@@ -82,7 +156,6 @@ export function Services({ services, choose }) {
   const current = services[selected]
   const details = serviceDetails[current?.slug] || {}
   const visual = details.visual || current?.image
-  const isMonogram = visual?.includes('auraleaf-logo')
 
   return (
     <section className="services section" id="services">
@@ -91,33 +164,28 @@ export function Services({ services, choose }) {
           <div>
             <div className="eyebrow">
               <i />
-              <span>Disciplines</span>
+              <span>Service Architecture</span>
             </div>
             <h2>
               What we <em>craft.</em>
             </h2>
           </div>
           <p className="section-intro">
-            Brand identity, campaign direction, mobile-first website design,
-            monthly social content and WhatsApp/lead automation — unified under one
-            roof.
+            Select any discipline to preview visual treatment, scope deliverables
+            and open a tailored enquiry.
           </p>
         </div>
 
         <div className="service-grid">
           <div className="service-art-wrap">
-            <div className={`service-art${isMonogram ? ' is-monogram' : ''}`}>
+            <div className="service-art">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={selected}
                   src={visual}
                   alt={current?.title + ' visual preview'}
                   loading="lazy"
-                  initial={
-                    reduce
-                      ? false
-                      : { opacity: 0.4, scale: 1.04 }
-                  }
+                  initial={reduce ? false : { opacity: 0.4, scale: 1.04 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={reduce ? undefined : { opacity: 0.35 }}
                   transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
@@ -221,19 +289,19 @@ export function Process({ process }) {
   return (
     <section className="process section">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head dark-head">
           <div>
             <div className="eyebrow">
               <i />
-              <span>Creative Rhythm</span>
+              <span>Workflow</span>
             </div>
             <h2>
-              From conversation
-              <br /> to <em>finished piece.</em>
+              From brief
+              <br /> to <em>launch.</em>
             </h2>
           </div>
           <p className="section-intro">
-            Three deliberate stages keeping communication personal and output
+            Three deliberate stages keeping communication personal and results
             cohesive.
           </p>
         </div>
@@ -272,14 +340,13 @@ export function Why() {
       <div className="why-sticky">
         <div className="eyebrow">
           <i />
-          <span>Why Auraleaf</span>
+          <span>The Standard</span>
         </div>
         <h2>
-          A personal <em>standard.</em>
+          Why brands work <em>with us.</em>
         </h2>
         <p className="why-lead">
-          Boutique creative direction for founders and organisers who value
-          calm precision over noise.
+          Focused creative direction paired with modern web execution.
         </p>
       </div>
       <div className="why-list">
@@ -310,10 +377,10 @@ export function FAQ() {
             <span>FAQ</span>
           </div>
           <h2>
-            Clarity before <em>we begin.</em>
+            Clarity before <em>we start.</em>
           </h2>
           <p className="why-lead">
-            Answers to common questions about briefs, timelines and formats.
+            Quick answers on deliverables, revisions and booking timelines.
           </p>
         </div>
         <div className="faq-list">
