@@ -1,161 +1,114 @@
 import { useState } from 'react'
-import {
-  ArrowUpRight,
-  Check,
-  Instagram,
-  Linkedin,
-  Mail,
-  MessageCircle,
-  Phone,
-  Send,
-} from 'lucide-react'
+import { useLocation } from 'react-router-dom'
+import { ChevronDown } from 'lucide-react'
 
-export default function Contact({ services, service, setService }) {
-  const [busy, setBusy] = useState(false),
-    [notice, setNotice] = useState('')
-
+export const channels = [
+  ['Email', 'mailto:studioauraleaf@gmail.com', 'studioauraleaf@gmail.com'],
+  ['Phone', 'tel:+919101480274', '+91 91014 80274'],
+  ['WhatsApp', 'https://wa.me/919101480274', 'WhatsApp'],
+  ['Instagram', 'https://www.instagram.com/auraleafstudio/', 'Instagram'],
+]
+export default function Contact({ services, fullPage = false }) {
+  const { search } = useLocation()
+  const [choice, setChoice] = useState(null)
+  const requested = new URLSearchParams(search).get('service')
+  const service =
+    choice?.search === search
+      ? choice.value
+      : services.find((s) => s.slug === requested)?.slug || ''
+  const setService = (value) => setChoice({ search, value })
+  const [busy, setBusy] = useState(false)
+  const [notice, setNotice] = useState('')
   async function submit(event) {
     event.preventDefault()
     if (busy) return
     const form = event.currentTarget
     const data = Object.fromEntries(new FormData(form))
-    if (data.name.trim().length < 2 || data.message.trim().length < 10) {
-      setNotice(
-        'Please include your full name and at least ten characters about your project.',
+    const digits = data.phone.replace(/\D/g, '')
+    if (
+      data.phone &&
+      (!/^[+\d() .-]+$/.test(data.phone) ||
+        digits.length < 6 ||
+        digits.length > 15)
+    ) {
+      form.elements.phone.setCustomValidity(
+        'Enter a phone number with 6 to 15 digits.',
       )
+      form.elements.phone.reportValidity()
       return
+    }
+    for (const [key, min] of [
+      ['name', 2],
+      ['message', 10],
+    ]) {
+      if (data[key].trim().length < min) {
+        form.elements[key].setCustomValidity(
+          'Please enter at least ' + min + ' characters.',
+        )
+        form.elements[key].reportValidity()
+        return
+      }
     }
     setBusy(true)
     setNotice('')
     try {
       const { api } = await import('../services/api')
-      const result = await api.post('/enquiries', data)
-      if (result.status !== 201) throw new Error()
+      const response = await api.post('/enquiries', data)
+      if (response.status !== 201) throw new Error()
       form.reset()
       setService('')
-      setNotice('Your test enquiry has been saved.')
+      setNotice(response.data.message)
     } catch (error) {
       const response = error.response
+      const errors = Object.entries(response?.data?.errors || {})
+      for (const [key, message] of errors)
+        form.elements[key]?.setCustomValidity(message)
+      if (errors.length) form.reportValidity()
       setNotice(
-        response?.status === 422
-          ? Object.values(
-              response.data.errors || { message: response.data.message },
-            ).join(' ')
-          : response?.status === 429
-            ? 'Too many enquiries. Please try again later.'
-            : 'Your enquiry could not be saved. Test storage may be offline. Your details are still in the form.',
+        response?.data?.message ||
+          'Your enquiry could not be saved. Your draft is here to try again, or you can email the studio.',
       )
     } finally {
       setBusy(false)
     }
   }
-
+  const Heading = fullPage ? 'h1' : 'h2'
   return (
-    <section className="contact" id="contact">
-      <div className="wrap contact-grid">
-        <div className="contact-info">
-          <div className="eyebrow">
-            <i />
-            <span>Direct Enquiries</span>
-          </div>
-          <h2>
-            Let’s Create Something <em>Meaningful Together.</em>
-          </h2>
-          <p className="contact-intro">
-            For the fastest response on Website Design, Monthly Social Content,
-            Business Automation or brand campaigns, reach Rekha directly via
-            WhatsApp, phone call or email.
+    <section
+      className={'contact section ' + (fullPage ? 'page-start' : '')}
+      id="contact"
+    >
+      <div className="wrap contact-layout">
+        <div>
+          <p className="eyebrow ruled">Project enquiries</p>
+          <Heading>
+            Tell us <em>your story.</em>
+          </Heading>
+          <p className="intro">
+            Have a project in mind? Share a little about it with Rekha.
           </p>
-
-          <a
-            className="btn primary wa-primary-cta"
-            href="https://wa.me/919101480274?text=Hello%20Auraleaf%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20project."
-            target="_blank"
-            rel="noreferrer"
-          >
-            <MessageCircle size={18} aria-hidden="true" />
-            <span>Message on WhatsApp (+91 91014 80274)</span>
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-
-          <div className="contact-links">
-            <a className="contact-row" href="tel:+919101480274">
-              <Phone size={16} aria-hidden="true" />
-              <div>
-                <small>Direct Call</small>
-                <span>+91 91014 80274</span>
-              </div>
-              <ArrowUpRight size={15} className="row-arrow" aria-hidden="true" />
-            </a>
-            <a className="contact-row" href="mailto:studioauraleaf@gmail.com">
-              <Mail size={16} aria-hidden="true" />
-              <div>
-                <small>Studio Email</small>
-                <span>studioauraleaf@gmail.com</span>
-              </div>
-              <ArrowUpRight size={15} className="row-arrow" aria-hidden="true" />
-            </a>
-            <div className="contact-socials">
-              <a
-                href="https://www.instagram.com/auraleafstudio"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Instagram size={15} aria-hidden="true" />
-                <span>@auraleafstudio</span>
+          <div className="direct-links">
+            {channels.slice(0, 3).map(([label, href, display]) => (
+              <a key={label} href={href}>
+                {display}
               </a>
-              <a
-                href="https://www.linkedin.com/in/rekha-bukhredia-10944428b"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Linkedin size={15} aria-hidden="true" />
-                <span>Rekha Bukhredia</span>
-              </a>
-            </div>
+            ))}
           </div>
         </div>
-
-        <form className="contact-card" onSubmit={submit}>
-          <p className="prototype">
-            <strong>Preview enquiry form (not connected to Gmail / Sheets yet)</strong>
-            <br />
-            Live Gmail delivery, Google Sheet logging and auto-confirmations are
-            pending credentials. For live project enquiries today, please use
-            WhatsApp, call or email on the left.
-          </p>
-
-          <div className="quick-pick">
-            <span className="quick-pick-label">Select a service:</span>
-            <div className="quick-pick-chips">
-              {services.map((s) => {
-                const active = service === s.slug
-                return (
-                  <button
-                    key={s.slug}
-                    type="button"
-                    aria-label={`Quick select ${s.title}`}
-                    className={active ? 'active' : undefined}
-                    onClick={() => setService(s.slug)}
-                  >
-                    {active && <Check size={12} aria-hidden="true" />}
-                    <span>{s.title}</span>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-
-          <div className="fields">
+        <form
+          onSubmit={submit}
+          onInput={(e) => e.target.setCustomValidity?.('')}
+          aria-label="Project enquiry"
+        >
+          <fieldset disabled={busy} className="form-grid">
             <label>
               Full name
               <input
                 name="name"
-                autoComplete="name"
-                placeholder="Your name"
                 required
-                minLength={2}
-                maxLength={120}
+                minLength="2"
+                maxLength="120"
+                autoComplete="name"
               />
             </label>
             <label>
@@ -163,43 +116,44 @@ export default function Contact({ services, service, setService }) {
               <input
                 name="email"
                 type="email"
-                autoComplete="email"
-                placeholder="you@brand.com"
                 required
-                maxLength={254}
+                maxLength="254"
+                autoComplete="email"
               />
+            </label>
+            <label className="wide">
+              Service
+              <span className="select-wrap">
+                <select
+                  name="service"
+                  value={service}
+                  onChange={(e) => setService(e.target.value)}
+                  required
+                >
+                  <option value="">Choose a service</option>
+                  {services.map((s) => (
+                    <option key={s.slug} value={s.slug}>
+                      {s.title}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown size={16} />
+              </span>
             </label>
             <label>
               Phone <small>(optional)</small>
               <input
                 name="phone"
-                autoComplete="tel"
                 type="tel"
-                placeholder="+91 ..."
-                maxLength={30}
+                maxLength="30"
+                autoComplete="tel"
               />
             </label>
             <label>
-              Service required
-              <select
-                name="service"
-                required
-                value={service}
-                onChange={(e) => setService(e.target.value)}
-              >
-                <option value="">Choose a service</option>
-                {services.map((s) => (
-                  <option key={s.slug} value={s.slug}>
-                    {s.title}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="wide">
-              Estimated budget <small>(optional)</small>
+              Budget <small>(optional)</small>
               <input
                 name="budget"
-                maxLength={100}
+                maxLength="100"
                 placeholder="Amount and currency"
               />
             </label>
@@ -207,27 +161,28 @@ export default function Contact({ services, service, setService }) {
               Project description
               <textarea
                 name="message"
-                placeholder="Share your audience, deliverables and target dates..."
                 required
-                minLength={10}
-                maxLength={4000}
-                rows={3}
+                minLength="10"
+                maxLength="4000"
+                rows="3"
+                placeholder="Idea, audience and timing…"
               />
             </label>
-          </div>
-          <label className="trap" aria-hidden="true">
-            Website
-            <input name="website" tabIndex="-1" autoComplete="off" />
-          </label>
-          <div className="form-foot">
-            <button className="btn primary btn-arrow" disabled={busy}>
-              <span>{busy ? 'Submitting…' : 'Submit Enquiry'}</span>
-              <Send size={15} aria-hidden="true" />
-            </button>
-            <p className="form-status" role="status" aria-live="polite">
-              {notice}
-            </p>
-          </div>
+            <label hidden>
+              Website
+              <input name="website" tabIndex="-1" autoComplete="off" />
+            </label>
+          </fieldset>
+          <p className="form-note">
+            This preview saves enquiries privately. For a live brief, email the
+            studio.
+          </p>
+          <button className="button light" disabled={busy}>
+            {busy ? 'Saving enquiry…' : 'Submit enquiry'}
+          </button>
+          <p className="form-status" role="status">
+            {notice}
+          </p>
         </form>
       </div>
     </section>

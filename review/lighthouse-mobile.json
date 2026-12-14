@@ -1,11 +1,11 @@
 {
   "profile": "mobile",
-  "source": "http://127.0.0.1:4173/",
+  "source": "http://127.0.0.1:4317/",
   "version": "13.8.0",
   "scores": {
-    "performance": 70,
+    "performance": 100,
     "accessibility": 100,
-    "best-practices": 96,
-    "seo": 66
+    "best-practices": 100,
+    "seo": 100
   }
 }

@@ -1,335 +1,381 @@
-import { useState, useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
-import { motion, useReducedMotion } from 'framer-motion'
-import {
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  Film,
-  Image as ImageIcon,
-  X,
-} from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { ChevronLeft, ChevronRight, Expand, Search, X } from 'lucide-react'
 
-const projectCovers = {
-  'jewellery-house-by-harshitah': {
-    src: '/media/jhbh-royal-fables-billboard.webp',
-    pos: 'center center',
-    extra: ['/media/royal-fables-invitation-still.webp', '/media/royal-fables-postcard-still.webp'],
-  },
-  'harmony-exhibition-2026': {
-    src: '/media/harmony-exhibition-film-still.webp',
-    pos: 'center 32%',
-    extra: ['/media/harmony-exhibition.webp'],
-  },
-  'bhajan-jamming-2026': {
-    src: '/media/bhajan-jamming-landscape.webp',
-    pos: 'center center',
-    extra: ['/media/bhajan-jamming-poster.webp'],
-  },
-  'father-daughter-storytelling': {
-    src: '/media/father-daughter-storytelling-still.webp',
-    pos: 'center 12%',
-    extra: [],
-  },
-  '25th-anniversary-customised-t-shirt-design': {
-    src: '/media/anniversary-tshirt-original-still.webp',
-    pos: 'center 48%',
-    extra: ['/media/anniversary-tshirt-original-poster.webp'],
-  },
-  'sawan-mela-2026': {
-    src: '/media/sawan-mela.webp',
-    pos: 'center 45%',
-    extra: [],
-  },
+const covers = {
+  'jewellery-house-by-harshitah': 'jhbh-royal-fables-billboard',
+  'bhajan-jamming-2026': 'bhajan-jamming-landscape',
+  'father-daughter-storytelling': 'father-daughter-storytelling-still',
+  '25th-anniversary-customised-t-shirt-design':
+    'anniversary-tshirt-original-still',
 }
-
-const projectFilms = {
-  'jewellery-house-by-harshitah': {
-    src: '/media/royal-fables-invitation.mp4',
-    poster: '/media/royal-fables-invitation-still.webp',
-    label: 'Watch Campaign Film',
-  },
-  'harmony-exhibition-2026': {
-    src: '/media/harmony-exhibition-film.mp4',
-    poster: '/media/harmony-exhibition-film-still.webp',
-    label: 'Watch Exhibition Film',
-  },
-  'father-daughter-storytelling': {
-    src: '/media/father-daughter-storytelling.mp4',
-    poster: '/media/father-daughter-storytelling-still.webp',
-    label: 'Watch Story Film',
-  },
-  '25th-anniversary-customised-t-shirt-design': {
-    src: '/media/anniversary-tshirt-original.mp4',
-    poster: '/media/anniversary-tshirt-original-still.webp',
-    label: 'Watch Keepsake Film',
-  },
+const films = {
+  'jewellery-house-by-harshitah': [
+    ['Royal Fables invitation', 'royal-fables-invitation'],
+    ['Royal Fables postcard', 'royal-fables-postcard'],
+  ],
+  'harmony-exhibition-2026': [['Exhibition film', 'harmony-exhibition-film']],
+  'father-daughter-storytelling': [
+    ['Illustrated story', 'father-daughter-storytelling'],
+  ],
+  '25th-anniversary-customised-t-shirt-design': [
+    ['Anniversary keepsake', 'anniversary-tshirt-original'],
+  ],
+}
+const artDescriptions = {
+  'jhbh-handloom': 'Gold silk on a loom beside the words “Crafted by hand”',
+  'jhbh-independence':
+    'Jewellery House Independence Day artwork on ivory paper',
+  'jhbh-royal-fables-billboard':
+    'Royal Fables billboard featuring a ruby ring above the city',
+  'royal-fables-invitation-still':
+    'A ruby ring on ivory silk in the Royal Fables invitation',
+  'royal-fables-postcard-still':
+    'A printed thank-you postcard for Royal Fables',
+  'harmony-exhibition':
+    'Harmony Exhibition countdown stationery arranged with yellow roses',
+  'harmony-exhibition-film-still':
+    'The gold-lit entrance to Harmony Exhibition',
+  'bhajan-jamming-poster':
+    'Sepia illustrated invitation to Bhajan Jamming in Sivasagar',
+  'bhajan-jamming-landscape':
+    'Midnight-blue Bhajan Jamming invitation with gold lettering',
+  'sawan-mela':
+    'Sawan Mela campaign displayed beside the Sivasagar clock tower',
+  'father-daughter-storytelling-poster':
+    'A father and daughter sitting together on a park bench',
+  'father-daughter-storytelling-still':
+    'A black-and-white comic sequence of a father and daughter',
+  'anniversary-tshirt-original-poster':
+    'Opening title of the anniversary keepsake film',
+  'anniversary-tshirt-original-still':
+    'Anniversary T-shirts with gold travel illustrations',
+}
+const nameOf = (src) =>
+  src
+    .split('/')
+    .pop()
+    .replace(/\.webp$/, '')
+const coverOf = (project) =>
+  covers[project.slug]
+    ? '/media/' + covers[project.slug] + '.webp'
+    : project.coverImage
+const imagesOf = (project) =>
+  [
+    ...new Set([
+      coverOf(project),
+      project.coverImage,
+      ...(project.images || []),
+    ]),
+  ].filter(Boolean)
+const altOf = (src, project) =>
+  artDescriptions[nameOf(src)] || project.title + ' artwork'
+const coverWidths = {
+  'jhbh-royal-fables-billboard': 928,
+  'harmony-exhibition': 666,
+  'bhajan-jamming-landscape': 908,
+  'anniversary-tshirt-original-still': 720,
 }
 
 export function Preview({ project, initialImage, onClose }) {
   const ref = useRef(null)
-  const meta = projectCovers[project.slug] || {}
-  const images = Array.from(
-    new Set([
-      meta.src || project.coverImage,
-      project.coverImage,
-      ...(project.images || []),
-      ...(meta.extra || []),
-    ]),
-  )
-  const [index, setIndex] = useState(() =>
-    Math.max(0, images.indexOf(initialImage)),
-  )
-  const [mode, setMode] = useState('image')
-  const film = projectFilms[project.slug]
-
+  const images = imagesOf(project)
+  const [index, setIndex] = useState(Math.max(0, images.indexOf(initialImage)))
+  const move = (offset) =>
+    setIndex((current) => (current + offset + images.length) % images.length)
   useEffect(() => {
     const dialog = ref.current
+    const previous = document.activeElement
     dialog.showModal()
-    const old = document.body.style.overflow
+    const overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    function onKey(e) {
-      if (images.length <= 1 || mode === 'video') return
-      if (e.key === 'ArrowRight') {
-        setIndex((prev) => (prev + 1) % images.length)
-      } else if (e.key === 'ArrowLeft') {
-        setIndex((prev) => (prev + images.length - 1) % images.length)
-      }
-    }
-    window.addEventListener('keydown', onKey)
     return () => {
-      document.body.style.overflow = old
-      window.removeEventListener('keydown', onKey)
+      dialog.close()
+      document.body.style.overflow = overflow
+      previous?.focus()
     }
-  }, [images.length, mode])
-
+  }, [])
   return (
     <dialog
+      className="lightbox"
       ref={ref}
-      aria-labelledby="project-title"
+      aria-label={project.title + ' image viewer'}
       onCancel={onClose}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') move(1)
+        if (e.key === 'ArrowLeft') move(-1)
+      }}
       onClick={(e) => {
         if (e.target === ref.current) onClose()
       }}
     >
-      <div className="modal-inner">
+      <div className="lightbox-bar">
+        <span>{project.title}</span>
         <button
+          className="circle"
           autoFocus
-          className="close round"
-          aria-label="Close preview"
           onClick={onClose}
+          aria-label="Close preview"
         >
-          <X size={18} />
+          <X />
         </button>
-
-        <div className="modal-image">
-          {mode === 'video' && film ? (
-            <video
-              controls
-              playsInline
-              preload="metadata"
-              poster={film.poster}
-              src={film.src}
-            />
-          ) : (
-            <img
-              src={images[index]}
-              alt={project.title + ' artwork ' + (index + 1)}
-            />
+      </div>
+      <img
+        key={index}
+        className="lightbox-photo"
+        src={images[index]}
+        alt={altOf(images[index], project)}
+      />
+      <div className="lightbox-bar">
+        <p>{altOf(images[index], project)}</p>
+        <div className="pager">
+          {images.length > 1 && (
+            <button
+              className="circle"
+              aria-label="Previous image"
+              onClick={() => move(-1)}
+            >
+              <ChevronLeft />
+            </button>
           )}
-        </div>
-
-        <div className="modal-info">
-          <small>{project.category}</small>
-          <h3 id="project-title">{project.title}</h3>
-          <p>{project.description}</p>
-
-          {film && (
-            <div className="modal-mode-switch">
-              <button
-                type="button"
-                className={mode === 'image' ? 'active' : undefined}
-                onClick={() => setMode('image')}
-              >
-                <ImageIcon size={14} aria-hidden="true" />
-                <span>Stills ({images.length})</span>
-              </button>
-              <button
-                type="button"
-                className={mode === 'video' ? 'active' : undefined}
-                onClick={() => setMode('video')}
-              >
-                <Film size={14} aria-hidden="true" />
-                <span>{film.label}</span>
-              </button>
-            </div>
+          <span aria-live="polite">
+            {index + 1} / {images.length}
+          </span>
+          {images.length > 1 && (
+            <button
+              className="circle"
+              aria-label="Next image"
+              onClick={() => move(1)}
+            >
+              <ChevronRight />
+            </button>
           )}
-
-          {mode === 'image' && images.length > 1 && (
-            <div className="modal-gallery">
-              <div className="gallery-controls">
-                <button
-                  aria-label="Previous image"
-                  onClick={() =>
-                    setIndex((index + images.length - 1) % images.length)
-                  }
-                >
-                  <ChevronLeft size={17} />
-                </button>
-                <span>
-                  0{index + 1} / 0{images.length}
-                </span>
-                <button
-                  aria-label="Next image"
-                  onClick={() => setIndex((index + 1) % images.length)}
-                >
-                  <ChevronRight size={17} />
-                </button>
-              </div>
-              <div className="modal-thumbs" aria-label="Artwork thumbnails">
-                {images.map((img, i) => (
-                  <button
-                    key={img}
-                    type="button"
-                    aria-label={`View artwork ${i + 1}`}
-                    aria-current={i === index ? 'true' : undefined}
-                    className={i === index ? 'active' : undefined}
-                    onClick={() => setIndex(i)}
-                  >
-                    <img src={img} alt="" />
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <Link className="btn primary modal-cta" to="/contact" onClick={onClose}>
-            <span>Enquire about similar work</span>
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
         </div>
       </div>
+      <Link
+        className="ink-link"
+        to={'/portfolio/' + project.slug}
+        onClick={onClose}
+      >
+        Project details and films
+      </Link>
     </dialog>
   )
 }
 
 export default function Portfolio({ projects, fullPage = false }) {
-  const [filter, setFilter] = useState('All'),
-    [all, setAll] = useState(fullPage),
-    [project, setProject] = useState(null),
-    reduce = useReducedMotion()
-
-  const visible =
-    filter === 'All' ? projects : projects.filter((p) => p.category === filter)
-  const highlights = visible.filter((p) => p.slug !== 'sawan-mela-2026')
-  const shown =
-    fullPage || all || filter !== 'All' ? visible : highlights.slice(0, 3)
-  const categories = ['All', ...new Set(projects.map((p) => p.category))]
-
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState('')
+  const [preview, setPreview] = useState(null)
+  const Heading = fullPage ? 'h1' : 'h2'
+  const shown = fullPage
+    ? projects.filter(
+        (p) =>
+          (!category || p.category === category) &&
+          (p.title + ' ' + p.description)
+            .toLowerCase()
+            .includes(query.trim().toLowerCase()),
+      )
+    : projects.filter((p) => p.featured).slice(0, 2)
   return (
-    <section id="portfolio" className="section wrap">
-      <div className="section-head">
+    <section
+      className={'section wrap portfolio ' + (fullPage ? 'page-start' : '')}
+      id="portfolio"
+    >
+      <div className="section-heading">
         <div>
-          <div className="eyebrow">
-            <i />
-            <span>Selected Work</span>
-          </div>
-          <h2>
-            Crafted for <em>stories that last.</em>
-          </h2>
+          <p className="eyebrow ruled">
+            {fullPage ? 'Portfolio' : 'From the portfolio'}
+          </p>
+          <Heading>
+            Selected <em>work.</em>
+          </Heading>
         </div>
-        <p className="section-intro">
-          Leading with Jewellery House by Harshitah, Harmony Exhibition and
-          our cultural event identities. Select any card to view stills and
-          films.
-        </p>
-      </div>
-
-      <div className="filters" aria-label="Filter projects">
-        {categories.map((c) => {
-          const active = filter === c
-          return (
-            <button
-              key={c}
-              aria-pressed={active}
-              className={active ? 'is-active' : undefined}
-              onClick={() => {
-                setFilter(c)
-                setAll(fullPage)
-              }}
-            >
-              <span>{c}</span>
-              {active && (
-                <motion.i
-                  layoutId="filter-underline"
-                  className="filter-line"
-                  transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                />
-              )}
-            </button>
-          )
-        })}
-      </div>
-
-      <div className="projects">
-        {shown.map((p, i) => {
-          const cover = projectCovers[p.slug] || {
-            src: p.coverImage,
-            pos: 'center center',
-            extra: [],
-          }
-          const hasFilm = Boolean(projectFilms[p.slug])
-          const frameCount = Array.from(
-            new Set([cover.src, p.coverImage, ...(p.images || []), ...(cover.extra || [])]),
-          ).length
-          return (
-            <motion.button
-              className="project"
-              key={p.slug}
-              onClick={() => setProject(p)}
-              initial={reduce ? false : { y: 12 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.32, delay: (i % 3) * 0.05 }}
-            >
-              <div className="project-photo">
-                <img
-                  loading="lazy"
-                  src={cover.src}
-                  style={{ objectPosition: cover.pos }}
-                  alt={p.title + ' campaign cover'}
-                />
-              </div>
-              <div className="project-meta">
-                <div className="project-meta-top">
-                  <small>{p.category}</small>
-                  <span className="project-kind">
-                    {hasFilm ? 'Film + ' : ''}
-                    {frameCount} {frameCount === 1 ? 'visual' : 'visuals'}
-                  </span>
-                </div>
-                <h3>{p.title}</h3>
-                <p className="project-desc">{p.description}</p>
-              </div>
-            </motion.button>
-          )
-        })}
-      </div>
-
-      {!fullPage && filter === 'All' && visible.length > 3 && (
-        <div className="portfolio-more">
-          <button className="btn outline" onClick={() => setAll(!all)}>
-            {all ? 'Show Featured Projects' : 'View All Projects'}
-          </button>
-          <Link className="textlink" to="/portfolio">
-            Open Portfolio Page
+        {!fullPage && (
+          <Link className="ink-link" to="/portfolio">
+            View all projects{' '}
+            <span className="link-count">
+              ({String(projects.length).padStart(2, '0')})
+            </span>
           </Link>
+        )}
+      </div>
+      {fullPage && (
+        <div className="filter-bar">
+          <label className="search-field">
+            <Search size={18} />
+            <input
+              aria-label="Search projects"
+              type="search"
+              placeholder="Search projects"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
+          <label className="sr-only" htmlFor="category">
+            Project category
+          </label>
+          <select
+            id="category"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            <option value="">All disciplines</option>
+            {[...new Set(projects.map((p) => p.category))].map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          </select>
         </div>
       )}
-
-      {project && (
-        <Preview project={project} onClose={() => setProject(null)} />
+      <div className="project-grid">
+        {shown.map((project) => {
+          const src = coverOf(project)
+          return (
+            <article className="project" key={project.slug}>
+              <div className="project-image">
+                <Link
+                  to={'/portfolio/' + project.slug}
+                  aria-label={'View ' + project.title}
+                >
+                  <img
+                    src={src}
+                    srcSet={
+                      coverWidths[nameOf(src)]
+                        ? src.replace('.webp', '-mobile.webp') +
+                          ' 640w, ' +
+                          src +
+                          ' ' +
+                          coverWidths[nameOf(src)] +
+                          'w'
+                        : undefined
+                    }
+                    sizes="(max-width:700px) 90vw, 52vw"
+                    loading="lazy"
+                    alt={altOf(src, project)}
+                  />
+                </Link>
+                <button
+                  className="expand circle"
+                  onClick={() => setPreview(project)}
+                  aria-label={'Preview ' + project.title}
+                >
+                  <Expand size={16} />
+                </button>
+              </div>
+              <p className="eyebrow">{project.category}</p>
+              <h3>
+                <Link to={'/portfolio/' + project.slug}>{project.title}</Link>
+              </h3>
+            </article>
+          )
+        })}
+      </div>
+      {!shown.length && (
+        <div className="empty" role="status">
+          No matching projects.{' '}
+          <button
+            className="ink-link"
+            onClick={() => {
+              setQuery('')
+              setCategory('')
+            }}
+          >
+            Clear filters
+          </button>
+        </div>
+      )}
+      {preview && (
+        <Preview project={preview} onClose={() => setPreview(null)} />
       )}
     </section>
+  )
+}
+
+export function ProjectPage({ projects, missing }) {
+  const { slug } = useParams()
+  const project = projects.find((p) => p.slug === slug)
+  const [image, setImage] = useState(null)
+  if (!project) return missing
+  const gallery = imagesOf(project)
+  return (
+    <article className="wrap page-start section detail">
+      <div className="detail-lead">
+        <div>
+          <Link className="ink-link" to="/portfolio">
+            All projects
+          </Link>
+          <p className="eyebrow ruled">{project.category}</p>
+          <h1>{project.title}</h1>
+          <p className="intro">{project.description}</p>
+          <a
+            className="ink-link"
+            href={films[slug] ? '#project-films' : '#project-enquiry'}
+          >
+            {films[slug] ? 'Watch the film' : 'Discuss a project'}
+          </a>
+        </div>
+        <button
+          className="detail-cover"
+          aria-label={'Enlarge ' + altOf(gallery[0], project)}
+          onClick={() => setImage(gallery[0])}
+        >
+          <img
+            src={gallery[0]}
+            alt={altOf(gallery[0], project)}
+            fetchPriority="high"
+          />
+          <span className="circle">
+            <Expand size={16} />
+          </span>
+        </button>
+      </div>
+      <div className="detail-gallery">
+        {gallery.slice(1).map((src) => (
+          <button
+            key={src}
+            className="detail-art"
+            aria-label={'Enlarge ' + altOf(src, project)}
+            onClick={() => setImage(src)}
+          >
+            <img src={src} alt={altOf(src, project)} loading="lazy" />
+            <span className="circle">
+              <Expand size={16} />
+            </span>
+          </button>
+        ))}
+      </div>
+      {films[slug] && (
+        <section className="films" id="project-films">
+          <h2>
+            In <em>motion.</em>
+          </h2>
+          <div>
+            {films[slug].map(([label, file]) => (
+              <figure key={file}>
+                <video
+                  controls
+                  playsInline
+                  preload="none"
+                  aria-label={label}
+                  poster={'/media/' + file + '-still.webp'}
+                  src={'/media/' + file + '.mp4'}
+                />
+                <figcaption>{label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+      <Link id="project-enquiry" className="button dark" to="/contact">
+        Enquire about similar work
+      </Link>
+      {image && (
+        <Preview
+          project={project}
+          initialImage={image}
+          onClose={() => setImage(null)}
+        />
+      )}
+    </article>
   )
 }

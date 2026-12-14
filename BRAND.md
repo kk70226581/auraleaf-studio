@@ -17,3 +17,7 @@ The [showcase stylesheet](https://auraleaf-studio-showcase.lovable.app/assets/st
 The local WebP images preserve the published work. The Jewellery House handloom still presents silk and weaving, while the Royal Fables billboard shows a jewellery campaign in an outdoor setting. Harmony Exhibition uses a photographed arrangement of invitations, flowers and stationery. The founder page contains a written introduction. The six-project collection and founder introduction use this verified material.
 
 The reviewed pages supplied no attributed client testimonials. The catalogue begins with an empty testimonials array.
+
+## Existing digital offerings
+
+The local site's later service section explicitly offered Website Design, Monthly Social Content and Business Automation. This redesign gives Website Design and Business Automation their own catalogue records and enquiry destinations. Monthly Social Content remains within Social Media Creative Management. Founder attribution follows the verified catalogue entry for Rekha Bukhredia.

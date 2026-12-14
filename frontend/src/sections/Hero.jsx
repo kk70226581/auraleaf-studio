@@ -1,179 +1,96 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, MoveDown } from 'lucide-react'
 
-const slides = [
+const studies = [
   {
-    src: '/media/hero-atelier.webp',
-    title: 'Brand Identity & Print Craft',
-    subtitle: 'Bespoke stationery, tactile materials & visual direction',
-    alt: 'Warm sunlit travertine studio tabletop with cotton paper cards, brushed gold wax seal and eucalyptus sprig',
+    file: 'service-brand-craft',
+    title: 'Form & finish',
+    alt: 'Forest-green presentation boxes and ivory stationery stacked on sculptural stone plinths',
   },
   {
-    src: '/media/service-brand-craft.webp',
-    title: 'Packaging & Visual Systems',
-    subtitle: 'Cohesive unboxing, typography & refined surface detail',
-    alt: 'Matte deep emerald presentation boxes and ivory textured archival sleeves in warm studio light',
+    file: 'hero-atelier',
+    title: 'Paper & impression',
+    alt: 'A wax seal, deckle-edged stationery and green ribbon on a sunlit worktable',
   },
   {
-    src: '/media/portfolio-studio-mood.webp',
-    title: 'Exhibitions & Spatial Stories',
-    subtitle: 'From intimate invitations to architectural showcases',
-    alt: 'Minimalist sunlit gallery interior with plaster walls, bronze vessel and emerald marble plinth',
+    file: 'portfolio-studio-mood',
+    title: 'Space & proportion',
+    alt: 'An emerald stone plinth and bronze vessel in a sunlit gallery',
   },
 ]
-
-const studioPillars = [
-  {
-    num: '01',
-    title: 'Website Design',
-    desc: 'Fast, mobile-first studio & business websites.',
-    to: '/services',
-  },
-  {
-    num: '02',
-    title: 'Monthly Social Content',
-    desc: 'Consistent carousels, posts & visual reels.',
-    to: '/services',
-  },
-  {
-    num: '03',
-    title: 'Business Automation',
-    desc: 'WhatsApp, social & enquiry workflow setup.',
-    to: '/services',
-  },
-  {
-    num: '04',
-    title: 'Brand & Exhibition Craft',
-    desc: 'Identities, cultural campaigns & print suites.',
-    to: '/portfolio',
-  },
-]
-
 export default function Hero() {
-  const [index, setIndex] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const reduce = useReducedMotion()
-
-  useEffect(() => {
-    if (paused || reduce) return
-    const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % slides.length)
-    }, 5200)
-    return () => clearInterval(timer)
-  }, [paused, reduce])
-
-  const slide = slides[index]
-
+  const [frame, setFrame] = useState(0)
+  const study = studies[frame]
   return (
-    <section id="home" className="hero">
-      <div className="wrap hero-layout">
-        <motion.div
-          className="hero-copy"
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="eyebrow">
-            <i />
-            <span>Independent creative studio · Led by Rekha Bukhredia</span>
-          </div>
-
+    <section className="cover" id="home">
+      <picture className="cover-image" key={study.file}>
+        <source
+          media="(max-width: 600px)"
+          srcSet={'/media/' + study.file + '-mobile.webp'}
+        />
+        <img
+          fetchPriority="high"
+          src={'/media/' + study.file + '.webp'}
+          alt={study.alt}
+        />
+      </picture>
+      <div className="cover-shade" />
+      <div className="wrap cover-inner">
+        <div className="cover-copy">
+          <div className="eyebrow ruled">Independent creative studio</div>
           <h1>
-            Thoughtfully crafted.
+            Design with
             <br />
-            <em>Beautifully told.</em>
+            <em>character.</em>
           </h1>
-
-          <p className="hero-lead">
-            Brand identities, cultural campaigns, websites and monthly visual
-            content crafted with calm editorial clarity.
+          <p>
+            Brand identities, campaigns and visual stories
+            <br className="desktop-break" /> shaped by an eye for detail.
           </p>
-
-          <div className="hero-actions">
-            <Link className="btn primary btn-arrow" to="/contact">
-              <span>Start a Project</span>
-              <ArrowRight size={16} aria-hidden="true" />
+          <div className="cover-links">
+            <Link className="button light" to="/portfolio">
+              Explore our work
             </Link>
-            <Link className="textlink" to="/portfolio">
-              Explore Selected Work
+            <Link className="ink-link" to="/about">
+              Meet the studio
             </Link>
-          </div>
-
-          <dl className="hero-facts">
-            <div>
-              <dt>Practice</dt>
-              <dd>Founder-led direction</dd>
-            </div>
-            <div>
-              <dt>Pages</dt>
-              <dd>Brand, Web &amp; Social</dd>
-            </div>
-            <div>
-              <dt>Enquiries</dt>
-              <dd>WhatsApp, Call &amp; Email</dd>
-            </div>
-          </dl>
-        </motion.div>
-
-        <div
-          className="hero-media"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
-          <div className="hero-frame">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.img
-                key={slide.src}
-                src={slide.src}
-                alt={slide.alt}
-                fetchPriority="high"
-                initial={reduce ? false : { opacity: 0.65, scale: 1.02 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={reduce ? undefined : { opacity: 0.3 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </AnimatePresence>
-
-            <div className="hero-frame-scrim" aria-hidden="true" />
-
-            <div className="hero-frame-bar">
-              <div aria-live="polite" className="hero-frame-meta">
-                <small>{slide.subtitle}</small>
-                <strong>{slide.title}</strong>
-              </div>
-              <div className="gallery-controls">
-                <button
-                  aria-label="Previous featured work"
-                  onClick={() => setIndex((index + 2) % 3)}
-                >
-                  <ChevronLeft size={16} />
-                </button>
-                <span>0{index + 1} / 03</span>
-                <button
-                  aria-label="Next featured work"
-                  onClick={() => setIndex((index + 1) % 3)}
-                >
-                  <ChevronRight size={16} />
-                </button>
-              </div>
-            </div>
           </div>
         </div>
-      </div>
-
-      <div className="hero-strip">
-        <div className="wrap hero-strip-grid">
-          {studioPillars.map((p) => (
-            <Link key={p.num} to={p.to} className="strip-item">
-              <span>{p.num}</span>
-              <div>
-                <strong>{p.title}</strong>
-                <p>{p.desc}</p>
-              </div>
-            </Link>
-          ))}
+        <div className="cover-bottom">
+          <a
+            aria-label="Scroll to explore selected work"
+            className="scroll-link"
+            href="#portfolio"
+          >
+            <MoveDown size={17} />
+            <span>Scroll to explore</span>
+          </a>
+          <div className="study-controls">
+            <div className="study-caption" aria-live="polite">
+              <span className="eyebrow">Material study</span>
+              <span>{study.title}</span>
+            </div>
+            <div className="study-pager">
+              <button
+                className="circle"
+                aria-label="Previous material study"
+                onClick={() =>
+                  setFrame((frame + studies.length - 1) % studies.length)
+                }
+              >
+                <ChevronLeft />
+              </button>
+              <span>{String(frame + 1).padStart(2, '0')} / 03</span>
+              <button
+                className="circle"
+                aria-label="Next material study"
+                onClick={() => setFrame((frame + 1) % studies.length)}
+              >
+                <ChevronRight />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

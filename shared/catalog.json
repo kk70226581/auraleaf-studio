@@ -47,6 +47,22 @@
       "slug": "social-media-creative-management",
       "displayOrder": 6,
       "isActive": true
+    },
+    {
+      "title": "Website Design",
+      "description": "Responsive studio and business websites designed around your identity, work and enquiries.",
+      "image": "/media/portfolio-studio-mood.webp",
+      "slug": "website-design",
+      "displayOrder": 7,
+      "isActive": true
+    },
+    {
+      "title": "Business Automation",
+      "description": "Enquiry routing, WhatsApp connections and follow-up workflows for your business.",
+      "image": "/media/studio-founder-desk.webp",
+      "slug": "business-automation",
+      "displayOrder": 8,
+      "isActive": true
     }
   ],
   "projects": [

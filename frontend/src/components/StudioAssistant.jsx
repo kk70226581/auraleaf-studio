@@ -1,350 +1,137 @@
-import { useState, useRef, useEffect } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import {
-  ArrowRight,
-  Bot,
-  Instagram,
-  Mail,
-  MessageCircle,
-  Phone,
-  Send,
-  Sparkles,
-  X,
-} from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Send, X } from 'lucide-react'
 
-const quickPrompts = [
-  'Website Design & Automation',
-  'Monthly Social Content',
-  'Show portfolio work',
-  'Message on WhatsApp',
-]
-
-function buildReply(query, services, projects, founder) {
-  const q = query.toLowerCase()
-
-  if (q.includes('website') || q.includes('automation')) {
-    return {
-      text: `We offer Website Design, Monthly Social Content and Business Automation (WhatsApp & social quick-connect flows, AI guides and lead routing) alongside our creative design services.`,
-      suggestedService: 'social-media-creative-management',
-      actionLabel: 'View Services',
-      actionTo: '/services',
-      sectionId: 'services',
-    }
+function reply(text, { founder, services, projects }) {
+  const q = text.toLowerCase()
+  const matches = [
+    ['website-design', /web|site/],
+    ['business-automation', /automat|workflow/],
+    ['video-flyers-reels', /reel|motion|video/],
+    ['social-media-creative-management', /monthly|management/],
+    ['social-media-design', /social|carousel/],
+    ['brand-identity-logo-design', /brand|logo|identity/],
+    ['event-exhibition-design', /event|exhibition|invitation/],
+    ['promotional-design', /poster|billboard|flyer/],
+  ]
+  for (const [slug, pattern] of matches) {
+    const s = services.find((item) => item.slug === slug)
+    if (s && pattern.test(q))
+      return {
+        text: s.description,
+        label: 'Discuss ' + s.title,
+        to: '/contact?service=' + s.slug,
+      }
   }
-
-  if (q.includes('monthly') || q.includes('social')) {
+  if (/work|portfolio|project example/.test(q))
     return {
-      text: `Our Monthly Social Content & Creative Management keeps your Instagram and social presence consistent with branded posts, carousels, reels and campaign artwork.`,
-      suggestedService: 'social-media-creative-management',
-      actionLabel: 'Enquire for Monthly Social',
-      actionTo: '/contact',
-      sectionId: 'contact',
+      text:
+        projects
+          .slice(0, 3)
+          .map((p) => p.title)
+          .join(', ') + '.',
+      label: 'Browse the portfolio',
+      to: '/portfolio',
     }
-  }
-
-  if (q.includes('service') || q.includes('offer') || q.includes('do')) {
+  if (/time|process|long|revis|founder/.test(q))
     return {
-      text: `Auraleaf Studio crafts ${services.map((s) => s.title).join(', ')}. Which area fits your project best?`,
-      suggestedService: services[0]?.slug,
-      actionLabel: 'Explore Services',
-      actionTo: '/services',
-      sectionId: 'services',
+      text:
+        founder.name +
+        ' leads each project through Understand, Shape and Craft. Share your deliverables and target date for a schedule.',
+      label: 'Meet the studio',
+      to: '/about',
     }
-  }
-
-  if (
-    q.includes('portfolio') ||
-    q.includes('work') ||
-    (q.includes('project') && !q.includes('start'))
-  ) {
+  if (/service|offer/.test(q))
     return {
-      text: `Our featured projects include ${projects
-        .slice(0, 4)
-        .map((p) => p.title)
-        .join(', ')} — spanning handloom campaigns, exhibitions, outdoor billboards and custom keepsakes.`,
-      actionLabel: 'View Selected Work',
-      actionTo: '/portfolio',
-      sectionId: 'portfolio',
+      text: services.map((s) => s.title).join(' · '),
+      label: 'Explore services',
+      to: '/services',
     }
-  }
-
-  if (
-    q.includes('time') ||
-    q.includes('long') ||
-    q.includes('revis') ||
-    q.includes('process')
-  ) {
-    return {
-      text: `Every project follows three calm stages: Understand, Shape and Craft. Share your target date and deliverables in the brief so Rekha can align on a tailored schedule and revision rounds.`,
-      actionLabel: 'About Studio',
-      actionTo: '/about',
-      sectionId: 'about',
-    }
-  }
-
-  if (
-    q.includes('logo') ||
-    q.includes('brand') ||
-    q.includes('identity')
-  ) {
-    return {
-      text: `Our Brand Identity & Logo Design service shapes monograms, wordmarks, colour palettes and supporting assets tailored to your brand story.`,
-      suggestedService: 'brand-identity-logo-design',
-      actionLabel: 'Enquire for Brand Identity',
-      actionTo: '/contact',
-      sectionId: 'contact',
-    }
-  }
-
-  if (
-    q.includes('social') ||
-    q.includes('instagram') ||
-    q.includes('reel') ||
-    q.includes('video')
-  ) {
-    const isVideo = q.includes('reel') || q.includes('video')
-    return {
-      text: isVideo
-        ? `We craft animated flyers, short promotional films and reels shaped for social platforms.`
-        : `We design branded posts, editorial carousels and ongoing social creative direction to keep your visual presence cohesive.`,
-      suggestedService: isVideo ? 'video-flyers-reels' : 'social-media-design',
-      actionLabel: isVideo ? 'Enquire for Reels' : 'Enquire for Social Design',
-      actionTo: '/contact',
-      sectionId: 'contact',
-    }
-  }
-
-  if (
-    q.includes('event') ||
-    q.includes('exhibition') ||
-    q.includes('poster') ||
-    q.includes('flyer') ||
-    q.includes('billboard')
-  ) {
-    return {
-      text: `From formal invitations and countdown series to outdoor clock-tower displays and exhibition signage, we carry one cohesive idea from announcement to venue.`,
-      suggestedService: 'event-exhibition-design',
-      actionLabel: 'Enquire for Event Design',
-      actionTo: '/contact',
-      sectionId: 'contact',
-    }
-  }
-
-  if (
-    q.includes('contact') ||
-    q.includes('call') ||
-    q.includes('whatsapp') ||
-    q.includes('start') ||
-    q.includes('hire')
-  ) {
-    return {
-      text: `You can start right here on Contact, or reach ${founder.name} directly at studioauraleaf@gmail.com or +91 91014 80274.`,
-      actionLabel: 'Open Contact Page',
-      actionTo: '/contact',
-      sectionId: 'contact',
-    }
-  }
-
   return {
-    text: `${founder.name} leads every Auraleaf Studio project personally — covering brand identity, social campaigns, website design, business automation and reels. Tap below to start your brief or connect directly.`,
-    actionLabel: 'Start a Project',
-    actionTo: '/contact',
-    sectionId: 'contact',
+    text: 'Share your brief with the studio at studioauraleaf@gmail.com or call +91 91014 80274.',
+    label: 'Start an enquiry',
+    to: '/contact',
   }
 }
-
-export default function StudioAssistant({
-  services = [],
-  projects = [],
-  founder = {},
-  onChooseService,
-}) {
-  const [open, setOpen] = useState(false)
-  const [input, setInput] = useState('')
-  const [messages, setMessages] = useState([
-    {
-      from: 'bot',
-      text: 'Welcome to Auraleaf Studio. Ask about our services, portfolio, timelines — or jump straight to WhatsApp or Contact.',
-      actionLabel: 'Start a Project',
-      actionTo: '/contact',
-      sectionId: 'contact',
-    },
-  ])
-  const listRef = useRef(null)
-  const reduce = useReducedMotion()
-  const { pathname } = useLocation()
-  const navigate = useNavigate()
-
+export default function StudioAssistant({ catalog, close }) {
+  const dialog = useRef(null)
+  const history = useRef(null)
+  const [query, setQuery] = useState('')
+  const [messages, setMessages] = useState([])
   useEffect(() => {
-    if (open && listRef.current) {
-      listRef.current.scrollTop = listRef.current.scrollHeight
+    const el = dialog.current
+    const trigger = document.activeElement
+    el.showModal()
+    return () => {
+      el.close()
+      trigger?.focus()
     }
-  }, [messages, open])
-
-  function sendQuery(text) {
-    const trimmed = text.trim()
-    if (!trimmed) return
-    const reply = buildReply(trimmed, services, projects, founder)
-    setMessages((prev) => [
-      ...prev,
-      { from: 'user', text: trimmed },
-      { from: 'bot', ...reply },
-    ])
-    setInput('')
+  }, [])
+  useEffect(() => {
+    history.current.scrollTop = history.current.scrollHeight
+  }, [messages])
+  function send(q) {
+    if (!q.trim()) return
+    setMessages((previous) => [...previous, { q, answer: reply(q, catalog) }])
+    setQuery('')
   }
-
-  function handleAction(msg) {
-    if (msg.suggestedService && onChooseService) {
-      onChooseService(msg.suggestedService)
-    }
-    setOpen(false)
-    if (pathname === '/' && msg.sectionId) {
-      document
-        .getElementById(msg.sectionId)
-        ?.scrollIntoView({ behavior: 'smooth' })
-      return
-    }
-    navigate(msg.actionTo || '/contact')
-  }
-
-  const whatsappText = encodeURIComponent(
-    'Hello Auraleaf Studio, I would like to discuss a creative project.',
-  )
-
   return (
-    <div className="assistant-dock">
-      <AnimatePresence>
-        {open && (
-          <motion.section
-            className="assistant-panel"
-            aria-label="Auraleaf Studio Assistant"
-            initial={reduce ? false : { opacity: 0, y: 16, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? undefined : { opacity: 0, y: 14, scale: 0.96 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <header className="assistant-head">
-              <div className="assistant-id">
-                <span className="assistant-avatar" aria-hidden="true">
-                  <Bot size={18} />
-                </span>
-                <div>
-                  <strong>Auraleaf Assistant</strong>
-                  <small>Studio guide &amp; quick enquiry</small>
-                </div>
-              </div>
-              <button
-                type="button"
-                className="assistant-close"
-                aria-label="Close studio assistant"
-                onClick={() => setOpen(false)}
-              >
-                <X size={16} />
-              </button>
-            </header>
-
-            <div className="assistant-quick-channels" aria-label="Direct studio channels">
-              <a
-                href={`https://wa.me/919101480274?text=${whatsappText}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <MessageCircle size={13} aria-hidden="true" />
-                <span>WhatsApp</span>
-              </a>
-              <a
-                href="https://www.instagram.com/auraleafstudio"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Instagram size={13} aria-hidden="true" />
-                <span>Instagram</span>
-              </a>
-              <a href="tel:+919101480274">
-                <Phone size={13} aria-hidden="true" />
-                <span>Call</span>
-              </a>
-              <a href="mailto:studioauraleaf@gmail.com">
-                <Mail size={13} aria-hidden="true" />
-                <span>Email</span>
-              </a>
-            </div>
-
-            <div className="assistant-messages" ref={listRef}>
-              {messages.map((m, idx) => (
-                <div key={idx} className={`chat-msg ${m.from}`}>
-                  <p>{m.text}</p>
-                  {m.from === 'bot' && m.actionLabel && (
-                    <button
-                      type="button"
-                      className="chat-action"
-                      onClick={() => handleAction(m)}
-                    >
-                      <span>{m.actionLabel}</span>
-                      <ArrowRight size={13} aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            <div className="assistant-prompts">
-              {quickPrompts.map((prompt) => (
-                <button
-                  key={prompt}
-                  type="button"
-                  onClick={() => sendQuery(prompt)}
-                >
-                  {prompt}
-                </button>
-              ))}
-            </div>
-
-            <form
-              className="assistant-input"
-              onSubmit={(e) => {
-                e.preventDefault()
-                sendQuery(input)
-              }}
-            >
-              <input
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about services, timeline, work..."
-                aria-label="Ask Auraleaf Assistant"
-              />
-              <button type="submit" aria-label="Send message">
-                <Send size={15} />
-              </button>
-            </form>
-          </motion.section>
-        )}
-      </AnimatePresence>
-
-      <div className="assistant-launchers">
-        <a
-          className="wa-fab-pill"
-          href={`https://wa.me/919101480274?text=${whatsappText}`}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Chat on WhatsApp"
-        >
-          <MessageCircle size={16} aria-hidden="true" />
-          <span>WhatsApp</span>
-        </a>
+    <dialog
+      className="guide"
+      ref={dialog}
+      onCancel={close}
+      aria-labelledby="guide-title"
+    >
+      <div className="guide-head">
+        <h2 id="guide-title">Studio guide</h2>
         <button
-          type="button"
-          className="assistant-fab"
-          aria-expanded={open}
-          aria-label={open ? 'Close Studio Guide' : 'Open Studio Guide'}
-          onClick={() => setOpen((v) => !v)}
+          className="circle"
+          aria-label="Close studio guide"
+          onClick={close}
         >
-          <Sparkles size={16} aria-hidden="true" />
-          <span>{open ? 'Close Guide' : 'Studio Guide'}</span>
+          <X />
         </button>
       </div>
-    </div>
+      <div className="guide-history" ref={history} role="log">
+        <p>What would you like to know about Auraleaf?</p>
+        {messages.map(({ q, answer }, i) => (
+          <div key={i}>
+            <strong>{q}</strong>
+            <p>{answer.text}</p>
+            <Link className="ink-link" to={answer.to} onClick={close}>
+              {answer.label}
+            </Link>
+          </div>
+        ))}
+      </div>
+      <div className="guide-prompts">
+        {['Services', 'Portfolio', 'Process'].map((q) => (
+          <button key={q} onClick={() => send(q)}>
+            {q}
+          </button>
+        ))}
+      </div>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          send(query)
+        }}
+      >
+        <input
+          aria-label="Ask the studio guide"
+          placeholder="Ask about the studio…"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          maxLength={400}
+        />
+        <button
+          className="circle"
+          aria-label="Send question"
+          disabled={!query.trim()}
+        >
+          <Send size={16} />
+        </button>
+      </form>
+    </dialog>
   )
 }
