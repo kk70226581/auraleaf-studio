@@ -19,7 +19,7 @@
     {
       "title": "Promotional Design",
       "description": "High-impact digital banners, outdoor hoardings and launch visuals built around one clear idea.",
-      "image": "/media/case-jewellery.webp",
+      "image": "/media/case-clocktower.webp",
       "slug": "promotional-design",
       "displayOrder": 3,
       "isActive": true
@@ -95,9 +95,9 @@
       "slug": "sawan-mela-2026",
       "category": "Events & Exhibitions",
       "description": "Civic clock-tower visual direction and large-format promotion for ABMMS, Sivasagar.",
-      "coverImage": "/media/studio-hero-cinema.webp",
+      "coverImage": "/media/case-clocktower.webp",
       "images": [
-        "/media/studio-hero-cinema.webp",
+        "/media/case-clocktower.webp",
         "/media/case-exhibition.webp"
       ],
       "featured": false,

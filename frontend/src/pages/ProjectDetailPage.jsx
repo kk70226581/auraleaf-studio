@@ -9,6 +9,7 @@ import {
   Image as ImageIcon,
 } from 'lucide-react'
 import { projectCovers, projectFilms, buildWhatsappUrl } from '../data/studioMeta'
+import { WorkflowStagesDiagram } from '../components/StudioDiagrams'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 export default function ProjectDetailPage({ projects = [] }) {
@@ -60,7 +61,34 @@ export default function ProjectDetailPage({ projects = [] }) {
   }
 
   const nextProject = projects[(projectIndex + 1) % projects.length]
+  const nextMeta = nextProject ? projectCovers[nextProject.slug] || {} : {}
+  const nextImg = nextMeta.src || nextProject?.coverImage
   const currentImg = gallery[activeImage] || gallery[0]
+
+  const projectStages = [
+    {
+      num: '01',
+      title: 'Brief & Narrative',
+      desc: meta.challenge || 'Defined audience positioning and cultural tone.',
+    },
+    {
+      num: '02',
+      title: 'Visual Art Direction',
+      desc: meta.approach || 'Established custom colour, type and editorial framing.',
+    },
+    {
+      num: '03',
+      title: 'Asset Production',
+      desc: (meta.deliverables || [project.category]).slice(0, 2).join(' + '),
+    },
+    {
+      num: '04',
+      title: 'Multi-Channel Launch',
+      desc: film
+        ? `Motion reel + ${gallery.length} adapted visuals across platforms.`
+        : `${gallery.length} unified campaign plates prepared for launch.`,
+    },
+  ]
 
   return (
     <>
@@ -119,10 +147,7 @@ export default function ProjectDetailPage({ projects = [] }) {
                 </button>
               )}
             </div>
-            <Link
-              className="btn primary compact"
-              to="/contact"
-            >
+            <Link className="btn primary compact" to="/contact">
               <span>Commission similar work</span>
               <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
@@ -161,6 +186,28 @@ export default function ProjectDetailPage({ projects = [] }) {
               ))}
             </div>
           )}
+
+          {(meta.challenge || meta.approach) && (
+            <div className="case-insights">
+              {meta.challenge && (
+                <div className="case-insight-card">
+                  <small>01 · Objective</small>
+                  <p>{meta.challenge}</p>
+                </div>
+              )}
+              {meta.approach && (
+                <div className="case-insight-card">
+                  <small>02 · Creative Direction</small>
+                  <p>{meta.approach}</p>
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="case-diagram-block">
+            <small className="diagram-kicker">Project Execution Flow</small>
+            <WorkflowStagesDiagram stages={projectStages} />
+          </div>
         </div>
 
         <aside className="case-sidebar">
@@ -176,8 +223,7 @@ export default function ProjectDetailPage({ projects = [] }) {
           <div className="case-panel">
             <small>Start a conversation</small>
             <p>
-              Planning a seasonal launch, identity suite, exhibition, or motion
-              teaser?
+              Planning a seasonal launch, website, exhibition, or motion teaser?
             </p>
             <div className="case-cta-stack">
               <a
@@ -206,6 +252,11 @@ export default function ProjectDetailPage({ projects = [] }) {
                 setActiveImage(0)
               }}
             >
+              {nextImg && (
+                <div className="case-next-thumb">
+                  <img src={nextImg} alt={nextProject.title} loading="lazy" />
+                </div>
+              )}
               <small>Next Case Study</small>
               <strong>{nextProject.title}</strong>
               <span>

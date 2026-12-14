@@ -2471,6 +2471,361 @@ footer div a:hover {
   flex: none;
 }
 
+/* Interactive Studio Diagrams & Enriched Case Views */
+.diagram-section {
+  border-top: 1px solid var(--line);
+}
+
+.eco-stage {
+  position: relative;
+  margin-top: 40px;
+}
+
+.eco-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 320px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.eco-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 200px 1fr;
+  gap: 28px;
+  align-items: center;
+  min-height: 320px;
+}
+
+.eco-col {
+  display: grid;
+  gap: 22px;
+}
+
+.eco-node {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-align: left;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.eco-node:hover,
+.eco-node.active {
+  border-color: var(--gold);
+  background: var(--stone);
+  transform: translateY(-2px);
+}
+
+.eco-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.eco-node.active .eco-icon {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #070d0a;
+}
+
+.eco-label small {
+  display: block;
+  color: var(--gold);
+  font-size: 0.62rem;
+}
+
+.eco-label strong {
+  display: block;
+  font: 500 1.22rem/1.18 var(--serif);
+  color: var(--ink);
+  margin: 2px 0;
+}
+
+.eco-label span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.eco-hub {
+  display: grid;
+  place-items: center;
+}
+
+.eco-hub-core {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--gold);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+}
+
+.eco-monogram {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 6px;
+}
+
+.eco-hub-core strong {
+  font: 500 1.12rem/1.1 var(--serif);
+  color: var(--ink);
+}
+
+.eco-hub-core small {
+  font-size: 0.62rem;
+  color: var(--gold);
+  margin-top: 4px;
+}
+
+.eco-readout {
+  margin-top: 24px;
+  padding: 22px 26px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--gold-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.eco-readout small {
+  color: var(--gold);
+  font-size: 0.66rem;
+}
+
+.eco-readout h3 {
+  margin: 4px 0 6px;
+}
+
+.eco-readout p {
+  max-width: 56ch;
+  font-size: 0.92rem;
+}
+
+.eco-readout-side {
+  display: grid;
+  gap: 12px;
+  justify-items: end;
+}
+
+.eco-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: flex-end;
+}
+
+.eco-pills span {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line);
+  font-size: 0.75rem;
+  color: var(--ink);
+}
+
+/* Horizontal Execution & Inquiry Flow Diagrams */
+.workflow-diagram {
+  position: relative;
+  margin-top: 26px;
+}
+
+.workflow-line {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--line) 100%);
+  pointer-events: none;
+}
+
+.workflow-steps {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.workflow-node {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.workflow-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.76rem;
+  font-weight: 500;
+  display: grid;
+  place-items: center;
+}
+
+.workflow-node h4 {
+  margin: 4px 0 0;
+  font: 500 1.25rem/1.2 var(--serif);
+  color: var(--ink);
+}
+
+.workflow-node p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.routing-diagram-wrap {
+  padding-top: clamp(32px, 4vw, 52px);
+}
+
+.routing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.routing-card {
+  position: relative;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.routing-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.routing-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--gold-line);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+}
+
+.routing-num {
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+}
+
+.routing-card h3 {
+  margin-bottom: 4px;
+}
+
+.routing-card p {
+  font-size: 0.86rem;
+}
+
+.routing-arrow {
+  position: absolute;
+  top: 50%;
+  right: -14px;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--gold-line);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.case-insights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.case-insight-card {
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.case-insight-card small,
+.diagram-kicker {
+  display: block;
+  color: var(--gold);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.case-insight-card p {
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.case-diagram-block {
+  margin-top: 32px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.case-next-thumb {
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+}
+
+.case-next-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.service-workflow-wrap {
+  border-top: 1px solid var(--line);
+}
+
 /* Dialog Lightbox */
 .modal-inner {
   position: relative;
@@ -2634,8 +2989,28 @@ dialog::backdrop {
     justify-items: start;
   }
   .bento-grid,
-  .reel-playlist {
+  .reel-playlist,
+  .workflow-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .eco-svg,
+  .workflow-line,
+  .routing-arrow {
+    display: none;
+  }
+  .eco-grid,
+  .routing-grid,
+  .case-insights {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .eco-hub {
+    order: -1;
+  }
+  .eco-readout-side,
+  .eco-pills {
+    justify-items: start;
+    justify-content: flex-start;
   }
   .bento-wide {
     grid-column: span 2;
@@ -2772,7 +3147,8 @@ dialog::backdrop {
   .projects.is-editorial,
   .case-meta-bar,
   .sibling-grid,
-  .reel-playlist {
+  .reel-playlist,
+  .workflow-steps {
     grid-template-columns: 1fr;
     grid-column: span 1;
   }

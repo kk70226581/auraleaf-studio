@@ -49,6 +49,12 @@ const visualCollections = {
       tag: 'Bhajan Jamming',
     },
     {
+      src: '/media/case-clocktower.webp',
+      slug: 'sawan-mela-2026',
+      title: 'Civic Clock-Tower Display',
+      tag: 'Sawan Mela 2026',
+    },
+    {
       src: '/media/case-story-mono.webp',
       slug: 'father-daughter-storytelling',
       title: 'Monochrome Story Study',

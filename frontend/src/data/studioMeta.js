@@ -138,11 +138,11 @@ export const serviceDetails = {
     relatedSlug: 'jewellery-house-by-harshitah',
   },
   'promotional-design': {
-    visual: '/media/case-jewellery.webp',
+    visual: '/media/case-clocktower.webp',
     idealFor: 'Retail launches, outdoor hoardings & flagship announcements',
-    deliverables: ['Outdoor Billboards', 'Launch Posters', 'Digital Banners'],
+    deliverables: ['Outdoor Billboards', 'Civic Lightboxes', 'Digital Banners'],
     summary:
-      'Bold campaign key visuals scaling seamlessly from high-resolution mobile stories to large outdoor displays.',
+      'Bold campaign key visuals scaling seamlessly from high-resolution mobile stories to illuminated civic clock-tower hoardings.',
     relatedSlug: 'sawan-mela-2026',
   },
   'event-exhibition-design': {
@@ -182,6 +182,8 @@ export const projectCovers = {
     extra: ['/media/bento-brand-identity.webp', '/media/studio-hero-cinema.webp'],
     deliverables: ['Billboard & Outdoor', 'Heritage Campaign Direction', 'Invitation Film', 'Editorial Visuals'],
     context: 'Jewellery & Heritage Campaign',
+    challenge: 'Present heirloom Assamese jewellery aesthetics with contemporary luxury restraint for Royal Fables.',
+    approach: 'Paired tactile handloom warmth, rich ruby/gold spotlight contrast and paced social invitation films.',
   },
   'harmony-exhibition-2026': {
     src: '/media/case-exhibition.webp',
@@ -189,6 +191,8 @@ export const projectCovers = {
     extra: ['/media/studio-hero-cinema.webp'],
     deliverables: ['Countdown Series', 'Exhibition Reveal Film', 'Spatial Visual System'],
     context: 'Sankalp Women’s Socio-Cultural Organisation',
+    challenge: 'Unify digital pre-launch countdowns, formal invites and physical exhibition atmosphere across attendees.',
+    approach: 'Crafted an architectural gold-lit visual language bridging animated reels and venue presence seamlessly.',
   },
   'bhajan-jamming-2026': {
     src: '/media/case-concert.webp',
@@ -196,13 +200,17 @@ export const projectCovers = {
     extra: ['/media/bento-social-film.webp'],
     deliverables: ['Digital Invitation', 'Stage Banner Direction', 'Multi-City Edition'],
     context: 'ABMMS Sivasagar · Nav Chetna Sangh & Round Table Dibrugarh',
+    challenge: 'Create warm devotional invitations adaptable across two regional cultural chapters without losing cohesion.',
+    approach: 'Combined intimate amber acoustic lighting motifs with distinct event calligraphy and multi-city templates.',
   },
   'sawan-mela-2026': {
-    src: '/media/studio-hero-cinema.webp',
+    src: '/media/case-clocktower.webp',
     pos: 'center center',
     extra: ['/media/case-exhibition.webp'],
-    deliverables: ['Civic Clock-Tower Display', 'Outdoor Campaign Direction'],
+    deliverables: ['Civic Clock-Tower Display', 'Illuminated Lightbox Art', 'Outdoor Campaign Direction'],
     context: 'ABMMS · Sivasagar Clock Tower',
+    challenge: 'Command high public visibility across an open evening civic plaza for a town-scale seasonal fair.',
+    approach: 'Engineered bold typographic contrast and golden dusk illumination harmony readable from street distance.',
   },
   'father-daughter-storytelling': {
     src: '/media/case-story-mono.webp',
@@ -210,6 +218,8 @@ export const projectCovers = {
     extra: ['/media/bento-social-film.webp'],
     deliverables: ['Illustrated Story Film', 'Monochrome Frames', 'Social Cutdown'],
     context: 'Monochrome Narrative Reel',
+    challenge: 'Transform candid family footage into an enduring visual narrative piece suitable for digital keepsake sharing.',
+    approach: 'Rendered high-contrast monochrome comic illustrations synced rhythmically with ambient acoustic pacing.',
   },
   '25th-anniversary-customised-t-shirt-design': {
     src: '/media/case-apparel.webp',
@@ -217,6 +227,8 @@ export const projectCovers = {
     extra: ['/media/bento-brand-identity.webp'],
     deliverables: ['Silver Jubilee Crest', 'Apparel Print System', 'Keepsake Film'],
     context: 'Bespoke Milestone Apparel',
+    challenge: 'Distil a 25-year journey into a wearable custom emblem that feels refined rather than novelty souvenir wear.',
+    approach: 'Designed a balanced geometric gold-on-obsidian crest paired with subtle story motifs and print production prep.',
   },
 }
 

@@ -1,6 +1,7 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronRight } from 'lucide-react'
 import { buildWhatsappUrl, projectCovers, serviceDetails } from '../data/studioMeta'
+import { WorkflowStagesDiagram } from '../components/StudioDiagrams'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 export default function ServiceDetailPage({
@@ -42,13 +43,35 @@ export default function ServiceDetailPage({
   }
 
   const visual = details.visual || service.image
-  const isMonogram = visual?.includes('auraleaf-logo')
   const relatedCover = related ? projectCovers[related.slug]?.src || related.coverImage : null
 
   function startBrief() {
     if (onSelectService) onSelectService(service.slug)
     navigate(`/contact?service=${service.slug}`)
   }
+
+  const serviceStages = [
+    {
+      num: '01',
+      title: 'Audit & Brief',
+      desc: `Align on ${details.idealFor || 'your audience'} and target launch window.`,
+    },
+    {
+      num: '02',
+      title: 'Concept & System',
+      desc: `Shape ${(details.deliverables?.[0] || 'key visuals').toLowerCase()} with clear direction.`,
+    },
+    {
+      num: '03',
+      title: 'Production & Review',
+      desc: 'Refine responsive frames, motion pacing and high-DPI artwork.',
+    },
+    {
+      num: '04',
+      title: 'Ready Delivery',
+      desc: 'Ship source, web or print-ready suites ready to publish.',
+    },
+  ]
 
   return (
     <>
@@ -84,7 +107,7 @@ export default function ServiceDetailPage({
       </section>
 
       <section className="wrap section service-detail-grid">
-        <div className={`service-detail-visual${isMonogram ? ' is-monogram' : ''}`}>
+        <div className="service-detail-visual">
           <img src={visual} alt={service.title} />
         </div>
 
@@ -124,6 +147,21 @@ export default function ServiceDetailPage({
             </div>
           )}
         </div>
+      </section>
+
+      <section className="wrap section service-workflow-wrap">
+        <div className="section-head">
+          <div>
+            <div className="eyebrow">
+              <i />
+              <span>Discipline Blueprint</span>
+            </div>
+            <h2>
+              How {service.title} <em>unfolds.</em>
+            </h2>
+          </div>
+        </div>
+        <WorkflowStagesDiagram stages={serviceStages} />
       </section>
 
       <section className="wrap section sibling-services">

@@ -3,8 +3,21 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, ChevronRight, MessageCircle } from 'lucide-react'
 import Portfolio from '../sections/Portfolio'
 import VisualStrip from '../sections/VisualStrip'
-import { About, FAQ, Process, Services, Testimonials, Why } from '../sections/Studio'
+import {
+  About,
+  BentoCapabilities,
+  FAQ,
+  Process,
+  Services,
+  Testimonials,
+  Why,
+} from '../sections/Studio'
 import Contact from '../sections/Contact'
+import {
+  EnquiryRoutingDiagram,
+  StudioEcosystemDiagram,
+  WorkflowStagesDiagram,
+} from '../components/StudioDiagrams'
 import { buildWhatsappUrl } from '../data/studioMeta'
 import { usePageMeta } from '../hooks/usePageMeta'
 
@@ -59,10 +72,11 @@ export function PortfolioPage({ projects, testimonials }) {
         kicker="Portfolio"
         title="Selected"
         accent="work."
-        lead="Identity systems, heritage campaign films, exhibition banners and custom occasion storytelling."
+        lead="Identity systems, heritage campaign films, exhibition showcases and custom occasion storytelling."
       />
       <Portfolio projects={projects} fullPage />
       <VisualStrip projects={projects} />
+      <StudioEcosystemDiagram />
       <Testimonials items={testimonials} />
     </>
   )
@@ -79,8 +93,10 @@ export function ServicesPage({ services, process, goToContact }) {
         kicker="Services"
         title="Design &"
         accent="digital craft."
-        lead="Website design, monthly social content and WhatsApp/lead automation paired with bespoke identity creation."
+        lead="Website design, monthly social content and WhatsApp/lead automation paired with bespoke identity architecture."
       />
+      <BentoCapabilities />
+      <StudioEcosystemDiagram />
       <Services services={services} choose={goToContact} />
       <Process process={process} />
     </>
@@ -90,7 +106,7 @@ export function ServicesPage({ services, process, goToContact }) {
 export function AboutPage({ founder, process, testimonials }) {
   usePageMeta(
     'About — Auraleaf Studio',
-    'Meet Rekha Bukhredia and learn about Auraleaf Studio’s founder-led approach to visual storytelling.',
+    'Meet Rekha Bukhredia and explore Auraleaf Studio’s visual architecture and founder-led workflow.',
   )
   return (
     <>
@@ -98,10 +114,25 @@ export function AboutPage({ founder, process, testimonials }) {
         kicker="About"
         title="Intentional"
         accent="by design."
-        lead="Led personally by Rekha Bukhredia — building calm, memorable visual systems with clarity and warmth."
+        lead="Led personally by Rekha Bukhredia — connecting brand craft, digital platforms and visual storytelling."
       />
       <About founder={founder} />
+      <StudioEcosystemDiagram />
       <Why />
+      <section className="wrap section">
+        <div className="section-head">
+          <div>
+            <div className="eyebrow">
+              <i />
+              <span>Studio Pipeline</span>
+            </div>
+            <h2>
+              How projects move <em>smoothly.</em>
+            </h2>
+          </div>
+        </div>
+        <WorkflowStagesDiagram />
+      </section>
       <Process process={process} />
       <Testimonials items={testimonials} />
     </>
@@ -130,6 +161,7 @@ export function ContactPage({ services, service, setService }) {
         ctaLabel="Explore Portfolio"
         ctaTo="/portfolio"
       />
+      <EnquiryRoutingDiagram />
       <Contact services={services} service={service} setService={setService} />
       <FAQ />
     </>

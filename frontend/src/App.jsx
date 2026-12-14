@@ -3,6 +3,7 @@ import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
 import Header, { Brand, links } from './components/Header'
 import StudioAssistant from './components/StudioAssistant'
+import { StudioEcosystemDiagram } from './components/StudioDiagrams'
 import Hero from './sections/Hero'
 import Portfolio from './sections/Portfolio'
 import {
@@ -67,6 +68,7 @@ function HomePage({ catalog, service, setService, goToContact }) {
       <Hero />
       <BentoCapabilities />
       <Portfolio projects={projects} />
+      <StudioEcosystemDiagram />
       <Services services={services} choose={goToContact} />
       <About founder={founder} />
       <Process process={process} />
