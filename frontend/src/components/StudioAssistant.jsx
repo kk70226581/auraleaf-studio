@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowRight,
@@ -27,7 +28,8 @@ function buildReply(query, services, projects, founder) {
       text: `We offer Website Design, Monthly Social Content and Business Automation (WhatsApp & social quick-connect flows, AI guides and lead routing) alongside our creative design services.`,
       suggestedService: 'social-media-creative-management',
       actionLabel: 'View Services',
-      actionHref: '#services',
+      actionTo: '/services',
+      sectionId: 'services',
     }
   }
 
@@ -36,7 +38,8 @@ function buildReply(query, services, projects, founder) {
       text: `Our Monthly Social Content & Creative Management keeps your Instagram and social presence consistent with branded posts, carousels, reels and campaign artwork.`,
       suggestedService: 'social-media-creative-management',
       actionLabel: 'Enquire for Monthly Social',
-      actionHref: '#contact',
+      actionTo: '/contact',
+      sectionId: 'contact',
     }
   }
 
@@ -45,14 +48,15 @@ function buildReply(query, services, projects, founder) {
       text: `Auraleaf Studio crafts ${services.map((s) => s.title).join(', ')}. Which area fits your project best?`,
       suggestedService: services[0]?.slug,
       actionLabel: 'Explore Services',
-      actionHref: '#services',
+      actionTo: '/services',
+      sectionId: 'services',
     }
   }
 
   if (
     q.includes('portfolio') ||
     q.includes('work') ||
-    q.includes('project') && !q.includes('start')
+    (q.includes('project') && !q.includes('start'))
   ) {
     return {
       text: `Our featured projects include ${projects
@@ -60,7 +64,8 @@ function buildReply(query, services, projects, founder) {
         .map((p) => p.title)
         .join(', ')} — spanning handloom campaigns, exhibitions, outdoor billboards and custom keepsakes.`,
       actionLabel: 'View Selected Work',
-      actionHref: '#portfolio',
+      actionTo: '/portfolio',
+      sectionId: 'portfolio',
     }
   }
 
@@ -72,8 +77,9 @@ function buildReply(query, services, projects, founder) {
   ) {
     return {
       text: `Every project follows three calm stages: Understand, Shape and Craft. Share your target date and deliverables in the brief so Rekha can align on a tailored schedule and revision rounds.`,
-      actionLabel: 'Read FAQ',
-      actionHref: '#about',
+      actionLabel: 'About Studio',
+      actionTo: '/about',
+      sectionId: 'about',
     }
   }
 
@@ -86,7 +92,8 @@ function buildReply(query, services, projects, founder) {
       text: `Our Brand Identity & Logo Design service shapes monograms, wordmarks, colour palettes and supporting assets tailored to your brand story.`,
       suggestedService: 'brand-identity-logo-design',
       actionLabel: 'Enquire for Brand Identity',
-      actionHref: '#contact',
+      actionTo: '/contact',
+      sectionId: 'contact',
     }
   }
 
@@ -103,7 +110,8 @@ function buildReply(query, services, projects, founder) {
         : `We design branded posts, editorial carousels and ongoing social creative direction to keep your visual presence cohesive.`,
       suggestedService: isVideo ? 'video-flyers-reels' : 'social-media-design',
       actionLabel: isVideo ? 'Enquire for Reels' : 'Enquire for Social Design',
-      actionHref: '#contact',
+      actionTo: '/contact',
+      sectionId: 'contact',
     }
   }
 
@@ -118,7 +126,8 @@ function buildReply(query, services, projects, founder) {
       text: `From formal invitations and countdown series to outdoor clock-tower displays and exhibition signage, we carry one cohesive idea from announcement to venue.`,
       suggestedService: 'event-exhibition-design',
       actionLabel: 'Enquire for Event Design',
-      actionHref: '#contact',
+      actionTo: '/contact',
+      sectionId: 'contact',
     }
   }
 
@@ -130,16 +139,18 @@ function buildReply(query, services, projects, founder) {
     q.includes('hire')
   ) {
     return {
-      text: `You can start right here in the enquiry form, or reach ${founder.name} directly at studioauraleaf@gmail.com or +91 91014 80274.`,
-      actionLabel: 'Open Enquiry Form',
-      actionHref: '#contact',
+      text: `You can start right here on Contact, or reach ${founder.name} directly at studioauraleaf@gmail.com or +91 91014 80274.`,
+      actionLabel: 'Open Contact Page',
+      actionTo: '/contact',
+      sectionId: 'contact',
     }
   }
 
   return {
-    text: `${founder.name} leads every Auraleaf Studio project personally — covering brand identity, social campaigns, promotional artwork, exhibitions and reels. Tap below to start your brief or connect directly.`,
+    text: `${founder.name} leads every Auraleaf Studio project personally — covering brand identity, social campaigns, website design, business automation and reels. Tap below to start your brief or connect directly.`,
     actionLabel: 'Start a Project',
-    actionHref: '#contact',
+    actionTo: '/contact',
+    sectionId: 'contact',
   }
 }
 
@@ -154,13 +165,16 @@ export default function StudioAssistant({
   const [messages, setMessages] = useState([
     {
       from: 'bot',
-      text: 'Welcome to Auraleaf Studio. Ask about our services, portfolio, timelines — or jump straight to WhatsApp or the project brief.',
+      text: 'Welcome to Auraleaf Studio. Ask about our services, portfolio, timelines — or jump straight to WhatsApp or Contact.',
       actionLabel: 'Start a Project',
-      actionHref: '#contact',
+      actionTo: '/contact',
+      sectionId: 'contact',
     },
   ])
   const listRef = useRef(null)
   const reduce = useReducedMotion()
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
 
   useEffect(() => {
     if (open && listRef.current) {
@@ -185,6 +199,13 @@ export default function StudioAssistant({
       onChooseService(msg.suggestedService)
     }
     setOpen(false)
+    if (pathname === '/' && msg.sectionId) {
+      document
+        .getElementById(msg.sectionId)
+        ?.scrollIntoView({ behavior: 'smooth' })
+      return
+    }
+    navigate(msg.actionTo || '/contact')
   }
 
   const whatsappText = encodeURIComponent(
@@ -254,15 +275,15 @@ export default function StudioAssistant({
               {messages.map((m, idx) => (
                 <div key={idx} className={`chat-msg ${m.from}`}>
                   <p>{m.text}</p>
-                  {m.from === 'bot' && m.actionHref && (
-                    <a
-                      href={m.actionHref}
+                  {m.from === 'bot' && m.actionLabel && (
+                    <button
+                      type="button"
                       className="chat-action"
                       onClick={() => handleAction(m)}
                     >
                       <span>{m.actionLabel}</span>
                       <ArrowRight size={13} aria-hidden="true" />
-                    </a>
+                    </button>
                   )}
                 </div>
               ))}
@@ -317,9 +338,10 @@ export default function StudioAssistant({
           type="button"
           className="assistant-fab"
           aria-expanded={open}
+          aria-label={open ? 'Close Studio Guide' : 'Open Studio Guide'}
           onClick={() => setOpen((v) => !v)}
         >
-          <Sparkles size={15} aria-hidden="true" />
+          <Sparkles size={16} aria-hidden="true" />
           <span>{open ? 'Close Guide' : 'Studio Guide'}</span>
         </button>
       </div>

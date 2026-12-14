@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowUpRight,
@@ -8,6 +9,39 @@ import {
   Image as ImageIcon,
   X,
 } from 'lucide-react'
+
+const projectCovers = {
+  'jewellery-house-by-harshitah': {
+    src: '/media/jhbh-royal-fables-billboard.webp',
+    pos: 'center center',
+    extra: ['/media/royal-fables-invitation-still.webp', '/media/royal-fables-postcard-still.webp'],
+  },
+  'harmony-exhibition-2026': {
+    src: '/media/harmony-exhibition-film-still.webp',
+    pos: 'center 32%',
+    extra: ['/media/harmony-exhibition.webp'],
+  },
+  'bhajan-jamming-2026': {
+    src: '/media/bhajan-jamming-landscape.webp',
+    pos: 'center center',
+    extra: ['/media/bhajan-jamming-poster.webp'],
+  },
+  'father-daughter-storytelling': {
+    src: '/media/father-daughter-storytelling-still.webp',
+    pos: 'center 12%',
+    extra: [],
+  },
+  '25th-anniversary-customised-t-shirt-design': {
+    src: '/media/anniversary-tshirt-original-still.webp',
+    pos: 'center 48%',
+    extra: ['/media/anniversary-tshirt-original-poster.webp'],
+  },
+  'sawan-mela-2026': {
+    src: '/media/sawan-mela.webp',
+    pos: 'center 45%',
+    extra: [],
+  },
+}
 
 const projectFilms = {
   'jewellery-house-by-harshitah': {
@@ -34,8 +68,14 @@ const projectFilms = {
 
 export function Preview({ project, initialImage, onClose }) {
   const ref = useRef(null)
+  const meta = projectCovers[project.slug] || {}
   const images = Array.from(
-    new Set([project.coverImage, ...(project.images || [])]),
+    new Set([
+      meta.src || project.coverImage,
+      project.coverImage,
+      ...(project.images || []),
+      ...(meta.extra || []),
+    ]),
   )
   const [index, setIndex] = useState(() =>
     Math.max(0, images.indexOf(initialImage)),
@@ -163,28 +203,27 @@ export function Preview({ project, initialImage, onClose }) {
             </div>
           )}
 
-          <a className="btn primary modal-cta" href="#contact" onClick={onClose}>
+          <Link className="btn primary modal-cta" to="/contact" onClick={onClose}>
             <span>Enquire about similar work</span>
             <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
+          </Link>
         </div>
       </div>
     </dialog>
   )
 }
 
-export default function Portfolio({ projects }) {
+export default function Portfolio({ projects, fullPage = false }) {
   const [filter, setFilter] = useState('All'),
-    [all, setAll] = useState(false),
+    [all, setAll] = useState(fullPage),
     [project, setProject] = useState(null),
     reduce = useReducedMotion()
 
   const visible =
     filter === 'All' ? projects : projects.filter((p) => p.category === filter)
-  // Keep Sawan Mela out of default homepage highlights; lead with JHBH and featured works
   const highlights = visible.filter((p) => p.slug !== 'sawan-mela-2026')
   const shown =
-    filter === 'All' && !all ? highlights.slice(0, 3) : visible
+    fullPage || all || filter !== 'All' ? visible : highlights.slice(0, 3)
   const categories = ['All', ...new Set(projects.map((p) => p.category))]
 
   return (
@@ -216,7 +255,7 @@ export default function Portfolio({ projects }) {
               className={active ? 'is-active' : undefined}
               onClick={() => {
                 setFilter(c)
-                setAll(false)
+                setAll(fullPage)
               }}
             >
               <span>{c}</span>
@@ -234,9 +273,14 @@ export default function Portfolio({ projects }) {
 
       <div className="projects">
         {shown.map((p, i) => {
+          const cover = projectCovers[p.slug] || {
+            src: p.coverImage,
+            pos: 'center center',
+            extra: [],
+          }
           const hasFilm = Boolean(projectFilms[p.slug])
           const frameCount = Array.from(
-            new Set([p.coverImage, ...(p.images || [])]),
+            new Set([cover.src, p.coverImage, ...(p.images || []), ...(cover.extra || [])]),
           ).length
           return (
             <motion.button
@@ -251,7 +295,8 @@ export default function Portfolio({ projects }) {
               <div className="project-photo">
                 <img
                   loading="lazy"
-                  src={p.coverImage}
+                  src={cover.src}
+                  style={{ objectPosition: cover.pos }}
                   alt={p.title + ' campaign cover'}
                 />
               </div>
@@ -271,11 +316,14 @@ export default function Portfolio({ projects }) {
         })}
       </div>
 
-      {filter === 'All' && visible.length > 3 && (
+      {!fullPage && filter === 'All' && visible.length > 3 && (
         <div className="portfolio-more">
           <button className="btn outline" onClick={() => setAll(!all)}>
             {all ? 'Show Featured Projects' : 'View All Projects'}
           </button>
+          <Link className="textlink" to="/portfolio">
+            Open Portfolio Page
+          </Link>
         </div>
       )}
 

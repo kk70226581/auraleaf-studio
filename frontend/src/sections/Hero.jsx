@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 
@@ -26,23 +27,27 @@ const slides = [
 const studioPillars = [
   {
     num: '01',
-    title: 'Brand Marks & Identity',
-    desc: 'Monograms, typography, palettes and stationery suites.',
+    title: 'Website Design',
+    desc: 'Fast, mobile-first studio & business websites.',
+    to: '/services',
   },
   {
     num: '02',
-    title: 'Cultural & Social Campaigns',
-    desc: 'Seasonal launches, handloom stories and branded carousels.',
+    title: 'Monthly Social Content',
+    desc: 'Consistent carousels, posts & visual reels.',
+    to: '/services',
   },
   {
     num: '03',
-    title: 'Exhibitions & Outdoor Print',
-    desc: 'Invitations, countdown series, flyers and billboards.',
+    title: 'Business Automation',
+    desc: 'WhatsApp, social & enquiry workflow setup.',
+    to: '/services',
   },
   {
     num: '04',
-    title: 'Video Flyers & Keepsakes',
-    desc: 'Short promotional films, reels and custom merchandise.',
+    title: 'Brand & Exhibition Craft',
+    desc: 'Identities, cultural campaigns & print suites.',
+    to: '/portfolio',
   },
 ]
 
@@ -82,19 +87,18 @@ export default function Hero() {
           </h1>
 
           <p className="hero-lead">
-            Auraleaf Studio shapes brand identities, cultural campaigns,
-            exhibition artwork and visual stories for businesses and community
-            organisations with something meaningful to say.
+            Brand identities, cultural campaigns, websites and monthly visual
+            content crafted with calm editorial clarity.
           </p>
 
           <div className="hero-actions">
-            <a className="btn primary btn-arrow" href="#contact">
+            <Link className="btn primary btn-arrow" to="/contact">
               <span>Start a Project</span>
               <ArrowRight size={16} aria-hidden="true" />
-            </a>
-            <a className="textlink" href="#portfolio">
+            </Link>
+            <Link className="textlink" to="/portfolio">
               Explore Selected Work
-            </a>
+            </Link>
           </div>
 
           <dl className="hero-facts">
@@ -103,12 +107,12 @@ export default function Hero() {
               <dd>Founder-led direction</dd>
             </div>
             <div>
-              <dt>Scope</dt>
-              <dd>6 creative disciplines</dd>
+              <dt>Pages</dt>
+              <dd>Brand, Web &amp; Social</dd>
             </div>
             <div>
-              <dt>Formats</dt>
-              <dd>Invitations to billboards</dd>
+              <dt>Enquiries</dt>
+              <dd>WhatsApp, Call &amp; Email</dd>
             </div>
           </dl>
         </motion.div>
@@ -162,13 +166,13 @@ export default function Hero() {
       <div className="hero-strip">
         <div className="wrap hero-strip-grid">
           {studioPillars.map((p) => (
-            <a key={p.num} href="#services" className="strip-item">
+            <Link key={p.num} to={p.to} className="strip-item">
               <span>{p.num}</span>
               <div>
                 <strong>{p.title}</strong>
                 <p>{p.desc}</p>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </div>
