@@ -1,7 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from 'framer-motion'
 import { ArrowUpRight, Menu, MessageCircle, Phone, X } from 'lucide-react'
+import { buildWhatsappUrl, studioContact } from '../data/studioMeta'
 
 export const links = [
   { label: 'Home', to: '/' },
@@ -13,8 +20,8 @@ export const links = [
 
 export function Brand() {
   return (
-    <Link className="brand" to="/">
-      <span className="monogram">
+    <Link className="brand" to="/" aria-label="Auraleaf Studio home">
+      <span className="monogram" aria-hidden="true">
         <img src="/media/auraleaf-logo.webp" alt="" />
       </span>
       <span className="brand-wordmark">
@@ -28,10 +35,11 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const [solid, setSolid] = useState(false)
   const { pathname } = useLocation()
+  const reduce = useReducedMotion()
 
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 240,
+    stiffness: 220,
     damping: 32,
     restDelta: 0.001,
   })
@@ -41,49 +49,43 @@ export default function Header() {
   }, [pathname])
 
   useEffect(() => {
-    function scroll() {
-      setSolid(scrollY > 20)
+    function onScroll() {
+      setSolid(window.scrollY > 24)
     }
-    function escape(e) {
-      if (e.key === 'Escape') {
-        setOpen(false)
-        document.querySelector('.menu-toggle')?.focus()
-      }
-    }
-    scroll()
-    window.addEventListener('scroll', scroll, { passive: true })
-    window.addEventListener('keydown', escape)
-    return () => {
-      window.removeEventListener('scroll', scroll)
-      window.removeEventListener('keydown', escape)
-    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  function isActivePath(to) {
+    if (to === '/') return pathname === '/'
+    return pathname === to || pathname.startsWith(`${to}/`)
+  }
+
   return (
-    <header className={solid ? 'solid' : ''}>
-      <motion.div
+    <header className={solid ? 'solid' : 'transparent'}>
+      <motion.span
         className="scroll-progress"
         style={{ scaleX }}
         aria-hidden="true"
       />
       <div className="wrap navinner">
         <Brand />
-        <nav aria-label="Main navigation" className="desktop">
+        <nav className="desktop" aria-label="Main navigation">
           {links.map((item) => {
-            const isCurrent = pathname === item.to
+            const active = isActivePath(item.to)
             return (
               <Link
                 key={item.to}
-                aria-current={isCurrent ? 'page' : undefined}
                 to={item.to}
-                onClick={() => setOpen(false)}
+                aria-current={active ? 'page' : undefined}
               >
                 <span>{item.label}</span>
-                {isCurrent && (
-                  <motion.i
-                    layoutId="nav-underline"
+                {active && (
+                  <motion.span
                     className="nav-line"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    layoutId="nav-active-line"
+                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
                   />
                 )}
               </Link>
@@ -91,57 +93,64 @@ export default function Header() {
           })}
         </nav>
         <div className="nav-actions">
-          <Link
-            className="btn primary compact"
-            to="/contact"
-            onClick={() => setOpen(false)}
-          >
+          <Link className="btn primary compact" to="/contact">
             <span>Let’s Talk</span>
             <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
           <button
             className="menu-toggle"
+            aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen(!open)}
+            onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X size={20} /> : <Menu size={20} />}
+            {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
+
       <AnimatePresence>
         {open && (
           <motion.nav
             id="mobile-nav"
             aria-label="Mobile navigation"
-            initial={{ opacity: 0, y: -10 }}
+            initial={reduce ? false : { opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
+            exit={reduce ? undefined : { opacity: 0, y: -10 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
-            {links.map((item) => (
-              <Link
-                key={item.to}
-                aria-current={pathname === item.to ? 'page' : undefined}
-                to={item.to}
-                onClick={() => setOpen(false)}
-              >
-                <span>{item.label}</span>
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </Link>
-            ))}
+            <div className="mobile-nav-links">
+              {links.map((item, idx) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={isActivePath(item.to) ? 'active' : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  <span className="mobile-nav-index" aria-hidden="true">
+                    0{idx + 1}
+                  </span>
+                  <span>{item.label}</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
             <div className="mobile-nav-quick">
               <a
-                href="https://wa.me/919101480274?text=Hello%20Auraleaf%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20project."
+                className="btn primary"
+                href={buildWhatsappUrl()}
                 target="_blank"
                 rel="noreferrer"
-                className="mobile-wa-btn"
+                onClick={() => setOpen(false)}
               >
                 <MessageCircle size={15} aria-hidden="true" />
                 <span>WhatsApp</span>
               </a>
-              <a href="tel:+919101480274" className="mobile-call-btn">
+              <a
+                className="btn outline"
+                href={studioContact.phoneHref}
+                onClick={() => setOpen(false)}
+              >
                 <Phone size={15} aria-hidden="true" />
                 <span>Call Studio</span>
               </a>

@@ -9,10 +9,12 @@ import {
   Phone,
   Send,
 } from 'lucide-react'
+import { buildWhatsappUrl, studioContact } from '../data/studioMeta'
 
 export default function Contact({ services, service, setService }) {
-  const [busy, setBusy] = useState(false),
-    [notice, setNotice] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [notice, setNotice] = useState('')
+  const [statusKind, setStatusKind] = useState('idle')
 
   async function submit(event) {
     event.preventDefault()
@@ -20,12 +22,14 @@ export default function Contact({ services, service, setService }) {
     const form = event.currentTarget
     const data = Object.fromEntries(new FormData(form))
     if (data.name.trim().length < 2 || data.message.trim().length < 10) {
+      setStatusKind('error')
       setNotice(
         'Please include your full name and at least ten characters about your project.',
       )
       return
     }
     setBusy(true)
+    setStatusKind('idle')
     setNotice('')
     try {
       const { api } = await import('../services/api')
@@ -33,9 +37,11 @@ export default function Contact({ services, service, setService }) {
       if (result.status !== 201) throw new Error()
       form.reset()
       setService('')
-      setNotice('Your test enquiry has been saved.')
+      setStatusKind('success')
+      setNotice('Your test enquiry has been saved. Thank you.')
     } catch (error) {
       const response = error.response
+      setStatusKind('error')
       setNotice(
         response?.status === 422
           ? Object.values(
@@ -59,53 +65,53 @@ export default function Contact({ services, service, setService }) {
             <span>Direct Enquiries</span>
           </div>
           <h2>
-            Let’s Create Something <em>Meaningful Together.</em>
+            Let’s create something <em>enduring.</em>
           </h2>
           <p className="contact-intro">
             For the fastest response on Website Design, Monthly Social Content,
-            Business Automation or brand campaigns, reach Rekha directly via
-            WhatsApp, phone call or email.
+            Business Automation or brand campaigns, message Rekha directly on
+            WhatsApp, call, or email.
           </p>
 
           <a
             className="btn primary wa-primary-cta"
-            href="https://wa.me/919101480274?text=Hello%20Auraleaf%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20project."
+            href={buildWhatsappUrl()}
             target="_blank"
             rel="noreferrer"
           >
             <MessageCircle size={18} aria-hidden="true" />
-            <span>Message on WhatsApp (+91 91014 80274)</span>
+            <span>WhatsApp Studio ({studioContact.phoneDisplay})</span>
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>
 
           <div className="contact-links">
-            <a className="contact-row" href="tel:+919101480274">
+            <a className="contact-row" href={studioContact.phoneHref}>
               <Phone size={16} aria-hidden="true" />
               <div>
                 <small>Direct Call</small>
-                <span>+91 91014 80274</span>
+                <span>{studioContact.phoneDisplay}</span>
               </div>
               <ArrowUpRight size={15} className="row-arrow" aria-hidden="true" />
             </a>
-            <a className="contact-row" href="mailto:studioauraleaf@gmail.com">
+            <a className="contact-row" href={studioContact.emailHref}>
               <Mail size={16} aria-hidden="true" />
               <div>
                 <small>Studio Email</small>
-                <span>studioauraleaf@gmail.com</span>
+                <span>{studioContact.email}</span>
               </div>
               <ArrowUpRight size={15} className="row-arrow" aria-hidden="true" />
             </a>
             <div className="contact-socials">
               <a
-                href="https://www.instagram.com/auraleafstudio"
+                href={studioContact.instagram}
                 target="_blank"
                 rel="noreferrer"
               >
                 <Instagram size={15} aria-hidden="true" />
-                <span>@auraleafstudio</span>
+                <span>{studioContact.instagramHandle}</span>
               </a>
               <a
-                href="https://www.linkedin.com/in/rekha-bukhredia-10944428b"
+                href={studioContact.linkedin}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -116,13 +122,11 @@ export default function Contact({ services, service, setService }) {
           </div>
         </div>
 
-        <form className="contact-card" onSubmit={submit}>
+        <form className="contact-card" onSubmit={submit} noValidate={false}>
           <p className="prototype">
-            <strong>Preview enquiry form (not connected to Gmail / Sheets yet)</strong>
-            <br />
-            Live Gmail delivery, Google Sheet logging and auto-confirmations are
-            pending credentials. For live project enquiries today, please use
-            WhatsApp, call or email on the left.
+            <strong>Studio Brief (Prototype Form)</strong> — Direct Gmail
+            notifications and Sheets logging are pending live credentials. Use
+            WhatsApp, phone, or email on the left for immediate live replies.
           </p>
 
           <div className="quick-pick">
@@ -135,6 +139,7 @@ export default function Contact({ services, service, setService }) {
                     key={s.slug}
                     type="button"
                     aria-label={`Quick select ${s.title}`}
+                    aria-pressed={active}
                     className={active ? 'active' : undefined}
                     onClick={() => setService(s.slug)}
                   >
@@ -199,35 +204,37 @@ export default function Contact({ services, service, setService }) {
               Estimated budget <small>(optional)</small>
               <input
                 name="budget"
+                placeholder="Flexible or target range"
                 maxLength={100}
-                placeholder="Amount and currency"
               />
             </label>
             <label className="wide">
               Project description
               <textarea
                 name="message"
-                placeholder="Share your audience, deliverables and target dates..."
+                placeholder="Tell us about your brand, deliverables and target date..."
                 required
                 minLength={10}
                 maxLength={4000}
-                rows={3}
+                rows={4}
               />
             </label>
+            <label className="trap" aria-hidden="true">
+              Leave blank
+              <input name="website" tabIndex={-1} autoComplete="off" />
+            </label>
           </div>
-          <label className="trap" aria-hidden="true">
-            Website
-            <input name="website" tabIndex="-1" autoComplete="off" />
-          </label>
-          <div className="form-foot">
-            <button className="btn primary btn-arrow" disabled={busy}>
-              <span>{busy ? 'Submitting…' : 'Submit Enquiry'}</span>
-              <Send size={15} aria-hidden="true" />
-            </button>
-            <p className="form-status" role="status" aria-live="polite">
+
+          <button className="btn primary submit" disabled={busy}>
+            <span>{busy ? 'Sending Enquiry…' : 'Submit Enquiry'}</span>
+            <Send size={15} aria-hidden="true" />
+          </button>
+
+          {notice && (
+            <p className={`notice is-${statusKind}`} role="status">
               {notice}
             </p>
-          </div>
+          )}
         </form>
       </div>
     </section>

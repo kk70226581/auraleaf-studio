@@ -1,6 +1,6 @@
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom'
-import { useEffect, useState } from 'react'
-import { ArrowRight, ArrowUp, ChevronRight, MessageCircle } from 'lucide-react'
+import { ArrowUp } from 'lucide-react'
 import Header, { Brand, links } from './components/Header'
 import StudioAssistant from './components/StudioAssistant'
 import Hero from './sections/Hero'
@@ -15,6 +15,26 @@ import {
 } from './sections/Studio'
 import Contact from './sections/Contact'
 import { useCatalog } from './hooks/useCatalog'
+import { usePageMeta } from './hooks/usePageMeta'
+import { buildWhatsappUrl, studioContact } from './data/studioMeta'
+
+const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'))
+const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'))
+const PortfolioPage = lazy(() =>
+  import('./pages/SecondaryPages').then((m) => ({ default: m.PortfolioPage })),
+)
+const ServicesPage = lazy(() =>
+  import('./pages/SecondaryPages').then((m) => ({ default: m.ServicesPage })),
+)
+const AboutPage = lazy(() =>
+  import('./pages/SecondaryPages').then((m) => ({ default: m.AboutPage })),
+)
+const ContactPage = lazy(() =>
+  import('./pages/SecondaryPages').then((m) => ({ default: m.ContactPage })),
+)
+const NotFoundPage = lazy(() =>
+  import('./pages/SecondaryPages').then((m) => ({ default: m.NotFoundPage })),
+)
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -33,40 +53,30 @@ function ScrollToTop() {
   return null
 }
 
-function PageHero({ kicker, title, accent, lead, ctaLabel = 'Start a Project', ctaTo = '/contact' }) {
+function HomePage({ catalog, service, setService, goToContact }) {
+  const { services, projects, testimonials, founder, process } = catalog
+
+  usePageMeta(
+    'Auraleaf Studio — Branding & Visual Storytelling',
+    'Independent creative studio led by Rekha Bukhredia. Brand identities, cultural campaigns, websites and monthly visual content.',
+  )
+
   return (
-    <section className="page-hero">
-      <div className="wrap page-hero-inner">
-        <nav className="breadcrumb" aria-label="Breadcrumb">
-          <Link to="/">Home</Link>
-          <ChevronRight size={13} aria-hidden="true" />
-          <span>{kicker}</span>
-        </nav>
-        <h1>
-          {title} <em>{accent}</em>
-        </h1>
-        <p className="page-hero-lead">{lead}</p>
-        <div className="page-hero-actions">
-          <Link className="btn primary" to={ctaTo}>
-            <span>{ctaLabel}</span>
-            <ArrowRight size={15} aria-hidden="true" />
-          </Link>
-          <a
-            className="btn ghost"
-            href="https://wa.me/919101480274?text=Hello%20Auraleaf%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20project."
-            target="_blank"
-            rel="noreferrer"
-          >
-            <MessageCircle size={15} aria-hidden="true" />
-            <span>WhatsApp Studio</span>
-          </a>
-        </div>
-      </div>
-    </section>
+    <>
+      <Hero />
+      <Portfolio projects={projects} />
+      <About founder={founder} />
+      <Services services={services} choose={goToContact} />
+      <Process process={process} />
+      <Why />
+      <Testimonials items={testimonials} />
+      <FAQ />
+      <Contact services={services} service={service} setService={setService} />
+    </>
   )
 }
 
-function Layout({ children, catalog, service, setService, goToContact }) {
+function Layout({ children, catalog, setService, goToContact }) {
   const { services, projects, founder } = catalog
 
   function scrollToTop(e) {
@@ -92,8 +102,9 @@ function Layout({ children, catalog, service, setService, goToContact }) {
           <div className="footer-brand">
             <Brand />
             <p>
-              Independent branding, visual storytelling, website design,
-              monthly social content and business automation — crafted with care.
+              Independent branding, visual storytelling, website design, monthly
+              social content and business automation — crafted personally by{' '}
+              {founder.name}.
             </p>
           </div>
           <div>
@@ -105,36 +116,21 @@ function Layout({ children, catalog, service, setService, goToContact }) {
             ))}
           </div>
           <div>
-            <h3>Services</h3>
+            <h3>Disciplines</h3>
             {services.map((s) => (
-              <a
-                key={s.slug}
-                href="/contact"
-                onClick={(e) => goToContact(s.slug, e)}
-              >
+              <Link key={s.slug} to={`/services/${s.slug}`}>
                 {s.title}
-              </a>
+              </Link>
             ))}
-            <Link to="/services">Website Design &amp; Business Automation</Link>
           </div>
           <div>
             <h3>Connect</h3>
-            <a
-              href="https://wa.me/919101480274"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={buildWhatsappUrl()} target="_blank" rel="noreferrer">
               WhatsApp
             </a>
-            <a href="tel:+919101480274">+91 91014 80274</a>
-            <a href="mailto:studioauraleaf@gmail.com">
-              studioauraleaf@gmail.com
-            </a>
-            <a
-              href="https://www.instagram.com/auraleafstudio"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={studioContact.phoneHref}>{studioContact.phoneDisplay}</a>
+            <a href={studioContact.emailHref}>{studioContact.email}</a>
+            <a href={studioContact.instagram} target="_blank" rel="noreferrer">
               Instagram
             </a>
             <a href={founder.linkedin} target="_blank" rel="noreferrer">
@@ -154,6 +150,14 @@ function Layout({ children, catalog, service, setService, goToContact }) {
   )
 }
 
+function Lazy({ children }) {
+  return (
+    <Suspense fallback={<div className="route-loading wrap section">Loading atelier…</div>}>
+      {children}
+    </Suspense>
+  )
+}
+
 export default function App() {
   const catalog = useCatalog()
   const { services, projects, testimonials, founder, process } = catalog
@@ -168,7 +172,7 @@ export default function App() {
       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
     } else {
       if (e) e.preventDefault()
-      navigate('/contact')
+      navigate(slug ? `/contact?service=${slug}` : '/contact')
     }
   }
 
@@ -177,7 +181,6 @@ export default function App() {
       <ScrollToTop />
       <Layout
         catalog={catalog}
-        service={service}
         setService={setService}
         goToContact={goToContact}
       >
@@ -185,103 +188,87 @@ export default function App() {
           <Route
             path="/"
             element={
-              <>
-                <Hero />
-                <Portfolio projects={projects} />
-                <Services services={services} choose={goToContact} />
-                <About founder={founder} />
-                <Process process={process} />
-                <Why />
-                <Testimonials items={testimonials} />
-                <FAQ />
-                <Contact
-                  services={services}
-                  service={service}
-                  setService={setService}
-                />
-              </>
+              <HomePage
+                catalog={catalog}
+                service={service}
+                setService={setService}
+                goToContact={goToContact}
+              />
             }
           />
           <Route
             path="/portfolio"
             element={
-              <>
-                <PageHero
-                  kicker="Portfolio"
-                  title="Selected"
-                  accent="work."
-                  lead="Identity systems, heritage campaign films, exhibition banners and custom occasion storytelling crafted for distinct Indian brands."
+              <Lazy>
+                <PortfolioPage
+                  projects={projects}
+                  testimonials={testimonials}
                 />
-                <Portfolio projects={projects} fullPage />
-                <Testimonials items={testimonials} />
-              </>
+              </Lazy>
+            }
+          />
+          <Route
+            path="/portfolio/:slug"
+            element={
+              <Lazy>
+                <ProjectDetailPage projects={projects} />
+              </Lazy>
             }
           />
           <Route
             path="/services"
             element={
-              <>
-                <PageHero
-                  kicker="Services"
-                  title="Design &"
-                  accent="digital craft."
-                  lead="Website Design, Monthly Social Content and Business Automation paired with founder-led brand identity and campaign direction."
+              <Lazy>
+                <ServicesPage
+                  services={services}
+                  process={process}
+                  goToContact={goToContact}
                 />
-                <Services services={services} choose={goToContact} />
-                <Process process={process} />
-              </>
+              </Lazy>
+            }
+          />
+          <Route
+            path="/services/:slug"
+            element={
+              <Lazy>
+                <ServiceDetailPage
+                  services={services}
+                  projects={projects}
+                  onSelectService={setService}
+                />
+              </Lazy>
             }
           />
           <Route
             path="/about"
             element={
-              <>
-                <PageHero
-                  kicker="About"
-                  title="Intentional"
-                  accent="by design."
-                  lead="Led personally by Rekha Boruah — building calm, memorable visual systems with clarity and purpose."
+              <Lazy>
+                <AboutPage
+                  founder={founder}
+                  process={process}
+                  testimonials={testimonials}
                 />
-                <About founder={founder} />
-                <Why />
-                <Testimonials items={testimonials} />
-              </>
+              </Lazy>
             }
           />
           <Route
             path="/contact"
             element={
-              <>
-                <PageHero
-                  kicker="Contact"
-                  title="Start your"
-                  accent="enquiry."
-                  lead="Message directly on WhatsApp, call Rekha, email the studio, or share your project details below."
-                  ctaLabel="View Portfolio"
-                  ctaTo="/portfolio"
-                />
-                <Contact
+              <Lazy>
+                <ContactPage
                   services={services}
                   service={service}
                   setService={setService}
                 />
-                <FAQ />
-              </>
+              </Lazy>
             }
           />
           <Route
             path="*"
             element={
-              <section className="wrap section">
-                <h1>Page unavailable</h1>
-                <p style={{ margin: '12px 0 24px' }}>
-                  This page could not be found. Return to the studio homepage or
-                  browse our portfolio and services.
-                </p>
-                <Link className="btn primary" to="/">
-                  Return home
-                </Link>
-              </section>
+              <Lazy>
+                <NotFoundPage />
+              </Lazy>
             }
           />
         </Routes>

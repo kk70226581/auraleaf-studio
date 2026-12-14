@@ -1,94 +1,58 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
-
-const slides = [
-  {
-    src: '/media/hero-atelier.webp',
-    title: 'Brand Identity & Print Craft',
-    subtitle: 'Bespoke stationery, tactile materials & visual direction',
-    alt: 'Warm sunlit travertine studio tabletop with cotton paper cards, brushed gold wax seal and eucalyptus sprig',
-  },
-  {
-    src: '/media/service-brand-craft.webp',
-    title: 'Packaging & Visual Systems',
-    subtitle: 'Cohesive unboxing, typography & refined surface detail',
-    alt: 'Matte deep emerald presentation boxes and ivory textured archival sleeves in warm studio light',
-  },
-  {
-    src: '/media/portfolio-studio-mood.webp',
-    title: 'Exhibitions & Spatial Stories',
-    subtitle: 'From intimate invitations to architectural showcases',
-    alt: 'Minimalist sunlit gallery interior with plaster walls, bronze vessel and emerald marble plinth',
-  },
-]
-
-const studioPillars = [
-  {
-    num: '01',
-    title: 'Website Design',
-    desc: 'Fast, mobile-first studio & business websites.',
-    to: '/services',
-  },
-  {
-    num: '02',
-    title: 'Monthly Social Content',
-    desc: 'Consistent carousels, posts & visual reels.',
-    to: '/services',
-  },
-  {
-    num: '03',
-    title: 'Business Automation',
-    desc: 'WhatsApp, social & enquiry workflow setup.',
-    to: '/services',
-  },
-  {
-    num: '04',
-    title: 'Brand & Exhibition Craft',
-    desc: 'Identities, cultural campaigns & print suites.',
-    to: '/portfolio',
-  },
-]
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion'
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { heroSlides } from '../data/studioMeta'
 
 export default function Hero() {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [hasInteracted, setHasInteracted] = useState(false)
   const reduce = useReducedMotion()
+  const frameRef = useRef(null)
+
+  const { scrollYProgress } = useScroll({
+    target: frameRef,
+    offset: ['start start', 'end start'],
+  })
+  const parallaxY = useTransform(scrollYProgress, [0, 1], ['0%', '8%'])
 
   useEffect(() => {
     if (paused || reduce) return
     const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % slides.length)
-    }, 5200)
+      setHasInteracted(true)
+      setIndex((prev) => (prev + 1) % heroSlides.length)
+    }, 5600)
     return () => clearInterval(timer)
   }, [paused, reduce])
 
-  const slide = slides[index]
+  const slide = heroSlides[index]
 
   return (
-    <section id="home" className="hero">
+    <section id="home" className="hero" ref={frameRef}>
       <div className="wrap hero-layout">
-        <motion.div
-          className="hero-copy"
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <div className="hero-copy">
           <div className="eyebrow">
             <i />
-            <span>Independent creative studio · Led by Rekha Bukhredia</span>
+            <span>Independent Creative Atelier · Est. by Rekha Bukhredia</span>
           </div>
 
           <h1>
-            Thoughtfully crafted.
-            <br />
-            <em>Beautifully told.</em>
+            <span className="hero-line">Thoughtfully crafted.</span>
+            <span className="hero-line">
+              <em>Beautifully told.</em>
+            </span>
           </h1>
 
           <p className="hero-lead">
             Brand identities, cultural campaigns, websites and monthly visual
-            content crafted with calm editorial clarity.
+            content shaped with quiet editorial clarity.
           </p>
 
           <div className="hero-actions">
@@ -97,25 +61,16 @@ export default function Hero() {
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link className="textlink" to="/portfolio">
-              Explore Selected Work
+              <span>Explore Work</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </div>
 
-          <dl className="hero-facts">
-            <div>
-              <dt>Practice</dt>
-              <dd>Founder-led direction</dd>
-            </div>
-            <div>
-              <dt>Pages</dt>
-              <dd>Brand, Web &amp; Social</dd>
-            </div>
-            <div>
-              <dt>Enquiries</dt>
-              <dd>WhatsApp, Call &amp; Email</dd>
-            </div>
-          </dl>
-        </motion.div>
+          <a className="hero-scroll-cue" href="#portfolio">
+            <ArrowDown size={14} aria-hidden="true" />
+            <span>Scroll to selected work</span>
+          </a>
+        </div>
 
         <div
           className="hero-media"
@@ -123,57 +78,56 @@ export default function Hero() {
           onMouseLeave={() => setPaused(false)}
         >
           <div className="hero-frame">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.img
-                key={slide.src}
-                src={slide.src}
-                alt={slide.alt}
-                fetchPriority="high"
-                initial={reduce ? false : { opacity: 0.65, scale: 1.02 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={reduce ? undefined : { opacity: 0.3 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </AnimatePresence>
+            <motion.div
+              className="hero-parallax-wrap"
+              style={reduce ? undefined : { y: parallaxY }}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.img
+                  key={slide.src}
+                  src={slide.src}
+                  alt={slide.alt}
+                  fetchPriority="high"
+                  initial={hasInteracted && !reduce ? { opacity: 0.72, scale: 1.03 } : false}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={reduce ? undefined : { opacity: 0.45 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </AnimatePresence>
+            </motion.div>
 
             <div className="hero-frame-scrim" aria-hidden="true" />
 
             <div className="hero-frame-bar">
-              <div aria-live="polite" className="hero-frame-meta">
-                <small>{slide.subtitle}</small>
+              <Link to={slide.to} aria-live="polite" className="hero-frame-meta">
+                <small>{slide.plate}</small>
                 <strong>{slide.title}</strong>
-              </div>
+              </Link>
               <div className="gallery-controls">
                 <button
+                  type="button"
                   aria-label="Previous featured work"
-                  onClick={() => setIndex((index + 2) % 3)}
+                  onClick={() => {
+                    setHasInteracted(true)
+                    setIndex((index + heroSlides.length - 1) % heroSlides.length)
+                  }}
                 >
                   <ChevronLeft size={16} />
                 </button>
-                <span>0{index + 1} / 03</span>
+                <span>0{index + 1} / 0{heroSlides.length}</span>
                 <button
+                  type="button"
                   aria-label="Next featured work"
-                  onClick={() => setIndex((index + 1) % 3)}
+                  onClick={() => {
+                    setHasInteracted(true)
+                    setIndex((index + 1) % heroSlides.length)
+                  }}
                 >
                   <ChevronRight size={16} />
                 </button>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      <div className="hero-strip">
-        <div className="wrap hero-strip-grid">
-          {studioPillars.map((p) => (
-            <Link key={p.num} to={p.to} className="strip-item">
-              <span>{p.num}</span>
-              <div>
-                <strong>{p.title}</strong>
-                <p>{p.desc}</p>
-              </div>
-            </Link>
-          ))}
         </div>
       </div>
     </section>

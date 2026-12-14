@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
@@ -12,6 +12,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react'
+import { buildWhatsappUrl, studioContact } from '../data/studioMeta'
 
 const quickPrompts = [
   'Website Design & Automation',
@@ -25,9 +26,9 @@ function buildReply(query, services, projects, founder) {
 
   if (q.includes('website') || q.includes('automation')) {
     return {
-      text: `We offer Website Design, Monthly Social Content and Business Automation (WhatsApp & social quick-connect flows, AI guides and lead routing) alongside our creative design services.`,
+      text: `We pair creative identity work with Website Design, Monthly Social Content and Business Automation (WhatsApp & social lead workflows).`,
       suggestedService: 'social-media-creative-management',
-      actionLabel: 'View Services',
+      actionLabel: 'Explore Services',
       actionTo: '/services',
       sectionId: 'services',
     }
@@ -35,7 +36,7 @@ function buildReply(query, services, projects, founder) {
 
   if (q.includes('monthly') || q.includes('social')) {
     return {
-      text: `Our Monthly Social Content & Creative Management keeps your Instagram and social presence consistent with branded posts, carousels, reels and campaign artwork.`,
+      text: `Our Monthly Social Content keeps your presence consistent with bespoke carousels, reels and seasonal visual direction.`,
       suggestedService: 'social-media-creative-management',
       actionLabel: 'Enquire for Monthly Social',
       actionTo: '/contact',
@@ -45,7 +46,7 @@ function buildReply(query, services, projects, founder) {
 
   if (q.includes('service') || q.includes('offer') || q.includes('do')) {
     return {
-      text: `Auraleaf Studio crafts ${services.map((s) => s.title).join(', ')}. Which area fits your project best?`,
+      text: `Auraleaf Studio offers ${services.map((s) => s.title).join(', ')}.`,
       suggestedService: services[0]?.slug,
       actionLabel: 'Explore Services',
       actionTo: '/services',
@@ -59,37 +60,19 @@ function buildReply(query, services, projects, founder) {
     (q.includes('project') && !q.includes('start'))
   ) {
     return {
-      text: `Our featured projects include ${projects
+      text: `Selected projects include ${projects
         .slice(0, 4)
         .map((p) => p.title)
-        .join(', ')} — spanning handloom campaigns, exhibitions, outdoor billboards and custom keepsakes.`,
-      actionLabel: 'View Selected Work',
+        .join(', ')}.`,
+      actionLabel: 'Open Portfolio',
       actionTo: '/portfolio',
       sectionId: 'portfolio',
     }
   }
 
-  if (
-    q.includes('time') ||
-    q.includes('long') ||
-    q.includes('revis') ||
-    q.includes('process')
-  ) {
+  if (q.includes('logo') || q.includes('brand') || q.includes('identity')) {
     return {
-      text: `Every project follows three calm stages: Understand, Shape and Craft. Share your target date and deliverables in the brief so Rekha can align on a tailored schedule and revision rounds.`,
-      actionLabel: 'About Studio',
-      actionTo: '/about',
-      sectionId: 'about',
-    }
-  }
-
-  if (
-    q.includes('logo') ||
-    q.includes('brand') ||
-    q.includes('identity')
-  ) {
-    return {
-      text: `Our Brand Identity & Logo Design service shapes monograms, wordmarks, colour palettes and supporting assets tailored to your brand story.`,
+      text: `Our Brand Identity practice shapes monograms, colour systems and refined stationery bespoke to your voice.`,
       suggestedService: 'brand-identity-logo-design',
       actionLabel: 'Enquire for Brand Identity',
       actionTo: '/contact',
@@ -97,58 +80,9 @@ function buildReply(query, services, projects, founder) {
     }
   }
 
-  if (
-    q.includes('social') ||
-    q.includes('instagram') ||
-    q.includes('reel') ||
-    q.includes('video')
-  ) {
-    const isVideo = q.includes('reel') || q.includes('video')
-    return {
-      text: isVideo
-        ? `We craft animated flyers, short promotional films and reels shaped for social platforms.`
-        : `We design branded posts, editorial carousels and ongoing social creative direction to keep your visual presence cohesive.`,
-      suggestedService: isVideo ? 'video-flyers-reels' : 'social-media-design',
-      actionLabel: isVideo ? 'Enquire for Reels' : 'Enquire for Social Design',
-      actionTo: '/contact',
-      sectionId: 'contact',
-    }
-  }
-
-  if (
-    q.includes('event') ||
-    q.includes('exhibition') ||
-    q.includes('poster') ||
-    q.includes('flyer') ||
-    q.includes('billboard')
-  ) {
-    return {
-      text: `From formal invitations and countdown series to outdoor clock-tower displays and exhibition signage, we carry one cohesive idea from announcement to venue.`,
-      suggestedService: 'event-exhibition-design',
-      actionLabel: 'Enquire for Event Design',
-      actionTo: '/contact',
-      sectionId: 'contact',
-    }
-  }
-
-  if (
-    q.includes('contact') ||
-    q.includes('call') ||
-    q.includes('whatsapp') ||
-    q.includes('start') ||
-    q.includes('hire')
-  ) {
-    return {
-      text: `You can start right here on Contact, or reach ${founder.name} directly at studioauraleaf@gmail.com or +91 91014 80274.`,
-      actionLabel: 'Open Contact Page',
-      actionTo: '/contact',
-      sectionId: 'contact',
-    }
-  }
-
   return {
-    text: `${founder.name} leads every Auraleaf Studio project personally — covering brand identity, social campaigns, website design, business automation and reels. Tap below to start your brief or connect directly.`,
-    actionLabel: 'Start a Project',
+    text: `${founder.name || 'Rekha Bukhredia'} leads every project personally — message directly on WhatsApp or open the enquiry brief.`,
+    actionLabel: 'Open Contact Page',
     actionTo: '/contact',
     sectionId: 'contact',
   }
@@ -165,7 +99,7 @@ export default function StudioAssistant({
   const [messages, setMessages] = useState([
     {
       from: 'bot',
-      text: 'Welcome to Auraleaf Studio. Ask about our services, portfolio, timelines — or jump straight to WhatsApp or Contact.',
+      text: 'Welcome to Auraleaf Studio. Ask about disciplines, timelines, case studies — or jump directly to WhatsApp.',
       actionLabel: 'Start a Project',
       actionTo: '/contact',
       sectionId: 'contact',
@@ -208,10 +142,6 @@ export default function StudioAssistant({
     navigate(msg.actionTo || '/contact')
   }
 
-  const whatsappText = encodeURIComponent(
-    'Hello Auraleaf Studio, I would like to discuss a creative project.',
-  )
-
   return (
     <div className="assistant-dock">
       <AnimatePresence>
@@ -230,8 +160,8 @@ export default function StudioAssistant({
                   <Bot size={18} />
                 </span>
                 <div>
-                  <strong>Auraleaf Assistant</strong>
-                  <small>Studio guide &amp; quick enquiry</small>
+                  <strong>Studio Concierge</strong>
+                  <small>Quick guidance &amp; direct channels</small>
                 </div>
               </div>
               <button
@@ -245,27 +175,19 @@ export default function StudioAssistant({
             </header>
 
             <div className="assistant-quick-channels" aria-label="Direct studio channels">
-              <a
-                href={`https://wa.me/919101480274?text=${whatsappText}`}
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a href={buildWhatsappUrl()} target="_blank" rel="noreferrer">
                 <MessageCircle size={13} aria-hidden="true" />
                 <span>WhatsApp</span>
               </a>
-              <a
-                href="https://www.instagram.com/auraleafstudio"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a href={studioContact.instagram} target="_blank" rel="noreferrer">
                 <Instagram size={13} aria-hidden="true" />
                 <span>Instagram</span>
               </a>
-              <a href="tel:+919101480274">
+              <a href={studioContact.phoneHref}>
                 <Phone size={13} aria-hidden="true" />
                 <span>Call</span>
               </a>
-              <a href="mailto:studioauraleaf@gmail.com">
+              <a href={studioContact.emailHref}>
                 <Mail size={13} aria-hidden="true" />
                 <span>Email</span>
               </a>
@@ -312,8 +234,8 @@ export default function StudioAssistant({
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about services, timeline, work..."
-                aria-label="Ask Auraleaf Assistant"
+                placeholder="Ask about services, work, dates..."
+                aria-label="Ask Auraleaf Studio Concierge"
               />
               <button type="submit" aria-label="Send message">
                 <Send size={15} />
@@ -326,7 +248,7 @@ export default function StudioAssistant({
       <div className="assistant-launchers">
         <a
           className="wa-fab-pill"
-          href={`https://wa.me/919101480274?text=${whatsappText}`}
+          href={buildWhatsappUrl()}
           target="_blank"
           rel="noreferrer"
           aria-label="Chat on WhatsApp"

@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://auraleaf-studio.vercel.app/sitemap.xml
