@@ -13,14 +13,32 @@ import {
 } from 'lucide-react'
 
 const quickPrompts = [
-  'What services do you offer?',
-  'Show me your portfolio work',
-  'How do I start a project?',
-  'Timelines & revisions',
+  'Website Design & Automation',
+  'Monthly Social Content',
+  'Show portfolio work',
+  'Message on WhatsApp',
 ]
 
 function buildReply(query, services, projects, founder) {
   const q = query.toLowerCase()
+
+  if (q.includes('website') || q.includes('automation')) {
+    return {
+      text: `We offer Website Design, Monthly Social Content and Business Automation (WhatsApp & social quick-connect flows, AI guides and lead routing) alongside our creative design services.`,
+      suggestedService: 'social-media-creative-management',
+      actionLabel: 'View Services',
+      actionHref: '#services',
+    }
+  }
+
+  if (q.includes('monthly') || q.includes('social')) {
+    return {
+      text: `Our Monthly Social Content & Creative Management keeps your Instagram and social presence consistent with branded posts, carousels, reels and campaign artwork.`,
+      suggestedService: 'social-media-creative-management',
+      actionLabel: 'Enquire for Monthly Social',
+      actionHref: '#contact',
+    }
+  }
 
   if (q.includes('service') || q.includes('offer') || q.includes('do')) {
     return {
@@ -285,6 +303,16 @@ export default function StudioAssistant({
       </AnimatePresence>
 
       <div className="assistant-launchers">
+        <a
+          className="wa-fab-pill"
+          href={`https://wa.me/919101480274?text=${whatsappText}`}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Chat on WhatsApp"
+        >
+          <MessageCircle size={16} aria-hidden="true" />
+          <span>WhatsApp</span>
+        </a>
         <button
           type="button"
           className="assistant-fab"

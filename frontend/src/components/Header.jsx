@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 
-export const links = ['Home', 'About', 'Services', 'Portfolio', 'Contact']
+export const links = ['Home', 'Portfolio', 'Services', 'About', 'Contact']
 
 export function Brand() {
   return (

@@ -1,6 +1,36 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react'
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Film,
+  Image as ImageIcon,
+  X,
+} from 'lucide-react'
+
+const projectFilms = {
+  'jewellery-house-by-harshitah': {
+    src: '/media/royal-fables-invitation.mp4',
+    poster: '/media/royal-fables-invitation-still.webp',
+    label: 'Watch Campaign Film',
+  },
+  'harmony-exhibition-2026': {
+    src: '/media/harmony-exhibition-film.mp4',
+    poster: '/media/harmony-exhibition-film-still.webp',
+    label: 'Watch Exhibition Film',
+  },
+  'father-daughter-storytelling': {
+    src: '/media/father-daughter-storytelling.mp4',
+    poster: '/media/father-daughter-storytelling-still.webp',
+    label: 'Watch Story Film',
+  },
+  '25th-anniversary-customised-t-shirt-design': {
+    src: '/media/anniversary-tshirt-original.mp4',
+    poster: '/media/anniversary-tshirt-original-still.webp',
+    label: 'Watch Keepsake Film',
+  },
+}
 
 export function Preview({ project, initialImage, onClose }) {
   const ref = useRef(null)
@@ -10,6 +40,8 @@ export function Preview({ project, initialImage, onClose }) {
   const [index, setIndex] = useState(() =>
     Math.max(0, images.indexOf(initialImage)),
   )
+  const [mode, setMode] = useState('image')
+  const film = projectFilms[project.slug]
 
   useEffect(() => {
     const dialog = ref.current
@@ -17,7 +49,7 @@ export function Preview({ project, initialImage, onClose }) {
     const old = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     function onKey(e) {
-      if (images.length <= 1) return
+      if (images.length <= 1 || mode === 'video') return
       if (e.key === 'ArrowRight') {
         setIndex((prev) => (prev + 1) % images.length)
       } else if (e.key === 'ArrowLeft') {
@@ -29,7 +61,7 @@ export function Preview({ project, initialImage, onClose }) {
       document.body.style.overflow = old
       window.removeEventListener('keydown', onKey)
     }
-  }, [images.length])
+  }, [images.length, mode])
 
   return (
     <dialog
@@ -49,17 +81,51 @@ export function Preview({ project, initialImage, onClose }) {
         >
           <X size={18} />
         </button>
+
         <div className="modal-image">
-          <img
-            src={images[index]}
-            alt={project.title + ' artwork ' + (index + 1)}
-          />
+          {mode === 'video' && film ? (
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster={film.poster}
+              src={film.src}
+            />
+          ) : (
+            <img
+              src={images[index]}
+              alt={project.title + ' artwork ' + (index + 1)}
+            />
+          )}
         </div>
+
         <div className="modal-info">
           <small>{project.category}</small>
           <h3 id="project-title">{project.title}</h3>
           <p>{project.description}</p>
-          {images.length > 1 && (
+
+          {film && (
+            <div className="modal-mode-switch">
+              <button
+                type="button"
+                className={mode === 'image' ? 'active' : undefined}
+                onClick={() => setMode('image')}
+              >
+                <ImageIcon size={14} aria-hidden="true" />
+                <span>Stills ({images.length})</span>
+              </button>
+              <button
+                type="button"
+                className={mode === 'video' ? 'active' : undefined}
+                onClick={() => setMode('video')}
+              >
+                <Film size={14} aria-hidden="true" />
+                <span>{film.label}</span>
+              </button>
+            </div>
+          )}
+
+          {mode === 'image' && images.length > 1 && (
             <div className="modal-gallery">
               <div className="gallery-controls">
                 <button
@@ -96,8 +162,9 @@ export function Preview({ project, initialImage, onClose }) {
               </div>
             </div>
           )}
+
           <a className="btn primary modal-cta" href="#contact" onClick={onClose}>
-            <span>Commission a similar project</span>
+            <span>Enquire about similar work</span>
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </div>
@@ -114,7 +181,10 @@ export default function Portfolio({ projects }) {
 
   const visible =
     filter === 'All' ? projects : projects.filter((p) => p.category === filter)
-  const shown = visible.slice(0, all ? undefined : 4)
+  // Keep Sawan Mela out of default homepage highlights; lead with JHBH and featured works
+  const highlights = visible.filter((p) => p.slug !== 'sawan-mela-2026')
+  const shown =
+    filter === 'All' && !all ? highlights.slice(0, 3) : visible
   const categories = ['All', ...new Set(projects.map((p) => p.category))]
 
   return (
@@ -123,15 +193,16 @@ export default function Portfolio({ projects }) {
         <div>
           <div className="eyebrow">
             <i />
-            <span>Portfolio</span>
+            <span>Selected Work</span>
           </div>
           <h2>
-            Selected <em>work.</em>
+            Crafted for <em>stories that last.</em>
           </h2>
         </div>
         <p className="section-intro">
-          Explore cultural campaigns, exhibition launches and bespoke brand
-          commissions. Select any piece to view the full gallery.
+          Leading with Jewellery House by Harshitah, Harmony Exhibition and
+          our cultural event identities. Select any card to view stills and
+          films.
         </p>
       </div>
 
@@ -162,39 +233,45 @@ export default function Portfolio({ projects }) {
       </div>
 
       <div className="projects">
-        {shown.map((p, i) => (
-          <motion.button
-            className="project"
-            key={p.slug}
-            onClick={() => setProject(p)}
-            initial={reduce ? false : { y: 14 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.35, delay: (i % 2) * 0.06 }}
-          >
-            <div className="project-photo">
-              <img
-                loading="lazy"
-                src={p.coverImage}
-                alt={p.title + ' campaign cover'}
-              />
-            </div>
-            <div className="project-meta">
-              <div className="project-meta-top">
-                <small>{p.category}</small>
-                <ArrowUpRight
-                  size={16}
-                  className="project-arrow"
-                  aria-hidden="true"
+        {shown.map((p, i) => {
+          const hasFilm = Boolean(projectFilms[p.slug])
+          const frameCount = Array.from(
+            new Set([p.coverImage, ...(p.images || [])]),
+          ).length
+          return (
+            <motion.button
+              className="project"
+              key={p.slug}
+              onClick={() => setProject(p)}
+              initial={reduce ? false : { y: 12 }}
+              whileInView={{ y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.32, delay: (i % 3) * 0.05 }}
+            >
+              <div className="project-photo">
+                <img
+                  loading="lazy"
+                  src={p.coverImage}
+                  alt={p.title + ' campaign cover'}
                 />
               </div>
-              <h3>{p.title}</h3>
-            </div>
-          </motion.button>
-        ))}
+              <div className="project-meta">
+                <div className="project-meta-top">
+                  <small>{p.category}</small>
+                  <span className="project-kind">
+                    {hasFilm ? 'Film + ' : ''}
+                    {frameCount} {frameCount === 1 ? 'visual' : 'visuals'}
+                  </span>
+                </div>
+                <h3>{p.title}</h3>
+                <p className="project-desc">{p.description}</p>
+              </div>
+            </motion.button>
+          )
+        })}
       </div>
 
-      {visible.length > 4 && (
+      {filter === 'All' && visible.length > 3 && (
         <div className="portfolio-more">
           <button className="btn outline" onClick={() => setAll(!all)}>
             {all ? 'Show Featured Projects' : 'View All Projects'}

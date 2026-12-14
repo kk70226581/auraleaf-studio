@@ -28,9 +28,9 @@ function Homepage() {
       <Header />
       <main id="main">
         <Hero />
-        <About founder={founder} />
-        <Services services={services} choose={choose} />
         <Portfolio projects={projects} />
+        <Services services={services} choose={choose} />
+        <About founder={founder} />
         <Process process={process} />
         <Why />
         <Testimonials items={testimonials} />
@@ -48,8 +48,8 @@ function Homepage() {
           <div className="footer-brand">
             <Brand />
             <p>
-              Independent branding, visual storytelling and digital design —
-              thoughtfully crafted for brands with a story.
+              Independent branding, visual storytelling, website design,
+              monthly social content and business automation — crafted with care.
             </p>
           </div>
           <div>
@@ -67,14 +67,15 @@ function Homepage() {
                 {s.title}
               </a>
             ))}
+            <a href="#services">Website Design &amp; Business Automation</a>
           </div>
           <div>
             <h3>Connect</h3>
+            <a href="https://wa.me/919101480274">WhatsApp</a>
+            <a href="tel:+919101480274">+91 91014 80274</a>
             <a href="mailto:studioauraleaf@gmail.com">
               studioauraleaf@gmail.com
             </a>
-            <a href="tel:+919101480274">+91 91014 80274</a>
-            <a href="https://wa.me/919101480274">WhatsApp</a>
             <a href="https://www.instagram.com/auraleafstudio">Instagram</a>
             <a href={founder.linkedin}>LinkedIn</a>
           </div>

@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowRight,
   ArrowUpRight,
+  Check,
   Film,
   Minus,
   Palette,
@@ -11,13 +12,37 @@ import {
   Ticket,
 } from 'lucide-react'
 
-const serviceVisuals = {
-  'brand-identity-logo-design': '/media/auraleaf-logo.webp',
-  'social-media-design': '/media/studio-founder-desk.jpg',
-  'promotional-design': '/media/service-brand-craft.jpg',
-  'event-exhibition-design': '/media/portfolio-studio-mood.jpg',
-  'video-flyers-reels': '/media/hero-atelier.jpg',
-  'social-media-creative-management': '/media/studio-founder-desk.jpg',
+const serviceDetails = {
+  'brand-identity-logo-design': {
+    visual: '/media/auraleaf-logo.webp',
+    idealFor: 'New ventures, boutique labels & brand refreshes',
+    deliverables: ['Monogram & Wordmark', 'Colour & Typography', 'Brand Stationery'],
+  },
+  'social-media-design': {
+    visual: '/media/studio-founder-desk.webp',
+    idealFor: 'Product launches, heritage stories & festive campaigns',
+    deliverables: ['Branded Posts', 'Editorial Carousels', 'Story Layouts'],
+  },
+  'promotional-design': {
+    visual: '/media/service-brand-craft.webp',
+    idealFor: 'Exhibitions, retail announcements & outdoor visibility',
+    deliverables: ['Flyers & Posters', 'Outdoor Billboards', 'Digital Banners'],
+  },
+  'event-exhibition-design': {
+    visual: '/media/portfolio-studio-mood.webp',
+    idealFor: 'Lifestyle exhibitions, cultural evenings & community gatherings',
+    deliverables: ['Countdown Series', 'Formal Invitations', 'Venue Signage'],
+  },
+  'video-flyers-reels': {
+    visual: '/media/hero-atelier.webp',
+    idealFor: 'Event teasers, storytelling moments & social announcements',
+    deliverables: ['Animated Flyers', 'Short Promo Films', 'Social Reels'],
+  },
+  'social-media-creative-management': {
+    visual: '/media/studio-founder-desk.webp',
+    idealFor: 'Brands seeking steady monthly visual consistency',
+    deliverables: ['Monthly Art Direction', 'Feed Cohesion', 'Campaign Rollout'],
+  },
 }
 
 const ecosystemNodes = [
@@ -25,6 +50,8 @@ const ecosystemNodes = [
     id: 'identity',
     title: 'Brand Identity',
     subtitle: 'Monograms, typography & visual systems',
+    detail:
+      'Every engagement starts with a distinctive mark, balanced typography and a colour language that remains unmistakable across digital and print.',
     icon: Palette,
     pathD: 'M 450 145 C 330 145, 290 66, 170 66',
     cx: 170,
@@ -34,6 +61,8 @@ const ecosystemNodes = [
     id: 'campaigns',
     title: 'Cultural Campaigns',
     subtitle: 'Handloom, heritage & seasonal narratives',
+    detail:
+      'Rooted in local craft and meaningful occasions — weaving photography, storytelling copy and tactile design into cohesive campaign series.',
     icon: Sparkles,
     pathD: 'M 450 145 C 570 145, 610 66, 730 66',
     cx: 730,
@@ -43,6 +72,8 @@ const ecosystemNodes = [
     id: 'exhibitions',
     title: 'Exhibitions & Events',
     subtitle: 'Invitations, signage & outdoor displays',
+    detail:
+      'From formal digital invites and countdown teasers to clock-tower hoardings and exhibition signage that carry one unified visual thread.',
     icon: Ticket,
     pathD: 'M 450 165 C 330 165, 290 244, 170 244',
     cx: 170,
@@ -50,13 +81,28 @@ const ecosystemNodes = [
   },
   {
     id: 'reels',
-    title: 'Motion & Storytelling',
-    subtitle: 'Short-form films, reels & keepsakes',
+    title: 'Motion & Keepsakes',
+    subtitle: 'Short-form films, reels & custom print',
+    detail:
+      'Translating personal milestones and brand announcements into illustrated stories, animated flyers and wearable keepsakes.',
     icon: Film,
     pathD: 'M 450 165 C 570 165, 610 244, 730 244',
     cx: 730,
     cy: 244,
   },
+]
+
+const occasions = [
+  'Fine Jewellery & Handloom Labels',
+  'Lifestyle & Socio-Cultural Exhibitions',
+  'Devotional & Community Gatherings',
+  'Milestone Celebrations & Keepsakes',
+]
+
+const processBullets = [
+  ['Listen to brand story & audience', 'Clarify deliverables & target dates', 'Review existing visual assets'],
+  ['Explore typography & colour mood', 'Develop core concept directions', 'Refine compositions with your feedback'],
+  ['Produce print & social formats', 'Verify spacing, scale & legibility', 'Deliver cohesive launch-ready files'],
 ]
 
 export function About({ founder }) {
@@ -68,13 +114,15 @@ export function About({ founder }) {
     setMounted(true)
   }, [])
 
+  const activeBranch = ecosystemNodes[activeNode]
+
   return (
     <section className="about section" id="about">
       <div className="wrap">
         <div className="about-split">
           <div className="about-photo-wrap">
             <img
-              src="/media/studio-founder-desk.jpg"
+              src="/media/studio-founder-desk.webp"
               loading="lazy"
               alt="Auraleaf Studio material palette of emerald, sand and gold linen alongside handmade paper and brass dividers"
             />
@@ -93,6 +141,25 @@ export function About({ founder }) {
               storytelling and a considered eye for detail.
             </p>
             <p className="about-body">{founder.description}</p>
+            <p className="about-body">
+              Whether shaping a jewellery house campaign rooted in Assam’s
+              handloom heritage or designing devotional invitations and city
+              displays, each piece is crafted personally without generic
+              templates.
+            </p>
+
+            <div className="about-occasions">
+              <small>Who We Work With</small>
+              <ul>
+                {occasions.map((item) => (
+                  <li key={item}>
+                    <Check size={14} aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             <a className="founder-row" href={founder.linkedin}>
               <span>
                 <strong>{founder.name}</strong>
@@ -106,13 +173,10 @@ export function About({ founder }) {
         <div className="ecosystem-section">
           <div className="ecosystem-head">
             <div>
-              <span className="eco-kicker">Studio Ecosystem</span>
+              <span className="eco-kicker">Studio Ecosystem Diagram</span>
               <h3>One narrative, four visual expressions</h3>
             </div>
-            <p>
-              Select any discipline to trace how a single brand direction flows
-              across print, digital and spatial touchpoints.
-            </p>
+            <p>{activeBranch.detail}</p>
           </div>
 
           <div className="ecosystem-diagram">
@@ -196,7 +260,7 @@ export function About({ founder }) {
                     <img src="/media/auraleaf-logo.webp" alt="" />
                   </span>
                   <strong>Auraleaf</strong>
-                  <small>{ecosystemNodes[activeNode].title}</small>
+                  <small>{activeBranch.title}</small>
                 </div>
               </div>
 
@@ -233,10 +297,35 @@ export function About({ founder }) {
   )
 }
 
+const featuredDigitalSolutions = [
+  {
+    num: '01',
+    title: 'Website Design',
+    slug: 'brand-identity-logo-design',
+    desc: 'Responsive, fast-loading studio and business websites crafted around your brand identity, portfolio and mobile conversion flow.',
+    tags: ['Mobile-First Layout', 'Brand Storytelling', 'Fast Performance'],
+  },
+  {
+    num: '02',
+    title: 'Monthly Social Content',
+    slug: 'social-media-creative-management',
+    desc: 'Consistent monthly creative direction — carousels, campaign visuals, festival posts and reels tailored for Instagram and Facebook.',
+    tags: ['Monthly Retainer', 'Carousels & Reels', 'Visual Consistency'],
+  },
+  {
+    num: '03',
+    title: 'Business Automation',
+    slug: 'social-media-creative-management',
+    desc: 'Practical enquiry routing, WhatsApp & social quick-connect flows, AI assistant guidance and streamlined customer follow-up systems.',
+    tags: ['WhatsApp & Social Flows', 'Lead Capture', 'Workflow Setup'],
+  },
+]
+
 export function Services({ services, choose }) {
   const [selected, setSelected] = useState(0)
   const current = services[selected]
-  const visual = serviceVisuals[current?.slug] || current?.image
+  const details = serviceDetails[current?.slug] || {}
+  const visual = details.visual || current?.image
   const isMonogram = visual?.includes('auraleaf-logo')
 
   return (
@@ -253,9 +342,42 @@ export function Services({ services, choose }) {
             </h2>
           </div>
           <p className="section-intro">
-            Six focused disciplines designed to carry a cohesive creative
-            voice across print, digital and physical spaces.
+            From Website Design, Monthly Social Content and Business Automation
+            to bespoke brand identities and exhibition artwork.
           </p>
+        </div>
+
+        <div className="featured-services" aria-label="Core growth services">
+          {featuredDigitalSolutions.map((item) => (
+            <article key={item.title} className="featured-service-card">
+              <span className="featured-num">{item.num}</span>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+              <div className="service-tags">
+                {item.tags.map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+              </div>
+              <div className="featured-service-actions">
+                <a
+                  className="textlink link-arrow"
+                  href={`https://wa.me/919101480274?text=${encodeURIComponent(`Hello Auraleaf Studio, I would like to enquire about ${item.title}.`)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span>WhatsApp about {item.title}</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+                <a
+                  className="featured-form-link"
+                  href="#contact"
+                  onClick={() => choose(item.slug)}
+                >
+                  Form
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
 
         <div className="service-grid">
@@ -274,11 +396,18 @@ export function Services({ services, choose }) {
                 />
               </AnimatePresence>
             </div>
+            {details.idealFor && (
+              <div className="service-note">
+                <small>Ideal For</small>
+                <p>{details.idealFor}</p>
+              </div>
+            )}
           </div>
 
           <div className="service-list">
             {services.map((s, i) => {
               const active = selected === i
+              const rowDetails = serviceDetails[s.slug] || {}
               return (
                 <div
                   className={`service-row${active ? ' is-open' : ''}`}
@@ -311,6 +440,13 @@ export function Services({ services, choose }) {
                       transition={{ duration: 0.22 }}
                     >
                       <p>{s.description}</p>
+                      {rowDetails.deliverables && (
+                        <div className="service-tags">
+                          {rowDetails.deliverables.map((tag) => (
+                            <span key={tag}>{tag}</span>
+                          ))}
+                        </div>
+                      )}
                       <a
                         className="textlink link-arrow"
                         href="#contact"
@@ -348,8 +484,8 @@ export function Process({ process }) {
             </h2>
           </div>
           <p className="section-intro">
-            A calm, structured rhythm from story discovery through refined
-            visual execution.
+            A calm, structured three-phase rhythm from story discovery through
+            refined visual execution.
           </p>
         </div>
 
@@ -368,6 +504,11 @@ export function Process({ process }) {
               </span>
               <h3>{p.title}</h3>
               <p>{p.description}</p>
+              <ul className="step-list">
+                {(processBullets[i] || []).map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
             </motion.article>
           ))}
         </div>
@@ -380,15 +521,15 @@ export function Why() {
   const items = [
     [
       'A direct conversation',
-      'Work with Rekha from the first brief through the final artwork.',
+      'Work with Rekha from the first brief through the final artwork — no agency layers or miscommunication.',
     ],
     [
       'Rooted in your story',
-      'The people, places and details behind your brand guide the visual direction.',
+      'The people, places and cultural nuances behind your brand guide every typographic and visual choice.',
     ],
     [
       'Care in every format',
-      'Type, spacing and imagery receive the same attention on a small invitation as on a billboard.',
+      'Type, spacing and imagery receive the same attention on a small digital invitation as on an outdoor billboard.',
     ],
   ]
 
@@ -402,6 +543,10 @@ export function Why() {
         <h2>
           A personal <em>approach.</em>
         </h2>
+        <p className="why-lead">
+          Focused boutique attention designed for brands and organisers who
+          value warmth, precision and originality.
+        </p>
       </div>
       <div className="why-list">
         {items.map(([title, body], idx) => (
@@ -438,13 +583,17 @@ const questions = [
     'Discuss feedback rounds, approval stages and the scope of revisions with the studio when planning your brief.',
   ],
   [
+    'Do you design for both print and social platforms?',
+    'Yes. Campaigns are routinely adapted across Instagram posts, stories, formal digital invitations, print flyers and large outdoor hoardings.',
+  ],
+  [
     'How can I arrange a consultation?',
     'Use the studio email or phone details below to discuss a first conversation.',
   ],
 ]
 
 export function FAQ() {
-  const [open, setOpen] = useState(-1)
+  const [open, setOpen] = useState(0)
   return (
     <section className="faq section">
       <div className="wrap why">
@@ -456,6 +605,10 @@ export function FAQ() {
           <h2>
             A few <em>questions.</em>
           </h2>
+          <p className="why-lead">
+            Helpful details before you share your brief or schedule an initial
+            call.
+          </p>
         </div>
         <div className="faq-list">
           {questions.map(([q, a], i) => {

@@ -56,35 +56,43 @@ export default function Contact({ services, service, setService }) {
         <div className="contact-info">
           <div className="eyebrow">
             <i />
-            <span>Project enquiries</span>
+            <span>Direct Enquiries</span>
           </div>
           <h2>
             Let’s Create Something <em>Meaningful Together.</em>
           </h2>
           <p className="contact-intro">
-            Tell us what you have in mind — from an emerging brand identity to
-            a seasonal campaign or exhibition launch.
+            For the fastest response on Website Design, Monthly Social Content,
+            Business Automation or brand campaigns, reach Rekha directly via
+            WhatsApp, phone call or email.
           </p>
 
+          <a
+            className="btn primary wa-primary-cta"
+            href="https://wa.me/919101480274?text=Hello%20Auraleaf%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20project."
+            target="_blank"
+            rel="noreferrer"
+          >
+            <MessageCircle size={18} aria-hidden="true" />
+            <span>Message on WhatsApp (+91 91014 80274)</span>
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+
           <div className="contact-links">
-            <a className="contact-row" href="mailto:studioauraleaf@gmail.com">
-              <Mail size={16} aria-hidden="true" />
-              <span>studioauraleaf@gmail.com</span>
-              <ArrowUpRight size={15} className="row-arrow" aria-hidden="true" />
-            </a>
             <a className="contact-row" href="tel:+919101480274">
               <Phone size={16} aria-hidden="true" />
-              <span>+91 91014 80274</span>
+              <div>
+                <small>Direct Call</small>
+                <span>+91 91014 80274</span>
+              </div>
               <ArrowUpRight size={15} className="row-arrow" aria-hidden="true" />
             </a>
-            <a
-              className="contact-row"
-              href="https://wa.me/919101480274?text=Hello%20Auraleaf%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20project."
-              target="_blank"
-              rel="noreferrer"
-            >
-              <MessageCircle size={16} aria-hidden="true" />
-              <span>Chat on WhatsApp</span>
+            <a className="contact-row" href="mailto:studioauraleaf@gmail.com">
+              <Mail size={16} aria-hidden="true" />
+              <div>
+                <small>Studio Email</small>
+                <span>studioauraleaf@gmail.com</span>
+              </div>
               <ArrowUpRight size={15} className="row-arrow" aria-hidden="true" />
             </a>
             <div className="contact-socials">
@@ -110,8 +118,11 @@ export default function Contact({ services, service, setService }) {
 
         <form className="contact-card" onSubmit={submit}>
           <p className="prototype">
-            <strong>Prototype enquiry form</strong> — Use sample details for
-            this preview. Submissions require test storage. No email is sent.
+            <strong>Preview enquiry form (not connected to Gmail / Sheets yet)</strong>
+            <br />
+            Live Gmail delivery, Google Sheet logging and auto-confirmations are
+            pending credentials. For live project enquiries today, please use
+            WhatsApp, call or email on the left.
           </p>
 
           <div className="quick-pick">
