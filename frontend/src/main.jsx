@@ -1,17 +1,21 @@
 import React from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import { BrowserRouter, HashRouter } from 'react-router-dom'
 import '@fontsource/cormorant-garamond/latin-500.css'
 import '@fontsource/cormorant-garamond/latin-500-italic.css'
 import '@fontsource/jost/latin-400.css'
 import '@fontsource/jost/latin-500.css'
 import './styles/site.css'
+import './styles/services.css'
+import './styles/studio.css'
+import './styles/projects.css'
 import App from './App'
 
+const Router = location.protocol === 'file:' ? HashRouter : BrowserRouter
 const app = (
-  <BrowserRouter>
+  <Router>
     <App />
-  </BrowserRouter>
+  </Router>
 )
 const root = document.getElementById('root')
 if (root.dataset.page === (location.pathname.replace(/\/+$/, '') || '/'))

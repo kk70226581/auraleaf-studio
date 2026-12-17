@@ -1,6 +1,27 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { ChevronLeft, ChevronRight, Expand, Search, X } from 'lucide-react'
+import { useState } from 'react'
+import FilmPlayer, { films } from '../components/FilmPlayer'
+import { useViewer } from '../hooks/useViewer'
+import Journey from './Journey'
+import {
+  ProjectHero,
+  ProjectConversation,
+  ProjectFilms,
+  RelatedWork,
+} from './ProjectStory'
+import { stories } from './projectStories'
+import { SaveButton, useSavedWork } from '../components/SavedWork'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
+import {
+  ChevronLeft,
+  ChevronRight,
+  Expand,
+  Search,
+  X,
+  Play,
+  LayoutGrid,
+  Heart,
+  Sparkles,
+} from 'lucide-react'
 
 const covers = {
   'jewellery-house-by-harshitah': 'jhbh-royal-fables-billboard',
@@ -9,20 +30,21 @@ const covers = {
   '25th-anniversary-customised-t-shirt-design':
     'anniversary-tshirt-original-still',
 }
-const films = {
-  'jewellery-house-by-harshitah': [
-    ['Royal Fables invitation', 'royal-fables-invitation'],
-    ['Royal Fables postcard', 'royal-fables-postcard'],
-  ],
-  'harmony-exhibition-2026': [['Exhibition film', 'harmony-exhibition-film']],
-  'father-daughter-storytelling': [
-    ['Illustrated story', 'father-daughter-storytelling'],
-  ],
-  '25th-anniversary-customised-t-shirt-design': [
-    ['Anniversary keepsake', 'anniversary-tshirt-original'],
-  ],
-}
+const jhbh = 'jewellery-house-by-harshitah'
+const upcoming = 'Jewellery Craftsmanship'
 const artDescriptions = {
+  'bora-study': 'A pencil study of Bora Assam Tea packaging',
+  'jhbh-portrait': 'Tourmaline drop earring from the JHBH collection',
+  'concept-paper': 'Make a Wish invitation with gold stars and a plum envelope',
+  'concept-tea':
+    'Copper and green Assam tea tin illustrated with hillside contours',
+  'concept-perfume': 'Nehra fragrance in amber glass beside a champaka flower',
+  'bora-dawn-still': 'A golden sun rising over illustrated tea gardens',
+  'make-a-wish-still': 'A gold crescent moon and stars on a plum invitation',
+  'jhbh-tourmaline-still':
+    'Natural tourmaline crystals in pink, green and blue',
+  'jhbh-client-shoot-still':
+    'An interview from the first Jewellery House client campaign',
   'jhbh-handloom': 'Gold silk on a loom beside the words “Crafted by hand”',
   'jhbh-independence':
     'Jewellery House Independence Day artwork on ivory paper',
@@ -77,37 +99,19 @@ const coverWidths = {
   'anniversary-tshirt-original-still': 720,
 }
 
-export function Preview({ project, initialImage, onClose }) {
-  const ref = useRef(null)
-  const images = imagesOf(project)
+export function Preview({ project, initialImage, onClose, collection }) {
+  const images = collection || imagesOf(project)
+  if (initialImage && !images.includes(initialImage))
+    images.unshift(initialImage)
   const [index, setIndex] = useState(Math.max(0, images.indexOf(initialImage)))
   const move = (offset) =>
     setIndex((current) => (current + offset + images.length) % images.length)
-  useEffect(() => {
-    const dialog = ref.current
-    const previous = document.activeElement
-    dialog.showModal()
-    const overflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      dialog.close()
-      document.body.style.overflow = overflow
-      previous?.focus()
-    }
-  }, [])
+  const viewer = useViewer(move, onClose)
   return (
     <dialog
       className="lightbox"
-      ref={ref}
+      {...viewer}
       aria-label={project.title + ' image viewer'}
-      onCancel={onClose}
-      onKeyDown={(e) => {
-        if (e.key === 'ArrowRight') move(1)
-        if (e.key === 'ArrowLeft') move(-1)
-      }}
-      onClick={(e) => {
-        if (e.target === ref.current) onClose()
-      }}
     >
       <div className="lightbox-bar">
         <span>{project.title}</span>
@@ -152,51 +156,76 @@ export function Preview({ project, initialImage, onClose }) {
           )}
         </div>
       </div>
-      <Link
-        className="ink-link"
-        to={'/portfolio/' + project.slug}
-        onClick={onClose}
-      >
-        Project details and films
-      </Link>
+      {!collection && (
+        <Link
+          className="ink-link"
+          to={'/portfolio/' + project.slug}
+          onClick={onClose}
+        >
+          {films[project.slug]
+            ? 'Project details and films'
+            : 'Project details'}
+        </Link>
+      )}
     </dialog>
   )
 }
 
 export default function Portfolio({ projects, fullPage = false }) {
   const [query, setQuery] = useState('')
+  const { saved } = useSavedWork()
+  const [params, setParams] = useSearchParams()
+  const savedOnly = fullPage && params.get('saved') === '1'
   const [category, setCategory] = useState('')
   const [preview, setPreview] = useState(null)
+  const [playing, setPlaying] = useState(null)
   const Heading = fullPage ? 'h1' : 'h2'
   const shown = fullPage
-    ? projects.filter(
+    ? (savedOnly ? saved : projects).filter(
         (p) =>
           (!category || p.category === category) &&
-          (p.title + ' ' + p.description)
+          [
+            p.title,
+            p.category,
+            p.description,
+            p.concept ? 'Studio concept' : '',
+            ...(films[p.slug] || []).map(([label]) => label),
+            ...(p.slug === jhbh ? ['My IIM Journey', upcoming] : []),
+          ]
+            .join(' ')
             .toLowerCase()
             .includes(query.trim().toLowerCase()),
       )
-    : projects.filter((p) => p.featured).slice(0, 2)
+    : projects.filter((p) => p.featured)
   return (
     <section
       className={'section wrap portfolio ' + (fullPage ? 'page-start' : '')}
       id="portfolio"
     >
       <div className="section-heading">
-        <div>
-          <p className="eyebrow ruled">
-            {fullPage ? 'Portfolio' : 'From the portfolio'}
-          </p>
-          <Heading>
-            Selected <em>work.</em>
-          </Heading>
-        </div>
+        <Heading>
+          {fullPage ? (savedOnly ? 'Saved' : 'All') : 'Selected'} <em>Work</em>
+        </Heading>
+        {fullPage && (
+          <button
+            className="all-link saved-filter"
+            aria-pressed={savedOnly}
+            onClick={() => setParams(savedOnly ? {} : { saved: 1 })}
+          >
+            {savedOnly ? (
+              <>
+                <LayoutGrid size={17} /> All Work
+              </>
+            ) : (
+              <>
+                <Heart size={17} /> Saved ({saved.length})
+              </>
+            )}
+          </button>
+        )}
         {!fullPage && (
-          <Link className="ink-link" to="/portfolio">
-            View all projects{' '}
-            <span className="link-count">
-              ({String(projects.length).padStart(2, '0')})
-            </span>
+          <Link className="all-link" to="/portfolio">
+            <LayoutGrid size={17} /> All Work
           </Link>
         )}
       </div>
@@ -229,7 +258,11 @@ export default function Portfolio({ projects, fullPage = false }) {
       )}
       <div className="project-grid">
         {shown.map((project) => {
-          const src = coverOf(project)
+          const src =
+            project.slug === jhbh
+              ? '/media/jhbh-portrait.webp'
+              : coverOf(project)
+          const playlist = films[project.slug]
           return (
             <article className="project" key={project.slug}>
               <div className="project-image">
@@ -238,6 +271,9 @@ export default function Portfolio({ projects, fullPage = false }) {
                   aria-label={'View ' + project.title}
                 >
                   <img
+                    className={
+                      project.slug === jhbh ? 'portrait-crop' : undefined
+                    }
                     src={src}
                     srcSet={
                       coverWidths[nameOf(src)]
@@ -254,15 +290,32 @@ export default function Portfolio({ projects, fullPage = false }) {
                     alt={altOf(src, project)}
                   />
                 </Link>
-                <button
-                  className="expand circle"
-                  onClick={() => setPreview(project)}
-                  aria-label={'Preview ' + project.title}
-                >
-                  <Expand size={16} />
-                </button>
+                {playlist && (
+                  <button
+                    className="play-preview circle"
+                    aria-label={'Play ' + project.title}
+                    onClick={() => setPlaying(playlist)}
+                  >
+                    <Play fill="currentColor" size={16} />
+                  </button>
+                )}
+                {project.concept && (
+                  <span className="concept-tag">
+                    <Sparkles size={14} /> Concept
+                  </span>
+                )}
+                <SaveButton project={project} />
+                {imagesOf(project).length > 0 && (
+                  <button
+                    className="expand circle"
+                    onClick={() => setPreview({ project, src })}
+                    aria-label={'Preview ' + project.title}
+                  >
+                    <Expand size={16} />
+                  </button>
+                )}
               </div>
-              <p className="eyebrow">{project.category}</p>
+
               <h3>
                 <Link to={'/portfolio/' + project.slug}>{project.title}</Link>
               </h3>
@@ -272,20 +325,30 @@ export default function Portfolio({ projects, fullPage = false }) {
       </div>
       {!shown.length && (
         <div className="empty" role="status">
-          No matching projects.{' '}
+          {savedOnly && !saved.length
+            ? 'Tap a heart to save a project here.'
+            : 'No matching projects.'}{' '}
           <button
             className="ink-link"
             onClick={() => {
               setQuery('')
               setCategory('')
+              if (savedOnly) setParams({})
             }}
           >
-            Clear filters
+            {savedOnly ? 'View all work' : 'Clear filters'}
           </button>
         </div>
       )}
+      {playing && (
+        <FilmPlayer playlist={playing} onClose={() => setPlaying(null)} />
+      )}
       {preview && (
-        <Preview project={preview} onClose={() => setPreview(null)} />
+        <Preview
+          project={preview.project}
+          initialImage={preview.src}
+          onClose={() => setPreview(null)}
+        />
       )}
     </section>
   )
@@ -295,86 +358,94 @@ export function ProjectPage({ projects, missing }) {
   const { slug } = useParams()
   const project = projects.find((p) => p.slug === slug)
   const [image, setImage] = useState(null)
+  const [playing, setPlaying] = useState(false)
   if (!project) return missing
+  const story = stories[slug] || {
+    frames: [['Artwork', null, project.description]],
+    question: ['Have a project', 'in mind?'],
+    prompts: ['Colours', 'Layout', 'Illustration'],
+    related: [],
+  }
   const gallery = imagesOf(project)
+  const collection = [
+    ...new Set([
+      ...story.frames
+        .filter((f) => f[1])
+        .map((f) => '/media/' + f[1] + '.webp'),
+      ...gallery,
+    ]),
+  ]
+  // Film posters are already visible on their players. Keep the full campaign archive for JHBH.
+  const artwork =
+    slug === jhbh
+      ? gallery.slice(1)
+      : gallery.filter(
+          (src) =>
+            !story.frames.some((f) => f[1] === nameOf(src)) &&
+            !films[slug]?.some(([, id]) => nameOf(src) === id + '-still'),
+        )
   return (
-    <article className="wrap page-start section detail">
-      <div className="detail-lead">
-        <div>
-          <Link className="ink-link" to="/portfolio">
-            All projects
-          </Link>
-          <p className="eyebrow ruled">{project.category}</p>
-          <h1>{project.title}</h1>
-          <p className="intro">{project.description}</p>
-          <a
-            className="ink-link"
-            href={films[slug] ? '#project-films' : '#project-enquiry'}
-          >
-            {films[slug] ? 'Watch the film' : 'Discuss a project'}
-          </a>
-        </div>
-        <button
-          className="detail-cover"
-          aria-label={'Enlarge ' + altOf(gallery[0], project)}
-          onClick={() => setImage(gallery[0])}
-        >
-          <img
-            src={gallery[0]}
-            alt={altOf(gallery[0], project)}
-            fetchPriority="high"
-          />
-          <span className="circle">
-            <Expand size={16} />
-          </span>
-        </button>
-      </div>
-      <div className="detail-gallery">
-        {gallery.slice(1).map((src) => (
-          <button
-            key={src}
-            className="detail-art"
-            aria-label={'Enlarge ' + altOf(src, project)}
-            onClick={() => setImage(src)}
-          >
-            <img src={src} alt={altOf(src, project)} loading="lazy" />
-            <span className="circle">
-              <Expand size={16} />
-            </span>
-          </button>
-        ))}
-      </div>
-      {films[slug] && (
-        <section className="films" id="project-films">
+    <article
+      className="project-page"
+      onPlay={(event) => {
+        for (const player of event.currentTarget.querySelectorAll('video'))
+          if (player !== event.target && !player.paused) player.pause()
+      }}
+    >
+      <ProjectHero
+        project={project}
+        story={story}
+        expand={setImage}
+        play={() => setPlaying(true)}
+        modalOpen={!!image || playing}
+        describe={altOf}
+      />
+      <ProjectConversation project={project} story={story} />
+      {artwork.length > 0 && (
+        <section className="wrap campaign-art" id="artwork">
           <h2>
-            In <em>motion.</em>
+            Campaign <em>gallery.</em>
           </h2>
-          <div>
-            {films[slug].map(([label, file]) => (
-              <figure key={file}>
-                <video
-                  controls
-                  playsInline
-                  preload="none"
-                  aria-label={label}
-                  poster={'/media/' + file + '-still.webp'}
-                  src={'/media/' + file + '.mp4'}
-                />
-                <figcaption>{label}</figcaption>
-              </figure>
+          <div className="detail-gallery">
+            {artwork.map((src) => (
+              <button
+                key={src}
+                className="detail-art"
+                aria-label={'Enlarge ' + altOf(src, project)}
+                onClick={() => setImage(src)}
+              >
+                <img src={src} alt={altOf(src, project)} loading="lazy" />
+                <span className="circle">
+                  <Expand size={16} />
+                </span>
+              </button>
             ))}
           </div>
         </section>
       )}
-      <Link id="project-enquiry" className="button dark" to="/contact">
-        Enquire about similar work
-      </Link>
+      {slug === jhbh && (
+        <div className="wrap">
+          <Journey />
+        </div>
+      )}
+      {films[slug] && (
+        <ProjectFilms
+          project={project}
+          story={story}
+          pending={slug === jhbh ? upcoming : null}
+        />
+      )}
+      <RelatedWork projects={projects} story={story} cover={coverOf} />
       {image && (
         <Preview
           project={project}
           initialImage={image}
+          collection={collection}
           onClose={() => setImage(null)}
         />
+      )}
+      {playing && (
+        <FilmPlayer playlist={films[slug]} onClose={() => setPlaying(false)} />
       )}
     </article>
   )

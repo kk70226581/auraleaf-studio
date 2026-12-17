@@ -27,19 +27,25 @@ function reply(text, { founder, services, projects }) {
     return {
       text:
         projects
-          .slice(0, 3)
+          .filter((p) => p.featured)
           .map((p) => p.title)
           .join(', ') + '.',
       label: 'Browse the portfolio',
       to: '/portfolio',
     }
-  if (/time|process|long|revis|founder/.test(q))
+  if (/founder|rekha|who leads/.test(q))
+    return {
+      text: founder.description,
+      label: 'Meet Rekha',
+      to: '/about#founder',
+    }
+  if (/time|process|long|revis/.test(q))
     return {
       text:
         founder.name +
         ' leads each project through Understand, Shape and Craft. Share your deliverables and target date for a schedule.',
-      label: 'Meet the studio',
-      to: '/about',
+      label: 'Explore the process',
+      to: '/about#process',
     }
   if (/service|offer/.test(q))
     return {
@@ -64,7 +70,7 @@ export default function StudioAssistant({ catalog, close }) {
     el.showModal()
     return () => {
       el.close()
-      trigger?.focus()
+      trigger?.focus({ preventScroll: true })
     }
   }, [])
   useEffect(() => {
@@ -105,7 +111,7 @@ export default function StudioAssistant({ catalog, close }) {
         ))}
       </div>
       <div className="guide-prompts">
-        {['Services', 'Portfolio', 'Process'].map((q) => (
+        {['Services', 'Portfolio', 'Process', 'Founder'].map((q) => (
           <button key={q} onClick={() => send(q)}>
             {q}
           </button>

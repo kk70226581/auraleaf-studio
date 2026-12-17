@@ -1,0 +1,14 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" role="img" aria-labelledby="title">
+  <title id="title">Birthday invitation film pending</title>
+  <rect width="900" height="660" fill="#18372e"/>
+  <g fill="none" stroke="#cfb381" stroke-width="1.5">
+    <path d="M68 110Q110 110 110 68H790Q790 110 832 110V550Q790 550 790 592H110Q110 550 68 550Z"/>
+    <path opacity=".6" d="M79 120Q120 120 120 79H780Q780 120 821 120V540Q780 540 780 581H120Q120 540 79 540Z"/>
+    <path d="M450 135Q451 184 487 185Q451 186 450 235Q449 186 413 185Q449 184 450 135Z" fill="#cfb381"/>
+    <path d="M367 183H397M503 183H533M390 492H510"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="450" y="342" fill="#f8f6ef" font-family="Georgia,serif" font-size="88" font-style="italic">Birthday</text>
+    <text x="450" y="413" fill="#e5ce9f" font-family="Arial,sans-serif" font-size="26" letter-spacing="6">FILM PENDING</text>
+  </g>
+</svg>

@@ -6,7 +6,7 @@ export function pageMeta(pathname, catalog) {
       'Discover founder-led identities, cultural campaigns and visual storytelling by Auraleaf Studio.',
     ],
     '/services': [
-      'Our Practice',
+      'Design Services',
       'Explore Auraleaf’s design services across branding, campaigns, social content and digital experiences.',
     ],
     '/about': [
@@ -14,7 +14,7 @@ export function pageMeta(pathname, catalog) {
       'Meet founder and creative designer Rekha Bukhredia and explore the studio’s design process.',
     ],
     '/portfolio': [
-      'Selected Work',
+      'All Work',
       'Explore original jewellery campaigns, exhibition artwork, films and occasion storytelling.',
     ],
     '/contact': [
@@ -43,7 +43,14 @@ export function pageMeta(pathname, catalog) {
   return {
     title: title + ' — Auraleaf Studio',
     description,
-    image: item?.coverImage || item?.image || '/media/service-brand-craft.webp',
+    image:
+      path === '/about'
+        ? '/media/studio-wall.webp'
+        : path === '/services'
+          ? '/media/services-atelier.webp'
+          : item?.coverImage ||
+            item?.image ||
+            '/media/service-brand-craft.webp',
     found: Boolean(item || known),
   }
 }

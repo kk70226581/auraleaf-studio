@@ -4,6 +4,21 @@ import { Preview } from './Portfolio'
 
 const galleryWorks = [
   {
+    src: '/media/concept-tea.webp',
+    title: 'Bora Assam Tea',
+    tag: 'Packaging concept',
+  },
+  {
+    src: '/media/concept-perfume.webp',
+    title: 'Nehra Parfum',
+    tag: 'Fragrance concept',
+  },
+  {
+    src: '/media/concept-paper.webp',
+    title: 'Make a Wish',
+    tag: 'Invitation concept',
+  },
+  {
     src: '/media/jhbh-handloom.webp',
     title: 'Crafted by Hand',
     tag: 'Assam Handloom Campaign',
@@ -51,6 +66,32 @@ const galleryWorks = [
 ]
 
 const filmStills = [
+  {
+    src: '/media/bora-dawn-still.webp',
+    slug: 'bora-assam-tea',
+    title: 'First Light',
+    tag: 'Brand film concept',
+  },
+  {
+    src: '/media/make-a-wish-still.webp',
+    slug: 'animated-birthday-invitation',
+    title: 'Make a Wish',
+    tag: 'Invitation concept',
+  },
+  {
+    src: '/media/jhbh-tourmaline-still.webp',
+    slug: 'jewellery-house-by-harshitah',
+    title: 'House Journal 001 — Tourmaline',
+    tag: 'Jewellery House by Harshitah',
+    alt: 'Natural tourmaline crystals in pink, green and blue',
+  },
+  {
+    src: '/media/jhbh-client-shoot-still.webp',
+    slug: 'jewellery-house-by-harshitah',
+    title: 'Our Clients Became the Faces of JHBH',
+    tag: 'Podcast reel',
+    alt: 'An interview from the first Jewellery House client campaign',
+  },
   {
     src: '/media/royal-fables-invitation-still.webp',
     slug: 'jewellery-house-by-harshitah',
@@ -105,7 +146,8 @@ export default function VisualStrip({ projects = [] }) {
           <div>
             <div className="eyebrow">
               <i />
-              Visual archive · 14 Curated Frames
+              Visual archive · {galleryWorks.length + filmStills.length} curated
+              frames
             </div>
             <h2 id="archive-title">
               The studio <em>edit.</em>

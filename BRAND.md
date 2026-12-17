@@ -21,3 +21,25 @@ The reviewed pages supplied no attributed client testimonials. The catalogue beg
 ## Existing digital offerings
 
 The local site's later service section explicitly offered Website Design, Monthly Social Content and Business Automation. This redesign gives Website Design and Business Automation their own catalogue records and enquiry destinations. Monthly Social Content remains within Social Media Creative Management. Founder attribution follows the verified catalogue entry for Rekha Bukhredia.
+
+## 16 December preview sources
+
+The JHBH gallery keeps all previous artwork and both Royal Fables films. The studio’s [Tourmaline reel](https://www.instagram.com/auraleafstudio/reel/De4Q-kdvh8A/) supplies the preview copy of House Journal 001. The podcast film is the [provided Drive MP4](https://drive.google.com/file/d/10DkCg6D7K_M4kR6AmhJ9RgBWtrijbRbx/view). Both video posters are frames from the corresponding films.
+
+[My IIM Journey](https://www.instagram.com/p/DghpWCFI5Nm/) uses the published order. Slides 01–05 are stills. Slides 06–09 are videos with matching posters. All files are stored in `frontend/public/media` and served locally. Replace the social copies with original exports when available.
+
+The birthday title card is for review only. Replace it with the verified invitation film and poster before release. Jewellery Craftsmanship is listed as pending, separately from Tourmaline.
+
+The updated opening photograph is an AI-generated Auraleaf packaging mockup based on the studio logo. The JHBH cover is a frame from the Tourmaline reel. The birthday tile originally used the existing studio stationery image until the concept was added on 17 December.
+
+## 17 December studio concepts
+
+The new invitation, tea packaging and fragrance photographs are AI-generated concept visuals. Bora, Nehra and Mira’s birthday are fictional examples. The original animations Make a Wish and First Light have custom musical soundtracks. Keep the concept labels visible so visitors can distinguish samples from client work. The original birthday film and JHBH Jewellery Craftsmanship are still outstanding.
+
+## Services directory
+
+The stationery banner is an AI-generated studio illustration. The portfolio examples link to existing work or labelled concepts. The responsive website illustration shows the Auraleaf design at two widths. The automation walkthrough runs entirely in the browser with sample data.
+
+## Studio page and moodboard
+
+The studio wall and jasmine sketching scene are AI-generated visual studies, not documentary photos of the founder or her workspace. The Bora pencil study is an AI-generated interpretation of the completed packaging concept for side-by-side comparison. Founder copy draws on the verified catalogue and links to existing JHBH and Harmony work.

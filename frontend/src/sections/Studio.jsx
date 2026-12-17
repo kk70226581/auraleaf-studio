@@ -1,239 +1,34 @@
+import { useTimedSlides } from '../hooks/useTimedSlides'
 import { lazy, Suspense, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { Minus, Plus } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import {
+  MessagesSquare,
+  Pause,
+  Play,
+  Palette,
+  PackageCheck,
+  FileText,
+  SwatchBook,
+  Files,
+  Plus,
+  UserRound,
+} from 'lucide-react'
 const Quote = lazy(() => import('../components/Quote'))
 
-const disciplines = [
-  {
-    title: 'Identity & branding',
-    image: 'service-brand-craft',
-    alt: 'Forest-green gift boxes with textured ivory sleeves',
-    slugs: ['brand-identity-logo-design'],
-  },
-  {
-    title: 'Campaigns & events',
-    image: 'harmony-exhibition',
-    alt: 'Floral stationery for Harmony Exhibition',
-    slugs: ['promotional-design', 'event-exhibition-design'],
-  },
-  {
-    title: 'Social & motion',
-    image: 'jhbh-handloom',
-    alt: 'Assam handloom campaign for Jewellery House by Harshitah',
-    slugs: [
-      'social-media-design',
-      'video-flyers-reels',
-      'social-media-creative-management',
-    ],
-  },
-  {
-    title: 'Web & automation',
-    image: 'studio-founder-desk',
-    alt: 'Materials and tools on the studio worktable',
-    slugs: ['website-design', 'business-automation'],
-  },
-]
-const inclusions = {
-  'brand-identity-logo-design': [
-    'Monograms and wordmarks',
-    'Colour and typography',
-    'Brand stationery',
-  ],
-  'social-media-design': ['Branded posts', 'Carousels', 'Story layouts'],
-  'promotional-design': [
-    'Flyers and posters',
-    'Outdoor billboards',
-    'Digital banners',
-  ],
-  'event-exhibition-design': [
-    'Countdown artwork',
-    'Invitations',
-    'Venue signage',
-  ],
-  'video-flyers-reels': [
-    'Animated flyers',
-    'Promotional films',
-    'Social reels',
-  ],
-  'social-media-creative-management': [
-    'Monthly social content',
-    'Feed art direction',
-    'Campaign rollout',
-  ],
-  'website-design': [
-    'Mobile layouts',
-    'Portfolio presentation',
-    'Enquiry flows',
-  ],
-  'business-automation': [
-    'WhatsApp and social connections',
-    'Lead capture',
-    'Follow-up workflows',
-  ],
-}
-export function Services({ services, fullPage = false }) {
-  const [active, setActive] = useState(0)
-  const groups = disciplines
-    .map((d) => ({
-      ...d,
-      items: services.filter((s) => d.slugs.includes(s.slug)),
-    }))
-    .filter((d) => d.items.length)
-  const extras = services.filter(
-    (s) => !disciplines.some((d) => d.slugs.includes(s.slug)),
-  )
-  if (extras.length)
-    groups.push({
-      title: 'Other services',
-      image: 'studio-founder-desk',
-      alt: 'Studio worktable',
-      items: extras,
-    })
-  const current = groups[active] || groups[0]
-  const Heading = fullPage ? 'h1' : 'h2'
+export function About({ founder }) {
   return (
-    <section
-      className={'services section ' + (fullPage ? 'page-start' : '')}
-      id="services"
-    >
-      <div className="wrap">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow ruled">Studio services</p>
-            <Heading>
-              Our <em>practice.</em>
-            </Heading>
-          </div>
-        </div>
-        {current && (
-          <div className="service-layout">
-            <figure className="service-visual">
-              <img
-                key={current.image}
-                srcSet={
-                  [
-                    'service-brand-craft',
-                    'harmony-exhibition',
-                    'jhbh-handloom',
-                    'studio-founder-desk',
-                  ].includes(current.image)
-                    ? '/media/' +
-                      current.image +
-                      '-mobile.webp 1x, /media/' +
-                      current.image +
-                      '.webp 2x'
-                    : undefined
-                }
-                src={'/media/' + current.image + '.webp'}
-                alt={current.alt}
-                loading="lazy"
-              />
-            </figure>
-            <div className="service-list">
-              {groups.map((group, i) => (
-                <div className="service-row" key={group.title}>
-                  <h3>
-                    <button
-                      aria-expanded={active === i}
-                      aria-controls={'service-group-' + i}
-                      onClick={() => setActive(active === i ? -1 : i)}
-                    >
-                      {group.title}
-                      {active === i ? <Minus size={20} /> : <Plus size={20} />}
-                    </button>
-                  </h3>
-                  <div
-                    id={'service-group-' + i}
-                    inert={active !== i}
-                    aria-hidden={active !== i}
-                    className="service-panel"
-                  >
-                    <div>
-                      <div className="service-links">
-                        {group.items.map((s) => (
-                          <Link
-                            key={s.slug}
-                            className="ink-link"
-                            to={'/services/' + s.slug}
-                          >
-                            {s.title}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    </section>
-  )
-}
-export function ServicePage({ services, missing }) {
-  const { slug } = useParams()
-  const s = services.find((item) => item.slug === slug)
-  if (!s) return missing
-  const group = disciplines.find((d) => d.slugs.includes(slug))
-  return (
-    <article className="wrap section page-start service-detail">
-      <div>
-        <Link className="ink-link" to="/services">
-          All services
-        </Link>
-        <p className="eyebrow ruled">{group?.title || 'Studio services'}</p>
-        <h1>{s.title}</h1>
-        <p className="intro">{s.description}</p>
-        {inclusions[slug] && (
-          <ul>
-            {inclusions[slug].map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        )}
-        <Link
-          className="button dark"
-          to={'/contact?service=' + encodeURIComponent(slug)}
-        >
-          Enquire about this service
-        </Link>
-      </div>
-      <img
-        src={group ? '/media/' + group.image + '.webp' : s.image}
-        alt={group?.alt || s.title}
-      />
-    </article>
-  )
-}
-export function About({ founder, fullPage = false }) {
-  const Heading = fullPage ? 'h1' : 'h2'
-  return (
-    <section
-      className={'about section ' + (fullPage ? 'page-start' : '')}
-      id="about"
-    >
+    <section className="about section" id="about">
       <div className="wrap about-layout">
         <div className="about-copy">
-          <p className="eyebrow ruled">The studio</p>
-          <Heading>
-            A personal
-            <br />
-            <em>point of view.</em>
-          </Heading>
+          <h2>
+            Meet <em>Rekha.</em>
+          </h2>
           <p className="intro">
-            {founder.name} leads every project, from the first conversation to
-            the final artwork.
+            {founder.name} is Auraleaf’s founder and lead designer.
           </p>
-          {fullPage ? (
-            <a className="ink-link" href={founder.linkedin}>
-              Meet Rekha on LinkedIn
-            </a>
-          ) : (
-            <Link className="ink-link" to="/about">
-              Inside Auraleaf
-            </Link>
-          )}
+          <Link className="ink-link" to="/about">
+            <UserRound size={17} /> About the studio
+          </Link>
         </div>
         <figure>
           <img
@@ -243,30 +38,146 @@ export function About({ founder, fullPage = false }) {
             loading="lazy"
             alt="Green and natural linen, handmade paper and drafting tools on the studio worktable"
           />
-          <figcaption>The studio worktable</figcaption>
         </figure>
       </div>
     </section>
   )
 }
-export function Process({ process }) {
+const steps = [
+  {
+    icon: MessagesSquare,
+    result: FileText,
+    title: 'A clear brief',
+    text: 'Share your audience, your deadline and a few references. Together we’ll decide what to make and where it will appear.',
+  },
+  {
+    icon: Palette,
+    result: SwatchBook,
+    title: 'A visual direction',
+    text: 'Compare colours, type and layouts. See how the idea works on a sample piece before the full set takes shape.',
+  },
+  {
+    icon: PackageCheck,
+    result: Files,
+    title: 'Ready to share',
+    text: 'Review the final details, then receive the agreed files for print, social media or your website.',
+  },
+]
+function ProcessOrnament() {
   return (
-    <section className="wrap section process">
-      <p className="eyebrow ruled">Our process</p>
-      <h2>
-        How we <em>work.</em>
-      </h2>
-      <div>
-        {process.map((p) => (
-          <article key={p.title}>
-            <h3>{p.title}</h3>
-            <p>{p.description}</p>
-          </article>
-        ))}
+    <svg
+      className="process-botanical"
+      viewBox="0 0 180 160"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.1"
+      aria-hidden="true"
+    >
+      <path d="M163 174Q98 124 99 61Q100 33 81 12 M121 130 Q83 98 42 104 M104 91Q115 63 148 43 M143 156 Q138 114 166 87" />
+      <path d="M99 61Q67 48 81 12Q108 33 99 61Z M99 76Q55 85 40 43Q86 38 99 76ZM99 76Q68 65 40 43M104 91Q106 44 148 43Q145 84 104 91Z M97 114Q54 133 23 97Q72 74 97 114ZM97 114Q55 97 23 97 M140 148Q115 103 166 87Q181 125 140 148Z M131 142Q98 156 72 136Q107 121 131 142Z M72 136L131 142" />
+    </svg>
+  )
+}
+
+export function Process({ process, stages = steps }) {
+  const [active, setActive] = useState(0)
+  const { map, ring, paused, select, toggle } = useTimedSlides(
+    active,
+    setActive,
+    stages.length,
+  )
+  const ToggleIcon = paused ? Play : Pause
+  return (
+    <section
+      id="process"
+      className="wrap section process"
+      aria-labelledby="process-heading"
+    >
+      <div className="process-head">
+        <h2 id="process-heading">
+          How we <em>work.</em>
+        </h2>
+        <button
+          className="process-toggle"
+          onClick={toggle}
+          aria-label={paused ? 'Play process steps' : 'Pause process steps'}
+          title={paused ? 'Play process steps' : 'Pause process steps'}
+        >
+          <ToggleIcon size={15} fill="currentColor" />
+          <span>{paused ? 'Play' : 'Pause'}</span>
+        </button>
       </div>
+      <div
+        ref={map}
+        className="process-map"
+        role="group"
+        aria-label="Explore the design process"
+      >
+        <svg viewBox="0 0 900 90" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M150 45 C260 -24 340 114 450 45 S640 114 750 45" />
+          <path
+            className="progress-line"
+            pathLength="100"
+            strokeDasharray="100"
+            strokeDashoffset={100 - active * 50}
+            d="M150 45 C260 -24 340 114 450 45 S640 114 750 45"
+          />
+        </svg>
+        {process.slice(0, stages.length).map(({ title }, i) => {
+          const Icon = stages[i].icon
+          return (
+            <button
+              key={title}
+              aria-pressed={i === active}
+              aria-controls="step-info"
+              onClick={() => select(i)}
+            >
+              <span>
+                <Icon className="process-icon" strokeWidth={1.45} />
+                {i === active && (
+                  <svg
+                    className="step-clock"
+                    aria-hidden="true"
+                    viewBox="0 0 100 100"
+                  >
+                    <circle cx="50" cy="50" r="48" />
+                    <circle
+                      ref={ring}
+                      cx="50"
+                      cy="50"
+                      r="48"
+                      pathLength="100"
+                      strokeDasharray="100"
+                      strokeDashoffset="100"
+                    />
+                  </svg>
+                )}
+              </span>
+              {title}
+            </button>
+          )
+        })}
+      </div>
+      <article
+        id="step-info"
+        aria-live={paused ? 'polite' : 'off'}
+        aria-atomic="true"
+      >
+        <ProcessOrnament />
+        {stages.map(({ title, text, result: Result }, i) => (
+          <div className="step-copy" key={title} aria-hidden={active !== i}>
+            <Result strokeWidth={1.5} aria-hidden="true" />
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </div>
+        ))}
+      </article>
     </section>
   )
 }
+
 const questions = [
   [
     'What should I include in my brief?',
@@ -285,17 +196,14 @@ const questions = [
     'Yes. The studio works across social posts, invitations, print flyers and outdoor displays.',
   ],
 ]
-export function FAQ() {
+export function FAQ({ items = questions }) {
   return (
     <section className="wrap section faq">
       <div>
-        <p className="eyebrow ruled">Before you enquire</p>
-        <h2>
-          A few <em>questions.</em>
-        </h2>
+        <h2>FAQs</h2>
       </div>
       <div>
-        {questions.map(([q, a]) => (
+        {items.map(([q, a]) => (
           <details key={q}>
             <summary>
               {q}

@@ -70,14 +70,16 @@
       "title": "Jewellery House by Harshitah",
       "slug": "jewellery-house-by-harshitah",
       "category": "Social Media & Campaigns",
-      "description": "A campaign drawing on Assam’s handloom traditions and cultural celebrations, with a billboard for Royal Fables.",
+      "description": "Assam handloom, Royal Fables and stories from Jewellery House by Harshitah (JHBH).",
       "coverImage": "/media/jhbh-handloom.webp",
       "images": [
         "/media/jhbh-handloom.webp",
         "/media/jhbh-independence.webp",
         "/media/jhbh-royal-fables-billboard.webp",
         "/media/royal-fables-invitation-still.webp",
-        "/media/royal-fables-postcard-still.webp"
+        "/media/royal-fables-postcard-still.webp",
+        "/media/jhbh-tourmaline-still.webp",
+        "/media/jhbh-client-shoot-still.webp"
       ],
       "featured": true,
       "displayOrder": 1
@@ -86,7 +88,7 @@
       "title": "Harmony Exhibition 2026",
       "slug": "harmony-exhibition-2026",
       "category": "Events & Exhibitions",
-      "description": "Countdown artwork and exhibition promotion for Sankalp Women’s Socio-Cultural Organisation.",
+      "description": "Exhibition countdowns and a film for Sankalp Women’s Socio-Cultural Organisation.",
       "coverImage": "/media/harmony-exhibition.webp",
       "images": [
         "/media/harmony-exhibition.webp",
@@ -96,69 +98,110 @@
       "displayOrder": 2
     },
     {
+      "title": "Animated birthday invitation",
+      "slug": "animated-birthday-invitation",
+      "category": "Bespoke Invitations",
+      "description": "A sample birthday invitation in plum and gold. The crescent moon on the card becomes a moving night sky in the film.",
+      "coverImage": "/media/concept-paper.webp",
+      "images": [
+        "/media/concept-paper.webp",
+        "/media/make-a-wish-still.webp"
+      ],
+      "featured": true,
+      "displayOrder": 3,
+      "concept": true
+    },
+    {
+      "title": "Bora Assam Tea",
+      "slug": "bora-assam-tea",
+      "category": "Packaging & Identity",
+      "description": "A packaging concept inspired by Assam’s tea gardens. Contour lines on the tin turn into rolling hills at sunrise in the brand film.",
+      "coverImage": "/media/concept-tea.webp",
+      "images": [
+        "/media/concept-tea.webp",
+        "/media/bora-dawn-still.webp"
+      ],
+      "concept": true,
+      "featured": false,
+      "displayOrder": 4
+    },
+    {
+      "title": "Nehra Parfum",
+      "slug": "nehra-parfum",
+      "category": "Art Direction",
+      "description": "A fragrance campaign concept built around champaka flowers. Light passing through the amber bottle casts the pattern across the set.",
+      "coverImage": "/media/concept-perfume.webp",
+      "images": [
+        "/media/concept-perfume.webp"
+      ],
+      "concept": true,
+      "featured": false,
+      "displayOrder": 5
+    },
+    {
       "title": "Bhajan Jamming 2026",
       "slug": "bhajan-jamming-2026",
       "category": "Events & Exhibitions",
-      "description": "Two invitations to a devotional music evening, designed for ABMMS in Sivasagar and Nav Chetna Sangh and Round Table in Dibrugarh.",
+      "description": "Two music invitations for Sivasagar and Dibrugarh.",
       "coverImage": "/media/bhajan-jamming-poster.webp",
       "images": [
         "/media/bhajan-jamming-poster.webp",
         "/media/bhajan-jamming-landscape.webp"
       ],
-      "featured": true,
-      "displayOrder": 3
+      "featured": false,
+      "displayOrder": 6
     },
     {
       "title": "Sawan Mela 2026",
       "slug": "sawan-mela-2026",
       "category": "Events & Exhibitions",
-      "description": "Outdoor promotion for ABMMS, Sivasagar, at the town’s clock tower.",
+      "description": "An outdoor campaign for ABMMS at Sivasagar’s clock tower.",
       "coverImage": "/media/sawan-mela.webp",
       "images": [
         "/media/sawan-mela.webp"
       ],
       "featured": false,
-      "displayOrder": 4
+      "displayOrder": 7
     },
     {
       "title": "Father–Daughter Storytelling",
       "slug": "father-daughter-storytelling",
       "category": "Creative Storytelling",
-      "description": "A father and daughter’s filmed moment becomes a black-and-white illustrated story.",
+      "description": "A family moment retold in black-and-white illustrations.",
       "coverImage": "/media/father-daughter-storytelling-poster.webp",
       "images": [
         "/media/father-daughter-storytelling-poster.webp",
         "/media/father-daughter-storytelling-still.webp"
       ],
       "featured": false,
-      "displayOrder": 5
+      "displayOrder": 8
     },
     {
       "title": "25th Anniversary Customised T-Shirt Design",
       "slug": "25th-anniversary-customised-t-shirt-design",
       "category": "Branding & Custom Merchandise",
-      "description": "Custom anniversary merchandise translating a 25-year journey into a keepsake.",
+      "description": "A couple’s travels, illustrated on anniversary T-shirts.",
       "coverImage": "/media/anniversary-tshirt-original-poster.webp",
       "images": [
         "/media/anniversary-tshirt-original-poster.webp",
         "/media/anniversary-tshirt-original-still.webp"
       ],
       "featured": false,
-      "displayOrder": 6
+      "displayOrder": 9
     }
   ],
   "process": [
     {
       "title": "Understand",
-      "description": "We listen to the story behind the brand, the people it speaks to and the ambitions that give the project its direction."
+      "description": "Tell us about your brand and audience."
     },
     {
       "title": "Shape",
-      "description": "We explore type, colour, composition and imagery, then refine those ideas into a visual direction."
+      "description": "We explore colour, type and imagery together."
     },
     {
       "title": "Craft",
-      "description": "We carry that direction through each piece of artwork so every touchpoint feels connected."
+      "description": "We refine and deliver the artwork."
     }
   ],
   "founder": {

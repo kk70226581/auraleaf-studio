@@ -1,18 +1,18 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Routes, Route, Link, useLocation } from 'react-router-dom'
-import Header, { Brand, links } from './components/Header'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import SiteSearch from './components/SiteSearch'
+import StudioPage from './sections/StudioPage'
+import { SavedWorkProvider } from './components/SavedWork'
+import Concepts from './sections/Concepts'
 import Hero from './sections/Hero'
 import Portfolio, { ProjectPage } from './sections/Portfolio'
-import {
-  About,
-  FAQ,
-  Process,
-  Services,
-  ServicePage,
-  Testimonials,
-} from './sections/Studio'
-import Contact, { channels } from './sections/Contact'
+import { About, FAQ, Process, Testimonials } from './sections/Studio'
+import { Services, ServicePage } from './sections/Services'
+import Contact from './sections/Contact'
 import { useCatalog } from './hooks/useCatalog'
+import { Images } from 'lucide-react'
 import { pageMeta } from './pageMeta'
 
 const StudioAssistant = lazy(() => import('./components/StudioAssistant'))
@@ -29,7 +29,7 @@ function PortfolioPage({ projects }) {
       ) : (
         <div className="wrap archive-trigger">
           <button className="button dark" onClick={() => setOpen(true)}>
-            Browse the visual archive
+            <Images size={19} /> Browse the visual archive
           </button>
         </div>
       )}
@@ -49,59 +49,40 @@ function NotFound() {
     </section>
   )
 }
-function Footer({ founder, openGuide }) {
-  return (
-    <footer>
-      <div className="wrap footer-main">
-        <div>
-          <Brand />
-          <p>Branding & visual storytelling</p>
-        </div>
-        <div>
-          <h2>Explore</h2>
-          {[...links, { to: '/contact', label: 'Contact' }].map((l) => (
-            <Link key={l.to} to={l.to}>
-              {l.label}
-            </Link>
-          ))}
-        </div>
-        <div>
-          <h2>Connect</h2>
-          {channels.map(([label, href]) => (
-            <a key={label} href={href}>
-              {label}
-            </a>
-          ))}
-          <a href={founder.linkedin}>LinkedIn</a>
-        </div>
-        <div>
-          <h2>Studio enquiries</h2>
-          <a href={channels[0][1]}>{channels[0][2]}</a>
-          <button className="ink-link" onClick={openGuide}>
-            Open studio guide
-          </button>
-        </div>
-      </div>
-      <div className="wrap footnote">
-        <small>© {new Date().getFullYear()} Auraleaf Studio</small>
-        <a href="#top">Back to top</a>
-      </div>
-    </footer>
-  )
-}
 export default function App() {
   const catalog = useCatalog()
   const { services, projects, testimonials, founder, process } = catalog
-  const { pathname, hash, key } = useLocation()
+  const { pathname, hash, key, search } = useLocation()
   const [guide, setGuide] = useState(false)
+  const [searching, setSearching] = useState(false)
+  const openGuide = () => setGuide(true)
+  const openSearch = () => setSearching(true)
+  useEffect(() => {
+    const shortcut = (e) => {
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        e.key.toLowerCase() === 'k' &&
+        !document.querySelector('dialog[open]')
+      ) {
+        e.preventDefault()
+        setSearching(true)
+      }
+    }
+    window.addEventListener('keydown', shortcut)
+    return () => window.removeEventListener('keydown', shortcut)
+  }, [])
+
   useEffect(() => {
     const target = hash ? document.getElementById(hash.slice(1)) : null
-    if (target) target.scrollIntoView()
-    else window.scrollTo({ top: 0, behavior: 'instant' })
+    if (target) {
+      target.scrollIntoView()
+      if (hash === '#main') target.focus({ preventScroll: true })
+    } else window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname, hash, key])
   useEffect(() => {
     const meta = pageMeta(pathname, catalog)
     document.title = meta.title
+    if (location.protocol === 'file:') return
     const origin = import.meta.env.VITE_SITE_URL || location.origin
     for (const [selector, content] of [
       ['name="description"', meta.description],
@@ -118,70 +99,90 @@ export default function App() {
       ?.setAttribute('href', new URL(pathname, origin).href)
   }, [pathname, catalog])
   return (
-    <div id="top">
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
-      <Header />
-      <main id="main" tabIndex="-1" key={pathname}>
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <>
-                <Hero />
-                <Portfolio projects={projects} />
-                <About founder={founder} />
-                <Services services={services} />
-                <Testimonials items={testimonials} />
-                <Contact services={services} />
-              </>
-            }
-          />
-          <Route
-            path="/portfolio"
-            element={<PortfolioPage projects={projects} />}
-          />
-          <Route
-            path="/portfolio/:slug"
-            element={<ProjectPage projects={projects} missing={<NotFound />} />}
-          />
-          <Route
-            path="/services"
-            element={<Services fullPage services={services} />}
-          />
-          <Route
-            path="/services/:slug"
-            element={<ServicePage services={services} missing={<NotFound />} />}
-          />
-          <Route
-            path="/about"
-            element={
-              <>
-                <About fullPage founder={founder} />
-                <Process process={process} />
-                <Testimonials items={testimonials} />
-              </>
-            }
-          />
-          <Route
-            path="/contact"
-            element={
-              <>
-                <Contact fullPage services={services} />
-                <FAQ />
-              </>
-            }
-          />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-      <Footer founder={founder} openGuide={() => setGuide(true)} />
-      {guide && (
-        <Suspense fallback={<p role="status">Opening studio guide…</p>}>
-          <StudioAssistant catalog={catalog} close={() => setGuide(false)} />
-        </Suspense>
-      )}
-    </div>
+    <SavedWorkProvider projects={projects}>
+      <div id="top">
+        <Link className="skip" to="#main">
+          Skip to content
+        </Link>
+        <Header openSearch={openSearch} openGuide={openGuide} />
+        <main id="main" tabIndex="-1" key={pathname}>
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <>
+                  <Hero projects={projects} />
+                  <Portfolio projects={projects} />
+                  <Concepts projects={projects} />
+                  <Services services={services} />
+                  <Process process={process} />
+                  <About founder={founder} />
+                  <Testimonials items={testimonials} />
+                  <Contact services={services} projects={projects} />
+                </>
+              }
+            />
+            <Route
+              path="/portfolio"
+              element={<PortfolioPage key={search} projects={projects} />}
+            />
+            <Route
+              path="/portfolio/:slug"
+              element={
+                <ProjectPage projects={projects} missing={<NotFound />} />
+              }
+            />
+            <Route
+              path="/services"
+              element={
+                <Services fullPage services={services} process={process} />
+              }
+            />
+            <Route
+              path="/services/:slug"
+              element={
+                <ServicePage services={services} missing={<NotFound />} />
+              }
+            />
+            <Route
+              path="/about"
+              element={
+                <>
+                  <StudioPage
+                    founder={founder}
+                    process={process}
+                    openGuide={openGuide}
+                  />
+                  <Testimonials items={testimonials} />
+                </>
+              }
+            />
+            <Route
+              path="/contact"
+              element={
+                <>
+                  <Contact fullPage services={services} projects={projects} />
+                  <FAQ />
+                </>
+              }
+            />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <Footer
+          founder={founder}
+          openGuide={openGuide}
+          openSearch={openSearch}
+        />
+        {searching && (
+          <SiteSearch catalog={catalog} close={() => setSearching(false)} />
+        )}
+        {guide && (
+          <Suspense fallback={<p role="status">Opening studio guide…</p>}>
+            <StudioAssistant catalog={catalog} close={() => setGuide(false)} />
+          </Suspense>
+        )}
+      </div>
+    </SavedWorkProvider>
   )
 }
