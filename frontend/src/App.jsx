@@ -113,7 +113,7 @@ export default function App() {
               element={
                 <>
                   <Hero projects={projects} />
-                  <StudioIntro founder={founder} />
+                  <StudioIntro />
                   <Portfolio projects={projects} />
                   <Concepts projects={projects} />
                   <Services services={services} />

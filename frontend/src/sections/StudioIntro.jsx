@@ -1,53 +1,72 @@
-import { ArrowUpRight, Sprout } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Megaphone,
+  MonitorSmartphone,
+  Shapes,
+  Sprout,
+} from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const disciplines = [
-  'Brand identity',
-  'Campaigns & storytelling',
-  'Digital design',
+  {
+    title: 'Brand identity',
+    slug: 'brand-identity-logo-design',
+    icon: Shapes,
+  },
+  {
+    title: 'Campaigns',
+    slug: 'promotional-design',
+    icon: Megaphone,
+  },
+  {
+    title: 'Digital design',
+    slug: 'website-design',
+    icon: MonitorSmartphone,
+  },
 ]
 
-export default function StudioIntro({ founder }) {
+export default function StudioIntro() {
   return (
-    <section
-      className="studio-intro"
-      aria-labelledby="studio-intro-heading"
-    >
+    <section className="studio-intro" aria-labelledby="studio-intro-heading">
       <div className="wrap studio-intro-inner">
-        <div className="studio-intro-kicker">
-          <p className="eyebrow">
-            <Sprout size={18} /> A founder-led creative studio
-          </p>
-          <span>Independent by nature. Personal by design.</span>
-        </div>
-        <div className="studio-intro-main">
-          <h2 id="studio-intro-heading">
-            Good ideas, with
-            <br />
-            <em>their own character.</em>
-          </h2>
-          <div className="studio-intro-copy">
-            <p className="studio-intro-lede">
-              Thoughtful design starts with understanding what makes you, you.
+        <div className="studio-intro-heading">
+          <div>
+            <p className="eyebrow">
+              <Sprout size={18} /> The Auraleaf approach
             </p>
-            <p>
-              Auraleaf is an independent design studio led by {founder.name}.
-              We bring brand identity, campaigns and digital design together
-              to give every story a clear voice and a world of its own.
-            </p>
-            <Link to="/about" className="studio-intro-link">
-              Meet the studio <ArrowUpRight size={17} />
-            </Link>
+            <h2 id="studio-intro-heading">
+              One idea. <em>A whole brand world.</em>
+            </h2>
           </div>
+          <Link to="/about" className="studio-intro-link">
+            Meet the studio <ArrowUpRight size={17} />
+          </Link>
         </div>
-        <ul className="studio-intro-disciplines" aria-label="What we do">
-          {disciplines.map((discipline, index) => (
-            <li key={discipline}>
-              <span>0{index + 1}</span>
-              {discipline}
-            </li>
-          ))}
-        </ul>
+        <div className="studio-diagram-stage">
+          <div className="studio-diagram-track" aria-hidden="true">
+            <span />
+          </div>
+          <ul
+            className="studio-diagram"
+            aria-label="Explore the studio's design services"
+          >
+            {disciplines.map(({ title, slug, icon: Icon }, index) => (
+              <li key={slug}>
+                <Link
+                  className="studio-diagram-node"
+                  to={'/services/' + slug}
+                >
+                  <span className="studio-diagram-icon">
+                    <Icon size={28} strokeWidth={1.5} aria-hidden="true" />
+                  </span>
+                  <span className="studio-diagram-label">
+                    <span>0{index + 1}</span> {title}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )
