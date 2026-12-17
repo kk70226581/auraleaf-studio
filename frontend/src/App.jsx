@@ -7,6 +7,7 @@ import StudioPage from './sections/StudioPage'
 import { SavedWorkProvider } from './components/SavedWork'
 import Concepts from './sections/Concepts'
 import Hero from './sections/Hero'
+import StudioIntro from './sections/StudioIntro'
 import Portfolio, { ProjectPage } from './sections/Portfolio'
 import { About, FAQ, Process, Testimonials } from './sections/Studio'
 import { Services, ServicePage } from './sections/Services'
@@ -112,6 +113,7 @@ export default function App() {
               element={
                 <>
                   <Hero projects={projects} />
+                  <StudioIntro founder={founder} />
                   <Portfolio projects={projects} />
                   <Concepts projects={projects} />
                   <Services services={services} />
