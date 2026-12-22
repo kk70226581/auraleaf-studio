@@ -195,17 +195,27 @@ try {
       await p.getByLabel('Close preview').tap()
       await p.locator('.lightbox').waitFor({ state: 'detached' })
     }
-    if (i === 0 || i === 3 || i === 4) {
+    if (i === 3 || i === 4) {
       assert.equal(await source.getAttribute('target'), '_blank')
       assert.equal(
         await source.getAttribute('href'),
-        i === 0
-          ? 'https://www.instagram.com/auraleafstudio/reel/De4Q-kdvh8A/'
-          : i === 4
-            ? 'https://www.instagram.com/p/DeLk14HD9Xq/'
-            : 'https://www.instagram.com/p/DghpWCFI5Nm/',
+        i === 4
+          ? 'https://www.instagram.com/p/DeLk14HD9Xq/'
+          : 'https://www.instagram.com/p/DghpWCFI5Nm/',
       )
-    } else assert.equal(await source.count(), 0)
+    } else {
+      assert.equal(await source.count(), 0)
+      await p.locator('.cover-reel').tap()
+      await p.waitForFunction(
+        (file) =>
+          document
+            .querySelector('.cinema video')
+            ?.currentSrc.endsWith('/' + file + '.mp4') &&
+          document.querySelector('.cinema video').currentTime > 0,
+        ['jhbh-tourmaline', 'harmony-campaign', 'make-a-wish'][i],
+      )
+      await p.getByLabel('Close films').tap()
+    }
   }
   await p.getByLabel('Previous project', { exact: true }).tap()
   await mainLink.tap()
@@ -420,6 +430,15 @@ try {
   await p.locator('.studio-hello .ink-link').tap()
   await play(p.locator('.cinema video'))
   await p.getByLabel('Close films').tap()
+  await go('/')
+  await p
+    .locator('#journal .journal-filters')
+    .getByText('Reels', { exact: true })
+    .tap()
+  for (const entry of await p.locator('#journal .journal-card').all()) {
+    await entry.locator('.journal-media button').tap()
+    await play(entry.locator('video'))
+  }
   assert.deepEqual(
     [...played].sort(),
     (await readdir('dist/media')).filter((f) => f.endsWith('.mp4')).sort(),

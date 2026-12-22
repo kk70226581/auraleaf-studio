@@ -1,3 +1,4 @@
+import { journalFilms } from './journalData'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Clapperboard, ListVideo, Play } from 'lucide-react'
@@ -24,6 +25,8 @@ export default function FilmRoom({ projects }) {
       (films[project.slug] || []).map((film) => ({ project, film })),
     )
   const playlist = collection.map((entry) => entry.film)
+  for (const reel of journalFilms)
+    if (!playlist.some(([, id]) => id === reel[1])) playlist.push(reel)
   if (!playlist.length) return null
   return (
     <section

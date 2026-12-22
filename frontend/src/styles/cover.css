@@ -102,7 +102,6 @@
     translate 0.35s;
 }
 .cover-print:hover img {
-  translate: 0 -4px;
   box-shadow: 0 14px 24px -12px #30200857;
 }
 .cover-print[data-active='true']::after {

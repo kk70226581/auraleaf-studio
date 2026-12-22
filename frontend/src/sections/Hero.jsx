@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 import FilmPlayer, { films } from '../components/FilmPlayer'
 import { Preview } from './Portfolio'
-import { journeyPost, plantIdentityPost, reelSources } from '../projectLinks'
+import { journeyPost, plantIdentityPost } from '../projectLinks'
 import { useTimedSlides } from '../hooks/useTimedSlides'
 
 const harmonySlug = 'harmony-exhibition-2026'
@@ -22,13 +22,14 @@ const exhibits = [
     to: jhbh,
     photo: 'jhbh-portrait',
     alt: 'A close portrait of the tourmaline drop earring from House Journal 001',
-    instagram: reelSources['jhbh-tourmaline'],
+    film: 'jhbh-tourmaline',
   },
   {
     title: 'Harmony Exhibition',
     kind: 'Event design',
     to: '/portfolio/' + harmonySlug,
     photo: 'harmony-exhibition',
+    film: 'harmony-campaign',
     ratio: '666/1000',
     alt: 'Harmony Exhibition countdown invitation with tea and yellow roses',
   },
@@ -37,6 +38,7 @@ const exhibits = [
     kind: 'Invitation · Concept',
     to: '/portfolio/animated-birthday-invitation',
     photo: 'make-a-wish-still',
+    film: 'make-a-wish',
     alt: 'A gold crescent moon and stars on a plum birthday invitation',
   },
   {
@@ -287,6 +289,15 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
               <Expand size={18} />
             </button>
           )}
+          {item.film && onWatch && (
+            <button
+              className="cover-source cover-reel"
+              aria-label={'Play ' + item.title + ' here'}
+              onClick={() => onWatch(item.film)}
+            >
+              <Play fill="currentColor" size={16} />
+            </button>
+          )}
           {item.instagram && (
             <a
               className="cover-source"
@@ -304,7 +315,7 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
             View work
           </Link>
           {onWatch && (
-            <button className="watch" onClick={onWatch}>
+            <button className="watch" onClick={() => onWatch()}>
               <Play size={13} fill="currentColor" />
               Watch films
             </button>
@@ -320,7 +331,7 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
 }
 
 export default function Hero({ projects }) {
-  const [watching, setWatching] = useState(false)
+  const [watching, setWatching] = useState(null)
   const [poster, setPoster] = useState(null)
   const project =
     poster &&
@@ -359,9 +370,19 @@ export default function Hero({ projects }) {
           </p>
         </div>
         <OpeningGallery
-          watching={watching || Boolean(project)}
+          watching={watching !== null || Boolean(project)}
           onExpand={setPoster}
-          onWatch={playlist.length ? () => setWatching(true) : undefined}
+          onWatch={
+            playlist.length
+              ? (file) =>
+                  setWatching(
+                    Math.max(
+                      0,
+                      playlist.findIndex(([, id]) => id === file),
+                    ),
+                  )
+              : undefined
+          }
         />
       </div>
 
@@ -372,8 +393,12 @@ export default function Hero({ projects }) {
           onClose={() => setPoster(null)}
         />
       )}
-      {watching && (
-        <FilmPlayer playlist={playlist} onClose={() => setWatching(false)} />
+      {watching !== null && (
+        <FilmPlayer
+          playlist={playlist}
+          initialIndex={watching}
+          onClose={() => setWatching(null)}
+        />
       )}
     </section>
   )

@@ -1,3 +1,5 @@
+import InstagramJournal from './InstagramJournal'
+import { serviceFeatures } from './journalData'
 import { useState } from 'react'
 import { Link, useParams, useLocation } from 'react-router-dom'
 import {
@@ -494,6 +496,7 @@ export function ServicePage({ services, missing }) {
           toggle={toggle}
         />
       )}
+      {serviceFeatures[slug] && <InstagramJournal service={slug} />}
       {guide && (
         <>
           <Brief

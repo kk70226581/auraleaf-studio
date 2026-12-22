@@ -83,7 +83,6 @@ async function check(engine) {
         route.fulfill({ status: 200, body: 'Instagram destination check' }),
       )
     for (const [i, post] of [
-      [0, 'auraleafstudio/reel/De4Q-kdvh8A/'],
       [4, 'p/DeLk14HD9Xq/'],
       [3, 'p/DghpWCFI5Nm/'],
     ]) {

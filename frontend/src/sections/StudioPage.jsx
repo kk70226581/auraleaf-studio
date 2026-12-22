@@ -1,3 +1,4 @@
+import { journalFilms } from './journalData'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -51,6 +52,14 @@ const projectFilms = [
 ].flatMap((slug) => films[slug])
 const playlist = [
   ['Auraleaf Studio · Showreel', 'auraleaf-studio'],
+  ...journalFilms.filter(([, id]) =>
+    [
+      'gupta-sweets',
+      'birthday-star',
+      'first-ganesh-chaturthi',
+      'silver-anniversary',
+    ].includes(id),
+  ),
   ...projectFilms,
 ]
 const questions = [

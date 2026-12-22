@@ -63,3 +63,12 @@ The revised Selected Work sequence starts with JHBH. The current JHBH gallery op
 The Plant Pantry appears between JHBH and Harmony. The [identity carousel](https://www.instagram.com/p/DeLk14HD9Xq/) supplies the PP logo, its social lockup, the application board and the small mark. The [packaging post](https://www.instagram.com/p/DhCRrHij54E/) supplies the two-inch sticker and explains the single P. These WebP copies preserve the complete published images. They are social exports. Request the master artwork for print use.
 
 The [Harmony campaign reel](https://www.instagram.com/auraleafstudio/reel/DbNS_Jevq13/) and [Auraleaf studio reel](https://www.instagram.com/auraleafstudio/reel/DcidlNLPmyk/) are stored locally as MP4s. Their posters use frames at 6.68 and 2.89 seconds respectively. Keep the original Harmony invitation alongside the campaign reel.
+
+## Studio journal
+
+The journal contains the 12 posts visible on the public [Auraleaf Studio profile](https://www.instagram.com/auraleafstudio/) on 22 December. It is a curated snapshot. The journal, Film Room and opening reel buttons play local MP4 files. Only poster thumbnails load until playback starts.
+
+- [Gupta Sweets](https://www.instagram.com/auraleafstudio/reel/DaX2-Nqv99e/), a branding concept, uses the available 360 × 640 social export.
+- [Birthday storybook](https://www.instagram.com/auraleafstudio/reel/DfYwSppPjLC/), [Ganesh Chaturthi](https://www.instagram.com/auraleafstudio/reel/DdQrlVFvlwq/) and [silver anniversary T-shirts](https://www.instagram.com/auraleafstudio/reel/DahJoFLP3Lv/) use 720 × 1280 video. The T-shirt reel is a separate edit of the original keepsake film.
+- [Someday](https://www.instagram.com/auraleafstudio/p/DaAb1nHj9E2/) has six pages and [How Luxury Learned to Whisper](https://www.instagram.com/auraleafstudio/p/DcKr-YHj8K3/) has eleven. The WebP images retain the published order. The [launch artwork](https://www.instagram.com/auraleafstudio/p/DdD-BrfzKZc/) is a single square.
+- The remaining entries are the two Plant Pantry posts and the Tourmaline, Harmony and studio reels listed above.

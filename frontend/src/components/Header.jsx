@@ -13,6 +13,7 @@ import {
   LayoutGrid,
   Layers,
   Sprout,
+  Instagram,
   MessageCircle,
   Mail,
   Phone,
@@ -32,6 +33,7 @@ const destinations = [
   { to: '/', label: 'Home', icon: House },
   ...links,
   { to: '/#films', label: 'Film Room', icon: Clapperboard },
+  { to: '/#journal', label: 'Journal', icon: Instagram },
 ]
 const phoneDestinations = [
   ...destinations,
@@ -235,11 +237,15 @@ export default function Header({ openSearch, openGuide, projects, services }) {
   const savedPage =
     pathname === '/portfolio' &&
     new URLSearchParams(search).get('saved') === '1'
-  const current = savedPage
-    ? 'saved'
-    : pathname === '/' && hash === '#films'
-      ? '/#films'
-      : '/' + (pathname.split('/')[1] || '')
+  // Static HTML is rendered without the URL fragment. Apply section state after hydration.
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  const current =
+    mounted && savedPage
+      ? 'saved'
+      : mounted && pathname === '/' && ['#films', '#journal'].includes(hash)
+        ? '/' + hash
+        : '/' + (pathname.split('/')[1] || '')
   const close = () => {
     setSection(null)
     setMobileOpen(false)

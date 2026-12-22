@@ -6,6 +6,7 @@ import SiteSearch from './components/SiteSearch'
 import StudioPage from './sections/StudioPage'
 import { SavedWorkProvider } from './components/SavedWork'
 import FilmRoom from './sections/FilmRoom'
+import InstagramJournal from './sections/InstagramJournal'
 import Hero from './sections/Hero'
 import StudioIntro from './sections/StudioIntro'
 import Portfolio, { ProjectPage } from './sections/Portfolio'
@@ -23,6 +24,7 @@ function PortfolioPage({ projects }) {
   return (
     <>
       <Portfolio fullPage projects={projects} />
+      <InstagramJournal />
       {open ? (
         <Suspense fallback={<p className="wrap">Loading archive…</p>}>
           <Archive projects={projects} />
@@ -103,7 +105,14 @@ export default function App() {
   }, [pathname, catalog])
   return (
     <SavedWorkProvider projects={projects}>
-      <div id="top">
+      <div
+        id="top"
+        onPlay={(event) => {
+          if (event.target.tagName === 'VIDEO')
+            for (const video of event.currentTarget.querySelectorAll('video'))
+              if (video !== event.target && !video.paused) video.pause()
+        }}
+      >
         <Link className="skip" to="#main">
           Skip to content
         </Link>
@@ -121,6 +130,7 @@ export default function App() {
                 <>
                   <Hero projects={projects} />
                   <Portfolio projects={projects} />
+                  <InstagramJournal />
                   <Services services={services} />
                   <StudioIntro />
                   <FilmRoom projects={projects} />
