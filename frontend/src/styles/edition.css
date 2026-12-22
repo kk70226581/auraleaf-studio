@@ -727,3 +727,31 @@ h3 {
     transform: none;
   }
 }
+
+/* Full poster and supporting film stills in the work grid. */
+.harmony-artwork {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  background: var(--forest);
+}
+.harmony-artwork img {
+  display: block;
+  min-width: 0;
+  width: 0;
+  flex: 1;
+  height: 100%;
+  object-fit: cover;
+}
+.harmony-artwork img:last-child {
+  object-position: 64% center;
+}
+.harmony-artwork .harmony-poster {
+  flex: none;
+  width: auto;
+  aspect-ratio: 666/1000;
+  max-width: 100%;
+  object-fit: contain;
+  position: relative;
+}

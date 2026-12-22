@@ -1,4 +1,3 @@
-import HarmonyArtwork from '../components/HarmonyArtwork'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -30,42 +29,34 @@ const exhibits = [
     kind: 'Event design',
     to: '/portfolio/' + harmonySlug,
     photo: 'harmony-exhibition',
-    alt: 'Harmony Exhibition countdown poster between scenes from the invitation film',
+    alt: 'Harmony Exhibition countdown invitation with tea and yellow roses',
   },
   {
     title: 'Make a Wish',
     kind: 'Invitation · Concept',
     to: '/portfolio/animated-birthday-invitation',
-    photo: 'concept-paper',
-    alt: 'A gold moon and stars on an ivory invitation with a plum envelope',
+    photo: 'make-a-wish-still',
+    alt: 'A gold crescent moon and stars on a plum birthday invitation',
   },
   {
     title: 'My IIM Journey',
     kind: 'Social carousel · JHBH',
     to: jhbh + '#journey',
-    photo: 'iim',
-    alt: 'Three pages from Harshitah’s IIM Lucknow photo journal',
+    photo: 'iim-01-preview',
+    original: '/media/iim-01.jpg',
+    alt: 'Opening page of the IIM Lucknow photo journal',
     instagram: journeyPost,
   },
   {
     title: 'Royal Fables',
     kind: 'JHBH · Campaign',
     to: jhbh + '#artwork',
-    photo: 'jhbh-royal-fables-billboard',
-    alt: 'A ruby and gold ring on the Royal Fables exhibition billboard',
+    photo: 'royal-fables-invitation-still',
+    alt: 'A ruby and gold ring on the Royal Fables exhibition invitation',
   },
 ]
 const count = exhibits.length
 const number = (i) => String(i + 1).padStart(2, '0')
-
-function artwork(photo) {
-  return (
-    '/media/' +
-    photo +
-    (photo.startsWith('concept-') ? '-preview' : '') +
-    '.webp'
-  )
-}
 
 function OpeningGallery({ watching, onExpand, onWatch }) {
   const [active, setActive] = useState(0)
@@ -157,6 +148,14 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
         onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
         onBlur={() => setFocused(false)}
       >
+        <img
+          className="cover-paper"
+          src="/media/hero-atelier.webp"
+          aria-hidden="true"
+          alt=""
+          draggable={false}
+          fetchPriority="low"
+        />
         {exhibits.map((work, i) => {
           const offset = ((i - active + count + 2) % count) - 2
           return (
@@ -170,51 +169,17 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
               data-place={offset}
               aria-hidden="true"
             >
-              {work.photo === 'harmony-exhibition' ? (
-                <HarmonyArtwork />
-              ) : work.photo === 'concept-paper' ||
-                work.photo === 'jhbh-royal-fables-billboard' ? (
-                <div className="cover-pair">
-                  <img
-                    className="cover-art"
-                    draggable={false}
-                    src={artwork(work.photo)}
-                    alt=""
-                    fetchPriority="low"
-                  />
-                  <img
-                    className="cover-pair-still"
-                    src={
-                      work.photo === 'concept-paper'
-                        ? '/media/make-a-wish-still.webp'
-                        : '/media/royal-fables-invitation-still.webp'
-                    }
-                    draggable={false}
-                    alt=""
-                    fetchPriority="low"
-                  />
-                </div>
-              ) : work.photo === 'iim' ? (
-                <div className="journal-fan">
-                  {[1, 2, 3].map((n) => (
-                    <img
-                      key={n}
-                      draggable={false}
-                      src={'/media/iim-0' + n + '-preview.webp'}
-                      alt=""
-                      fetchPriority="low"
-                    />
-                  ))}
-                </div>
-              ) : (
-                <img
-                  className="cover-art"
-                  draggable={false}
-                  src={artwork(work.photo)}
-                  alt=""
-                  fetchPriority={i === 0 ? 'high' : 'auto'}
-                />
-              )}
+              <img
+                className={
+                  work.photo === 'harmony-exhibition'
+                    ? 'harmony-poster'
+                    : 'cover-art'
+                }
+                src={'/media/' + work.photo + '.webp'}
+                draggable={false}
+                alt=""
+                fetchPriority={i === 0 ? 'high' : 'auto'}
+              />
             </div>
           )
         })}
@@ -281,11 +246,11 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
             <strong>{item.title}</strong>
             <span>{item.kind}</span>
           </Link>
-          {item.photo === 'harmony-exhibition' && onExpand && (
+          {onExpand && (
             <button
               className="cover-source poster-expand"
-              aria-label="Enlarge Harmony Exhibition poster"
-              onClick={onExpand}
+              aria-label={'Enlarge ' + item.title + ' poster'}
+              onClick={() => onExpand(item)}
             >
               <Expand size={18} />
             </button>
@@ -324,8 +289,10 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
 
 export default function Hero({ projects }) {
   const [watching, setWatching] = useState(false)
-  const [posterOpen, setPosterOpen] = useState(false)
-  const harmony = projects.find((project) => project.slug === harmonySlug)
+  const [poster, setPoster] = useState(null)
+  const project =
+    poster &&
+    projects.find((p) => '/portfolio/' + p.slug === poster.to.split('#')[0])
   const playlist = projects
     .filter((p) => p.featured)
     .flatMap((p) => films[p.slug] || [])
@@ -360,17 +327,17 @@ export default function Hero({ projects }) {
           </p>
         </div>
         <OpeningGallery
-          watching={watching || posterOpen}
-          onExpand={harmony && (() => setPosterOpen(true))}
+          watching={watching || Boolean(project)}
+          onExpand={setPoster}
           onWatch={playlist.length ? () => setWatching(true) : undefined}
         />
       </div>
 
-      {posterOpen && harmony && (
+      {project && (
         <Preview
-          project={harmony}
-          initialImage="/media/harmony-exhibition.webp"
-          onClose={() => setPosterOpen(false)}
+          project={project}
+          initialImage={poster.original || '/media/' + poster.photo + '.webp'}
+          onClose={() => setPoster(null)}
         />
       )}
       {watching && (

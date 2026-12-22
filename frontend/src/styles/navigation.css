@@ -33,7 +33,7 @@
   align-items: center;
 }
 .mast-row {
-  width: min(92%, 1580px);
+  width: min(88%, 1440px);
   height: var(--bar);
   justify-content: space-between;
   gap: 15px;
@@ -500,8 +500,14 @@
     --bar: 67px;
   }
   .mast-row {
-    width: calc(100% - 30px);
+    width: calc(100% - 24px);
     gap: 6px;
+  }
+  .mast-row .brand {
+    gap: 6px;
+  }
+  .nav-actions {
+    gap: 1px;
   }
   .mast-row .brand > span {
     font-size: 1.72rem;
@@ -526,8 +532,8 @@
     min-height: 41px;
     gap: 7px;
     font-size: 0.87rem;
-    padding-inline: 13px;
-    margin: 0 5px 0 0;
+    padding-inline: 10px;
+    margin: 0 1px 0 0;
   }
   .menu-toggle {
     display: flex;

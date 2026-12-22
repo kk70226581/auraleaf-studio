@@ -86,7 +86,7 @@ async function check(engine) {
       }
       await current(i)
       const popup = page.waitForEvent('popup')
-      await carousel.locator('.cover-source').tap()
+      await carousel.locator('a.cover-source').tap()
       const tab = await popup
       await tab.waitForLoadState()
       assert.equal(tab.url(), 'https://www.instagram.com/' + post)

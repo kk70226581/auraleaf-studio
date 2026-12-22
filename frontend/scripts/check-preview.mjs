@@ -155,6 +155,25 @@ try {
     await p
       .locator('.cover-print[data-active="true"] img')
       .evaluateAll((images) => Promise.all(images.map((img) => img.decode())))
+    const frames = await p.locator('.cover-track').evaluate((track) => {
+      const area = track.getBoundingClientRect()
+      return [...track.querySelectorAll('.cover-print')]
+        .filter((frame) => Math.abs(Number(frame.dataset.place)) <= 1)
+        .map((frame) => {
+          const art = frame.querySelector('img')
+          const r = art.getBoundingClientRect()
+          return (
+            getComputedStyle(art).objectFit === 'contain' &&
+            r.width > 0 &&
+            r.height > 0 &&
+            r.left >= area.left &&
+            r.right <= area.right &&
+            r.top >= area.top &&
+            r.bottom <= area.bottom
+          )
+        })
+    })
+    assert.deepEqual(frames, [true, true, true])
     if (i === 1) {
       const poster = p.locator('.cover-harmony .harmony-poster')
       const bounds = await poster.boundingBox()
