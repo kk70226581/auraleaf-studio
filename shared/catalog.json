@@ -27,7 +27,7 @@
     {
       "title": "Brand Identity & Logo Design",
       "description": "Logos, visual direction and supporting assets that give your brand a recognisable identity.",
-      "image": "/media/auraleaf-logo.webp",
+      "image": "/media/plant-pantry.webp",
       "slug": "brand-identity-logo-design",
       "displayOrder": 4,
       "isActive": true
@@ -85,6 +85,22 @@
       "displayOrder": 1
     },
     {
+      "title": "The Plant Pantry",
+      "slug": "the-plant-pantry",
+      "category": "Brand Identity & Packaging",
+      "description": "A botanical PP monogram, social icon and two-inch packaging sticker for The Plant Pantry.",
+      "coverImage": "/media/plant-pantry.webp",
+      "images": [
+        "/media/plant-pantry.webp",
+        "/media/plant-applications.webp",
+        "/media/plant-stamp.webp",
+        "/media/plant-social.webp",
+        "/media/plant-sticker.webp"
+      ],
+      "featured": true,
+      "displayOrder": 2
+    },
+    {
       "title": "Harmony Exhibition 2026",
       "slug": "harmony-exhibition-2026",
       "category": "Events & Exhibitions",
@@ -92,10 +108,11 @@
       "coverImage": "/media/harmony-exhibition.webp",
       "images": [
         "/media/harmony-exhibition.webp",
-        "/media/harmony-exhibition-film-still.webp"
+        "/media/harmony-exhibition-film-still.webp",
+        "/media/harmony-campaign-still.webp"
       ],
       "featured": true,
-      "displayOrder": 2
+      "displayOrder": 3
     },
     {
       "title": "Animated birthday invitation",
@@ -108,7 +125,7 @@
         "/media/make-a-wish-still.webp"
       ],
       "featured": true,
-      "displayOrder": 3,
+      "displayOrder": 4,
       "concept": true
     },
     {
@@ -122,7 +139,7 @@
       ],
       "concept": true,
       "featured": false,
-      "displayOrder": 4
+      "displayOrder": 5
     },
     {
       "title": "Bhajan Jamming 2026",
@@ -135,7 +152,7 @@
         "/media/bhajan-jamming-landscape.webp"
       ],
       "featured": false,
-      "displayOrder": 5
+      "displayOrder": 6
     },
     {
       "title": "Sawan Mela 2026",
@@ -147,7 +164,7 @@
         "/media/sawan-mela.webp"
       ],
       "featured": false,
-      "displayOrder": 6
+      "displayOrder": 7
     },
     {
       "title": "Father–Daughter Storytelling",
@@ -160,7 +177,7 @@
         "/media/father-daughter-storytelling-still.webp"
       ],
       "featured": false,
-      "displayOrder": 7
+      "displayOrder": 8
     },
     {
       "title": "25th Anniversary Customised T-Shirt Design",
@@ -173,7 +190,7 @@
         "/media/anniversary-tshirt-original-still.webp"
       ],
       "featured": false,
-      "displayOrder": 8
+      "displayOrder": 9
     }
   ],
   "process": [

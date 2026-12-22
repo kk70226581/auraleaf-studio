@@ -26,7 +26,34 @@ export const stories = {
         'portrait',
       ],
     ],
-    related: ['harmony-exhibition-2026', 'nehra-parfum'],
+    related: ['the-plant-pantry', 'harmony-exhibition-2026'],
+  },
+  'the-plant-pantry': {
+    accent: 'Pantry',
+    galleryTitle: 'Identity',
+    gallery: ['plant-social', 'plant-applications', 'plant-sticker'],
+    enquiry: 'Could we discuss a logo and packaging for my brand?',
+    question: ['What will your', 'logo live on?'],
+    prompts: ['Botanical monogram', 'Colour palette', 'Packaging labels'],
+    swatches: ['#243921', '#93a77f', '#b69456', '#fcfaf0'],
+    frames: [
+      [
+        'The monogram',
+        'plant-pantry',
+        'A leafy sprig grows from a gold pot inside the second P. The staggered initials leave room for both leaves, even on a small gift tag.',
+      ],
+      [
+        'In use',
+        'plant-applications',
+        'Deep green carries the lettering. Sage, ivory and warm gold bring the tags, stationery and social profile together.',
+      ],
+      [
+        'The small mark',
+        'plant-stamp',
+        'A two-inch sticker leaves little room for lettering. We kept one P, the sprig and the pot so the mark stays easy to read.',
+      ],
+    ],
+    related: ['jewellery-house-by-harshitah', 'harmony-exhibition-2026'],
   },
   'harmony-exhibition-2026': {
     accent: 'Exhibition 2026',
@@ -43,9 +70,9 @@ export const stories = {
         '60% 44%',
       ],
       [
-        'An invitation',
-        'harmony-exhibition',
-        'A cup of tea, a sealed envelope and soft petals frame the date. The details suggest the welcome guests can expect.',
+        'The campaign',
+        'harmony-campaign-still',
+        'A rose sari picks up the colours of the floral entrance. The campaign follows the visitor from the doorway to the exhibitors inside.',
         'portrait',
       ],
       [

@@ -1,6 +1,8 @@
+import { plantIdentityPost, plantStickerPost } from '../projectLinks'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
+  Instagram,
   ChevronLeft,
   ChevronRight,
   ChevronDown,
@@ -75,17 +77,13 @@ export function ProjectHero({
         }}
       >
         {frames.map((frame, i) => {
-          const [label, , , mode, focus] = frame
+          const [label, , , mode] = frame
           return (
             <div
               key={label}
               aria-hidden={i !== active}
               className={'work-scene ' + (mode || 'wide')}
-              style={{ '--focus': focus || 'center' }}
             >
-              {mode === 'portrait' && (
-                <img className="scene-haze" src={image(frame)} alt="" />
-              )}
               <img
                 className="scene-art"
                 src={image(frame)}
@@ -155,6 +153,28 @@ export function ProjectHero({
               </button>
             )}
           </div>
+          {project.slug === 'the-plant-pantry' && (
+            <div className="project-links">
+              <a
+                className="ink-link"
+                href={plantIdentityPost}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Instagram size={17} />
+                Identity
+              </a>
+              <a
+                className="ink-link"
+                href={plantStickerPost}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Instagram size={17} />
+                Packaging
+              </a>
+            </div>
+          )}
           {project.slug === 'jewellery-house-by-harshitah' && (
             <div className="project-links">
               <Link className="ink-link" to="#journey">

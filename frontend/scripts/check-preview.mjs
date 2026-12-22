@@ -141,7 +141,7 @@ try {
     'harmony-exhibition-2026',
     'animated-birthday-invitation',
     'jewellery-house-by-harshitah#journey',
-    'jewellery-house-by-harshitah#artwork',
+    'the-plant-pantry',
   ]
   assert.equal(await slides.count(), destinations.length)
   await p.getByLabel('Play featured projects').waitFor()
@@ -195,13 +195,15 @@ try {
       await p.getByLabel('Close preview').tap()
       await p.locator('.lightbox').waitFor({ state: 'detached' })
     }
-    if (i === 0 || i === 3) {
+    if (i === 0 || i === 3 || i === 4) {
       assert.equal(await source.getAttribute('target'), '_blank')
       assert.equal(
         await source.getAttribute('href'),
         i === 0
           ? 'https://www.instagram.com/auraleafstudio/reel/De4Q-kdvh8A/'
-          : 'https://www.instagram.com/p/DghpWCFI5Nm/',
+          : i === 4
+            ? 'https://www.instagram.com/p/DeLk14HD9Xq/'
+            : 'https://www.instagram.com/p/DghpWCFI5Nm/',
       )
     } else assert.equal(await source.count(), 0)
   }
@@ -414,6 +416,10 @@ try {
     await checkStory(item)
     for (const v of await p.locator('.films video').all()) await play(v)
   }
+  await go('/about')
+  await p.locator('.studio-hello .ink-link').tap()
+  await play(p.locator('.cinema video'))
+  await p.getByLabel('Close films').tap()
   assert.deepEqual(
     [...played].sort(),
     (await readdir('dist/media')).filter((f) => f.endsWith('.mp4')).sort(),
@@ -421,7 +427,7 @@ try {
   await go('/portfolio')
   await p.getByText('Browse the visual archive').tap()
   await p.locator('.archive-print').first().waitFor()
-  assert.equal(await p.locator('.archive-print').count(), 8)
+  assert.equal(await p.locator('.archive-print').count(), 9)
   await p.locator('.archive-print').first().tap()
   await p.locator('.lightbox-photo').evaluate((i) => i.decode())
   await p.keyboard.press('Escape')

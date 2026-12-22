@@ -3,8 +3,8 @@ export const guides = {
   'brand-identity-logo-design': {
     group: 'Branding',
     label: 'Branding',
-    image: 'concept-perfume',
-    alt: 'Nehra Parfum lettering on an amber glass bottle beside a champaka flower',
+    image: 'plant-pantry',
+    alt: 'The Plant Pantry botanical PP monogram in green and gold',
     summary:
       'A logo, colours and type that work together on a label, a screen or a shop sign.',
     intro:

@@ -147,13 +147,11 @@ function Example({ service, compact = false }) {
             </span>
           </div>
           <div className="web-thumbs">
-            {[
-              'concept-perfume-preview',
-              'jhbh-portrait',
-              'harmony-exhibition',
-            ].map((f) => (
-              <img key={f} src={'/media/' + f + '.webp'} alt="" />
-            ))}
+            {['jhbh-portrait', 'harmony-exhibition', 'make-a-wish-still'].map(
+              (f) => (
+                <img key={f} src={'/media/' + f + '.webp'} alt="" />
+              ),
+            )}
           </div>
         </div>
         {!compact && (
@@ -259,11 +257,11 @@ function ServiceTile({ service }) {
     <Link className="service-tile" to={'/services/' + service.slug}>
       <div className="service-thumb">
         <Example service={service} compact />
-        <span className="tile-symbol">
-          <Icon size={23} strokeWidth={1.6} />
-        </span>
       </div>
-      <h2>{service.title}</h2>
+      <h2>
+        <Icon size={23} strokeWidth={1.6} />
+        {service.title}
+      </h2>
       <p>{guide?.summary || service.description}</p>
     </Link>
   )

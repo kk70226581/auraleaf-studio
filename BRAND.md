@@ -54,6 +54,12 @@ The nine media IDs in the supplied Instagram carousel match the saved slide orde
 
 The [contact page](https://auraleaf-studio-showcase.lovable.app/contact) lists +91 91014 80274 for calls. The [WhatsApp profile](https://wa.me/919101480274) for that number identifies Auraleaf Studio | Creative & Digital. Keep the two destinations independently configurable. A physical iPhone check of the app handoffs remains outstanding.
 
-The approved Plant Pantry monogram is unavailable. Keep it off the homepage until supplied. The invitation uses the labelled Make a Wish concept. The three client video masters and full-resolution Instagram exports are still needed for final delivery.
+The invitation uses the labelled Make a Wish concept. The three client video masters and full-resolution Instagram exports are still needed for final delivery.
 
-The revised Selected Work sequence starts with JHBH. The Plant Pantry identity belongs between JHBH and Harmony once approved artwork arrives. The current JHBH gallery opens with frames from House Journal 001 and links to the existing My IIM Journey carousel. Await the approved editorial, Red Tourmaline film and client-photo carousel designs before adding those as distinct deliverables. Smaller WebP copies of the existing imagery serve the opening carousel. The full-size originals remain available for detail views.
+The revised Selected Work sequence starts with JHBH. The current JHBH gallery opens with frames from House Journal 001 and links to the existing My IIM Journey carousel. Await the approved editorial, Red Tourmaline film and client-photo carousel designs before adding those as distinct deliverables. Smaller WebP copies of the existing imagery serve the opening carousel. The full-size originals remain available for detail views.
+
+## 22 December Instagram selection
+
+The Plant Pantry appears between JHBH and Harmony. The [identity carousel](https://www.instagram.com/p/DeLk14HD9Xq/) supplies the PP logo, its social lockup, the application board and the small mark. The [packaging post](https://www.instagram.com/p/DhCRrHij54E/) supplies the two-inch sticker and explains the single P. These WebP copies preserve the complete published images. They are social exports. Request the master artwork for print use.
+
+The [Harmony campaign reel](https://www.instagram.com/auraleafstudio/reel/DbNS_Jevq13/) and [Auraleaf studio reel](https://www.instagram.com/auraleafstudio/reel/DcidlNLPmyk/) are stored locally as MP4s. Their posters use frames at 6.68 and 2.89 seconds respectively. Keep the original Harmony invitation alongside the campaign reel.

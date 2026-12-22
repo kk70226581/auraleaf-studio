@@ -188,21 +188,6 @@ h3 {
 .directory-grid {
   column-gap: clamp(12px, 1.1vw, 22px);
 }
-.project-image {
-  aspect-ratio: 1.2;
-}
-.project-image a:hover .harmony-artwork img {
-  transform: none;
-}
-.project-image a:hover .harmony-artwork img:not(.harmony-poster) {
-  filter: brightness(1.09);
-}
-.project-image .portrait-crop {
-  object-position: 50% 0;
-}
-.project h3 {
-  margin-top: 13px;
-}
 .project h3 a:hover {
   color: var(--brass);
 }
@@ -380,16 +365,7 @@ h3 {
   inset: 86px var(--gallery-edge) 86px 50%;
   border-radius: var(--image-radius);
 }
-.work-scene.portrait .scene-art {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  filter: none;
-}
-.work-scene.portrait .scene-haze {
-  opacity: 0.94;
-  filter: blur(32px) brightness(0.85);
-}
+
 .work-inner {
   min-height: clamp(590px, 47vw, 810px);
   padding-block: 104px 76px;
@@ -603,44 +579,34 @@ h3 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(12px, 1.3vw, 23px);
 }
+
 .screening-art {
   display: block;
   width: 100%;
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 9/15;
-  background: var(--forest);
-  border-radius: var(--image-radius);
 }
 .screening-art img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.65s;
+  height: auto;
+  aspect-ratio: 9/16;
+  object-fit: contain;
+  border-radius: var(--image-radius);
+  background: var(--sand);
 }
 .screening-art span {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  gap: 9px;
-  min-height: 38px;
-  padding: 6px 13px;
-  border: 1px solid #ffffff55;
-  border-radius: 30px;
-  background: #0d271fec;
-  color: #fffdf5;
+  gap: 8px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+  color: var(--forest);
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
-  transition:
-    background 0.25s,
-    color 0.25s;
+}
+.screening-art span time {
+  margin-left: auto;
+  color: var(--muted);
 }
 .screening-art:is(:hover, :focus-visible) span {
-  background: var(--paper);
-  color: var(--forest);
-}
-.screening-art:hover img {
-  transform: scale(1.025);
+  color: var(--brass);
+  border-color: currentColor;
 }
 .screening-credit {
   align-items: start;
@@ -687,11 +653,8 @@ h3 {
     gap: 22px 12px;
   }
   .screening-art span {
-    left: 8px;
-    bottom: 8px;
-    min-height: 33px;
-    gap: 6px;
-    padding: 4px 9px;
+    font-size: 0.83rem;
+    gap: 5px;
   }
   .screening-credit {
     padding-top: 12px;
@@ -703,55 +666,264 @@ h3 {
     font-size: 0.86rem;
     line-height: 1.35;
   }
-  .screenings article {
-    position: relative;
+  .screening-credit {
+    flex-direction: column;
   }
-
   .screening-credit .save-project {
-    position: absolute;
-    right: 7px;
-    top: 7px;
-    margin: 0;
-    background: var(--paper);
-    color: var(--forest);
-    width: 38px;
-    height: 38px;
-  }
-  .screening-credit .save-project[aria-pressed='true'] {
-    background: var(--forest);
-    color: #ffdc9c;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .screening-art:hover img {
-    transform: none;
+    margin-left: -8px;
   }
 }
 
-/* Full poster and supporting film stills in the work grid. */
-.harmony-artwork {
+/* Keep complete artwork inside its mount. Controls and labels have their own space. */
+.project {
+  container-type: inline-size;
+}
+.project-image {
+  aspect-ratio: 1.42;
+}
+.project-image > a,
+.service-thumb:has(> .sample-art),
+.pair-links a > div,
+.work-scene,
+.service-frame,
+.menu-projects a > span {
+  background: #ece7dc;
+}
+.project-image > a:has(img[src*='wish']),
+.service-frame:has(img[src*='wish']),
+.work-scene:has(img[src*='wish']) {
+  background: #e8dcdf;
+}
+.project-image > a > img,
+.pair-links img,
+.service-frame > img,
+.sample-art,
+.work-hero .work-scene img.scene-art {
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  padding: 3%;
+  filter: drop-shadow(0 4px 7px #24190f19);
+  transform: none;
+}
+.project-image a :is(.jewellery-pair, .harmony-artwork) {
+  display: grid;
+  grid-template-columns: 0.5625fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
   width: 100%;
   height: 100%;
+  align-items: center;
+  padding: 4%;
+  gap: 2%;
+  background: #e7ddcc;
+}
+.project-image a .harmony-artwork {
+  grid-template-columns: 0.578fr 0.666fr 0.578fr;
+  background: #dbe1d4;
+}
+.project-image a :is(.jewellery-pair, .harmony-artwork) img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px #25190b1a);
+}
+.project-meta,
+.project-tools,
+.concept-tag {
   display: flex;
   align-items: center;
+  gap: 6px;
+}
+.project-meta {
+  margin-top: 12px;
+  justify-content: space-between;
+  gap: 10px;
+}
+.project .project-meta h3 {
+  margin: 0;
+  font-size: clamp(1.55rem, 5.8cqw, 2.45rem);
+  text-wrap: balance;
+}
+.project-tools .circle {
+  position: static;
+  color: var(--forest);
+  background: transparent;
+  border: 1px solid var(--line);
+  width: 40px;
+  height: 40px;
+}
+.project-tools .play-preview,
+.project-tools .circle:hover,
+.project-tools .circle[aria-pressed='true'] {
+  background: var(--forest);
+  color: var(--paper);
+}
+.concept-tag {
+  margin-top: 5px;
+  color: var(--brass);
+  font-size: 0.88rem;
+}
+@container (max-width:360px) {
+  .project-meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.work-hero .work-scene img.scene-art {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pair-links a > div {
+  aspect-ratio: 1.55;
+  overflow: hidden;
+}
+.campaign-art .detail-art {
+  position: relative;
+  aspect-ratio: 1;
+  min-height: 0;
+  width: 100%;
+}
+.campaign-art .detail-art img,
+.project-page:has(.journey) .detail-art img {
+  position: absolute;
+  inset: 8px 8px auto;
+  width: calc(100% - 16px);
+  height: calc(100% - 50px);
+}
+.campaign-art .detail-art .circle {
+  width: 34px;
+  height: 34px;
+  right: 6px;
+  bottom: 4px;
+  background: transparent;
+}
+.journey-tile img {
+  height: calc(100% - 48px);
+}
+.journey-tile span {
+  padding: 0 4px;
+  height: 48px;
   background: var(--forest);
 }
-.harmony-artwork img {
-  display: block;
-  min-width: 0;
-  width: 0;
-  flex: 1;
-  height: 100%;
-  object-fit: cover;
+.archive-image {
+  padding-bottom: 44px;
 }
-.harmony-artwork img:last-child {
-  object-position: 64% center;
+.archive-expand {
+  bottom: 5px;
+  right: 6px;
+  background: transparent;
 }
-.harmony-artwork .harmony-poster {
-  flex: none;
-  width: auto;
-  aspect-ratio: 666/1000;
-  max-width: 100%;
+.studio-window > button {
+  aspect-ratio: auto;
+  height: auto;
+  background: none;
+  overflow: visible;
+}
+.studio-window > button img {
+  height: auto;
   object-fit: contain;
-  position: relative;
+  border-radius: var(--image-radius);
+}
+.studio-window > button span {
+  position: static;
+  width: fit-content;
+  margin-top: 12px;
+  padding: 12px 0;
+  background: none;
+  border-bottom: 1px solid var(--brass);
+}
+.studio-window .studio-seal {
+  inset: auto 0 0 auto;
+  width: 52px;
+  transform: rotate(-12deg);
+}
+.studio-window .studio-seal img {
+  width: 35%;
+}
+.studio-page .studio-portrait {
+  display: grid;
+  grid-template-columns: 0.84fr 1fr;
+  align-items: center;
+  gap: 4%;
+  padding: 0;
+}
+.studio-page .studio-portrait img,
+.studio-page .studio-portrait img + img {
+  position: static;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  border: 0;
+  min-width: 0;
+}
+.directory-hero > img {
+  height: auto;
+  max-height: none;
+  object-position: center;
+  align-self: center;
+}
+.service-tile h2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.service-tile h2 svg {
+  flex: none;
+  color: var(--brass);
+}
+
+@media (min-width: 701px) {
+  .portfolio:not(.page-start) .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 3.5vw, 60px) clamp(16px, 2vw, 36px);
+  }
+  .portfolio:not(.page-start) .project-image {
+    aspect-ratio: 1.64;
+  }
+  .work-hero .work-intro {
+    min-width: 0;
+    max-width: 46%;
+  }
+}
+.project-image > a:has(img[src*='plant-pantry']),
+.service-frame:has(img[src*='plant-']),
+.work-scene:has(img[src*='plant-']),
+.service-thumb:has(.sample-brand-identity-logo-design) {
+  background: #dbe1d4;
+}
+.cinema-header .reel-source {
+  color: var(--gold);
+  margin-left: auto;
+}
+.cinema-header:has(.reel-source) {
+  gap: 7px;
+}
+.cinema video,
+.work-videos video {
+  object-fit: contain;
+}
+.film-series .work-videos:has(figure:nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 840px;
+  margin-inline: auto;
+}
+@media (max-width: 560px) {
+  .film-series .work-videos:has(figure:nth-child(2):last-child) {
+    grid-template-columns: 1fr;
+  }
+  .studio-opening .studio-hello h1 br {
+    display: block;
+  }
+  .studio-opening .studio-hello h1 em:before {
+    content: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .campaign-art .detail-gallery:has(.detail-art:nth-child(3):last-child) {
+    grid-template-columns: 1fr;
+  }
 }

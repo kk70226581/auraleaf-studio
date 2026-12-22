@@ -44,11 +44,15 @@ const scenes = [
     'Green and natural linen, handmade paper and drafting tools on a worktable',
   ],
 ]
-const playlist = [
+const projectFilms = [
   'jewellery-house-by-harshitah',
   'harmony-exhibition-2026',
   'animated-birthday-invitation',
 ].flatMap((slug) => films[slug])
+const playlist = [
+  ['Auraleaf Studio · Showreel', 'auraleaf-studio'],
+  ...projectFilms,
+]
 const questions = [
   [
     'Who will I work with?',
@@ -254,7 +258,7 @@ export default function StudioPage({ founder, process, openGuide }) {
             </Link>
             <button className="ink-link" onClick={() => setViewer('films')}>
               <Play size={15} fill="currentColor" />
-              Watch films
+              Studio reel
             </button>
           </div>
         </div>

@@ -4,6 +4,16 @@ import { Preview } from './Portfolio'
 
 const galleryWorks = [
   {
+    src: '/media/plant-pantry.webp',
+    title: 'The Plant Pantry',
+    tag: 'Brand identity',
+  },
+  {
+    src: '/media/plant-applications.webp',
+    title: 'The Plant Pantry in use',
+    tag: 'Packaging & stationery',
+  },
+  {
     src: '/media/concept-perfume.webp',
     title: 'Nehra Parfum',
     tag: 'Fragrance concept',
@@ -61,6 +71,12 @@ const galleryWorks = [
 ]
 
 const filmStills = [
+  {
+    src: '/media/harmony-campaign-still.webp',
+    slug: 'harmony-exhibition-2026',
+    title: 'Harmony campaign',
+    tag: 'Event reel',
+  },
   {
     src: '/media/make-a-wish-still.webp',
     slug: 'animated-birthday-invitation',

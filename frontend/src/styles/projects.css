@@ -40,7 +40,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   background: #10281f;
 }
 .work-scene {
@@ -50,29 +50,6 @@
 }
 .work-scene[aria-hidden='false'] {
   opacity: 1;
-}
-.work-scene .scene-art {
-  object-position: var(--focus);
-  transform-origin: var(--focus);
-}
-.work-scene.detail .scene-art {
-  transform: scale(1.58);
-}
-.work-scene.portrait .scene-haze {
-  filter: blur(22px) brightness(0.65);
-  transform: scale(1.18);
-  opacity: 0.75;
-}
-.work-scene.portrait .scene-art {
-  inset: 6% 3% 7% 17%;
-  width: 80%;
-  height: 87%;
-  object-fit: contain;
-  filter: drop-shadow(0px 12px 23px #071b144a);
-  background: none;
-}
-.work-scene.square img {
-  object-position: 50% 49%;
 }
 .work-inner {
   position: relative;
@@ -368,13 +345,11 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   z-index: -1;
   transition: transform 0.35s ease;
 }
-.journey-tile:hover img {
-  transform: scale(1.025);
-}
+
 .journey-tile span {
   display: flex;
   align-items: center;
@@ -395,9 +370,7 @@
   position: absolute;
   inset: 0;
 }
-.campaign-art .detail-art:hover img {
-  transform: scale(1.022);
-}
+
 .project-page .journey {
   margin-bottom: var(--work-space);
 }
@@ -470,12 +443,10 @@
 .pair-links img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.55s ease-out;
 }
-.pair-links a:hover img {
-  transform: scale(1.045);
-}
+
 .pair-links p {
   margin: 16px 0 6px;
   color: #6f572f;
@@ -511,11 +482,6 @@
   }
   .work-scenes {
     left: 35%;
-  }
-  .work-scene.portrait .scene-art {
-    inset: 7% 0 14% 15%;
-    height: 79%;
-    width: 85%;
   }
   .work-conversation {
     grid-template-columns: 0.8fr 1.2fr;
@@ -595,14 +561,6 @@
     background:
       linear-gradient(0deg, #10281f 0, #10281f9c 11%, transparent 32%),
       linear-gradient(180deg, #0a1f1859, transparent 29%);
-  }
-  .work-scene.portrait .scene-art {
-    inset: 4% 10% 13%;
-    width: 80%;
-    height: 83%;
-  }
-  .work-scene.portrait .scene-haze {
-    opacity: 0.85;
   }
   .work-inner {
     display: block;
@@ -809,10 +767,6 @@
 @media (max-width: 700px) {
   .work-hero:has(.work-scene.portrait:first-child) {
     --art-height: clamp(320px, 90vw, 440px);
-  }
-  .work-scene.portrait .scene-art {
-    height: 77%;
-    inset: 6% 10% 17%;
   }
   .work-toolbar .work-back {
     font-size: 0.87rem;

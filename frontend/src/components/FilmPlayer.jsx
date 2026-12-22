@@ -1,5 +1,12 @@
+import { reelSources } from '../projectLinks'
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight, ListVideo, X } from 'lucide-react'
+import {
+  ChevronLeft,
+  ChevronRight,
+  Instagram,
+  ListVideo,
+  X,
+} from 'lucide-react'
 import { useViewer } from '../hooks/useViewer'
 
 export const films = {
@@ -11,6 +18,7 @@ export const films = {
   ],
   'harmony-exhibition-2026': [
     ['Harmony Exhibition', 'harmony-exhibition-film'],
+    ['Harmony Exhibition · Campaign reel', 'harmony-campaign'],
   ],
   'animated-birthday-invitation': [
     ['Make a Wish · Invitation concept', 'make-a-wish'],
@@ -49,6 +57,17 @@ export default function FilmPlayer({ playlist, onClose, initialIndex = 0 }) {
           </label>
         ) : (
           <span aria-live="polite">{label}</span>
+        )}
+        {reelSources[file] && (
+          <a
+            className="circle reel-source"
+            href={reelSources[file]}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={'View ' + label + ' on Instagram'}
+          >
+            <Instagram size={18} />
+          </a>
         )}
         <button className="circle" aria-label="Close films" onClick={onClose}>
           <X />

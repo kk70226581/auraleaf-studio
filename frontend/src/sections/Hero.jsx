@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ChevronLeft,
@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 import FilmPlayer, { films } from '../components/FilmPlayer'
 import { Preview } from './Portfolio'
-import { journeyPost } from '../projectLinks'
+import { journeyPost, plantIdentityPost, reelSources } from '../projectLinks'
 import { useTimedSlides } from '../hooks/useTimedSlides'
 
 const harmonySlug = 'harmony-exhibition-2026'
@@ -22,13 +22,14 @@ const exhibits = [
     to: jhbh,
     photo: 'jhbh-portrait',
     alt: 'A close portrait of the tourmaline drop earring from House Journal 001',
-    instagram: 'https://www.instagram.com/auraleafstudio/reel/De4Q-kdvh8A/',
+    instagram: reelSources['jhbh-tourmaline'],
   },
   {
     title: 'Harmony Exhibition',
     kind: 'Event design',
     to: '/portfolio/' + harmonySlug,
     photo: 'harmony-exhibition',
+    ratio: '666/1000',
     alt: 'Harmony Exhibition countdown invitation with tea and yellow roses',
   },
   {
@@ -43,16 +44,19 @@ const exhibits = [
     kind: 'Social carousel · JHBH',
     to: jhbh + '#journey',
     photo: 'iim-01-preview',
+    ratio: '420/521',
     original: '/media/iim-01.jpg',
     alt: 'Opening page of the IIM Lucknow photo journal',
     instagram: journeyPost,
   },
   {
-    title: 'Royal Fables',
-    kind: 'JHBH · Campaign',
-    to: jhbh + '#artwork',
-    photo: 'royal-fables-invitation-still',
-    alt: 'A ruby and gold ring on the Royal Fables exhibition invitation',
+    title: 'The Plant Pantry',
+    kind: 'Brand identity',
+    to: '/portfolio/the-plant-pantry',
+    photo: 'plant-pantry',
+    ratio: '1/1',
+    alt: 'The interlocking PP monogram with a leafy green sprig and gold pot',
+    instagram: plantIdentityPost,
   },
 ]
 const count = exhibits.length
@@ -64,6 +68,38 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
   const [hovering, setHovering] = useState(false)
   const [dragging, setDragging] = useState(false)
   const track = useRef(null)
+  // Animate between the actual fitted positions, including different poster ratios.
+  const previous = useRef(new Map())
+  useLayoutEffect(() => {
+    const row = track.current
+    const reduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    const placements = new Map()
+    for (const print of row.children) {
+      const old = previous.current.get(print)
+      print.getAnimations().forEach((animation) => animation.cancel())
+      const { offsetLeft: left, offsetWidth: width } = print
+      placements.set(print, { left, width, rowWidth: row.clientWidth })
+      if (reduced || !width || !old || old.rowWidth !== row.clientWidth)
+        continue
+      const dx = old.left - left + (old.width - width) / 2
+      const wrap = !old.width || Math.abs(dx) > row.clientWidth * 0.57
+      print.animate(
+        [
+          wrap
+            ? { opacity: 0, transform: 'scale(.92)' }
+            : {
+                transform:
+                  'translateX(' + dx + 'px) scale(' + old.width / width + ')',
+              },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 540, easing: 'cubic-bezier(.22,.72,.2,1)' },
+      )
+    }
+    previous.current = placements
+  }, [active])
   const pointer = useRef(null)
   const dragged = useRef(false)
   const { map, ring, paused, select, toggle, running } = useTimedSlides(
@@ -148,16 +184,21 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
         onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
         onBlur={() => setFocused(false)}
       >
-        <img
-          className="cover-paper"
-          src="/media/hero-atelier.webp"
-          aria-hidden="true"
-          alt=""
-          draggable={false}
-          fetchPriority="low"
-        />
         {exhibits.map((work, i) => {
           const offset = ((i - active + count + 2) % count) - 2
+          const artwork = (
+            <img
+              className={
+                work.photo === 'harmony-exhibition'
+                  ? 'harmony-poster'
+                  : 'cover-art'
+              }
+              src={'/media/' + work.photo + '.webp'}
+              alt=""
+              draggable={false}
+              fetchPriority={i === 0 ? 'high' : 'auto'}
+            />
+          )
           return (
             <div
               className={
@@ -165,43 +206,36 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
                 (work.photo === 'harmony-exhibition' ? ' cover-harmony' : '')
               }
               key={work.photo}
+              data-square={work.ratio === '1/1' || undefined}
               data-active={offset === 0}
               data-place={offset}
-              aria-hidden="true"
+              style={{ order: offset, aspectRatio: work.ratio || '9/16' }}
             >
-              <img
-                className={
-                  work.photo === 'harmony-exhibition'
-                    ? 'harmony-poster'
-                    : 'cover-art'
-                }
-                src={'/media/' + work.photo + '.webp'}
-                draggable={false}
-                alt=""
-                fetchPriority={i === 0 ? 'high' : 'auto'}
-              />
+              {offset === 0 ? (
+                <Link
+                  className="cover-project"
+                  to={work.to}
+                  aria-label={'View project: ' + work.title}
+                  draggable={false}
+                >
+                  {artwork}
+                </Link>
+              ) : (
+                <button
+                  className={
+                    Math.abs(offset) === 1
+                      ? 'cover-neighbour ' + (offset < 0 ? 'before' : 'after')
+                      : 'cover-jump'
+                  }
+                  aria-label={'Show ' + work.title}
+                  onClick={() => select(i)}
+                >
+                  {artwork}
+                </button>
+              )}
             </div>
           )
         })}
-        {[-1, 1].map((direction) => {
-          const adjacent = exhibits[(active + count + direction) % count]
-          return (
-            <button
-              key={direction}
-              className={
-                'cover-neighbour ' + (direction < 0 ? 'before' : 'after')
-              }
-              aria-label={'Show ' + adjacent.title}
-              onClick={() => advance(direction)}
-            />
-          )
-        })}
-        <Link
-          className="cover-project"
-          to={item.to}
-          aria-label={'View project: ' + item.title}
-          draggable={false}
-        />
       </div>
       <div className="cover-bar">
         <div

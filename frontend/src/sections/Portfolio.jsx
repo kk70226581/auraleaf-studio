@@ -34,6 +34,17 @@ const covers = {
 }
 const jhbh = 'jewellery-house-by-harshitah'
 export const artDescriptions = {
+  'plant-pantry':
+    'The Plant Pantry wordmark with interlocking green initials, a leafy sprig and a gold pot',
+  'plant-stamp':
+    'A single P with a green sprig and gold pot for smaller labels',
+  'plant-social': 'The Plant Pantry horizontal logo and round social icon',
+  'plant-applications':
+    'Green and ivory Plant Pantry tags, stationery and a phone screen alongside the brand palette',
+  'plant-sticker':
+    'Round packaging sticker with the abbreviated P and the line Give something that grows',
+  'harmony-campaign-still':
+    'A visitor in a rose sari approaching the floral entrance to Harmony Exhibition',
   'jhbh-portrait': 'Tourmaline drop earring from the JHBH collection',
   'concept-paper': 'Make a Wish invitation with gold stars and a plum envelope',
   'concept-perfume': 'Nehra fragrance in amber glass beside a champaka flower',
@@ -268,11 +279,21 @@ export default function Portfolio({ projects, fullPage = false }) {
                 >
                   {nameOf(src) === 'harmony-exhibition' ? (
                     <HarmonyArtwork loading="lazy" alt={altOf(src, project)} />
+                  ) : project.slug === jhbh ? (
+                    <div className="jewellery-pair">
+                      <img
+                        src="/media/jhbh-portrait.webp"
+                        alt={artDescriptions['jhbh-portrait']}
+                        loading="lazy"
+                      />
+                      <img
+                        src="/media/jhbh-royal-fables-billboard.webp"
+                        alt={artDescriptions['jhbh-royal-fables-billboard']}
+                        loading="lazy"
+                      />
+                    </div>
                   ) : (
                     <img
-                      className={
-                        project.slug === jhbh ? 'portrait-crop' : undefined
-                      }
                       src={
                         src.includes('/concept-')
                           ? src.replace('.webp', '-preview.webp')
@@ -294,22 +315,30 @@ export default function Portfolio({ projects, fullPage = false }) {
                     />
                   )}
                 </Link>
-                {playlist && (
-                  <button
-                    className="play-preview circle"
-                    aria-label={'Play ' + project.title}
-                    onClick={() => setPlaying(playlist)}
-                  >
-                    <Play fill="currentColor" size={16} />
-                  </button>
-                )}
-                {project.concept && (
-                  <span className="concept-tag">
-                    <Sparkles size={14} /> Concept
-                  </span>
-                )}
-                <SaveButton project={project} />
-                {imagesOf(project).length > 0 && (
+              </div>
+              <div className="project-meta">
+                <div>
+                  <h3>
+                    <Link to={'/portfolio/' + project.slug}>
+                      {project.title}
+                    </Link>
+                  </h3>
+                  {project.concept && (
+                    <span className="concept-tag">
+                      <Sparkles size={14} /> Studio concept
+                    </span>
+                  )}
+                </div>
+                <div className="project-tools">
+                  {playlist && (
+                    <button
+                      className="play-preview circle"
+                      aria-label={'Play ' + project.title}
+                      onClick={() => setPlaying(playlist)}
+                    >
+                      <Play fill="currentColor" size={16} />
+                    </button>
+                  )}
                   <button
                     className="expand circle"
                     onClick={() => setPreview({ project, src })}
@@ -317,12 +346,9 @@ export default function Portfolio({ projects, fullPage = false }) {
                   >
                     <Expand size={16} />
                   </button>
-                )}
+                  <SaveButton project={project} />
+                </div>
               </div>
-
-              <h3>
-                <Link to={'/portfolio/' + project.slug}>{project.title}</Link>
-              </h3>
             </article>
           )
         })}
@@ -381,7 +407,8 @@ export function ProjectPage({ projects, missing }) {
   ]
   // Film posters are already visible on their players. Keep the full campaign archive for JHBH.
   const artwork =
-    slug === jhbh
+    story.gallery?.map((file) => '/media/' + file + '.webp') ??
+    (slug === jhbh
       ? [
           '/media/jhbh-tourmaline-still.webp',
           '/media/jhbh-portrait.webp',
@@ -393,7 +420,7 @@ export function ProjectPage({ projects, missing }) {
           (src) =>
             !story.frames.some((f) => f[1] === nameOf(src)) &&
             !films[slug]?.some(([, id]) => nameOf(src) === id + '-still'),
-        )
+        ))
   return (
     <article
       className="project-page"
@@ -413,7 +440,7 @@ export function ProjectPage({ projects, missing }) {
       {artwork.length > 0 && (
         <section className="wrap campaign-art" id="artwork">
           <h2>
-            Campaign <em>gallery.</em>
+            {story.galleryTitle || 'Campaign'} <em>gallery.</em>
           </h2>
           <div className="detail-gallery">
             {slug === jhbh && (

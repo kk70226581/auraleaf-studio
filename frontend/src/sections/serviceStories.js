@@ -78,16 +78,16 @@ export const serviceStories = {
   'brand-identity-logo-design': {
     accent: 'Logo Design',
     gallery: [
-      ['concept-perfume', 'Nehra Parfum · Concept', 'nehra-parfum'],
-      invitation,
-      postcard,
+      ['plant-pantry', 'The Plant Pantry', 'the-plant-pantry'],
+      ['plant-applications', 'Brand applications', 'the-plant-pantry'],
+      ['plant-stamp', 'Packaging mark', 'the-plant-pantry'],
     ],
     heading: ['One identity,', 'many uses.'],
     ideas: [
       [
         'mark',
         'A signature at every size',
-        'A shop sign can carry a full name. A small profile circle needs a simpler shape. Compare both versions at their actual size before choosing a direction.',
+        'The Plant Pantry uses two interlocking Ps in its logo. On a two-inch sticker, one P leaves more room for the sprig and pot.',
         'Your name as it should appear, including the exact spelling and capitals.',
       ],
       [
@@ -145,7 +145,16 @@ export const serviceStories = {
   },
   'event-exhibition-design': {
     accent: 'Design',
-    gallery: [exhibition, fables, invitation],
+    gallery: [
+      exhibition,
+      [
+        'harmony-campaign-still',
+        'Harmony campaign',
+        harmony,
+        'harmony-campaign',
+      ],
+      fables,
+    ],
     heading: ['From first notice', 'to arrival.'],
     ideas: [
       [

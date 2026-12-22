@@ -404,7 +404,6 @@ export default function Header({ openSearch, openGuide, projects, services }) {
             className="mobile-guide"
             onClick={() => runMenuAction(openGuide)}
           >
-            <img src="/media/studio-jasmine.webp" alt="" />
             <Compass size={23} strokeWidth={1.5} />
             <span>Ask the studio guide</span>
             <ArrowUpRight size={18} />

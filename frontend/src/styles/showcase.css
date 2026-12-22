@@ -136,33 +136,7 @@
   opacity: 1;
 }
 .service-frame > img {
-  object-fit: cover;
-}
-.service-frame[aria-hidden='false'] > img {
-  animation: service-zoom 7s ease-out both;
-}
-.service-gallery.is-paused .service-frame > img {
-  animation-play-state: paused;
-}
-@keyframes service-zoom {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.025);
-  }
-}
-.service-frame > img[src*='jhbh-portrait'] {
-  object-position: center 23%;
-}
-.service-frame > img[src*='jhbh-client'] {
-  object-position: center 32%;
-}
-.service-frame > img[src*='jhbh-handloom'] {
-  object-position: center 29%;
-}
-.service-frame > img[src*='harmony-exhibition'] {
-  object-position: center 13%;
+  object-fit: contain;
 }
 .service-gallery:after {
   content: '';

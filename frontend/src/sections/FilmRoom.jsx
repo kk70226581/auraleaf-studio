@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Clapperboard, ListVideo, Play } from 'lucide-react'
 import { SaveButton } from '../components/SavedWork'
@@ -6,7 +6,7 @@ import FilmPlayer, { films } from '../components/FilmPlayer'
 
 const screenings = [
   ['jhbh-tourmaline', 'Tourmaline', 'JHBH · House Journal 001', '0:27'],
-  ['harmony-exhibition-film', 'Harmony Exhibition', 'Event invitation', '0:27'],
+  ['harmony-campaign', 'Harmony Exhibition', 'Campaign reel', '0:18'],
   ['make-a-wish', 'Make a Wish', 'Birthday invitation · Concept', '0:14'],
   [
     'royal-fables-invitation',
@@ -65,8 +65,8 @@ export default function FilmRoom({ projects }) {
                     height="768"
                   />
                   <span>
-                    <Play size={14} fill="currentColor" />
-                    {duration}
+                    <Play size={14} fill="currentColor" /> Play film{' '}
+                    <time>{duration}</time>
                   </span>
                 </button>
                 <div className="screening-credit">

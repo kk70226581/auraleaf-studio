@@ -75,15 +75,16 @@ try {
     'royal-fables-invitation',
     'royal-fables-postcard',
     'harmony-exhibition-film',
+    'harmony-campaign',
     'make-a-wish',
   ]
-  for (const [i, file] of [titles[0], titles[4], titles[5]].entries()) {
+  for (const [i, file] of [titles[0], titles[4], titles[6]].entries()) {
     await page.locator('.play-preview').nth(i).tap()
     await play(file)
     await page.getByLabel('Close films').tap()
   }
   await page.getByText('Watch films', { exact: true }).tap()
-  assert.equal(await page.locator('.cinema option').count(), 6)
+  assert.equal(await page.locator('.cinema option').count(), titles.length)
   for (const file of titles) {
     if (file !== titles[0]) await page.getByLabel('Next film').tap()
     await play(file)

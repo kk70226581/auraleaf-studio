@@ -296,7 +296,7 @@
   border-radius: 8px;
   width: 38px;
   height: 38px;
-  object-fit: cover;
+  object-fit: contain;
 }
 .search-matches strong {
   font-weight: 400;
@@ -397,12 +397,10 @@
 .studio-window > button img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.75s ease;
 }
-.studio-window > button:hover img {
-  transform: scale(1.035);
-}
+
 .studio-window > button span {
   position: absolute;
   right: 20px;
@@ -499,7 +497,7 @@
 .studio-portrait img {
   width: 100%;
   aspect-ratio: 0.9;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 15px;
 }
 .studio-portrait img + img {
@@ -559,7 +557,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .sketch-compare > img:first-child {
   object-fit: contain;

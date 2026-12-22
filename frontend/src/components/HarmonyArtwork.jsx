@@ -19,7 +19,7 @@ export default function HarmonyArtwork({ alt = '', loading = 'eager' }) {
         fetchPriority="low"
       />
       <img
-        src="/media/harmony-exhibition-showcase.webp"
+        src="/media/harmony-campaign-still.webp"
         alt=""
         loading={loading}
         fetchPriority="low"

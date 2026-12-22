@@ -1,0 +1,110 @@
+// Run from the repository root against a built preview or a supplied site origin.
+import { chromium } from 'playwright-core'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+const root = process.argv[2] || 'http://127.0.0.1:4173'
+const { projects, services } = JSON.parse(
+  fs.readFileSync('shared/catalog.json'),
+)
+const pages = [
+  '/',
+  '/services',
+  '/about',
+  '/portfolio',
+  '/contact',
+  ...projects.map((x) => '/portfolio/' + x.slug),
+  ...services.map((x) => '/services/' + x.slug),
+]
+const b = await chromium.launch({ channel: 'chrome' })
+const issues = new Map(),
+  seen = new Set()
+try {
+  const p = await b.newPage({
+    viewport: { width: 1280, height: 950 },
+    reducedMotion: 'reduce',
+  })
+  p.setDefaultTimeout(16000)
+  for (const route of pages) {
+    await p.goto(root + route, { waitUntil: 'domcontentloaded' })
+    if (route === '/portfolio') {
+      await p.getByText('Browse the visual archive').click()
+      await p.locator('.archive-image img').first().waitFor()
+    }
+    await p.locator('main h1').first().waitFor()
+    await p.evaluate(() => document.fonts.ready)
+    for (const w of [1280, 760, 390, 320]) {
+      await p.setViewportSize({ width: w, height: 900 })
+      await p.evaluate(async () => {
+        await new Promise(requestAnimationFrame)
+        await Promise.all(
+          [...document.images].map((i) => {
+            i.loading = 'eager'
+            return i.decode().catch(() => {})
+          }),
+        )
+      })
+      const findings = await p.evaluate(() => {
+        const errors = []
+        if (document.documentElement.scrollWidth > innerWidth + 1)
+          errors.push(['overflow', document.documentElement.scrollWidth])
+        for (const i of document.images) {
+          const cs = getComputedStyle(i),
+            r = i.getBoundingClientRect()
+          const key =
+            (i.parentElement.className ||
+              i.parentElement.parentElement.className) +
+            ' ' +
+            i.className +
+            ' ' +
+            i.src.split('/').pop()
+          if (!i.naturalWidth) {
+            errors.push(['missing', key])
+            continue
+          }
+          if (!r.width || !r.height) continue
+          const ratio = i.naturalWidth / i.naturalHeight
+          const diff = Math.abs(
+            Math.log(i.clientWidth / i.clientHeight / ratio),
+          )
+          if (diff > 0.026 && !['contain', 'scale-down'].includes(cs.objectFit))
+            errors.push([
+              cs.objectFit,
+              key,
+              Math.round((1 - Math.exp(-diff)) * 100) + '%',
+            ])
+          for (
+            let a = i.parentElement;
+            a && a.tagName !== 'BODY';
+            a = a.parentElement
+          ) {
+            if (!['hidden', 'clip'].includes(getComputedStyle(a).overflowX))
+              continue
+            const o = a.getBoundingClientRect()
+            if (
+              o.width &&
+              o.height &&
+              (r.left < o.left - 2 ||
+                r.right > o.right + 2 ||
+                r.top < o.top - 2 ||
+                r.bottom > o.bottom + 2)
+            ) {
+              errors.push(['clipped', key, String(a.className).slice(0, 42)])
+              break
+            }
+          }
+        }
+        return [document.images.length, errors]
+      })
+      for (const [name, k, v] of findings[1]) {
+        const id = name + ' ' + k
+        if (!issues.has(id)) issues.set(id, [route, w, v])
+      }
+      seen.add(route + '@' + w)
+    }
+  }
+  console.log(seen.size, 'layouts checked', issues.size, 'findings')
+  console.log([...issues].map(([k, v]) => k + ' ' + v.join(' ')).join('\n'))
+  assert.deepEqual([...issues], [])
+} finally {
+  await b.close()
+}
