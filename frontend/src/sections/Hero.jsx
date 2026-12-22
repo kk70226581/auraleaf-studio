@@ -1,10 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
+  ArrowDownRight,
+  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   Instagram,
   Expand,
+  Clapperboard,
   Pause,
   Play,
 } from 'lucide-react'
@@ -64,6 +67,59 @@ const exhibits = [
 const count = exhibits.length
 const number = (i) => String(i + 1).padStart(2, '0')
 
+function BotanicalAccent() {
+  return (
+    <svg
+      className="cover-branch"
+      aria-hidden="true"
+      viewBox="0 0 390 350"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.1"
+    >
+      <defs>
+        <g id="cover-leaf">
+          <path d="M0 0C12 -21 33 -33 60 -30C85 -28 110 -16 126 -20C94 14 51 28 0 0Z" />
+          <path d="M0 0C37 -14 75 0 126 -20M21 -5Q39 -20 55 -24M38 -7Q64 -25 80 -22M56 -7Q77 -18 96 -17M74 -9Q93 -14 109 -15M14 -3Q31 3 44 11M30 -6Q52 0 63 10M50 -7Q67 -4 81 4M69 -8Q84 -8 93 -3" />
+        </g>
+      </defs>
+      <path d="M409 -13C357 3 287 49 223 96S110 144 25 143M266 65C243 117 211 164 150 210M329 26Q277 39 216 30M180 119Q124 122 78 106M190 176Q153 215 138 266" />
+      <use
+        href="#cover-leaf"
+        transform="translate(225 95)rotate(188)scale(1.14)"
+      />
+      <use
+        href="#cover-leaf"
+        transform="translate(134 135)rotate(162)scale(.98)"
+      />
+      <use
+        href="#cover-leaf"
+        transform="translate(258 82)rotate(112)scale(.9)"
+      />
+      <use
+        href="#cover-leaf"
+        transform="translate(223 142)rotate(93)scale(1.24)"
+      />
+      <use
+        href="#cover-leaf"
+        transform="translate(166 196)rotate(151)scale(.86)"
+      />
+      <use
+        href="#cover-leaf"
+        transform="translate(148 235)rotate(109)scale(.86)"
+      />
+      <use
+        href="#cover-leaf"
+        transform="translate(300 46)rotate(81)scale(1.14)"
+      />
+      <use
+        href="#cover-leaf"
+        transform="translate(240 33)rotate(201)scale(.83)"
+      />
+    </svg>
+  )
+}
+
 function OpeningGallery({ watching, onExpand, onWatch }) {
   const [active, setActive] = useState(0)
   const [focused, setFocused] = useState(false)
@@ -80,22 +136,29 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
     const placements = new Map()
     for (const print of row.children) {
       const old = previous.current.get(print)
-      print.getAnimations().forEach((animation) => animation.cancel())
+      old?.animation?.cancel()
       const { offsetLeft: left, offsetWidth: width } = print
-      placements.set(print, { left, width, rowWidth: row.clientWidth })
+      const position = {
+        left,
+        width,
+        rowWidth: row.clientWidth,
+        rotate: getComputedStyle(print).rotate,
+      }
+      placements.set(print, position)
       if (reduced || !width || !old || old.rowWidth !== row.clientWidth)
         continue
       const dx = old.left - left + (old.width - width) / 2
       const wrap = !old.width || Math.abs(dx) > row.clientWidth * 0.57
-      print.animate(
+      position.animation = print.animate(
         [
           wrap
             ? { opacity: 0, transform: 'scale(.92)' }
             : {
+                rotate: old.rotate,
                 transform:
                   'translateX(' + dx + 'px) scale(' + old.width / width + ')',
               },
-          { opacity: 1, transform: 'none' },
+          { opacity: 1, transform: 'none', rotate: position.rotate },
         ],
         { duration: 540, easing: 'cubic-bezier(.22,.72,.2,1)' },
       )
@@ -153,6 +216,7 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
       role="region"
       aria-roledescription="carousel"
       aria-label="Featured projects"
+      data-feature={item.photo}
       ref={map}
       onKeyDown={(e) => {
         if (e.altKey || e.ctrlKey || e.metaKey) return
@@ -208,6 +272,7 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
                 (work.photo === 'harmony-exhibition' ? ' cover-harmony' : '')
               }
               key={work.photo}
+              data-wide={work.original ? true : undefined}
               data-square={work.ratio === '1/1' || undefined}
               data-active={offset === 0}
               data-place={offset}
@@ -239,18 +304,57 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
       </div>
       <div className="cover-bar">
         <div
+          className="cover-credit"
+          onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
+          onBlur={() => setFocused(false)}
+        >
+          <Link className="cover-caption" key={item.photo} to={item.to}>
+            <strong>
+              {item.title}
+              <ArrowUpRight size={16} />
+            </strong>
+            <span>{item.kind}</span>
+          </Link>
+          {onExpand && (
+            <button
+              className="cover-source poster-expand"
+              aria-label={'Enlarge ' + item.title + ' poster'}
+              onClick={() => onExpand(item)}
+            >
+              <Expand size={18} />
+            </button>
+          )}
+          {item.film && onWatch && (
+            <button
+              className="cover-source cover-reel"
+              aria-label={'Play ' + item.title + ' here'}
+              onClick={() => onWatch(item.film)}
+            >
+              <Clapperboard size={18} />
+            </button>
+          )}
+          {item.instagram && (
+            <a
+              className="cover-source"
+              href={item.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={'Open ' + item.title + ' on Instagram in a new tab'}
+            >
+              <Instagram size={18} />
+            </a>
+          )}
+        </div>
+        <div
           className="cover-controls"
           role="group"
           aria-label="Slideshow controls"
         >
-          <button onClick={() => advance(-1)} aria-label="Previous project">
-            <ChevronLeft size={21} />
-          </button>
           <span className="cover-count" aria-hidden="true">
             {number(active)} <span>/</span> {number(count - 1)}
           </span>
-          <button onClick={() => advance(1)} aria-label="Next project">
-            <ChevronRight size={21} />
+          <button onClick={() => advance(-1)} aria-label="Previous project">
+            <ChevronLeft size={21} />
           </button>
           <button
             className="cover-play"
@@ -270,56 +374,9 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
             </svg>
             <Toggle size={13} fill="currentColor" />
           </button>
-        </div>
-        <div
-          className="cover-credit"
-          onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
-          onBlur={() => setFocused(false)}
-        >
-          <Link className="cover-caption" key={item.photo} to={item.to}>
-            <strong>{item.title}</strong>
-            <span>{item.kind}</span>
-          </Link>
-          {onExpand && (
-            <button
-              className="cover-source poster-expand"
-              aria-label={'Enlarge ' + item.title + ' poster'}
-              onClick={() => onExpand(item)}
-            >
-              <Expand size={18} />
-            </button>
-          )}
-          {item.film && onWatch && (
-            <button
-              className="cover-source cover-reel"
-              aria-label={'Play ' + item.title + ' here'}
-              onClick={() => onWatch(item.film)}
-            >
-              <Play fill="currentColor" size={16} />
-            </button>
-          )}
-          {item.instagram && (
-            <a
-              className="cover-source"
-              href={item.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={'Open ' + item.title + ' on Instagram in a new tab'}
-            >
-              <Instagram size={18} />
-            </a>
-          )}
-        </div>
-        <div className="cover-links">
-          <Link className="scroll-link" to="#portfolio">
-            View work
-          </Link>
-          {onWatch && (
-            <button className="watch" onClick={() => onWatch()}>
-              <Play size={13} fill="currentColor" />
-              Watch films
-            </button>
-          )}
+          <button onClick={() => advance(1)} aria-label="Next project">
+            <ChevronRight size={21} />
+          </button>
         </div>
       </div>
 
@@ -341,6 +398,7 @@ export default function Hero({ projects }) {
     .flatMap((p) => films[p.slug] || [])
   return (
     <section className="cover" id="home" aria-label="Design studio">
+      <BotanicalAccent />
       <div className="cover-inner">
         <div className="cover-copy">
           <h1>
@@ -368,6 +426,19 @@ export default function Hero({ projects }) {
             An online creative studio for branding, social media content, brand
             videos and websites.
           </p>
+          <div className="cover-links">
+            <Link className="scroll-link" to="#portfolio">
+              View work <ArrowDownRight size={17} />
+            </Link>
+            {playlist.length > 0 && (
+              <button className="watch" onClick={() => setWatching(0)}>
+                <span>
+                  <Play size={13} fill="currentColor" />
+                </span>
+                Watch films
+              </button>
+            )}
+          </div>
         </div>
         <OpeningGallery
           watching={watching !== null || Boolean(project)}
