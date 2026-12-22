@@ -211,15 +211,15 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
               data-place={offset}
               style={{ order: offset, aspectRatio: work.ratio || '9/16' }}
             >
+              {/* Keep the decoded image mounted when its action changes. */}
+              {artwork}
               {offset === 0 ? (
                 <Link
                   className="cover-project"
                   to={work.to}
                   aria-label={'View project: ' + work.title}
                   draggable={false}
-                >
-                  {artwork}
-                </Link>
+                />
               ) : (
                 <button
                   className={
@@ -229,9 +229,7 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
                   }
                   aria-label={'Show ' + work.title}
                   onClick={() => select(i)}
-                >
-                  {artwork}
-                </button>
+                />
               )}
             </div>
           )

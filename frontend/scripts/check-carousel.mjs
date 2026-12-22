@@ -26,7 +26,16 @@ async function check(engine) {
       )
     }
     await current(0)
+    const originalImages = await carousel
+      .locator('.cover-print img')
+      .elementHandles()
     await current(1)
+    for (const img of originalImages)
+      assert.ok(
+        await img.evaluate((node) => node.isConnected),
+        'Slideshow must retain decoded images',
+      )
+
     await carousel.getByLabel('Enlarge Harmony Exhibition poster').tap()
     await page.locator('.lightbox-photo').evaluate((img) => img.decode())
     assert.equal(await page.locator('.cover-carousel.is-moving').count(), 0)
