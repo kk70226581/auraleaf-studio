@@ -1,3 +1,4 @@
+import { callNumber } from '../contactDetails'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Send, X } from 'lucide-react'
@@ -54,7 +55,10 @@ function reply(text, { founder, services, projects }) {
       to: '/services',
     }
   return {
-    text: 'Share your brief with the studio at studioauraleaf@gmail.com or call +91 91014 80274.',
+    text:
+      'Share your brief with the studio at studioauraleaf@gmail.com or call ' +
+      callNumber +
+      '.',
     label: 'Start an enquiry',
     to: '/contact',
   }

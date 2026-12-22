@@ -3,10 +3,8 @@ export const guides = {
   'brand-identity-logo-design': {
     group: 'Branding',
     label: 'Branding',
-    image: 'concept-tea',
-    alt: 'Bora Assam Tea packaging with an illustrated hillside and gold lettering',
-    example: 'Bora Assam Tea · Concept',
-    project: 'bora-assam-tea',
+    image: 'concept-perfume',
+    alt: 'Nehra Parfum lettering on an amber glass bottle beside a champaka flower',
     summary:
       'A logo, colours and type that work together on a label, a screen or a shop sign.',
     intro:
@@ -38,7 +36,7 @@ export const guides = {
       [
         'Explore',
         'Compare visual directions',
-        'Try lettering and colours on a real application, such as a tea tin or a visiting card.',
+        'Try lettering and colours on a real application, such as a product label or a visiting card.',
       ],
       [
         'Refine',
@@ -59,8 +57,6 @@ export const guides = {
     label: 'Social design',
     image: 'jhbh-portrait',
     alt: 'Jewellery House by Harshitah campaign portrait',
-    example: 'JHBH · View the carousel',
-    project: 'jewellery-house-by-harshitah',
     summary: 'Posts, stories and carousels that carry one idea across a feed.',
     intro:
       'Give every swipe a purpose. Introduce a collection, show a detail up close and finish with a clear invitation to visit or enquire.',
@@ -106,8 +102,6 @@ export const guides = {
     label: 'Campaigns',
     image: 'jhbh-royal-fables-billboard',
     alt: 'Royal Fables outdoor campaign for JHBH',
-    example: 'JHBH · Royal Fables',
-    project: 'jewellery-house-by-harshitah',
     summary:
       'Posters, flyers and banners with a message people can read at a glance.',
     intro:
@@ -154,9 +148,6 @@ export const guides = {
     label: 'Events',
     image: 'harmony-exhibition',
     alt: 'Harmony Exhibition invitation with a floral border',
-    example: 'Harmony Exhibition',
-    project: 'harmony-exhibition-2026',
-    film: true,
     summary: 'Invitations, countdowns and venue artwork in one visual style.',
     intro:
       'Give guests a feel for the occasion before they arrive. Carry the colours and motifs from the first invitation through to the welcome sign.',
@@ -205,9 +196,6 @@ export const guides = {
     label: 'Films & reels',
     image: 'concept-paper',
     alt: 'Burgundy and ivory birthday stationery with a gold moon',
-    example: 'Make a Wish · Concept',
-    project: 'animated-birthday-invitation',
-    film: true,
     summary:
       'Animated invitations, product films and short stories for mobile viewing.',
     intro:
@@ -254,11 +242,9 @@ export const guides = {
   },
   'social-media-creative-management': {
     group: 'Social & motion',
-    label: 'Social management',
+    label: 'Monthly Social Content',
     image: 'jhbh-handloom',
     alt: 'JHBH handloom campaign artwork',
-    example: 'JHBH · Campaign collection',
-    project: 'jewellery-house-by-harshitah',
     summary:
       'A creative calendar and coordinated batches of artwork for a consistent feed.',
     intro:
@@ -305,7 +291,7 @@ export const guides = {
   },
   'website-design': {
     group: 'Web & automation',
-    label: 'Web design',
+    label: 'Website Design',
     image: 'portfolio-studio-mood',
     alt: 'Auraleaf Studio website layout study',
     demo: 'web',
@@ -352,7 +338,7 @@ export const guides = {
   },
   'business-automation': {
     group: 'Web & automation',
-    label: 'Automation',
+    label: 'Business Automation',
     image: 'studio-founder-desk',
     alt: 'Design studio desk',
     demo: 'flow',

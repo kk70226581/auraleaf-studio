@@ -1,29 +1,46 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSavedWork } from './SavedWork'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import {
-  Menu,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
   Search,
   Compass,
-  Sparkles,
+  Clapperboard,
   Heart,
-  X,
   House,
   LayoutGrid,
   Layers,
   Sprout,
   MessageCircle,
+  Mail,
+  Phone,
+  Plus,
+  Minus,
 } from 'lucide-react'
+import { callLink, whatsapp, emailLink } from '../contactDetails'
+import { icons } from './serviceIcons'
+import { guides } from '../sections/serviceGuides'
 
 export const links = [
-  { to: '/portfolio', label: 'All Work', icon: LayoutGrid },
-  { to: '/services', label: 'Services', icon: Layers },
+  { to: '/portfolio', label: 'All Work', icon: LayoutGrid, section: 'work' },
+  { to: '/services', label: 'Services', icon: Layers, section: 'services' },
   { to: '/about', label: 'Studio', icon: Sprout },
+]
+const destinations = [
+  { to: '/', label: 'Home', icon: House },
+  ...links,
+  { to: '/#films', label: 'Film Room', icon: Clapperboard },
+]
+const phoneDestinations = [
+  ...destinations,
+  { to: '/contact', label: 'Contact', icon: MessageCircle },
 ]
 
 export function Brand() {
   return (
-    <Link className="brand" to="/">
+    <Link tabIndex={0} className="brand" to="/">
       <img src="/media/auraleaf-mark.webp" alt="" width="40" height="40" />
       <span>
         Auraleaf <small>STUDIO</small>
@@ -32,65 +49,272 @@ export function Brand() {
   )
 }
 
-export default function Header({ openSearch, openGuide }) {
+// Explicit tab stops keep every link reachable in WebKit keyboard navigation.
+function ServiceLinks({ services, mobile, pathname }) {
+  const [preview, setPreview] = useState(null)
+  const current =
+    preview || services.find((s) => pathname === '/services/' + s.slug)
+  const guide = guides[current?.slug]
+  return (
+    <>
+      {!mobile && (
+        <Link tabIndex={0} className="menu-feature" to="/services">
+          <img
+            key={guide?.image}
+            src={'/media/' + (guide?.image || 'services-atelier') + '.webp'}
+            alt=""
+          />
+          <span aria-hidden="true">{guide?.label || 'Our services'}</span>
+          <small>
+            All services <ArrowRight size={16} />
+          </small>
+        </Link>
+      )}
+      <div
+        className="menu-services"
+        onMouseLeave={() => setPreview(null)}
+        onBlur={() => setPreview(null)}
+      >
+        {services.map((s) => {
+          const Icon = icons[s.slug] || Layers
+          const path = '/services/' + s.slug
+          return (
+            <Link
+              tabIndex={0}
+              key={s.slug}
+              to={path}
+              aria-current={path === pathname ? 'page' : undefined}
+              onMouseEnter={() => setPreview(s)}
+              onFocus={() => setPreview(s)}
+            >
+              <span className="menu-symbol">
+                <Icon size={19} strokeWidth={1.55} />
+              </span>
+              <span>{s.title}</span>
+              <ArrowUpRight className="menu-out" size={15} />
+            </Link>
+          )
+        })}
+      </div>
+    </>
+  )
+}
+
+function WorkLinks({ projects, mobile }) {
+  return (
+    <>
+      {!mobile && (
+        <div className="menu-panel-title">
+          <p className="eyebrow ruled">Selected work</p>
+          <Link tabIndex={0} to="/portfolio">
+            View all work <ArrowRight size={16} />
+          </Link>
+        </div>
+      )}
+      <div className="menu-projects">
+        {projects
+          .filter((p) => p.featured)
+          .map((p) => (
+            <Link tabIndex={0} key={p.slug} to={'/portfolio/' + p.slug}>
+              <span>
+                <img
+                  src={
+                    p.slug === 'jewellery-house-by-harshitah'
+                      ? '/media/jhbh-portrait.webp'
+                      : p.coverImage
+                  }
+                  alt=""
+                />
+              </span>
+              <strong>
+                {p.title}
+                {p.concept && <small>Concept</small>}
+              </strong>
+              <ArrowUpRight size={16} />
+            </Link>
+          ))}
+      </div>
+      {!mobile && (
+        <div className="work-extras">
+          <Link tabIndex={0} to="/#films">
+            <Clapperboard size={16} /> Film Room
+          </Link>
+          <Link tabIndex={0} to="/portfolio?saved=1">
+            <Heart size={16} /> Saved work
+          </Link>
+        </div>
+      )}
+    </>
+  )
+}
+
+function NavigationLinks({
+  mobile = false,
+  current,
+  section,
+  changeSection,
+  projects,
+  services,
+  pathname,
+}) {
+  return (mobile ? phoneDestinations : destinations).map((item) => {
+    const { label, to, icon: Icon, section: name } = item
+    const expanded = !!name && name === section
+    const menuId = (mobile ? 'mobile-' : 'desktop-') + name
+    const Highlight = expanded ? Minus : Plus
+    return (
+      <div
+        className={
+          'nav-entry' +
+          (current === to ? ' is-current' : '') +
+          (expanded ? ' is-open' : '')
+        }
+        key={to}
+      >
+        <Link
+          tabIndex={0}
+          className="nav-destination"
+          to={to}
+          aria-current={current === to ? 'page' : undefined}
+        >
+          {mobile && <Icon strokeWidth={1.65} size={18} aria-hidden="true" />}
+          {label}
+          {mobile && !name && <ArrowUpRight className="menu-out" size={17} />}
+        </Link>
+        {name && (
+          <button
+            className="nav-disclosure"
+            aria-label={
+              (expanded ? 'Hide ' : 'Show ') +
+              (name === 'work' ? 'featured projects' : 'service links')
+            }
+            aria-expanded={expanded}
+            aria-controls={expanded ? menuId : undefined}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowDown') {
+                e.preventDefault()
+                changeSection(name, e.currentTarget)
+                requestAnimationFrame(() =>
+                  document.getElementById(menuId)?.querySelector('a')?.focus(),
+                )
+              }
+            }}
+            onClick={(e) =>
+              changeSection(expanded ? null : name, e.currentTarget)
+            }
+          >
+            {mobile ? <Highlight size={18} /> : <ChevronDown size={15} />}
+          </button>
+        )}
+        {expanded && (
+          <div className={'menu-panel panel-' + name} id={menuId}>
+            {name === 'services' ? (
+              <ServiceLinks
+                services={services}
+                mobile={mobile}
+                pathname={pathname}
+              />
+            ) : (
+              <WorkLinks projects={projects} mobile={mobile} />
+            )}
+          </div>
+        )}
+      </div>
+    )
+  })
+}
+
+export default function Header({ openSearch, openGuide, projects, services }) {
   const { saved } = useSavedWork()
-  const { key, hash, pathname } = useLocation()
-  const [open, setOpen] = useState(false)
-  const currentPage =
-    pathname === '/' && hash === '#concepts'
-      ? '/#concepts'
-      : '/' + (pathname.split('/')[1] || '')
+  const { key, hash, pathname, search } = useLocation()
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [section, setSection] = useState(null)
   const toggle = useRef(null)
+  const trigger = useRef(null)
+  const header = useRef(null)
+  const savedPage =
+    pathname === '/portfolio' &&
+    new URLSearchParams(search).get('saved') === '1'
+  const current = savedPage
+    ? 'saved'
+    : pathname === '/' && hash === '#films'
+      ? '/#films'
+      : '/' + (pathname.split('/')[1] || '')
+  const close = () => {
+    setSection(null)
+    setMobileOpen(false)
+  }
   const runMenuAction = (action) => {
-    setOpen(false)
-    toggle.current?.focus({ preventScroll: true })
+    if (mobileOpen) toggle.current?.focus({ preventScroll: true })
+    close()
     action()
   }
-
+  const menuProps = {
+    current,
+    pathname,
+    projects,
+    services,
+    section,
+    changeSection: (next, button) => {
+      trigger.current = button
+      setSection(next)
+    },
+  }
   useEffect(() => {
-    if (!open) return
-    function close(event) {
-      if (event.key === 'Escape') {
-        setOpen(false)
-        toggle.current?.focus()
+    close()
+  }, [key])
+  useEffect(() => {
+    if (!mobileOpen && !section) return
+    const dismiss = (e) => {
+      if (!header.current?.contains(e.target)) close()
+    }
+    const escape = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        close()
+        const target = mobileOpen ? toggle.current : trigger.current
+        target?.focus({ preventScroll: true })
       }
     }
-    const dismiss = (e) => {
-      if (!e.target.closest('.masthead')) setOpen(false)
-    }
-    const desktop = matchMedia('(min-width: 701px)')
-    const reset = () => setOpen(false)
+    const desktop = matchMedia('(min-width:701px)')
+    const reset = () => close()
+    if (mobileOpen) document.documentElement.classList.add('menu-showing')
+    if (!mobileOpen) window.addEventListener('scroll', reset, { passive: true })
     desktop.addEventListener('change', reset)
     document.addEventListener('pointerdown', dismiss)
     document.addEventListener('focusin', dismiss)
-    window.addEventListener('keydown', close)
+    document.addEventListener('keydown', escape)
     return () => {
+      document.documentElement.classList.remove('menu-showing')
+      window.removeEventListener('scroll', reset)
       desktop.removeEventListener('change', reset)
       document.removeEventListener('pointerdown', dismiss)
       document.removeEventListener('focusin', dismiss)
-      window.removeEventListener('keydown', close)
+      document.removeEventListener('keydown', escape)
     }
-  }, [open])
-  useEffect(() => setOpen(false), [key])
+  }, [mobileOpen, section])
   return (
-    <header className="masthead">
+    <header
+      ref={header}
+      className="masthead"
+      onFocus={(e) => {
+        if (!mobileOpen && section && !e.target.closest('.is-open'))
+          setSection(null)
+      }}
+      onClick={(e) => {
+        if (e.target.closest('a')) close()
+      }}
+    >
+      {(mobileOpen || section) && (
+        <div className="menu-shade" aria-hidden="true" onClick={close} />
+      )}
       <div className="wrap mast-row">
         <Brand />
         <nav className="desktop-nav" aria-label="Main navigation">
-          {links.map((l) => (
-            <NavLink key={l.to} to={l.to}>
-              <l.icon size={18} aria-hidden="true" /> {l.label}
-            </NavLink>
-          ))}
-          <Link
-            className={
-              'concept-nav' +
-              (pathname === '/' && hash === '#concepts' ? ' active' : '')
-            }
-            to="/#concepts"
-          >
-            <Sparkles size={18} /> Concepts
-          </Link>
+          <NavigationLinks
+            {...menuProps}
+            section={mobileOpen ? null : section}
+          />
         </nav>
         <div className="nav-actions">
           <button
@@ -98,35 +322,58 @@ export default function Header({ openSearch, openGuide }) {
             aria-label="Search the site"
             title="Search (Ctrl or ⌘ + K)"
             aria-keyshortcuts="Control+k Meta+k"
-            onClick={openSearch}
+            onClick={() => runMenuAction(openSearch)}
           >
             <Search size={20} />
           </button>
           <Link
+            tabIndex={0}
             className="saved-nav"
             to="/portfolio?saved=1"
-            aria-label={'Saved work, ' + saved.length + ' projects'}
+            aria-current={savedPage ? 'page' : undefined}
+            aria-label={
+              'Saved work, ' +
+              saved.length +
+              (saved.length === 1 ? ' project' : ' projects')
+            }
             title="Saved work"
           >
             <Heart size={20} fill={saved.length ? 'currentColor' : 'none'} />
-            {saved.length > 0 && <span>{saved.length}</span>}
+            {saved.length > 0 && <span key={saved.length}>{saved.length}</span>}
           </Link>
-          <Link to="/contact" className="nav-cta">
-            <MessageCircle size={18} /> Let’s talk
-          </Link>
+          {savedPage ? (
+            <Link tabIndex={0} to="/contact" className="nav-cta">
+              <MessageCircle size={17} />
+              Let’s talk
+            </Link>
+          ) : (
+            <a
+              className="nav-cta"
+              href={whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle size={17} /> WhatsApp
+            </a>
+          )}
           <button
             ref={toggle}
-            className="menu-toggle circle"
-            aria-controls="mobile-nav"
-            aria-expanded={open}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen(!open)}
+            className="menu-toggle"
+            aria-controls={mobileOpen ? 'mobile-nav' : undefined}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => {
+              setSection(null)
+              setMobileOpen(!mobileOpen)
+            }}
           >
-            {open ? <X /> : <Menu />}
+            <span />
+            <span />
+            <span />
           </button>
         </div>
       </div>
-      {open && (
+      {mobileOpen && (
         <nav
           id="mobile-nav"
           className="mobile-nav"
@@ -136,30 +383,31 @@ export default function Header({ openSearch, openGuide }) {
             className="mobile-search"
             onClick={() => runMenuAction(openSearch)}
           >
-            <Search size={19} />
-            Search work and services
+            <Search size={19} /> Search work and services
           </button>
-          {[
-            { to: '/', label: 'Home', icon: House },
-            ...links,
-            { to: '/#concepts', label: 'Concepts', icon: Sparkles },
-            { to: '/contact', label: 'Contact', icon: MessageCircle },
-          ].map((l) => (
-            <Link
-              onClick={() => setOpen(false)}
-              aria-current={l.to === currentPage ? 'page' : undefined}
-              key={l.to}
-              to={l.to}
-            >
-              <l.icon size={18} aria-hidden="true" /> {l.label}
-            </Link>
-          ))}
+          <NavigationLinks mobile {...menuProps} />
+          <div className="menu-contact">
+            <a href={whatsapp}>
+              <MessageCircle size={17} />
+              WhatsApp
+            </a>
+            <a href={callLink}>
+              <Phone size={17} />
+              Call
+            </a>
+            <a href={emailLink}>
+              <Mail size={17} />
+              Email
+            </a>
+          </div>
           <button
             className="mobile-guide"
             onClick={() => runMenuAction(openGuide)}
           >
-            <Compass size={18} />
-            Ask the studio guide
+            <img src="/media/studio-jasmine.webp" alt="" />
+            <Compass size={23} strokeWidth={1.5} />
+            <span>Ask the studio guide</span>
+            <ArrowUpRight size={18} />
           </button>
         </nav>
       )}

@@ -2,19 +2,14 @@ import { useState } from 'react'
 import { Link, useParams, useLocation } from 'react-router-dom'
 import {
   PenTool,
-  PanelsTopLeft,
-  Megaphone,
   CalendarDays,
   Clapperboard,
-  GalleryVerticalEnd,
-  Workflow,
   Monitor,
   Layers,
   LayoutGrid,
   X,
   Compass,
   MessageCircle,
-  Play,
   Images,
   Smartphone,
   Mail,
@@ -30,7 +25,6 @@ import {
   Files,
   MessagesSquare,
   Lightbulb,
-  ListChecks,
   LayoutTemplate,
   ScanEye,
   FileCheck2,
@@ -52,18 +46,10 @@ import {
 import { guides } from './serviceGuides'
 import { Process, FAQ } from './Studio'
 import { useViewer } from '../hooks/useViewer'
-import FilmPlayer, { films } from '../components/FilmPlayer'
+import { serviceStories } from './serviceStories'
+import { ServiceMap, ServiceOpening } from './ServiceShowcase'
 
-const icons = {
-  'brand-identity-logo-design': PenTool,
-  'social-media-design': PanelsTopLeft,
-  'promotional-design': Megaphone,
-  'event-exhibition-design': CalendarDays,
-  'video-flyers-reels': Clapperboard,
-  'social-media-creative-management': GalleryVerticalEnd,
-  'website-design': Monitor,
-  'business-automation': Workflow,
-}
+import { icons } from '../components/serviceIcons'
 const briefIcons = {
   'brand-identity-logo-design': [PenTool, SwatchBook, Mail, BookOpen],
   'social-media-design': [
@@ -139,7 +125,6 @@ function GoalFinder({ services, onClose }) {
 
 function Example({ service, compact = false }) {
   const guide = guides[service.slug]
-  const [playing, setPlaying] = useState(false)
   const [phone, setPhone] = useState(false)
   const [step, setStep] = useState(0)
   if (guide?.demo === 'web')
@@ -157,15 +142,16 @@ function Example({ service, compact = false }) {
             <i />
           </div>
           <div className="web-screen">
-            <img src="/media/auraleaf-identity.webp" alt="" />
             <span>
-              Design with
-              <br />
-              <em>character.</em>
+              Design with <em>character.</em>
             </span>
           </div>
           <div className="web-thumbs">
-            {['concept-paper', 'concept-tea', 'concept-perfume'].map((f) => (
+            {[
+              'concept-perfume-preview',
+              'jhbh-portrait',
+              'harmony-exhibition',
+            ].map((f) => (
               <img key={f} src={'/media/' + f + '.webp'} alt="" />
             ))}
           </div>
@@ -240,70 +226,30 @@ function Example({ service, compact = false }) {
       </div>
     )
   }
-  const samples =
-    service.slug === 'social-media-creative-management'
-      ? ['jhbh-independence.webp', 'jhbh-handloom.webp', 'jhbh-portrait.webp']
-      : service.slug === 'social-media-design' && !compact
-        ? ['iim-01.jpg', 'iim-02.jpg', 'iim-03.jpg']
-        : null
-  const path =
-    '/portfolio/' +
-    guide?.project +
-    (service.slug === 'social-media-design' ? '#journey' : '')
+  if (service.slug === 'social-media-creative-management')
+    return (
+      <div
+        className="campaign-samples"
+        role="img"
+        aria-label="JHBH campaign artwork"
+      >
+        {['jhbh-independence', 'jhbh-handloom', 'jhbh-portrait'].map((file) => (
+          <img
+            key={file}
+            src={'/media/' + file + '.webp'}
+            alt=""
+            loading="lazy"
+          />
+        ))}
+      </div>
+    )
   return (
-    <>
-      {samples ? (
-        <div
-          className="campaign-samples"
-          role="img"
-          aria-label={
-            compact
-              ? 'Campaign artwork'
-              : service.slug === 'social-media-design'
-                ? 'The first three panels of My IIM Journey'
-                : 'Three JHBH campaigns for Independence Day, Handloom Day and Tourmaline'
-          }
-        >
-          {samples.map((src) => (
-            <img
-              key={src}
-              src={'/media/' + src}
-              alt=""
-              loading={compact ? 'lazy' : 'eager'}
-            />
-          ))}
-        </div>
-      ) : (
-        <img
-          className={'sample-art sample-' + service.slug}
-          src={guide ? '/media/' + guide.image + '.webp' : service.image}
-          alt={compact ? '' : guide?.alt || service.title}
-          loading={compact ? 'lazy' : 'eager'}
-        />
-      )}
-      {!compact && guide?.project && (
-        <div className="sample-link">
-          {guide.film && (
-            <button
-              onClick={() => setPlaying(true)}
-              aria-label={'Play ' + guide.example}
-            >
-              <Play size={19} fill="currentColor" />
-            </button>
-          )}
-          <Link to={path}>
-            <Images size={18} />
-            {guide.example}
-          </Link>
-        </div>
-      )}
-      {playing && (
-        <FilmPlayer
-          playlist={films[guide.project]}
-          onClose={() => setPlaying(false)}
-        />
-      )}
-    </>
+    <img
+      className={'sample-art sample-' + service.slug}
+      src={guide ? '/media/' + guide.image + '.webp' : service.image}
+      alt={compact ? '' : guide?.alt || service.title}
+      loading={compact ? 'lazy' : 'eager'}
+    />
   )
 }
 function ServiceTile({ service }) {
@@ -415,7 +361,9 @@ export function Services({ services, fullPage = false, process }) {
   )
 }
 
-function Brief({ guide, selected, toggle, href, checks }) {
+function Brief({ guide, selected, toggle, href, checks, preset, setSelected }) {
+  const includesPreset = preset && preset[1].every((i) => selected.includes(i))
+
   return (
     <section id="brief" className="brief-builder">
       <div className="wrap">
@@ -428,9 +376,28 @@ function Brief({ guide, selected, toggle, href, checks }) {
             What do you <em>need?</em>
           </h2>
           <p>
-            Choose the pieces you’re interested in. We’ll include them in your
-            enquiry.
+            Choose any combination. You can review your selections before you
+            send a message.
           </p>
+          {preset && (
+            <div className="brief-shortcut">
+              <p>Suggested combination</p>
+              <button
+                onClick={() =>
+                  setSelected((prev) =>
+                    includesPreset
+                      ? prev.filter((i) => !preset[1].includes(i))
+                      : [...new Set([...prev, ...preset[1]])],
+                  )
+                }
+                aria-pressed={includesPreset}
+              >
+                {includesPreset ? <Check size={16} /> : <Plus size={16} />}
+                {preset[0]}
+              </button>
+              <p>{preset[1].map((i) => guide.options[i][0]).join(' · ')}</p>
+            </div>
+          )}
         </div>
         <div
           className="brief-choices"
@@ -468,6 +435,11 @@ function Brief({ guide, selected, toggle, href, checks }) {
               ? selected.length + ' of ' + guide.options.length + ' selected'
               : 'Selection optional'}
           </span>
+          {selected.length > 0 && (
+            <button className="ink-link" onClick={() => setSelected([])}>
+              Clear all
+            </button>
+          )}
         </div>
       </div>
     </section>
@@ -486,6 +458,11 @@ export function ServicePage({ services, missing }) {
   })
   if (!s) return missing
   const guide = guides[slug]
+  const story = serviceStories[slug]
+  const toggle = (i) =>
+    setSelected((prev) =>
+      prev.includes(i) ? prev.filter((x) => x !== i) : [...prev, i],
+    )
   const Icon = icons[slug] || Layers
   const href =
     '/contact?service=' +
@@ -502,47 +479,32 @@ export function ServicePage({ services, missing }) {
   const Related = icons[guide?.related] || Layers
   return (
     <article className="service-guide">
-      <div className="wrap service-top">
-        <Link className="ink-link" to="/services">
-          <LayoutGrid size={17} /> All services
-        </Link>
-        <span>
-          <Icon size={18} />
-          {guide?.group || 'Studio services'}
-        </span>
-      </div>
-      <section className="wrap guide-intro">
-        <div>
-          <h1>{s.title}</h1>
-          <p className="intro">{guide?.intro || s.description}</p>
-          <div className="guide-actions">
-            {guide && (
-              <Link to="#brief" className="button dark">
-                <ListChecks size={19} />
-                Build a brief
-              </Link>
-            )}
-            <Link to={href} className="ink-link">
-              <MessageCircle size={18} />
-              Enquire
-            </Link>
-          </div>
-        </div>
-        <div className="guide-example">
-          <Example service={s} />
-        </div>
-      </section>
+      <ServiceOpening
+        service={s}
+        story={story}
+        guide={guide}
+        href={href}
+        Icon={Icon}
+      >
+        <Example service={s} />
+      </ServiceOpening>
+      {story && guide && (
+        <ServiceMap
+          guide={guide}
+          story={story}
+          selected={selected}
+          toggle={toggle}
+        />
+      )}
       {guide && (
         <>
           <Brief
             guide={guide}
             checks={briefIcons[slug]}
             selected={selected}
-            toggle={(i) =>
-              setSelected((prev) =>
-                prev.includes(i) ? prev.filter((x) => x !== i) : [...prev, i],
-              )
-            }
+            toggle={toggle}
+            preset={story?.preset}
+            setSelected={setSelected}
             href={href}
           />
           <Process

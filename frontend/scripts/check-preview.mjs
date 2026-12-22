@@ -101,19 +101,100 @@ try {
   }
   await go('/')
   await check('home')
+  assert.equal(await p.locator('h1').textContent(), 'Design with character.')
+  assert.equal(
+    await p.locator('.cover-description').textContent(),
+    'An online creative studio for branding, social media content, brand videos and websites.',
+  )
+  assert.equal(
+    await p
+      .locator('main img[src*="concept-tea"], main a[href*="bora-assam-tea"]')
+      .count(),
+    0,
+  )
+  assert.equal(
+    await p.locator('.contact a[href^="tel:"]').getAttribute('href'),
+    'tel:+919101480274',
+  )
   assert.equal(
     await p.locator('.shortcuts > div a').count(),
     catalog.services.length,
   )
-  await p.getByLabel('Show Stationery').tap()
-  await p.waitForFunction(() =>
-    document.querySelector('.cover-image img').src.includes('concept-paper'),
+  assert.deepEqual(
+    await p.locator('.shortcuts > div a:nth-child(-n+3)').allTextContents(),
+    ['Website Design', 'Monthly Social Content', 'Business Automation'],
   )
-  assert.match(
-    await p.locator('.scroll-link').getAttribute('href'),
-    /animated-birthday-invitation/,
+  assert.ok(
+    (await p.locator('#portfolio .project-image').first().boundingBox()).y <
+      665,
   )
-  await p.getByLabel('Show Brand identity').tap()
+  assert.equal(await p.locator('#portfolio a[href*=sawan-mela]').count(), 0)
+  const slides = p.locator('.cover-print')
+  await p.locator('.cover-neighbour.after').tap()
+  assert.equal(await slides.nth(1).getAttribute('data-active'), 'true')
+  await p.locator('.cover-neighbour.before').tap()
+  assert.equal(await slides.first().getAttribute('data-active'), 'true')
+  const mainLink = p.locator('.cover-project')
+  const source = p.locator('a.cover-source')
+  const destinations = [
+    'jewellery-house-by-harshitah',
+    'harmony-exhibition-2026',
+    'animated-birthday-invitation',
+    'jewellery-house-by-harshitah#journey',
+    'jewellery-house-by-harshitah#artwork',
+  ]
+  assert.equal(await slides.count(), destinations.length)
+  await p.getByLabel('Play featured projects').waitFor()
+  assert.equal(await p.locator('.cover-controls button').count(), 3)
+  for (const [i, slug] of destinations.entries()) {
+    if (i) await p.getByLabel('Next project', { exact: true }).tap()
+    assert.equal(await slides.nth(i).getAttribute('data-active'), 'true')
+    assert.ok(
+      (await mainLink.getAttribute('href')).endsWith('/portfolio/' + slug),
+    )
+    await p
+      .locator('.cover-print[data-active="true"] img')
+      .evaluateAll((images) => Promise.all(images.map((img) => img.decode())))
+    if (i === 1) {
+      const poster = p.locator('.cover-harmony .harmony-poster')
+      const bounds = await poster.boundingBox()
+      const controls = await p.locator('.cover-bar').boundingBox()
+      assert.ok(bounds.y + bounds.height <= controls.y + 1)
+      assert.ok(Math.abs(bounds.width / bounds.height - 0.666) < 0.01)
+      assert.equal(
+        await poster.evaluate((el) => getComputedStyle(el).objectFit),
+        'contain',
+      )
+      await p.getByLabel('Enlarge Harmony Exhibition poster').tap()
+      const full = p.locator('.lightbox-photo')
+      await full.evaluate((image) => image.decode())
+      assert.ok(
+        (await full.getAttribute('src')).endsWith(
+          '/media/harmony-exhibition.webp',
+        ),
+      )
+      await p.getByLabel('Close preview').tap()
+      await p.locator('.lightbox').waitFor({ state: 'detached' })
+    }
+    if (i === 0 || i === 3) {
+      assert.equal(await source.getAttribute('target'), '_blank')
+      assert.equal(
+        await source.getAttribute('href'),
+        i === 0
+          ? 'https://www.instagram.com/auraleafstudio/reel/De4Q-kdvh8A/'
+          : 'https://www.instagram.com/p/DghpWCFI5Nm/',
+      )
+    } else assert.equal(await source.count(), 0)
+  }
+  await p.getByLabel('Previous project', { exact: true }).tap()
+  await mainLink.tap()
+  await p.locator('#journey').waitFor()
+  assert.ok(p.url().endsWith('/portfolio/jewellery-house-by-harshitah#journey'))
+  assert.equal(
+    await p.locator('.journey-source').getAttribute('href'),
+    'https://www.instagram.com/p/DghpWCFI5Nm/',
+  )
+  await go('/')
   await p.getByText('Watch films').tap()
   await p.waitForFunction(
     () => document.querySelector('.cinema video')?.currentTime > 0,
@@ -124,9 +205,9 @@ try {
   )
   await p
     .getByLabel('Choose film')
-    .selectOption({ label: 'First Light · Tea brand concept' })
+    .selectOption({ label: 'Make a Wish · Invitation concept' })
   await p.waitForFunction(() =>
-    document.querySelector('.cinema video')?.src.includes('bora-dawn'),
+    document.querySelector('.cinema video')?.src.includes('make-a-wish'),
   )
   await p.keyboard.press('Escape')
   assert.equal(await p.locator('.cinema').count(), 0)
@@ -143,21 +224,31 @@ try {
   await p.locator('.process-map button').nth(1).tap()
   await p.getByText('A visual direction', { exact: true }).waitFor()
   assert.equal(await processHeight(), initialHeight)
-  await p.locator('.switch-study button').nth(1).tap()
-  await p.locator('.concept-info h2').getByText('Nehra Parfum').waitFor()
-  await p.locator('.concept-visual .save-project').tap()
+  await p.locator('#films .screening-art').last().tap()
+  await p.waitForFunction(
+    () =>
+      document
+        .querySelector('.cinema video')
+        ?.src.includes('royal-fables-invitation') &&
+      document.querySelector('.cinema video').currentTime > 0,
+  )
+  await p.getByLabel('Close films').tap()
+  await p.locator('#films .save-project').nth(1).tap()
   await p.locator('.saved-nav').tap()
   await p.locator('.saved-filter').waitFor()
   assert.equal(await p.locator('.project').count(), 1)
   await p.reload()
   await p.locator('.project h3').waitFor()
-  assert.equal(await p.locator('.project h3').textContent(), 'Nehra Parfum')
+  assert.equal(
+    await p.locator('.project h3').textContent(),
+    'Harmony Exhibition 2026',
+  )
   await p.locator('.nav-cta').tap()
   await p.getByText('Include saved examples', { exact: false }).tap()
   for (const a of await p.locator('.contact a:not([href^="tel:"])').all())
     assert.match(
       decodeURIComponent(await a.getAttribute('href')),
-      /Nehra Parfum/,
+      /Harmony Exhibition 2026/,
     )
   await p.locator('.saved-nav').tap()
   await p.locator('.save-project').first().tap()
@@ -185,6 +276,8 @@ try {
   assert.equal(await p.locator('.project').count(), 1)
   await p.locator('.project h3 a').tap()
   await p.locator('.journey').waitFor()
+  assert.equal(await p.getByText('Film pending').count(), 0)
+  assert.equal(await p.locator('#podcast video').count(), 1)
   async function checkStory(project) {
     const selectedFrame = p.locator(
       '.work-scene[aria-hidden="false"] .scene-art',
@@ -245,7 +338,7 @@ try {
   }
   await check('JHBH')
   await checkStory(catalog.projects[0])
-  assert.equal(await p.locator('.detail-art').count(), 6)
+  assert.equal(await p.locator('.detail-art').count(), 7)
   await p.locator('.project-links a').first().tap()
   await p.waitForTimeout(160)
 
@@ -309,7 +402,7 @@ try {
   await go('/portfolio')
   await p.getByText('Browse the visual archive').tap()
   await p.locator('.archive-print').first().waitFor()
-  assert.equal(await p.locator('.archive-print').count(), 9)
+  assert.equal(await p.locator('.archive-print').count(), 8)
   await p.locator('.archive-print').first().tap()
   await p.locator('.lightbox-photo').evaluate((i) => i.decode())
   await p.keyboard.press('Escape')
@@ -364,7 +457,7 @@ try {
   )
   assert(
     (await p.locator('.cinema video').getAttribute('src')).includes(
-      'bora-dawn',
+      'make-a-wish',
     ),
   )
   await p.keyboard.press('Escape')
@@ -418,7 +511,7 @@ try {
   await p.locator('.footnote button').tap()
   await p.waitForFunction(() => window.scrollY < 4)
   console.log(
-    'Passed studio gallery, films, sketch slider, guide, search, contact copy and back to top',
+    'Passed studio gallery, films, invitation slider, guide, search, contact copy and back to top',
   )
   await go('/services')
   await check('services')
@@ -438,7 +531,46 @@ try {
   for (const service of catalog.services) {
     await go('/services/' + service.slug)
     await check(service.slug)
-    assert.equal(await p.locator('h1').innerText(), service.title)
+    assert.equal(await p.locator('h1').textContent(), service.title)
+    const formats = p.locator('.format-rail button')
+    assert.equal(await formats.count(), 4)
+    const options = p.locator('.brief-choices button')
+    for (let i = 0; i < 4; i++) {
+      const format = formats.nth(i)
+      await format.tap()
+      assert.equal(await format.getAttribute('aria-pressed'), 'true')
+      assert.equal(
+        (await format.innerText()).trim(),
+        await options.nth(i).locator('strong').textContent(),
+      )
+      assert.ok(
+        await format
+          .locator('.format-object')
+          .evaluate((node) => node.getBBox().width > 20),
+      )
+      assert.ok(
+        await p
+          .locator('.format-notes article[aria-hidden=false] h3')
+          .innerText(),
+      )
+    }
+    await p.locator('.format-tools button').tap()
+    assert.equal(await options.last().getAttribute('aria-pressed'), 'true')
+    await p.locator('.format-tools a').tap()
+    await p.locator('.brief-send button').tap()
+    assert.equal(
+      await p.locator('.brief-choices [aria-pressed=true]').count(),
+      0,
+    )
+    await p.locator('.brief-shortcut button').tap()
+    assert.ok(
+      (await p.locator('.brief-choices [aria-pressed=true]').count()) >= 2,
+    )
+    await p.locator('.brief-shortcut button').tap()
+    assert.equal(
+      await p.locator('.brief-choices [aria-pressed=true]').count(),
+      0,
+    )
     if (service.slug === 'website-design') {
       await p.locator('.sample-toggle button').last().tap()
       await p.locator('.device-frame.is-phone').waitFor()
@@ -449,12 +581,42 @@ try {
         assert.equal(await p.locator('.flow-diagram .reached').count(), n)
       }
     }
-    if (await p.locator('.sample-link button').count()) {
-      await p.locator('.sample-link button').tap()
-      await p.waitForFunction(
-        () => document.querySelector('.cinema video')?.currentTime > 0,
-      )
-      await p.keyboard.press('Escape')
+    if (await p.locator('.service-gallery').count()) {
+      const sample = p.locator('.service-caption a')
+      const first = await sample.textContent()
+      for (let i = 0; i < 3; i++) {
+        const img = p.locator('.service-frame[aria-hidden=false] img').first()
+        await img.evaluate((i) => i.decode())
+        assert.match(await sample.getAttribute('href'), /portfolio\//)
+        if (await p.locator('.reel-play').count()) {
+          await p.locator('.reel-play').tap()
+          await p.waitForFunction(
+            () => document.querySelector('.cinema video')?.currentTime > 0,
+          )
+          await p.getByLabel('Close films').tap()
+        }
+        await p.getByLabel('Next example').tap()
+      }
+      assert.equal(await sample.textContent(), first)
+      await p.getByLabel('Previous example').tap()
+      assert.notEqual(await sample.textContent(), first)
+      const gallery = p.locator('.service-gallery')
+      await gallery.scrollIntoViewIfNeeded()
+      const bounds = await gallery.boundingBox()
+      for (const [type, x] of [
+        ['touchStart', 275],
+        ['touchMove', 220],
+        ['touchMove', 95],
+        ['touchEnd', 0],
+      ]) {
+        await cdp.send('Input.dispatchTouchEvent', {
+          type,
+          touchPoints: x ? [{ x, y: bounds.y + bounds.height / 2 }] : [],
+        })
+      }
+      await sample.getByText(first, { exact: true }).waitFor()
+      await p.getByLabel('Previous example').press('ArrowRight')
+      assert.notEqual(await sample.textContent(), first)
     }
     await p.locator('.guide-actions .button').tap()
     await p.waitForFunction(
@@ -463,7 +625,6 @@ try {
           document.getElementById('brief').getBoundingClientRect().y - 70,
         ) < 14,
     )
-    const options = p.locator('.brief-choices button')
     const names = await options.locator('strong').allTextContents()
     assert.equal(names.length, 4)
     for (const n of [0, 1, 3, 1]) await options.nth(n).tap()

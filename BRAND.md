@@ -20,7 +20,7 @@ The reviewed pages supplied no attributed client testimonials. The catalogue beg
 
 ## Existing digital offerings
 
-The local site's later service section explicitly offered Website Design, Monthly Social Content and Business Automation. This redesign gives Website Design and Business Automation their own catalogue records and enquiry destinations. Monthly Social Content remains within Social Media Creative Management. Founder attribution follows the verified catalogue entry for Rekha Bukhredia.
+The local site's later service section explicitly offered Website Design, Monthly Social Content and Business Automation. This redesign gives Website Design and Business Automation their own catalogue records and enquiry destinations. Monthly Social Content uses the original Social Media Creative Management URL. It appears alongside Website Design and Business Automation at the top of the menu and directory. Founder attribution follows the verified catalogue entry for Rekha Bukhredia.
 
 ## 16 December preview sources
 
@@ -28,13 +28,13 @@ The JHBH gallery keeps all previous artwork and both Royal Fables films. The stu
 
 [My IIM Journey](https://www.instagram.com/p/DghpWCFI5Nm/) uses the published order. Slides 01–05 are stills. Slides 06–09 are videos with matching posters. All files are stored in `frontend/public/media` and served locally. Replace the social copies with original exports when available.
 
-The birthday title card is for review only. Replace it with the verified invitation film and poster before release. Jewellery Craftsmanship is listed as pending, separately from Tourmaline.
+The birthday title card was retired. Keep Jewellery Craftsmanship hidden until the original file is available.
 
 The updated opening photograph is an AI-generated Auraleaf packaging mockup based on the studio logo. The JHBH cover is a frame from the Tourmaline reel. The birthday tile originally used the existing studio stationery image until the concept was added on 17 December.
 
 ## 17 December studio concepts
 
-The new invitation, tea packaging and fragrance photographs are AI-generated concept visuals. Bora, Nehra and Mira’s birthday are fictional examples. The original animations Make a Wish and First Light have custom musical soundtracks. Keep the concept labels visible so visitors can distinguish samples from client work. The original birthday film and JHBH Jewellery Craftsmanship are still outstanding.
+The invitation and fragrance photographs are AI-generated concept visuals. Nehra and Mira’s birthday are fictional examples. The original animation Make a Wish has a custom musical soundtrack. Keep the concept labels visible so visitors can distinguish samples from client work. The original birthday film and JHBH Jewellery Craftsmanship are still outstanding.
 
 ## Services directory
 
@@ -42,4 +42,18 @@ The stationery banner is an AI-generated studio illustration. The portfolio exam
 
 ## Studio page and moodboard
 
-The studio wall and jasmine sketching scene are AI-generated visual studies, not documentary photos of the founder or her workspace. The Bora pencil study is an AI-generated interpretation of the completed packaging concept for side-by-side comparison. Founder copy draws on the verified catalogue and links to existing JHBH and Harmony work.
+The studio wall and jasmine sketching scene are AI-generated visual studies, not documentary photos of the founder or her workspace. The invitation comparison pairs the card with a still from Make a Wish. Founder copy draws on the verified catalogue and links to existing JHBH and Harmony work.
+
+## Retired concept
+
+Bora Assam Tea was a fictional sample created for the earlier preview. The packaging mockup and pencil study were AI-generated. First Light was a custom animation with original audio. The project and its media were removed from the preview on 19 December.
+
+## 21 December preview checks
+
+The nine media IDs in the supplied Instagram carousel match the saved slide order. It has five photos followed by four videos. The supplied Drive download matches the local podcast file byte for byte. The homepage links to the published Tourmaline reel and My IIM Journey. All preview media is served from the build.
+
+The [contact page](https://auraleaf-studio-showcase.lovable.app/contact) lists +91 91014 80274 for calls. The [WhatsApp profile](https://wa.me/919101480274) for that number identifies Auraleaf Studio | Creative & Digital. Keep the two destinations independently configurable. A physical iPhone check of the app handoffs remains outstanding.
+
+The approved Plant Pantry monogram is unavailable. Keep it off the homepage until supplied. The invitation uses the labelled Make a Wish concept. The three client video masters and full-resolution Instagram exports are still needed for final delivery.
+
+The revised Selected Work sequence starts with JHBH. The Plant Pantry identity belongs between JHBH and Harmony once approved artwork arrives. The current JHBH gallery opens with frames from House Journal 001 and links to the existing My IIM Journey carousel. Await the approved editorial, Red Tourmaline film and client-photo carousel designs before adding those as distinct deliverables. Smaller WebP copies of the existing imagery serve the opening carousel. The full-size originals remain available for detail views.

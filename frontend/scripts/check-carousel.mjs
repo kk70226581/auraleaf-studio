@@ -1,0 +1,115 @@
+import { chromium, webkit, devices } from 'playwright-core'
+import assert from 'node:assert/strict'
+
+const url = process.argv[2] || 'http://127.0.0.1:4173/'
+async function check(engine) {
+  const chrome = engine === chromium
+  const browser = await engine.launch(chrome ? { channel: 'chrome' } : {})
+  try {
+    const page = await browser.newPage({
+      ...devices['iPhone 13'],
+      reducedMotion: 'no-preference',
+    })
+    page.setDefaultTimeout(11000)
+    const errors = []
+    page.on('pageerror', (e) => errors.push(e.message))
+    await page.goto(url)
+    const carousel = page.locator('.cover-carousel')
+    const slide = (i) => carousel.locator('.cover-print').nth(i)
+    const current = async (i) => {
+      await carousel.locator('.cover-print[data-active="true"]').waitFor()
+      await page.waitForFunction(
+        (i) =>
+          document.querySelectorAll('.cover-print')[i]?.dataset.active ===
+          'true',
+        i,
+      )
+    }
+    await current(0)
+    await current(1)
+    await carousel.getByLabel('Enlarge Harmony Exhibition poster').tap()
+    await page.locator('.lightbox-photo').evaluate((img) => img.decode())
+    assert.equal(await page.locator('.cover-carousel.is-moving').count(), 0)
+    await page.getByLabel('Close preview').tap()
+    await current(1)
+    await carousel.getByLabel('Pause featured projects').tap()
+    await page.waitForTimeout(5500)
+    assert.equal(await slide(1).getAttribute('data-active'), 'true')
+    await carousel.getByLabel('Previous project').tap()
+    await current(0)
+    await carousel.getByLabel('Previous project').press('ArrowLeft')
+    await current(4)
+    await carousel.getByLabel('Play featured projects').tap()
+    await current(0)
+    await carousel.getByLabel('Pause featured projects').tap()
+    const link = carousel.locator('.cover-project')
+    if (chrome) {
+      const cdp = await page.context().newCDPSession(page)
+      const box = await link.boundingBox()
+      for (const [type, x] of [
+        ['touchStart', 275],
+        ['touchMove', 210],
+        ['touchMove', 75],
+        ['touchEnd', 0],
+      ]) {
+        await cdp.send('Input.dispatchTouchEvent', {
+          type,
+          touchPoints: x ? [{ x, y: box.y + box.height / 2 }] : [],
+        })
+      }
+      await current(1)
+      assert.equal(page.url(), url)
+      // Finish the swipe transition before starting a new tap gesture.
+      await slide(1).evaluate(async (frame) => {
+        await Promise.all(
+          frame.getAnimations().map((motion) => motion.finished),
+        )
+      })
+      await carousel.getByLabel('Next project').tap()
+      await current(2)
+    }
+    await page
+      .context()
+      .route('https://www.instagram.com/**', (route) =>
+        route.fulfill({ status: 200, body: 'Instagram destination check' }),
+      )
+    for (const [i, post] of [
+      [0, 'auraleafstudio/reel/De4Q-kdvh8A/'],
+      [3, 'p/DghpWCFI5Nm/'],
+    ]) {
+      for (
+        let n = 0;
+        n < 5 && (await slide(i).getAttribute('data-active')) !== 'true';
+        n++
+      ) {
+        await carousel.getByLabel('Next project').tap()
+      }
+      await current(i)
+      const popup = page.waitForEvent('popup')
+      await carousel.locator('.cover-source').tap()
+      const tab = await popup
+      await tab.waitForLoadState()
+      assert.equal(tab.url(), 'https://www.instagram.com/' + post)
+      assert.equal(await tab.evaluate(() => window.opener), null)
+      await tab.close()
+    }
+    await link.tap()
+    await page.locator('#journey').waitFor()
+    assert.ok(page.url().endsWith('jewellery-house-by-harshitah#journey'))
+    await page.waitForFunction(
+      () =>
+        Math.abs(
+          document.getElementById('journey').getBoundingClientRect().top - 72,
+        ) < 6,
+    )
+    assert.deepEqual(errors, [])
+    console.log(
+      engine.name(),
+      'autoplay, pause, wrap, keyboard, Instagram tabs and Journey link passed',
+      chrome ? 'including swipe' : '',
+    )
+  } finally {
+    await browser.close()
+  }
+}
+await Promise.all([check(chromium), check(webkit)])

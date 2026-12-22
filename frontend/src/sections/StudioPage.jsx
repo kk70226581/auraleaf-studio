@@ -48,7 +48,6 @@ const playlist = [
   'jewellery-house-by-harshitah',
   'harmony-exhibition-2026',
   'animated-birthday-invitation',
-  'bora-assam-tea',
 ].flatMap((slug) => films[slug])
 const questions = [
   [
@@ -147,24 +146,27 @@ function DesignStudy({ play }) {
         <div className="study-description">
           <p className="eyebrow">
             <PencilLine />
-            Packaging concept
+            Invitation concept
           </p>
           <h2>
-            From sketch
+            From paper
             <br />
-            to <em>shelf.</em>
+            to <em>motion.</em>
           </h2>
           <p>
-            For the Bora Assam Tea concept, rows of tea bushes curve around the
-            tin. The space above the hills leaves room for the name. In the
-            film, the sun on the label rises over the same landscape.
+            In Make a Wish, a gold crescent frames the invitation. Slide across
+            to see how the moon and stars carry the design from a printed card
+            into a short film.
           </p>
           <div className="studio-actions">
             <button className="button light" onClick={play}>
               <Play size={16} fill="currentColor" />
               Play the film
             </button>
-            <Link className="ink-link" to="/portfolio/bora-assam-tea">
+            <Link
+              className="ink-link"
+              to="/portfolio/animated-birthday-invitation"
+            >
               <Layers size={17} />
               View concept
             </Link>
@@ -174,14 +176,14 @@ function DesignStudy({ play }) {
           <div className="sketch-compare" style={{ '--split': split + '%' }}>
             <img
               loading="lazy"
-              src="/media/concept-tea.webp"
-              alt="Finished Bora Assam Tea packaging with a copper lid and illustrated tea hills"
+              src="/media/make-a-wish-still.webp"
+              alt="A still from the Make a Wish birthday invitation film"
             />
             <img
               loading="lazy"
               className="sketch-layer"
-              src="/media/bora-study.webp"
-              alt="Pencil study of the same tea tin and carton"
+              src="/media/concept-paper.webp"
+              alt="The invitation card on a plum envelope"
             />
             <span className="compare-handle">
               <span>
@@ -192,10 +194,8 @@ function DesignStudy({ play }) {
               type="range"
               min="0"
               max="100"
-              aria-label="Compare sketch with finished packaging"
-              aria-valuetext={
-                split + '% sketch, ' + (100 - split) + '% finished packaging'
-              }
+              aria-label="Compare the invitation with the film still"
+              aria-valuetext={split + '% card, ' + (100 - split) + '% film'}
               value={split}
               onChange={(e) => setSplit(Number(e.target.value))}
             />
@@ -203,12 +203,12 @@ function DesignStudy({ play }) {
           <div
             className="compare-controls"
             role="group"
-            aria-label="Choose a packaging view"
+            aria-label="Choose an invitation view"
           >
             {[
-              [100, 'Sketch', PencilLine],
+              [100, 'Card', PencilLine],
               [50, 'Compare', GalleryHorizontalEnd],
-              [0, 'Finished', Sparkles],
+              [0, 'Film', Sparkles],
             ].map(([value, title, Icon]) => (
               <button
                 key={title}
@@ -329,7 +329,7 @@ export default function StudioPage({ founder, process, openGuide }) {
           </div>
         </div>
       </section>
-      <DesignStudy play={() => setViewer('tea')} />
+      <DesignStudy play={() => setViewer('invitation')} />
       <Process process={process} />
       <div id="questions">
         <FAQ items={questions} />
@@ -354,7 +354,11 @@ export default function StudioPage({ founder, process, openGuide }) {
       ) : (
         viewer && (
           <FilmPlayer
-            playlist={viewer === 'tea' ? films['bora-assam-tea'] : playlist}
+            playlist={
+              viewer === 'invitation'
+                ? films['animated-birthday-invitation']
+                : playlist
+            }
             onClose={close}
           />
         )

@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ChevronUp,
@@ -82,7 +82,7 @@ export default function Footer({ founder, openGuide, openSearch }) {
               {l.label}
             </Link>
           ))}
-          <Link to="/#concepts">Concepts</Link>
+          <Link to="/#films">Film Room</Link>
         </nav>
         <nav aria-label="Studio tools">
           <p className="eyebrow">Quick links</p>

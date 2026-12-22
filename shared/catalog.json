@@ -1,59 +1,19 @@
 {
   "services": [
     {
-      "title": "Brand Identity & Logo Design",
-      "description": "Logos, visual direction and supporting assets that give your brand a recognisable identity.",
-      "image": "/media/auraleaf-logo.webp",
-      "slug": "brand-identity-logo-design",
-      "displayOrder": 1,
-      "isActive": true
-    },
-    {
-      "title": "Social Media Design",
-      "description": "Branded posts, carousels and campaign artwork for the way your audience meets you online.",
-      "image": "/media/jhbh-handloom.webp",
-      "slug": "social-media-design",
-      "displayOrder": 2,
-      "isActive": true
-    },
-    {
-      "title": "Promotional Design",
-      "description": "Flyers, posters and digital banners built around a clear campaign message.",
-      "image": "/media/jhbh-royal-fables-billboard.webp",
-      "slug": "promotional-design",
-      "displayOrder": 3,
-      "isActive": true
-    },
-    {
-      "title": "Event & Exhibition Design",
-      "description": "Invitations, countdowns and event artwork that carry a visual idea from announcement to venue.",
-      "image": "/media/harmony-exhibition.webp",
-      "slug": "event-exhibition-design",
-      "displayOrder": 4,
-      "isActive": true
-    },
-    {
-      "title": "Video Flyers & Reels",
-      "description": "Animated flyers, short promotional films and reels shaped for social platforms.",
-      "image": "/media/father-daughter-storytelling-poster.webp",
-      "slug": "video-flyers-reels",
-      "displayOrder": 5,
-      "isActive": true
-    },
-    {
-      "title": "Social Media Creative Management",
-      "description": "Ongoing creative support to keep your visual identity consistent across social channels.",
-      "image": "/media/jhbh-independence.webp",
-      "slug": "social-media-creative-management",
-      "displayOrder": 6,
-      "isActive": true
-    },
-    {
       "title": "Website Design",
       "description": "Responsive studio and business websites designed around your identity, work and enquiries.",
       "image": "/media/portfolio-studio-mood.webp",
       "slug": "website-design",
-      "displayOrder": 7,
+      "displayOrder": 1,
+      "isActive": true
+    },
+    {
+      "title": "Monthly Social Content",
+      "description": "Monthly content calendars, posts, carousels and stories for a consistent social media presence.",
+      "image": "/media/jhbh-independence.webp",
+      "slug": "social-media-creative-management",
+      "displayOrder": 2,
       "isActive": true
     },
     {
@@ -61,6 +21,46 @@
       "description": "Enquiry routing, WhatsApp connections and follow-up workflows for your business.",
       "image": "/media/studio-founder-desk.webp",
       "slug": "business-automation",
+      "displayOrder": 3,
+      "isActive": true
+    },
+    {
+      "title": "Brand Identity & Logo Design",
+      "description": "Logos, visual direction and supporting assets that give your brand a recognisable identity.",
+      "image": "/media/auraleaf-logo.webp",
+      "slug": "brand-identity-logo-design",
+      "displayOrder": 4,
+      "isActive": true
+    },
+    {
+      "title": "Social Media Design",
+      "description": "Branded posts, carousels and campaign artwork for the way your audience meets you online.",
+      "image": "/media/jhbh-handloom.webp",
+      "slug": "social-media-design",
+      "displayOrder": 5,
+      "isActive": true
+    },
+    {
+      "title": "Promotional Design",
+      "description": "Flyers, posters and digital banners built around a clear campaign message.",
+      "image": "/media/jhbh-royal-fables-billboard.webp",
+      "slug": "promotional-design",
+      "displayOrder": 6,
+      "isActive": true
+    },
+    {
+      "title": "Event & Exhibition Design",
+      "description": "Invitations, countdowns and event artwork that carry a visual idea from announcement to venue.",
+      "image": "/media/harmony-exhibition.webp",
+      "slug": "event-exhibition-design",
+      "displayOrder": 7,
+      "isActive": true
+    },
+    {
+      "title": "Video Flyers & Reels",
+      "description": "Animated flyers, short promotional films and reels shaped for social platforms.",
+      "image": "/media/father-daughter-storytelling-poster.webp",
+      "slug": "video-flyers-reels",
       "displayOrder": 8,
       "isActive": true
     }
@@ -70,7 +70,7 @@
       "title": "Jewellery House by Harshitah",
       "slug": "jewellery-house-by-harshitah",
       "category": "Social Media & Campaigns",
-      "description": "Assam handloom, Royal Fables and stories from Jewellery House by Harshitah (JHBH).",
+      "description": "Tourmaline, My IIM Journey, the JHBH podcast and campaigns for Jewellery House by Harshitah.",
       "coverImage": "/media/jhbh-handloom.webp",
       "images": [
         "/media/jhbh-handloom.webp",
@@ -112,20 +112,6 @@
       "concept": true
     },
     {
-      "title": "Bora Assam Tea",
-      "slug": "bora-assam-tea",
-      "category": "Packaging & Identity",
-      "description": "A packaging concept inspired by Assam’s tea gardens. Contour lines on the tin turn into rolling hills at sunrise in the brand film.",
-      "coverImage": "/media/concept-tea.webp",
-      "images": [
-        "/media/concept-tea.webp",
-        "/media/bora-dawn-still.webp"
-      ],
-      "concept": true,
-      "featured": false,
-      "displayOrder": 4
-    },
-    {
       "title": "Nehra Parfum",
       "slug": "nehra-parfum",
       "category": "Art Direction",
@@ -136,7 +122,7 @@
       ],
       "concept": true,
       "featured": false,
-      "displayOrder": 5
+      "displayOrder": 4
     },
     {
       "title": "Bhajan Jamming 2026",
@@ -149,7 +135,7 @@
         "/media/bhajan-jamming-landscape.webp"
       ],
       "featured": false,
-      "displayOrder": 6
+      "displayOrder": 5
     },
     {
       "title": "Sawan Mela 2026",
@@ -161,7 +147,7 @@
         "/media/sawan-mela.webp"
       ],
       "featured": false,
-      "displayOrder": 7
+      "displayOrder": 6
     },
     {
       "title": "Father–Daughter Storytelling",
@@ -174,7 +160,7 @@
         "/media/father-daughter-storytelling-still.webp"
       ],
       "featured": false,
-      "displayOrder": 8
+      "displayOrder": 7
     },
     {
       "title": "25th Anniversary Customised T-Shirt Design",
@@ -187,7 +173,7 @@
         "/media/anniversary-tshirt-original-still.webp"
       ],
       "featured": false,
-      "displayOrder": 9
+      "displayOrder": 8
     }
   ],
   "process": [

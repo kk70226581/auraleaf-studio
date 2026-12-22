@@ -1,5 +1,11 @@
 import { useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import {
+  ChevronLeft,
+  ChevronRight,
+  Instagram,
+  ArrowUpRight,
+} from 'lucide-react'
+import { journeyPost } from '../projectLinks'
 
 const slides = [
   [
@@ -86,6 +92,14 @@ export default function Journey() {
             <ChevronRight />
           </button>
         </div>
+        <a
+          className="ink-link journey-source"
+          href={journeyPost}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Instagram size={17} /> View on Instagram <ArrowUpRight size={16} />
+        </a>
       </div>
       <figure
         onTouchStart={(e) => {

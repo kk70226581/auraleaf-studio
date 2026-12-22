@@ -5,7 +5,7 @@ import Footer from './components/Footer'
 import SiteSearch from './components/SiteSearch'
 import StudioPage from './sections/StudioPage'
 import { SavedWorkProvider } from './components/SavedWork'
-import Concepts from './sections/Concepts'
+import FilmRoom from './sections/FilmRoom'
 import Hero from './sections/Hero'
 import StudioIntro from './sections/StudioIntro'
 import Portfolio, { ProjectPage } from './sections/Portfolio'
@@ -74,7 +74,9 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const target = hash ? document.getElementById(hash.slice(1)) : null
+    const target = hash
+      ? document.getElementById(hash === '#concepts' ? 'films' : hash.slice(1))
+      : null
     if (target) {
       target.scrollIntoView()
       if (hash === '#main') target.focus({ preventScroll: true })
@@ -105,7 +107,12 @@ export default function App() {
         <Link className="skip" to="#main">
           Skip to content
         </Link>
-        <Header openSearch={openSearch} openGuide={openGuide} />
+        <Header
+          services={services}
+          projects={projects}
+          openSearch={openSearch}
+          openGuide={openGuide}
+        />
         <main id="main" tabIndex="-1" key={pathname}>
           <Routes>
             <Route
@@ -113,10 +120,10 @@ export default function App() {
               element={
                 <>
                   <Hero projects={projects} />
-                  <StudioIntro />
                   <Portfolio projects={projects} />
-                  <Concepts projects={projects} />
                   <Services services={services} />
+                  <StudioIntro />
+                  <FilmRoom projects={projects} />
                   <Process process={process} />
                   <About founder={founder} />
                   <Testimonials items={testimonials} />

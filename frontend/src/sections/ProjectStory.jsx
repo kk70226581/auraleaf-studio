@@ -14,6 +14,7 @@ import {
   MessageCircle,
   LayoutGrid,
   GalleryHorizontal,
+  Headphones,
   Film,
   Sparkles,
   Plus,
@@ -160,6 +161,14 @@ export function ProjectHero({
                 <GalleryHorizontal size={18} />
                 My IIM Journey
               </Link>
+              <Link className="ink-link" to="#tourmaline">
+                <Film size={18} />
+                Tourmaline
+              </Link>
+              <Link className="ink-link" to="#podcast">
+                <Headphones size={18} />
+                Podcast
+              </Link>
               <Link className="ink-link" to="#artwork">
                 <Images size={18} />
                 Gallery
@@ -305,7 +314,7 @@ export function ProjectConversation({ project, story }) {
   )
 }
 
-export function ProjectFilms({ project, story, pending }) {
+export function ProjectFilms({ project, story }) {
   const list = films[project.slug]
   const single = list.length === 1
   return (
@@ -332,12 +341,6 @@ export function ProjectFilms({ project, story, pending }) {
               ))}
             </div>
           )}
-          {project.slug === 'bora-assam-tea' && (
-            <Link className="ink-link" to="/about#study">
-              <GalleryHorizontal size={17} />
-              Compare the sketch and packaging
-            </Link>
-          )}
         </div>
       ) : (
         <h2>
@@ -346,7 +349,16 @@ export function ProjectFilms({ project, story, pending }) {
       )}
       <div className="work-videos">
         {list.map(([label, file]) => (
-          <figure key={file}>
+          <figure
+            key={file}
+            id={
+              file === 'jhbh-client-shoot'
+                ? 'podcast'
+                : file === 'jhbh-tourmaline'
+                  ? 'tourmaline'
+                  : undefined
+            }
+          >
             <video
               controls
               playsInline
@@ -359,12 +371,6 @@ export function ProjectFilms({ project, story, pending }) {
           </figure>
         ))}
       </div>
-      {pending && (
-        <aside className="pending-films">
-          <p className="eyebrow ruled">Film pending</p>
-          <p>{pending}</p>
-        </aside>
-      )}
     </section>
   )
 }

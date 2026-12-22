@@ -1,36 +1,5 @@
 // Each frame pairs an existing local visual with a detail worth looking for.
 export const stories = {
-  'bora-assam-tea': {
-    accent: 'Assam Tea',
-    enquiry: 'Could we explore a similar direction for my product?',
-    question: ['What’s on', 'your label?'],
-    prompts: ['Packaging', 'Illustration', 'Brand film'],
-    swatches: ['#193d2d', '#9d5626', '#e2b765', '#f0dfbe'],
-    frames: [
-      [
-        'Tea packaging',
-        'concept-tea',
-        'A sunrise over Assam’s tea gardens wraps around a deep green tin, finished with a copper lid.',
-      ],
-      [
-        'Pencil study',
-        'bora-study',
-        'Follow the rows of tea bushes up the hillside. The pencil study shows how the curves lead your eye back to the name.',
-      ],
-      [
-        'First Light',
-        'bora-dawn-still',
-        'In the short film, the sun lifts off the label and rises over the hills. The same illustration tells the story in motion.',
-        'portrait',
-      ],
-    ],
-    film: [
-      'First',
-      'Light.',
-      'The tea garden unfolds in layers. Look for the fine gold lines on the tin as they become the ridges of the hills.',
-    ],
-    related: ['nehra-parfum', 'animated-birthday-invitation'],
-  },
   'jewellery-house-by-harshitah': {
     accent: 'by Harshitah',
     enquiry: 'Could we discuss a campaign for my brand?',
@@ -38,6 +7,12 @@ export const stories = {
     prompts: ['Campaign artwork', 'Social carousels', 'Jewellery films'],
     swatches: ['#642b27', '#ad8353', '#dbc490', '#f5e7d2'],
     frames: [
+      [
+        'Tourmaline',
+        'jhbh-portrait',
+        'A close portrait brings the Tourmaline earring into focus. In the film, the story begins with the uncut stones.',
+        'portrait',
+      ],
       [
         'Royal Fables',
         'jhbh-royal-fables-billboard',
@@ -48,12 +23,6 @@ export const stories = {
         'Crafted by Hand',
         'jhbh-handloom',
         'A hand at the loom draws attention to the threads of gold in Assam silk. This time, the craft itself is the subject.',
-        'portrait',
-      ],
-      [
-        'House Journal',
-        'jhbh-portrait',
-        'A close portrait brings the Tourmaline earring into focus. In the film, the story begins with the uncut stones.',
         'portrait',
       ],
     ],
@@ -153,7 +122,7 @@ export const stories = {
         '10% 75%',
       ],
     ],
-    related: ['bora-assam-tea', 'jewellery-house-by-harshitah'],
+    related: ['animated-birthday-invitation', 'jewellery-house-by-harshitah'],
   },
   'sawan-mela-2026': {
     accent: 'Mela 2026',

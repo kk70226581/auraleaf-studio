@@ -6,9 +6,13 @@ import '@fontsource/cormorant-garamond/latin-500-italic.css'
 import '@fontsource/jost/latin-400.css'
 import '@fontsource/jost/latin-500.css'
 import './styles/site.css'
+import './styles/cover.css'
 import './styles/services.css'
+import './styles/showcase.css'
 import './styles/studio.css'
 import './styles/projects.css'
+import './styles/navigation.css'
+import './styles/edition.css'
 import App from './App'
 
 const Router = location.protocol === 'file:' ? HashRouter : BrowserRouter

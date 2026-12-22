@@ -2,12 +2,12 @@ export function pageMeta(pathname, catalog) {
   const path = pathname.replace(/\/+$/, '') || '/'
   const pages = {
     '/': [
-      'Branding & Visual Storytelling',
-      'Discover founder-led identities, cultural campaigns and visual storytelling by Auraleaf Studio.',
+      'Branding, Social Content, Films & Websites',
+      'Explore branding, monthly social content, brand videos, website design and business automation from Auraleaf Studio.',
     ],
     '/services': [
       'Design Services',
-      'Explore Auraleaf’s design services across branding, campaigns, social content and digital experiences.',
+      'Explore website design, monthly social content, business automation, visual identity, campaign design and films from Auraleaf Studio.',
     ],
     '/about': [
       'The Studio',

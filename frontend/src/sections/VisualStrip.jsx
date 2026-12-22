@@ -4,11 +4,6 @@ import { Preview } from './Portfolio'
 
 const galleryWorks = [
   {
-    src: '/media/concept-tea.webp',
-    title: 'Bora Assam Tea',
-    tag: 'Packaging concept',
-  },
-  {
     src: '/media/concept-perfume.webp',
     title: 'Nehra Parfum',
     tag: 'Fragrance concept',
@@ -66,12 +61,6 @@ const galleryWorks = [
 ]
 
 const filmStills = [
-  {
-    src: '/media/bora-dawn-still.webp',
-    slug: 'bora-assam-tea',
-    title: 'First Light',
-    tag: 'Brand film concept',
-  },
   {
     src: '/media/make-a-wish-still.webp',
     slug: 'animated-birthday-invitation',

@@ -15,7 +15,6 @@ export const films = {
   'animated-birthday-invitation': [
     ['Make a Wish · Invitation concept', 'make-a-wish'],
   ],
-  'bora-assam-tea': [['First Light · Tea brand concept', 'bora-dawn']],
   'father-daughter-storytelling': [
     ['Illustrated story', 'father-daughter-storytelling'],
   ],
@@ -24,8 +23,8 @@ export const films = {
   ],
 }
 
-export default function FilmPlayer({ playlist, onClose }) {
-  const [index, setIndex] = useState(0)
+export default function FilmPlayer({ playlist, onClose, initialIndex = 0 }) {
+  const [index, setIndex] = useState(initialIndex)
   const [label, file] = playlist[index]
   const move = (step) =>
     setIndex((i) => (i + step + playlist.length) % playlist.length)

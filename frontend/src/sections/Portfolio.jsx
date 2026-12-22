@@ -1,3 +1,4 @@
+import HarmonyArtwork from '../components/HarmonyArtwork'
 import { useState } from 'react'
 import FilmPlayer, { films } from '../components/FilmPlayer'
 import { useViewer } from '../hooks/useViewer'
@@ -19,6 +20,7 @@ import {
   X,
   Play,
   LayoutGrid,
+  GalleryHorizontal,
   Heart,
   Sparkles,
 } from 'lucide-react'
@@ -31,15 +33,10 @@ const covers = {
     'anniversary-tshirt-original-still',
 }
 const jhbh = 'jewellery-house-by-harshitah'
-const upcoming = 'Jewellery Craftsmanship'
-const artDescriptions = {
-  'bora-study': 'A pencil study of Bora Assam Tea packaging',
+export const artDescriptions = {
   'jhbh-portrait': 'Tourmaline drop earring from the JHBH collection',
   'concept-paper': 'Make a Wish invitation with gold stars and a plum envelope',
-  'concept-tea':
-    'Copper and green Assam tea tin illustrated with hillside contours',
   'concept-perfume': 'Nehra fragrance in amber glass beside a champaka flower',
-  'bora-dawn-still': 'A golden sun rising over illustrated tea gardens',
   'make-a-wish-still': 'A gold crescent moon and stars on a plum invitation',
   'jhbh-tourmaline-still':
     'Natural tourmaline crystals in pink, green and blue',
@@ -94,7 +91,6 @@ const altOf = (src, project) =>
   artDescriptions[nameOf(src)] || project.title + ' artwork'
 const coverWidths = {
   'jhbh-royal-fables-billboard': 928,
-  'harmony-exhibition': 666,
   'bhajan-jamming-landscape': 908,
   'anniversary-tshirt-original-still': 720,
 }
@@ -190,7 +186,7 @@ export default function Portfolio({ projects, fullPage = false }) {
             p.description,
             p.concept ? 'Studio concept' : '',
             ...(films[p.slug] || []).map(([label]) => label),
-            ...(p.slug === jhbh ? ['My IIM Journey', upcoming] : []),
+            ...(p.slug === jhbh ? ['My IIM Journey', 'podcast'] : []),
           ]
             .join(' ')
             .toLowerCase()
@@ -259,7 +255,7 @@ export default function Portfolio({ projects, fullPage = false }) {
       <div className="project-grid">
         {shown.map((project) => {
           const src =
-            project.slug === jhbh
+            project.slug === jhbh && fullPage
               ? '/media/jhbh-portrait.webp'
               : coverOf(project)
           const playlist = films[project.slug]
@@ -270,25 +266,33 @@ export default function Portfolio({ projects, fullPage = false }) {
                   to={'/portfolio/' + project.slug}
                   aria-label={'View ' + project.title}
                 >
-                  <img
-                    className={
-                      project.slug === jhbh ? 'portrait-crop' : undefined
-                    }
-                    src={src}
-                    srcSet={
-                      coverWidths[nameOf(src)]
-                        ? src.replace('.webp', '-mobile.webp') +
-                          ' 640w, ' +
-                          src +
-                          ' ' +
-                          coverWidths[nameOf(src)] +
-                          'w'
-                        : undefined
-                    }
-                    sizes="(max-width:700px) 90vw, 52vw"
-                    loading="lazy"
-                    alt={altOf(src, project)}
-                  />
+                  {nameOf(src) === 'harmony-exhibition' ? (
+                    <HarmonyArtwork loading="lazy" alt={altOf(src, project)} />
+                  ) : (
+                    <img
+                      className={
+                        project.slug === jhbh ? 'portrait-crop' : undefined
+                      }
+                      src={
+                        src.includes('/concept-')
+                          ? src.replace('.webp', '-preview.webp')
+                          : src
+                      }
+                      srcSet={
+                        coverWidths[nameOf(src)]
+                          ? src.replace('.webp', '-mobile.webp') +
+                            ' 640w, ' +
+                            src +
+                            ' ' +
+                            coverWidths[nameOf(src)] +
+                            'w'
+                          : undefined
+                      }
+                      sizes="(max-width:700px) 90vw, 52vw"
+                      loading="lazy"
+                      alt={altOf(src, project)}
+                    />
+                  )}
                 </Link>
                 {playlist && (
                   <button
@@ -378,7 +382,13 @@ export function ProjectPage({ projects, missing }) {
   // Film posters are already visible on their players. Keep the full campaign archive for JHBH.
   const artwork =
     slug === jhbh
-      ? gallery.slice(1)
+      ? [
+          '/media/jhbh-tourmaline-still.webp',
+          '/media/jhbh-portrait.webp',
+          ...gallery
+            .slice(1)
+            .filter((src) => nameOf(src) !== 'jhbh-tourmaline-still'),
+        ]
       : gallery.filter(
           (src) =>
             !story.frames.some((f) => f[1] === nameOf(src)) &&
@@ -400,13 +410,20 @@ export function ProjectPage({ projects, missing }) {
         modalOpen={!!image || playing}
         describe={altOf}
       />
-      <ProjectConversation project={project} story={story} />
       {artwork.length > 0 && (
         <section className="wrap campaign-art" id="artwork">
           <h2>
             Campaign <em>gallery.</em>
           </h2>
           <div className="detail-gallery">
+            {slug === jhbh && (
+              <Link className="journey-tile" to="#journey">
+                <img src="/media/iim-01-preview.webp" loading="lazy" alt="" />
+                <span>
+                  <GalleryHorizontal size={18} /> My IIM Journey
+                </span>
+              </Link>
+            )}
             {artwork.map((src) => (
               <button
                 key={src}
@@ -428,13 +445,8 @@ export function ProjectPage({ projects, missing }) {
           <Journey />
         </div>
       )}
-      {films[slug] && (
-        <ProjectFilms
-          project={project}
-          story={story}
-          pending={slug === jhbh ? upcoming : null}
-        />
-      )}
+      {films[slug] && <ProjectFilms project={project} story={story} />}
+      <ProjectConversation project={project} story={story} />
       <RelatedWork projects={projects} story={story} cover={coverOf} />
       {image && (
         <Preview

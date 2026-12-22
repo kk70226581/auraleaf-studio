@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react'
-// Drive the timer and the visible ring from the same clock.
+// An optional progress ring shares the slideshow clock.
 export function useTimedSlides(
   active,
   setActive,
@@ -34,11 +34,14 @@ export function useTimedSlides(
     }
   }, [])
   useEffect(() => {
-    if (!ring.current || count < 2) return
-    const animation = ring.current.animate(
-      [{ strokeDashoffset: '100px' }, { strokeDashoffset: '0px' }],
-      { duration, fill: 'both' },
-    )
+    if (!map.current || count < 2) return
+    const frames = ring.current
+      ? [{ strokeDashoffset: '100px' }, { strokeDashoffset: '0px' }]
+      : []
+    const animation = (ring.current ?? map.current).animate(frames, {
+      duration,
+      fill: 'both',
+    })
     animation.pause()
     clock.current = animation
     animation.onfinish = () => setActive((i) => (i + 1) % count)
@@ -60,6 +63,7 @@ export function useTimedSlides(
     map,
     ring,
     paused,
+    running: visible && !paused && !suspended,
     select,
     toggle: () => setPaused((value) => !value),
   }

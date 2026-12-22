@@ -7,7 +7,6 @@ import {
   Sprout,
   Heart,
   MessageCircle,
-  Sparkles,
   Palette,
   LayoutGrid,
   BookOpen,
@@ -26,7 +25,7 @@ const pages = [
     'about studio founder creative designer',
   ],
   ['How we work', '/about#process', Palette, 'process'],
-  ['Studio concepts', '/#concepts', Sparkles, 'ideas experiments'],
+  ['Film Room', '/#films', Film, 'cinema reels movies watch video invitation'],
   ['Saved work', '/portfolio?saved=1', Heart, 'favourites favorites'],
   [
     'Contact the studio',
@@ -36,10 +35,10 @@ const pages = [
   ],
   ['Home', '/', House, 'auraleaf studio'],
   [
-    'Bora sketch comparison',
+    'Make a Wish comparison',
     '/about#study',
     BookOpen,
-    'studio packaging sketch tea',
+    'studio invitation paper film',
   ],
   [
     'My IIM Journey',
@@ -48,10 +47,16 @@ const pages = [
     'jhbh carousel',
   ],
   [
+    'JHBH podcast',
+    '/portfolio/jewellery-house-by-harshitah#podcast',
+    Film,
+    'our clients became the faces of JHBH reel',
+  ],
+  [
     'JHBH films',
     '/portfolio/jewellery-house-by-harshitah#project-films',
     Film,
-    'tourmaline royal fables house journal podcast clients reel',
+    'tourmaline royal fables house journal',
   ],
 ]
 const normalise = (text) =>

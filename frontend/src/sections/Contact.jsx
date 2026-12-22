@@ -4,16 +4,17 @@ import { useState } from 'react'
 import { useSavedWork } from '../components/SavedWork'
 import { Link, useLocation } from 'react-router-dom'
 import { MessageCircle, Mail, Phone, Instagram } from 'lucide-react'
+import {
+  callNumber,
+  callLink,
+  whatsapp,
+  email,
+  emailLink,
+} from '../contactDetails'
 
-const whatsapp = 'https://wa.me/919101480274'
 export const channels = [
-  [
-    'Email',
-    'mailto:studioauraleaf@gmail.com',
-    'studioauraleaf@gmail.com',
-    Mail,
-  ],
-  ['Phone', 'tel:+919101480274', '+91 91014 80274', Phone],
+  ['Email', emailLink, email, Mail],
+  ['Phone', callLink, callNumber, Phone],
   ['WhatsApp', whatsapp, 'WhatsApp', MessageCircle],
   [
     'Instagram',
@@ -116,7 +117,7 @@ export default function Contact({ services, projects, fullPage = false }) {
                   }
                   title={display}
                 >
-                  <Icon size={18} /> {label}
+                  <Icon size={18} /> {label === 'Phone' ? 'Call' : label}
                 </a>
               ))}
             </div>
