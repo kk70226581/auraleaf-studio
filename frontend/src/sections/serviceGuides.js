@@ -57,19 +57,20 @@ export const guides = {
     label: 'Social design',
     image: 'jhbh-portrait',
     alt: 'Jewellery House by Harshitah campaign portrait',
-    summary: 'Posts, stories and carousels that carry one idea across a feed.',
+    summary:
+      'Graphics, stories and carousels that carry one idea across a feed.',
     intro:
       'Give every swipe a purpose. Introduce a collection, show a detail up close and finish with a clear invitation to visit or enquire.',
     options: [
       [
-        'Feed posts',
+        'Social graphics',
         'Single-image designs for launches, offers and announcements.',
       ],
       ['Carousels', 'A cover, a sequence of slides and a closing action.'],
       ['Stories', 'Vertical artwork with room for links, polls or a reply.'],
       [
         'Campaign covers',
-        'Matching thumbnails for a series of posts or reels.',
+        'Matching thumbnails for a series of graphics or short films.',
       ],
     ],
     steps: [
@@ -90,10 +91,10 @@ export const guides = {
       ],
     ],
     prepare:
-      'Your social handle, the message for this post, brand assets and high-resolution photos.',
+      'Your social handle, your main message, brand assets and high-resolution photos.',
     faq: [
       'Do I need ongoing management for a single launch?',
-      'A one-off set of posts or stories fits here. Choose creative management for recurring themes, a calendar and regular review of new batches.',
+      'A one-off set of graphics or stories fits here. Choose creative management for recurring themes, a calendar and regular review of new batches.',
     ],
     related: 'social-media-creative-management',
   },
@@ -193,7 +194,7 @@ export const guides = {
   },
   'video-flyers-reels': {
     group: 'Social & motion',
-    label: 'Films & reels',
+    label: 'Films & animation',
     image: 'concept-paper',
     alt: 'Burgundy and ivory birthday stationery with a gold moon',
     summary:
@@ -206,7 +207,7 @@ export const guides = {
         'A sequence that reveals the occasion, date and venue.',
       ],
       [
-        'Product reel',
+        'Product film',
         'A short edit built around product details and a final reveal.',
       ],
       ['Video flyer', 'Moving type and artwork for an offer or event.'],
@@ -257,7 +258,7 @@ export const guides = {
       ],
       [
         'Creative batches',
-        'A coordinated group of posts and stories for review.',
+        'A coordinated set of graphics and stories for review.',
       ],
       [
         'Launch planning',
@@ -273,7 +274,7 @@ export const guides = {
       [
         'Create',
         'Review the grid',
-        'Check the rhythm of product shots, educational posts and announcements side by side.',
+        'Check the rhythm of product shots, how-to guides and announcements side by side.',
       ],
       [
         'Organise',
@@ -282,10 +283,10 @@ export const guides = {
       ],
     ],
     prepare:
-      'Recent posts, upcoming dates, your preferred posting rhythm and the person who signs off artwork.',
+      'Recent work, upcoming dates, how often you publish and the person who signs off artwork.',
     faq: [
       'Does creative management include publishing?',
-      'This service focuses on planning and design. Let us know who will schedule posts and handle replies so those responsibilities are clear from the start.',
+      'This service focuses on planning and design. Let us know who will schedule content and handle replies so those responsibilities are clear from the start.',
     ],
     related: 'social-media-design',
   },

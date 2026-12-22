@@ -11,7 +11,7 @@ export const films = {
   ],
   'harmony-exhibition-2026': [
     ['Harmony Exhibition', 'harmony-exhibition-film'],
-    ['Harmony Exhibition · Campaign reel', 'harmony-campaign'],
+    ['Harmony Exhibition · Campaign film', 'harmony-campaign'],
   ],
   'animated-birthday-invitation': [
     ['Make a Wish · Invitation concept', 'make-a-wish'],

@@ -431,9 +431,25 @@ try {
   await play(p.locator('.cinema video'))
   await p.getByLabel('Close films').tap()
   await go('/')
+  const founder = p.locator('#about')
+  assert.match(
+    await founder.locator('a.button').getAttribute('href'),
+    /^https:\/\/wa\.me\/919101480274\?text=Hi%20Rekha/,
+  )
+  for (const [i, file] of [
+    'studio-jasmine',
+    'studio-wall',
+    'services-atelier',
+  ].entries()) {
+    await founder.locator('.about-studies button').nth(i).tap()
+    const study = founder.locator('dialog[open] img')
+    await study.evaluate((image) => image.decode())
+    assert.equal(await study.getAttribute('src'), '/media/' + file + '.webp')
+    await founder.getByLabel('Close moodboard').tap()
+  }
   await p
     .locator('#journal .journal-filters')
-    .getByText('Reels', { exact: true })
+    .getByText('Films', { exact: true })
     .tap()
   for (const entry of await p.locator('#journal .journal-card').all()) {
     await entry.locator('.journal-media button').tap()

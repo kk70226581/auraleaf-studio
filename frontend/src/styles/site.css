@@ -374,10 +374,6 @@ main:has(.cover) {
   flex: none;
   color: #88662f;
 }
-.about {
-  background: var(--sand);
-}
-.about-layout,
 .contact-layout,
 .faq {
   display: grid;
@@ -385,22 +381,12 @@ main:has(.cover) {
   gap: clamp(32px, 7vw, 120px);
   align-items: center;
 }
-.about-copy {
-  padding: 0 0 0 8%;
-}
-.about figure img,
 .detail-art,
 .films video,
 .journey,
 .archive-image {
   border-radius: 16px;
 }
-.about figure img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-.about figcaption,
 .films figcaption {
   margin-top: 9px;
   color: var(--muted);
@@ -703,11 +689,7 @@ cite {
   .wrap {
     width: 90%;
   }
-  .about-copy {
-    padding-left: 0;
-  }
   .contact-layout,
-  .about-layout,
   .faq {
     gap: 35px;
   }
@@ -777,7 +759,6 @@ cite {
   .project-grid,
   .portfolio.page-start .project-grid,
   .contact-layout,
-  .about-layout,
   .faq {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -867,14 +848,13 @@ cite {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .about figure img,
     .project-image {
       animation: reveal-work both linear;
       animation-timeline: view();

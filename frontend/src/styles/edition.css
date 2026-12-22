@@ -140,7 +140,6 @@ h3 {
 }
 /* Artwork has a straight edge. Circles denote compact media actions. */
 .project-image,
-.about figure img,
 .detail-art,
 .journey,
 .archive-image,
@@ -722,7 +721,7 @@ h3 {
 }
 .journal-filters button {
   padding: 0 19px;
-  min-height: 42px;
+  min-height: 44px;
   border-radius: 28px;
   font-weight: 500;
 }
@@ -779,6 +778,7 @@ h3 {
   background: #0a201b;
 }
 .journal-credit {
+  overflow-wrap: anywhere;
   display: block;
   width: 100%;
   text-align: left;
@@ -1251,4 +1251,197 @@ h3 {
   line-height: 1.42;
   margin-top: 9px;
   color: #e6ebdf;
+}
+
+/* The founder introduction pairs a tall sketch with two full landscape studies. */
+.about {
+  background: linear-gradient(108deg, #f5f1e6, #ede6d6);
+  color: var(--forest);
+  padding-block: clamp(48px, 5.7vw, 102px);
+}
+.about-layout {
+  display: grid;
+  grid-template-columns: 0.86fr 1.14fr;
+  align-items: center;
+  gap: clamp(46px, 7vw, 120px);
+  max-width: 1430px;
+}
+.about-copy {
+  padding-left: 5%;
+}
+.about-copy .eyebrow,
+.about-actions,
+.about-actions .ink-link {
+  display: flex;
+  align-items: center;
+}
+.about-copy .eyebrow {
+  gap: 10px;
+  color: #805824;
+  margin-bottom: clamp(14px, 1.5vw, 24px);
+}
+.about h2 {
+  font-size: clamp(3.5rem, 6.2vw, 7rem);
+  line-height: 1;
+}
+.about-copy .intro {
+  max-width: 39ch;
+  text-wrap: pretty;
+  margin: clamp(15px, 1.5vw, 26px) 0 clamp(20px, 2.2vw, 38px);
+  font-size: clamp(1.04rem, 1.35vw, 1.32rem);
+}
+.about-actions {
+  gap: 12px clamp(18px, 2vw, 36px);
+  flex-wrap: wrap;
+}
+.about-actions .ink-link {
+  min-height: 44px;
+  gap: 7px;
+  font-weight: 500;
+}
+.about-actions .ink-link svg {
+  color: var(--brass);
+}
+.about-studies {
+  --mat: clamp(6px, 0.75vw, 14px);
+  position: relative;
+  display: grid;
+  gap: var(--mat);
+  /* Align the tall print with two 3:2 prints and the space between them. */
+  grid-template-columns: calc(51.62% - var(--mat) * 0.13) 1fr;
+  align-items: center;
+  background: var(--paper);
+  padding: var(--mat);
+  border-radius: 4px;
+  box-shadow:
+    0 2px 6px #462f1510,
+    0 20px 42px -18px #49301350;
+}
+.about-studies button {
+  position: relative;
+  cursor: zoom-in;
+  min-width: 0;
+}
+.about-studies button:first-child {
+  grid-row: span 2;
+}
+.about-studies button img {
+  width: 100%;
+  object-fit: contain;
+  aspect-ratio: 3 / 2;
+}
+.about-studies button:first-child img {
+  aspect-ratio: 1122/1402;
+}
+.about-studies button span {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: var(--forest);
+  background: #fcfaf4ed;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px #24170721;
+}
+.about-studies .studio-seal {
+  inset: 8% auto auto 0;
+  width: clamp(68px, 7.1vw, 110px);
+  transform: translateX(-45%) rotate(-15deg);
+}
+.about-studies .studio-seal img {
+  transform: rotate(15deg);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .about-studies:hover .studio-seal svg {
+    transform: rotate(30deg);
+  }
+  .about-studies button span {
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+  .about-studies button:hover span {
+    color: var(--paper);
+    background: var(--forest);
+  }
+}
+@media (max-width: 1050px) {
+  .about-copy {
+    padding-left: 0;
+  }
+  .about-actions .button {
+    padding-inline: 15px;
+  }
+  .about-layout {
+    grid-template-columns: 1fr 1.06fr;
+    gap: 5vw;
+  }
+}
+@media (max-width: 830px) {
+  .about {
+    padding-block: 39px;
+  }
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 570px;
+    gap: 24px;
+  }
+  .about-copy {
+    display: contents;
+  }
+  .about-copy .eyebrow {
+    margin: 0 auto -12px;
+    text-align: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+  }
+  .about h2 {
+    font-size: clamp(3rem, 12.5vw, 4.9rem);
+    text-align: center;
+  }
+  .about-copy .intro {
+    max-width: 44ch;
+    margin: -10px auto 0;
+    line-height: 1.48;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .about-actions {
+    grid-row: 5;
+    justify-content: center;
+    gap: 10px 21px;
+  }
+  .about-studies .studio-seal {
+    inset: auto auto -8px -6px;
+    transform: rotate(-15deg);
+    width: clamp(58px, 15vw, 82px);
+  }
+  .about-studies button span {
+    width: 28px;
+    height: 28px;
+    bottom: 5px;
+    right: 5px;
+  }
+  .about-studies button span svg {
+    width: 14px;
+  }
+}
+@media (max-width: 390px) {
+  .about-actions {
+    gap: 10px 14px;
+  }
+  .about-actions .button,
+  .about-actions .ink-link {
+    font-size: 0.9rem;
+    gap: 5px;
+  }
+  .about-actions .button {
+    padding-inline: 11px;
+  }
+  .about-copy .intro {
+    font-size: 1rem;
+  }
 }

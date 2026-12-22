@@ -11,35 +11,92 @@ import {
   SwatchBook,
   Files,
   Plus,
-  UserRound,
+  ArrowUpRight,
+  MessageCircle,
+  Expand,
+  PenTool,
 } from 'lucide-react'
+import { StudioGallery, scenes, Seal } from './StudioGallery'
+import { whatsapp } from '../contactDetails'
 const Quote = lazy(() => import('../components/Quote'))
 
 export function About({ founder }) {
+  const [study, setStudy] = useState(null)
   return (
-    <section className="about section" id="about">
+    <section
+      className="about section"
+      id="about"
+      aria-labelledby="about-heading"
+    >
       <div className="wrap about-layout">
         <div className="about-copy">
-          <h2>
+          <p className="eyebrow">
+            <PenTool size={17} aria-hidden="true" />
+            {founder.role}
+          </p>
+          <h2 id="about-heading">
             Meet <em>Rekha.</em>
           </h2>
           <p className="intro">
-            {founder.name} is Auraleaf’s founder and lead designer.
+            You’ll work directly with {founder.name}, from the first sketch to
+            the final artwork. She’ll help you choose the colours, lettering and
+            details that make your brand recognisable.
           </p>
-          <Link className="ink-link" to="/about">
-            <UserRound size={17} /> About the studio
-          </Link>
+          <div className="about-actions">
+            <a
+              className="button dark"
+              href={
+                whatsapp +
+                '?text=' +
+                encodeURIComponent(
+                  'Hi Rekha, I’d like to talk about a project with Auraleaf Studio.',
+                )
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Talk to Rekha on WhatsApp"
+            >
+              <MessageCircle size={18} aria-hidden="true" />
+              Talk to Rekha
+            </a>
+            <Link className="ink-link" to="/about">
+              About the studio <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
-        <figure>
-          <img
-            src="/media/studio-founder-desk.webp"
-            srcSet="/media/studio-founder-desk-mobile.webp 640w, /media/studio-founder-desk.webp 1152w"
-            sizes="(max-width:700px) 90vw, 50vw"
-            loading="lazy"
-            alt="Green and natural linen, handmade paper and drafting tools on the studio worktable"
-          />
-        </figure>
+        <div
+          className="about-studies"
+          role="group"
+          aria-label="Studio moodboard"
+        >
+          {[1, 0, 2].map((index) => {
+            const [file, title, alt] = scenes[index]
+            return (
+              <button
+                key={file}
+                type="button"
+                aria-label={'Enlarge ' + title}
+                aria-haspopup="dialog"
+                onClick={() => setStudy(index)}
+              >
+                <img
+                  src={'/media/' + file + '-mobile.webp'}
+                  loading="lazy"
+                  decoding="async"
+                  alt={alt}
+                />
+                <span aria-hidden="true">
+                  <Expand size={16} />
+                </span>
+              </button>
+            )
+          })}
+          <Seal />
+        </div>
       </div>
+      {study !== null && (
+        <StudioGallery initial={study} close={() => setStudy(null)} />
+      )}
     </section>
   )
 }
@@ -193,7 +250,7 @@ const questions = [
   ],
   [
     'Can you design for print and social?',
-    'Yes. The studio works across social posts, invitations, print flyers and outdoor displays.',
+    'Yes. The studio works across social graphics, invitations, print flyers and outdoor displays.',
   ],
 ]
 export function FAQ({ items = questions }) {

@@ -8,7 +8,7 @@ function reply(text, { founder, services, projects }) {
   const matches = [
     ['website-design', /web|site/],
     ['business-automation', /automat|workflow/],
-    ['video-flyers-reels', /reel|motion|video/],
+    ['video-flyers-reels', /film|reel|motion|video/],
     ['social-media-creative-management', /monthly|management/],
     ['social-media-design', /social|carousel/],
     ['brand-identity-logo-design', /brand|logo|identity/],

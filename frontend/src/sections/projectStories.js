@@ -59,7 +59,7 @@ export const stories = {
     accent: 'Exhibition 2026',
     enquiry: 'Could we discuss the artwork for my event?',
     question: ['Planning an', 'exhibition?'],
-    prompts: ['Event identity', 'Countdown posts', 'Invitation film'],
+    prompts: ['Event identity', 'Countdown graphics', 'Invitation film'],
     swatches: ['#163926', '#bd8133', '#e7bc75', '#faeacb'],
     frames: [
       [

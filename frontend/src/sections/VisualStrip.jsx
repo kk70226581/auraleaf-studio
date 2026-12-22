@@ -75,7 +75,7 @@ const filmStills = [
     src: '/media/harmony-campaign-still.webp',
     slug: 'harmony-exhibition-2026',
     title: 'Harmony campaign',
-    tag: 'Event reel',
+    tag: 'Event film',
   },
   {
     src: '/media/make-a-wish-still.webp',
@@ -94,7 +94,7 @@ const filmStills = [
     src: '/media/jhbh-client-shoot-still.webp',
     slug: 'jewellery-house-by-harshitah',
     title: 'Our Clients Became the Faces of JHBH',
-    tag: 'Podcast reel',
+    tag: 'Podcast excerpt',
     alt: 'An interview from the first Jewellery House client campaign',
   },
   {

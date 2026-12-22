@@ -57,7 +57,7 @@ async function check(engine) {
         'Journal flow at ' + w,
       )
     }
-    await filter('Reels')
+    await filter('Films')
     const reels = await journal.locator('.journal-card').all()
     assert.equal(reels.length, 7)
     for (const card of reels) {
@@ -81,11 +81,11 @@ async function check(engine) {
         ),
       )
     }
-    await journal.getByText('Browse reels').tap()
+    await journal.getByText('Browse films').tap()
     assert.equal(await journal.locator('dialog option').count(), 7)
     await journal.getByLabel('Next film').tap()
     await journal.getByLabel('Close films').tap()
-    await filter('Posts')
+    await filter('Artwork')
     const stories = await journal.locator('.journal-card').all()
     assert.equal(stories.length, 5)
     let total = 0
@@ -111,7 +111,7 @@ async function check(engine) {
     console.log(
       engine.name(),
       origin,
-      '12 journal entries, 7 inline reels, playlist,',
+      '12 journal entries, 7 inline films, playlist,',
       total,
       'full images, navigation, filters and widths passed',
     )

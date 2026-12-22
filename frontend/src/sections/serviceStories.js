@@ -120,7 +120,7 @@ export const serviceStories = {
         'post',
         'Stop on a single detail',
         'A close crop of an earring lets the stone do the talking. Keep the first line of copy short enough to read before someone scrolls on.',
-        'One strong image and the main thought behind the post.',
+        'One strong image and a single clear message.',
       ],
       [
         'carousel',
@@ -172,7 +172,7 @@ export const serviceStories = {
       [
         'countdown',
         'Give each reminder a purpose',
-        'A five-day reminder can introduce the venue. A later one might reveal an exhibitor. Save the final post for directions and opening hours.',
+        'A five-day reminder can introduce the venue. A later one might reveal an exhibitor. Save the final graphic for directions and opening hours.',
         'Posting dates, highlights and the latest programme.',
       ],
       [
@@ -185,7 +185,7 @@ export const serviceStories = {
     preset: ['Before the event', [0, 1, 2]],
   },
   'video-flyers-reels': {
-    accent: 'Reels',
+    accent: 'Short Films',
     gallery: [invitation, tourmaline, podcast],
     heading: ['Give the story', 'a rhythm.'],
     ideas: [
@@ -229,20 +229,20 @@ export const serviceStories = {
       ],
       [
         'grid',
-        'See the posts side by side',
+        'See the designs side by side',
         'Alternate portraits, close details and wider scenes. A grid preview makes it easier to spot repeated colours or three similar shots in a row.',
         'Your current feed and the themes you want to revisit.',
       ],
       [
         'carousel',
-        'Review a group of posts together',
-        'Keep each image beside its draft caption and planned date. A shared review makes it clear which posts are approved and which need a new photo.',
-        'A folder of approved assets and the person who signs off the posts.',
+        'Review the full set together',
+        'Keep each image beside its draft caption and planned date. A shared review makes it clear which designs are approved and which need a new photo.',
+        'A folder of approved assets and the person who approves the artwork.',
       ],
       [
         'timeline',
         'Build towards a release',
-        'Start with a detail, reveal the full collection and follow with the questions people ask most often. Give every post its own reason to appear.',
+        'Start with a detail, reveal the full collection and follow with the questions people ask most often. Give each piece a clear purpose.',
         'The release date, product highlights and any details under embargo.',
       ],
     ],

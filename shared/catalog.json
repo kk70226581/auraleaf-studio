@@ -10,7 +10,7 @@
     },
     {
       "title": "Monthly Social Content",
-      "description": "Monthly content calendars, posts, carousels and stories for a consistent social media presence.",
+      "description": "A monthly calendar of graphics, carousels and stories for your social channels.",
       "image": "/media/jhbh-independence.webp",
       "slug": "social-media-creative-management",
       "displayOrder": 2,
@@ -34,7 +34,7 @@
     },
     {
       "title": "Social Media Design",
-      "description": "Branded posts, carousels and campaign artwork for the way your audience meets you online.",
+      "description": "Social graphics, carousels and campaign artwork in your brand’s colours and type.",
       "image": "/media/jhbh-handloom.webp",
       "slug": "social-media-design",
       "displayOrder": 5,
@@ -57,8 +57,8 @@
       "isActive": true
     },
     {
-      "title": "Video Flyers & Reels",
-      "description": "Animated flyers, short promotional films and reels shaped for social platforms.",
+      "title": "Video Flyers & Short Films",
+      "description": "Animated invitations, product films and campaign videos designed for phones.",
       "image": "/media/father-daughter-storytelling-poster.webp",
       "slug": "video-flyers-reels",
       "displayOrder": 8,

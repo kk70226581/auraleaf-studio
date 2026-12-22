@@ -7,7 +7,7 @@ import FilmPlayer, { films } from '../components/FilmPlayer'
 
 const screenings = [
   ['jhbh-tourmaline', 'Tourmaline', 'JHBH · House Journal 001', '0:27'],
-  ['harmony-campaign', 'Harmony Exhibition', 'Campaign reel', '0:18'],
+  ['harmony-campaign', 'Harmony Exhibition', 'Campaign film', '0:18'],
   ['make-a-wish', 'Make a Wish', 'Birthday invitation · Concept', '0:14'],
   [
     'royal-fables-invitation',

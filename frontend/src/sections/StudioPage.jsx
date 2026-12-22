@@ -3,12 +3,9 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Sprout,
-  ChevronLeft,
-  ChevronRight,
   Play,
   UserRound,
   Maximize2,
-  X,
   Linkedin,
   MessageCircle,
   GalleryHorizontalEnd,
@@ -20,38 +17,16 @@ import {
   Images,
 } from 'lucide-react'
 import FilmPlayer, { films } from '../components/FilmPlayer'
-import { useViewer } from '../hooks/useViewer'
+import { StudioGallery, scenes, Seal } from './StudioGallery'
 import { Process, FAQ } from './Studio'
 
-const scenes = [
-  [
-    'studio-wall',
-    'The inspiration wall',
-    'A sunlit design table beneath botanical illustrations, jewellery imagery and tea garden prints',
-  ],
-  [
-    'studio-jasmine',
-    'Botanical studies',
-    'A hand sketching jasmine from a fresh sprig, with green and terracotta paper samples',
-  ],
-  [
-    'services-atelier',
-    'Paper and foil',
-    'A gold botanical motif on ivory paper beside a green envelope and colour samples',
-  ],
-  [
-    'studio-founder-desk',
-    'Colour and texture',
-    'Green and natural linen, handmade paper and drafting tools on a worktable',
-  ],
-]
 const projectFilms = [
   'jewellery-house-by-harshitah',
   'harmony-exhibition-2026',
   'animated-birthday-invitation',
 ].flatMap((slug) => films[slug])
 const playlist = [
-  ['Auraleaf Studio · Showreel', 'auraleaf-studio'],
+  ['Inside Auraleaf', 'auraleaf-studio'],
   ...journalFilms.filter(([, id]) =>
     [
       'gupta-sweets',
@@ -81,76 +56,6 @@ const questions = [
   ],
 ]
 
-function StudioGallery({ close }) {
-  const [active, setActive] = useState(0)
-  const move = (n) => setActive((i) => (i + n + scenes.length) % scenes.length)
-  const viewer = useViewer(move, close)
-  const [file, title, alt] = scenes[active]
-  return (
-    <dialog
-      {...viewer}
-      className="studio-gallery"
-      aria-label="Studio moodboard"
-    >
-      <div>
-        <div className="gallery-head">
-          <p className="eyebrow">Studio moodboard</p>
-          <button
-            aria-label="Close moodboard"
-            className="circle"
-            onClick={close}
-          >
-            <X />
-          </button>
-        </div>
-        <img key={file} src={'/media/' + file + '.webp'} alt={alt} />
-        <div className="gallery-head">
-          <p aria-live="polite">{title}</p>
-          <div className="pager">
-            <button
-              aria-label="Previous study"
-              className="circle"
-              onClick={() => move(-1)}
-            >
-              <ChevronLeft />
-            </button>
-            <span>
-              {active + 1} / {scenes.length}
-            </span>
-            <button
-              aria-label="Next study"
-              className="circle"
-              onClick={() => move(1)}
-            >
-              <ChevronRight />
-            </button>
-          </div>
-        </div>
-      </div>
-    </dialog>
-  )
-}
-
-function Seal() {
-  return (
-    <div className="studio-seal" aria-hidden="true">
-      <svg viewBox="0 0 120 120">
-        <defs>
-          <path
-            id="stamp-ring"
-            d="M 60 60 m -44 0 a 44 44 0 1 1 88 0 a 44 44 0 1 1 -88 0"
-          />
-        </defs>
-        <text>
-          <textPath href="#stamp-ring" textLength="275">
-            AURALEAF STUDIO ✦ BRAND &amp; DIGITAL DESIGN ✦{' '}
-          </textPath>
-        </text>
-      </svg>
-      <img src="/media/auraleaf-mark.webp" alt="" />
-    </div>
-  )
-}
 function DesignStudy({ play }) {
   const [split, setSplit] = useState(46)
   return (
@@ -267,7 +172,7 @@ export default function StudioPage({ founder, process, openGuide }) {
             </Link>
             <button className="ink-link" onClick={() => setViewer('films')}>
               <Play size={15} fill="currentColor" />
-              Studio reel
+              Studio film
             </button>
           </div>
         </div>

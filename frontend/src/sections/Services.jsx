@@ -98,7 +98,7 @@ function GoalFinder({ services, onClose }) {
         <div className="goal-list">
           {[
             ['Launch or refresh a brand', 'brand-identity-logo-design'],
-            ['Create a post or carousel', 'social-media-design'],
+            ['Create a graphic or carousel', 'social-media-design'],
             ['Plan a month of content', 'social-media-creative-management'],
             ['Promote a sale or opening', 'promotional-design'],
             ['Invite guests to an event', 'event-exhibition-design'],

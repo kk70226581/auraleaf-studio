@@ -25,12 +25,17 @@ const pages = [
     'about studio founder creative designer',
   ],
   ['How we work', '/about#process', Palette, 'process'],
-  ['Film Room', '/#films', Film, 'cinema reels movies watch video invitation'],
+  [
+    'Film Room',
+    '/#films',
+    Film,
+    'cinema films reels movies watch video invitation',
+  ],
   [
     'Studio Journal',
     '/#journal',
     BookOpen,
-    'instagram reels posts stories someday luxury ganesh chaturthi gupta sweets birthday star packaging t-shirts',
+    'instagram artwork films reels posts stories someday luxury ganesh chaturthi gupta sweets birthday star packaging t-shirts',
   ],
   ['Saved work', '/portfolio?saved=1', Heart, 'favourites favorites'],
   [
@@ -90,7 +95,7 @@ export default function SiteSearch({ catalog, close }) {
     })),
     ...catalog.services.map((s) => ({
       title: s.title,
-      keywords: s.description,
+      keywords: s.description + ' ' + s.slug,
       icon: Layers,
       kind: 'Service',
       to: '/services/' + s.slug,
@@ -177,7 +182,7 @@ export default function SiteSearch({ catalog, close }) {
         ))}
         {!matches.length && (
           <div className="no-match">
-            <p>Try “logo”, “reels” or a project name.</p>
+            <p>Try “logo”, “films” or a project name.</p>
             <button
               className="ink-link"
               onClick={() => {

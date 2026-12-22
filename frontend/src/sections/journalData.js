@@ -111,7 +111,7 @@ export const journal = [
     video: true,
     duration: '0:18',
     title: 'Harmony Exhibition',
-    type: 'Campaign reel',
+    type: 'Campaign film',
     alt: 'A guest in a rose sari at the entrance of Harmony Exhibition',
     detail:
       'The event campaign follows visitors through the doors and introduces the women behind the stalls.',
@@ -121,7 +121,7 @@ export const journal = [
     video: true,
     duration: '0:12',
     title: 'Inside Auraleaf',
-    type: 'Studio reel',
+    type: 'Studio film',
     alt: 'An arrangement of identity guides and type samples',
     detail:
       'A quick tour through identity, websites and social design at the studio.',

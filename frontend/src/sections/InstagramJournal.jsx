@@ -33,8 +33,8 @@ const thumbnail = (post) => {
 }
 const filters = [
   ['All', Grid2X2],
-  ['Reels', Clapperboard],
-  ['Posts', Images],
+  ['Films', Clapperboard],
+  ['Artwork', Images],
 ]
 
 function Reader({ post, close }) {
@@ -121,7 +121,7 @@ function JournalCard({ post, active, onPlay, onOpen }) {
       ? GalleryHorizontal
       : Expand
   const action = video
-    ? 'Play reel'
+    ? 'Play film'
     : post.slides.length > 1
       ? 'Read story'
       : 'View artwork'
@@ -167,7 +167,7 @@ function JournalCard({ post, active, onPlay, onOpen }) {
         <span className="journal-spec">
           <Icon size={15} fill={video ? 'currentColor' : 'none'} />
           {video
-            ? 'Reel · ' + post.duration
+            ? 'Film · ' + post.duration
             : post.slides.length === 1
               ? 'Artwork'
               : post.slides.length + ' slides'}
@@ -199,7 +199,7 @@ export default function InstagramJournal({ service }) {
     ? sequence.map((id) => journal.find((post) => post.id === id))
     : journal.filter(
         (post) =>
-          filter === 'All' || Boolean(post.video) === (filter === 'Reels'),
+          filter === 'All' || Boolean(post.video) === (filter === 'Films'),
       )
   const visible = expanded || filter !== 'All' ? items : items.slice(0, 4)
   const open = (post) => {
@@ -282,8 +282,9 @@ export default function InstagramJournal({ service }) {
         {!sequence && (
           <footer className="journal-bottom">
             <span aria-live="polite">
-              {visible.length} of {items.length}{' '}
-              {filter === 'Reels' ? 'reels' : 'stories'}
+              {filter === 'All'
+                ? visible.length + ' of ' + items.length + ' stories'
+                : items.length + (filter === 'Films' ? ' films' : ' artworks')}
             </span>
             {filter === 'All' && (
               <button
@@ -304,7 +305,7 @@ export default function InstagramJournal({ service }) {
             )}
             <button onClick={() => open(journal[0])}>
               <Play size={14} fill="currentColor" />
-              Browse reels
+              Browse films
             </button>
           </footer>
         )}
