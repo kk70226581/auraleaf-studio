@@ -892,6 +892,15 @@ cite {
   height: 100%;
   background: var(--honey);
 }
+.journey-captions {
+  display: grid;
+}
+.journey-captions > div {
+  grid-area: 1 / 1;
+}
+.journey-captions [aria-hidden='true'] {
+  visibility: hidden;
+}
 .journey-copy h3 {
   font-size: clamp(1.9rem, 2.45vw, 2.85rem);
   line-height: 1.12;
@@ -909,7 +918,7 @@ cite {
   grid-area: nav;
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.2vw, 42px);
+  gap: clamp(10px, 1.2vw, 20px);
   margin-top: 16px;
 }
 .journey .pager span {
@@ -1082,7 +1091,7 @@ cite {
     gap: 7px;
   }
   .journey-controls {
-    gap: 18px;
+    gap: 8px;
   }
 }
 @media (max-width: 800px) {
@@ -1181,8 +1190,11 @@ cite {
     gap: 4px;
   }
   .journey-pages {
-    gap: 6px;
-    font-size: 0.93rem;
+    justify-content: center;
+    width: 40px;
+  }
+  .journey-pages span {
+    display: none;
   }
   .journey-viewer footer {
     flex-direction: column;

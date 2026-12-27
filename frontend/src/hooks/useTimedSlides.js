@@ -4,7 +4,7 @@ export function useTimedSlides(
   active,
   setActive,
   count,
-  { duration = 5000, suspended = false, autoplay = false } = {},
+  { duration = 5000, suspended = false, autoplay = true, images } = {},
 ) {
   const map = useRef(null)
   const ring = useRef(null)
@@ -51,10 +51,22 @@ export function useTimedSlides(
       clock.current = null
     }
   }, [active, count, setActive, duration])
+  const running = visible && !paused && !suspended && count > 1
+  // Fetch only the next slide while this carousel is playing. Never preload video.
   useEffect(() => {
-    if (visible && !paused && !suspended) clock.current?.play()
+    if (!running || !images || navigator.connection?.saveData) return
+    for (const { src, srcSet, sizes } of images[(active + 1) % count]) {
+      const image = new Image()
+      image.fetchPriority = 'low'
+      if (sizes) image.sizes = sizes
+      if (srcSet) image.srcset = srcSet
+      image.src = src
+    }
+  }, [running, images, active, count])
+  useEffect(() => {
+    if (running) clock.current?.play()
     else clock.current?.pause()
-  }, [visible, paused, suspended, active, count, duration])
+  }, [running, active, count, duration, setActive])
   function select(index) {
     if (index === active && clock.current) clock.current.currentTime = 0
     setActive(index)
@@ -63,7 +75,7 @@ export function useTimedSlides(
     map,
     ring,
     paused,
-    running: visible && !paused && !suspended,
+    running,
     select,
     toggle: () => setPaused((value) => !value),
   }

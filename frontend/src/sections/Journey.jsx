@@ -1,3 +1,5 @@
+import { useTimedSlides } from '../hooks/useTimedSlides'
+import SlideClock from '../components/SlideClock'
 import { useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -68,6 +70,7 @@ const slides = [
 const pageNumber = (i) => String(i + 1).padStart(2, '0')
 const file = (i) => '/media/iim-' + pageNumber(i)
 const count = slides.length
+const journeyImages = slides.map((_, i) => [{ src: file(i) + '.jpg' }])
 
 function PageMedia({ index, enlarge }) {
   const { alt, duration } = slides[index]
@@ -216,10 +219,16 @@ export default function Journey() {
   const [index, setIndex] = useState(0)
   const [mode, setMode] = useState(null)
   const start = useRef(null)
-  const figure = useRef(null)
-  const { title, text } = slides[index]
+  const [playing, setPlaying] = useState(false)
+  const timer = useTimedSlides(index, setIndex, count, {
+    duration: 10000,
+    images: journeyImages,
+    suspended: Boolean(mode) || playing,
+  })
+  const figure = timer.map
   function move(step) {
-    setIndex((i) => (i + step + count) % count)
+    setPlaying(false)
+    timer.select((index + step + count) % count)
   }
   function open(mode) {
     figure.current.querySelector('video')?.pause()
@@ -262,6 +271,12 @@ export default function Journey() {
       </header>
       <figure
         ref={figure}
+        onPlay={() => {
+          timer.select(index)
+          setPlaying(true)
+        }}
+        onPause={() => setPlaying(false)}
+        onEnded={() => setPlaying(false)}
         onTouchStart={(e) => {
           start.current =
             e.touches.length === 1 && e.target.tagName !== 'VIDEO'
@@ -275,22 +290,34 @@ export default function Journey() {
       >
         <PageMedia index={index} enlarge={() => open('reader')} />
       </figure>
-      <div className="journey-copy" aria-live="polite" aria-atomic="true">
+      <div
+        className="journey-copy"
+        aria-live={timer.paused ? 'polite' : 'off'}
+        aria-atomic="true"
+      >
         <div className="journey-progress" aria-hidden="true">
           <i style={{ width: ((index + 1) * 100) / count + '%' }} />
         </div>
-        <h3>{title}</h3>
-        <p className="journey-story">{text}</p>
+        <div className="journey-captions">
+          {slides.map(({ title, text }, i) => (
+            <div key={title} aria-hidden={index !== i}>
+              <h3>{title}</h3>
+              <p className="journey-story">{text}</p>
+            </div>
+          ))}
+        </div>
       </div>
       <div className="journey-controls">
+        <SlideClock timer={timer} label="IIM Journey" />
         <Pager index={index} move={move} />
         <button
           className="journey-pages"
+          aria-label="All pages"
           aria-haspopup="dialog"
           onClick={() => open('overview')}
         >
           <Grid2X2 size={17} />
-          All pages
+          <span>All pages</span>
         </button>
         <button
           className="circle"

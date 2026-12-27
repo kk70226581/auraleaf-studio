@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  Pause,
   Play,
   Images,
   Check,
@@ -16,35 +15,10 @@ import {
   LayoutGrid,
 } from 'lucide-react'
 import { useTimedSlides } from '../hooks/useTimedSlides'
+import SlideClock from '../components/SlideClock'
 import FilmPlayer, { films } from '../components/FilmPlayer'
 import { artDescriptions } from './Portfolio'
 import ServiceDrawing from './ServiceDrawing'
-
-function SlideClock({ timer, label }) {
-  const Action = timer.paused ? Play : Pause
-  return (
-    <button
-      className="study-clock"
-      onClick={timer.toggle}
-      title={(timer.paused ? 'Play ' : 'Pause ') + label}
-      aria-label={(timer.paused ? 'Play ' : 'Pause ') + label}
-    >
-      <svg viewBox="0 0 44 44" aria-hidden="true">
-        <circle cx="22" cy="22" r="20" />
-        <circle
-          ref={timer.ring}
-          cx="22"
-          cy="22"
-          r="20"
-          pathLength="100"
-          strokeDasharray="100"
-          strokeDashoffset="100"
-        />
-      </svg>
-      <Action size={14} fill="currentColor" />
-    </button>
-  )
-}
 
 function ServiceGallery({ items }) {
   const [active, setActive] = useState(0)
@@ -238,14 +212,12 @@ export function ServiceOpening({
 
 export function ServiceMap({ story, guide, selected, toggle }) {
   const [active, setActive] = useState(0)
+  const [reviewing, setReviewing] = useState(false)
   const timer = useTimedSlides(active, setActive, guide.options.length, {
+    suspended: reviewing,
     duration: 9000,
   })
   const chosen = selected.includes(active)
-  const choose = (i) => {
-    timer.select(i)
-    if (!timer.paused) timer.toggle()
-  }
   return (
     <section
       className="wrap service-map"
@@ -277,7 +249,7 @@ export function ServiceMap({ story, guide, selected, toggle }) {
             key={name}
             aria-controls="format-details"
             aria-pressed={active === i}
-            onClick={() => choose(i)}
+            onClick={() => timer.select(i)}
           >
             {i > 0 && (
               <svg
@@ -327,11 +299,14 @@ export function ServiceMap({ story, guide, selected, toggle }) {
               (chosen ? 'Remove from brief: ' : 'Add to brief: ') +
               guide.options[active][0]
             }
-            onFocus={() => {
-              if (!timer.paused) timer.toggle()
+            onFocus={(e) => setReviewing(e.target.matches(':focus-visible'))}
+            onBlur={() => setReviewing(false)}
+            onPointerEnter={(e) => {
+              if (e.pointerType === 'mouse') setReviewing(true)
             }}
+            onPointerLeave={() => setReviewing(false)}
             onClick={() => {
-              choose(active)
+              timer.select(active)
               toggle(active)
             }}
           >

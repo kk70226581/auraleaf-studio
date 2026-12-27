@@ -14,8 +14,7 @@ async function check(engine) {
     const errors = []
     page.on('pageerror', (e) => errors.push(e.message))
     await page.goto(url)
-    assert.equal(await page.locator('.cover-carousel').count(), 0)
-    await page.getByLabel('Open selected work slideshow').tap()
+    assert.equal(await page.locator('.cover-carousel').count(), 1)
     const carousel = page.locator('.cover-carousel')
     const slide = (i) => carousel.locator('.cover-print').nth(i)
     const current = async (i) => {
@@ -113,10 +112,38 @@ async function check(engine) {
           document.getElementById('journey').getBoundingClientRect().top - 72,
         ) < 6,
     )
+    await page.goto(new URL('/services/event-exhibition-design', url).href)
+    await page.getByLabel('Pause service examples').waitFor()
+    await page
+      .locator('.service-frame:nth-child(2)[aria-hidden=false]')
+      .waitFor({ state: 'attached' })
+    await page.getByLabel('Pause service examples').tap()
+    await page
+      .locator('.format-rail')
+      .evaluate((el) =>
+        el.scrollIntoView({ block: 'center', behavior: 'instant' }),
+      )
+    await page
+      .locator('.format-rail button:nth-child(2)[aria-pressed=true]')
+      .waitFor({ timeout: 14000 })
+    assert.equal(
+      await page.locator('.brief-choices [aria-pressed=true]').count(),
+      0,
+    )
+    await page.locator('.brief-shortcut button').tap()
+    assert.equal(
+      await page.locator('.brief-choices [aria-pressed=true]').count(),
+      3,
+    )
+    await page.locator('.brief-choices button').first().tap()
+    assert.equal(
+      await page.locator('.brief-choices [aria-pressed=true]').count(),
+      2,
+    )
     assert.deepEqual(errors, [])
     console.log(
       engine.name(),
-      'autoplay, pause, wrap, keyboard, Instagram tabs and Journey link passed',
+      'autoplay, pause, wrap, keyboard, Instagram links, Journey, service gallery and brief passed',
       chrome ? 'including swipe' : '',
     )
   } finally {

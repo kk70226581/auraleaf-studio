@@ -140,11 +140,8 @@ try {
       665,
   )
   assert.equal(await p.locator('#portfolio a[href*=sawan-mela]').count(), 0)
-  assert.equal(
-    await p.locator('.cover-carousel, #journal, #films, #process').count(),
-    0,
-  )
-  await p.getByLabel('Open selected work slideshow').tap()
+  assert.equal(await p.locator('#journal, #films, #process').count(), 0)
+  await p.locator('.cover-carousel').waitFor()
   const slides = p.locator('.cover-print')
   await p.locator('.cover-neighbour.after').tap()
   assert.equal(await slides.nth(1).getAttribute('data-active'), 'true')

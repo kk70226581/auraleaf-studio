@@ -4,16 +4,15 @@ import { useState } from 'react'
 import { Link, useParams, useLocation } from 'react-router-dom'
 import {
   ArrowUpRight,
+  ArrowRight,
+  Sparkles,
   ChevronDown,
-  PenTool,
-  CalendarDays,
   Monitor,
   Layers,
   LayoutGrid,
   X,
   Compass,
   MessageCircle,
-  Images,
   Smartphone,
   Mail,
   BellRing,
@@ -23,29 +22,13 @@ import {
   NotebookPen,
   Check,
   Plus,
-  SwatchBook,
   PackageCheck,
-  Files,
   MessagesSquare,
   Lightbulb,
-  LayoutTemplate,
   ScanEye,
   FileCheck2,
-  Image,
-  GalleryHorizontalEnd,
-  BookOpen,
-  Map,
-  PanelTop,
-  Presentation,
-  Ticket,
-  CalendarCheck,
-  ListVideo,
-  Film,
-  Camera,
-  Signpost,
-  Route,
-  Newspaper,
 } from 'lucide-react'
+import ServiceDrawing from './ServiceDrawing'
 import { guides } from './serviceGuides'
 import { Process, FAQ } from './Studio'
 import { useViewer } from '../hooks/useViewer'
@@ -53,27 +36,6 @@ import { serviceStories } from './serviceStories'
 import { ServiceMap, ServiceOpening } from './ServiceShowcase'
 
 import { icons } from '../components/serviceIcons'
-const briefIcons = {
-  'brand-identity-logo-design': [PenTool, SwatchBook, Mail, BookOpen],
-  'social-media-design': [
-    Image,
-    GalleryHorizontalEnd,
-    Smartphone,
-    LayoutTemplate,
-  ],
-  'promotional-design': [Newspaper, Presentation, Signpost, PanelTop],
-  'event-exhibition-design': [CalendarDays, Ticket, CalendarCheck, Signpost],
-  'video-flyers-reels': [Mail, Camera, Film, Image],
-  'social-media-creative-management': [
-    CalendarDays,
-    LayoutGrid,
-    Files,
-    ListVideo,
-  ],
-  'website-design': [Map, Monitor, Images, MessageCircle],
-  'bespoke-invitations': [CalendarDays, Mail, Film, BellRing],
-  'business-automation': [NotebookPen, MessageCircle, Route, BellRing],
-}
 const categories = [
   'All services',
   'Brand & web',
@@ -428,85 +390,109 @@ export function Services({ services, fullPage = false, process }) {
   )
 }
 
-function Brief({ guide, selected, toggle, href, checks, preset, setSelected }) {
-  const includesPreset = preset && preset[1].every((i) => selected.includes(i))
-
+function Brief({ guide, story, selected, toggle, href, setSelected }) {
+  const [presetTitle, preset] = story.preset
+  const includesPreset = preset.every((i) => selected.includes(i))
+  const hasItems = selected.length > 0
+  const [intro, subject] = story.briefTitle
+  const togglePreset = () =>
+    setSelected((previous) =>
+      includesPreset
+        ? previous.filter((i) => !preset.includes(i))
+        : [...new Set([...previous, ...preset])],
+    )
   return (
-    <section id="brief" className="brief-builder">
+    <section id="brief" className="brief-builder" aria-labelledby="brief-title">
       <div className="wrap">
-        <div>
+        <div className="brief-intro">
           <p className="eyebrow">
-            <NotebookPen size={18} />
+            <NotebookPen size={18} aria-hidden="true" />
             Project brief
           </p>
-          <h2>
-            What do you <em>need?</em>
+          <h2 id="brief-title">
+            {intro} <em>{subject}</em>
           </h2>
           <p>
-            Choose any combination. You can review your selections before you
-            send a message.
+            Choose individual items or add the suggested set. You can review
+            your brief before sending it.
           </p>
-          {preset && (
-            <div className="brief-shortcut">
-              <p>Suggested combination</p>
-              <button
-                onClick={() =>
-                  setSelected((prev) =>
-                    includesPreset
-                      ? prev.filter((i) => !preset[1].includes(i))
-                      : [...new Set([...prev, ...preset[1]])],
-                  )
-                }
-                aria-pressed={includesPreset}
-              >
-                {includesPreset ? <Check size={16} /> : <Plus size={16} />}
-                {preset[0]}
-              </button>
-              <p>{preset[1].map((i) => guide.options[i][0]).join(' · ')}</p>
-            </div>
-          )}
-        </div>
-        <div
-          className="brief-choices"
-          role="group"
-          aria-label="Select items for your brief"
-        >
-          {guide.options.map(([title, text], index) => {
-            const Icon = checks[index],
-              chosen = selected.includes(index)
-            return (
-              <button
-                key={title}
-                aria-pressed={chosen}
-                onClick={() => toggle(index)}
-              >
-                <Icon />
-                <span>
-                  <strong>{title}</strong>
-                  {text}
-                </span>
-                <span className="brief-mark">
-                  {chosen ? <Check /> : <Plus />}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-        <div className="brief-send">
-          <Link to={href} className="button light">
-            <MessageCircle size={18} />
-            {selected.length ? 'Continue with brief' : 'General enquiry'}
-          </Link>
-          <span aria-live="polite">
-            {selected.length
-              ? selected.length + ' of ' + guide.options.length + ' selected'
-              : 'Selection optional'}
-          </span>
-          {selected.length > 0 && (
-            <button className="ink-link" onClick={() => setSelected([])}>
-              Clear all
+          <div className="brief-shortcut">
+            <button
+              type="button"
+              onClick={togglePreset}
+              aria-pressed={includesPreset}
+            >
+              <span className="brief-preset-label">
+                <Sparkles size={15} aria-hidden="true" />
+                Suggested set
+              </span>
+              <strong>{presetTitle}</strong>
+              <span className="brief-includes">
+                {preset.map((i) => guide.options[i][0]).join(' · ')}
+              </span>
+              <span className="brief-add">
+                {includesPreset ? <Check size={16} /> : <Plus size={16} />}{' '}
+                {includesPreset ? 'Added' : 'Add set'}
+              </span>
             </button>
-          )}
+          </div>
+        </div>
+        <div className="brief-sheet">
+          <div
+            className="brief-choices"
+            role="group"
+            aria-label="Select items for your brief"
+          >
+            {guide.options.map(([title, text], index) => {
+              const chosen = selected.includes(index)
+              return (
+                <button
+                  key={title}
+                  type="button"
+                  aria-pressed={chosen}
+                  onClick={() => toggle(index)}
+                >
+                  <ServiceDrawing type={story.ideas[index][0]} />
+                  <span className="brief-option">
+                    <strong>{title}</strong>
+                    {text}
+                  </span>
+                  <span className="brief-mark" aria-hidden="true">
+                    {chosen ? <Check /> : <Plus />}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+          <div className="brief-send">
+            <div>
+              <span role="status">
+                {hasItems
+                  ? selected.length +
+                    ' of ' +
+                    guide.options.length +
+                    ' selected'
+                  : 'Just exploring?'}
+              </span>
+              {hasItems && (
+                <button type="button" onClick={() => setSelected([])}>
+                  Clear all
+                </button>
+              )}
+            </div>
+            <Link to={href} className="button dark">
+              {hasItems ? (
+                <>
+                  Review brief <ArrowRight size={18} />
+                </>
+              ) : (
+                <>
+                  <MessageCircle size={18} />
+                  General enquiry
+                </>
+              )}
+            </Link>
+          </div>
         </div>
       </div>
     </section>
@@ -564,14 +550,13 @@ export function ServicePage({ services, missing }) {
         />
       )}
       {serviceFeatures[slug] && <InstagramJournal service={slug} />}
-      {guide && (
+      {guide && story && (
         <>
           <Brief
             guide={guide}
-            checks={briefIcons[slug]}
+            story={story}
             selected={selected}
             toggle={toggle}
-            preset={story?.preset}
             setSelected={setSelected}
             href={href}
           />

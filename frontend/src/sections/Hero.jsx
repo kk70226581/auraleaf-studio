@@ -2,8 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowDownRight,
-  Images,
-  X,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
@@ -16,7 +14,6 @@ import {
 import FilmPlayer, { films } from '../components/FilmPlayer'
 import { Preview } from './Portfolio'
 import { journeyPost, plantIdentityPost } from '../projectLinks'
-import { useViewer } from '../hooks/useViewer'
 import { useTimedSlides } from '../hooks/useTimedSlides'
 
 const harmonySlug = 'harmony-exhibition-2026'
@@ -70,35 +67,9 @@ const exhibits = [
 const count = exhibits.length
 const number = (i) => String(i + 1).padStart(2, '0')
 
-function Slideshow({ close, children }) {
-  const viewer = useViewer(() => {}, close)
-  return (
-    <dialog
-      className="work-slideshow"
-      aria-label="Selected work slideshow"
-      {...viewer}
-    >
-      <div>
-        <header>
-          <p>Selected work</p>
-          <button
-            className="circle"
-            onClick={close}
-            aria-label="Close slideshow"
-          >
-            <X size={20} />
-          </button>
-        </header>
-        {children}
-      </div>
-    </dialog>
-  )
-}
-
 function OpeningGallery({ watching, onExpand, onWatch }) {
   const [active, setActive] = useState(0)
   const [focused, setFocused] = useState(false)
-  const [hovering, setHovering] = useState(false)
   const [dragging, setDragging] = useState(false)
   const track = useRef(null)
   // Animate between the actual fitted positions, including different poster ratios.
@@ -149,7 +120,7 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
     {
       autoplay: true,
       duration: 5200,
-      suspended: watching || focused || dragging || hovering,
+      suspended: watching || focused || dragging,
     },
   )
   const advance = (step) => select((active + count + step) % count)
@@ -208,10 +179,6 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
       <div
         ref={track}
         className="cover-track"
-        onPointerMove={(e) => {
-          if (e.pointerType === 'mouse') setHovering(true)
-        }}
-        onPointerLeave={() => setHovering(false)}
         onPointerDown={down}
         onPointerUp={up}
         onPointerCancel={() => {
@@ -367,7 +334,6 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
 }
 
 export default function Hero({ projects }) {
-  const [showSlides, setShowSlides] = useState(false)
   const [watching, setWatching] = useState(null)
   const [poster, setPoster] = useState(null)
   const project =
@@ -408,47 +374,22 @@ export default function Hero({ projects }) {
             </Link>
           </div>
         </div>
-        <button
-          type="button"
-          className="cover-still"
-          onClick={() => setShowSlides(true)}
-          aria-haspopup="dialog"
-          aria-label="Open selected work slideshow"
-        >
-          <img
-            src="/media/services-atelier.webp"
-            srcSet="/media/services-atelier-mobile.webp 640w, /media/services-atelier.webp 1536w"
-            sizes="(max-width: 760px) 90vw, 48vw"
-            width="1536"
-            height="1024"
-            alt="Gold jasmine illustration on ivory stationery with a deep green envelope"
-            fetchPriority="high"
-          />
-          <span>
-            <Images size={17} />
-            Slideshow
-          </span>
-        </button>
+        <OpeningGallery
+          watching={watching !== null || Boolean(project)}
+          onExpand={setPoster}
+          onWatch={
+            playlist.length
+              ? (file) =>
+                  setWatching(
+                    Math.max(
+                      0,
+                      playlist.findIndex(([, id]) => id === file),
+                    ),
+                  )
+              : undefined
+          }
+        />
       </div>
-      {showSlides && (
-        <Slideshow close={() => setShowSlides(false)}>
-          <OpeningGallery
-            watching={watching !== null || Boolean(project)}
-            onExpand={setPoster}
-            onWatch={
-              playlist.length
-                ? (file) =>
-                    setWatching(
-                      Math.max(
-                        0,
-                        playlist.findIndex(([, id]) => id === file),
-                      ),
-                    )
-                : undefined
-            }
-          />
-        </Slideshow>
-      )}
 
       {project && (
         <Preview

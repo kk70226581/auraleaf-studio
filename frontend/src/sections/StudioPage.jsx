@@ -1,3 +1,5 @@
+import { useTimedSlides } from '../hooks/useTimedSlides'
+import SlideClock from '../components/SlideClock'
 import { journalFilms } from './journalData'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -156,12 +158,32 @@ const palettes = [
   ['#132919', '#5a6b44', '#a0462c', '#c5934d', '#ebd4ae'],
   ['#334133', '#766449', '#b99861', '#d1bc9d', '#f3ede5'],
 ]
-function StudioBoard({ index, onChange, onOpen }) {
+const boardImages = scenes.map(([file], i) => [
+  {
+    src: '/media/' + file + '.webp',
+    srcSet:
+      '/media/' +
+      file +
+      '-mobile.webp 640w, /media/' +
+      file +
+      '.webp ' +
+      [1536, 1122, 1536, 1152][i] +
+      'w',
+    sizes: '(max-width: 700px) 90vw, 53vw',
+  },
+])
+function StudioBoard({ index, onChange, onOpen, suspended }) {
+  const timer = useTimedSlides(index, onChange, scenes.length, {
+    duration: 6500,
+    images: boardImages,
+    suspended,
+  })
   const [file, title, alt] = scenes[index]
-  const move = (n) => onChange((index + n + scenes.length) % scenes.length)
+  const move = (n) => timer.select((index + n + scenes.length) % scenes.length)
   return (
     <figure
       className="studio-board"
+      ref={timer.map}
       aria-label="Studio moodboard"
       aria-roledescription="carousel"
     >
@@ -173,17 +195,7 @@ function StudioBoard({ index, onChange, onOpen }) {
       >
         <img
           key={file}
-          src={'/media/' + file + '.webp'}
-          srcSet={
-            '/media/' +
-            file +
-            '-mobile.webp 640w, /media/' +
-            file +
-            '.webp ' +
-            [1536, 1122, 1536, 1152][index] +
-            'w'
-          }
-          sizes="(max-width: 700px) 90vw, 53vw"
+          {...boardImages[index][0]}
           fetchPriority="high"
           alt={alt}
         />
@@ -192,7 +204,11 @@ function StudioBoard({ index, onChange, onOpen }) {
         </span>
       </button>
       <figcaption>
-        <span className="board-title" aria-live="polite" aria-atomic="true">
+        <span
+          className="board-title"
+          aria-live={timer.paused ? 'polite' : 'off'}
+          aria-atomic="true"
+        >
           <small>
             0{index + 1} / 0{scenes.length}
           </small>{' '}
@@ -210,6 +226,7 @@ function StudioBoard({ index, onChange, onOpen }) {
         >
           <ChevronLeft size={19} />
         </button>
+        <SlideClock timer={timer} label="studio moodboard" />
         <button
           aria-label="Next moodboard image"
           className="circle"
@@ -255,6 +272,7 @@ export default function StudioPage({ founder, process, openGuide }) {
           </div>
         </div>
         <StudioBoard
+          suspended={Boolean(viewer)}
           index={scene}
           onChange={setScene}
           onOpen={() => setViewer('gallery')}

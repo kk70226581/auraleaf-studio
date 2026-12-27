@@ -1,3 +1,5 @@
+import { useTimedSlides } from '../hooks/useTimedSlides'
+import SlideClock from '../components/SlideClock'
 import { useEffect, useRef, useState } from 'react'
 import {
   ChevronLeft,
@@ -45,14 +47,23 @@ const filters = [
 const coverStories = ['luxury', 'someday', 'plant'].map((id) =>
   journal.find((post) => post.id === id),
 )
-function JournalCover({ onRead }) {
+const spreadImages = coverStories.map((post) =>
+  post.slides.slice(0, 2).map(([file]) => ({ src: path(file) })),
+)
+function JournalCover({ onRead, suspended }) {
   const [index, setIndex] = useState(0)
+  const timer = useTimedSlides(index, setIndex, coverStories.length, {
+    duration: 8500,
+    images: spreadImages,
+    suspended,
+  })
   const post = coverStories[index]
   const move = (step) =>
-    setIndex((i) => (i + step + coverStories.length) % coverStories.length)
+    timer.select((index + step + coverStories.length) % coverStories.length)
   return (
     <section
       className="journal-cover"
+      ref={timer.map}
       aria-label="Featured reading"
       aria-roledescription="carousel"
     >
@@ -60,7 +71,11 @@ function JournalCover({ onRead }) {
         <p className="eyebrow ruled">
           {post.type} · {post.slides.length} pages
         </p>
-        <div className="cover-synopsis" aria-live="polite" aria-atomic="true">
+        <div
+          className="cover-synopsis"
+          aria-live={timer.paused ? 'polite' : 'off'}
+          aria-atomic="true"
+        >
           {coverStories.map((story) => (
             <div key={story.id} aria-hidden={story !== post}>
               <h2>{story.title}</h2>
@@ -77,6 +92,9 @@ function JournalCover({ onRead }) {
             <BookOpen size={18} /> Read story
           </button>
           <div className="pager">
+            <span className="feature-number">
+              {index + 1} / {coverStories.length}
+            </span>
             <button
               className="circle"
               onClick={() => move(-1)}
@@ -84,9 +102,7 @@ function JournalCover({ onRead }) {
             >
               <ChevronLeft size={18} />
             </button>
-            <span>
-              {index + 1} / {coverStories.length}
-            </span>
+            <SlideClock timer={timer} label="featured stories" />
             <button
               className="circle"
               onClick={() => move(1)}
@@ -339,7 +355,10 @@ export default function InstagramJournal({ service }) {
                 Browse stories <ArrowDown size={17} />
               </Link>
             </div>
-            <JournalCover onRead={open} />
+            <JournalCover
+              onRead={open}
+              suspended={Boolean(reading) || film !== null}
+            />
           </>
         )}
         <header

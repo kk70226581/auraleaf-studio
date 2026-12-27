@@ -479,7 +479,7 @@
     font-size: 0.74rem;
   }
 }
-@container (max-width: 330px) {
+@container (max-width: 356px) {
   .board-title {
     flex-direction: column;
     align-items: flex-start;

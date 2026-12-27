@@ -44,6 +44,7 @@ const podcast = [
 // Each guide follows the four selectable deliverables in serviceGuides.
 export const serviceStories = {
   'promotional-design': {
+    briefTitle: ['Plan your', 'campaign.'],
     accent: 'Design',
     gallery: [fables, postcard, exhibition],
     heading: ['One campaign,', 'four formats.'],
@@ -76,6 +77,7 @@ export const serviceStories = {
     preset: ['Print and outdoor', [1, 2]],
   },
   'brand-identity-logo-design': {
+    briefTitle: ['Build your', 'identity.'],
     accent: 'Logo Design',
     gallery: [
       ['plant-pantry', 'The Plant Pantry', 'the-plant-pantry'],
@@ -112,6 +114,7 @@ export const serviceStories = {
     preset: ['Identity essentials', [0, 1, 3]],
   },
   'social-media-design': {
+    briefTitle: ['Plan your', 'graphics.'],
     accent: 'Design',
     gallery: [journey, tourmaline, loom],
     heading: ['One story,', 'four ways to share.'],
@@ -144,6 +147,7 @@ export const serviceStories = {
     preset: ['A launch story', [0, 1, 2]],
   },
   'bespoke-invitations': {
+    briefTitle: ['Create your', 'invitation.'],
     accent: 'Invitations',
     gallery: [
       ['amyra-still', 'Amyra Turns One', 'amyra-turns-one', 'amyra'],
@@ -180,6 +184,7 @@ export const serviceStories = {
     preset: ['Birthday invitation set', [1, 2, 3]],
   },
   'event-exhibition-design': {
+    briefTitle: ['Plan your', 'event.'],
     accent: 'Design',
     gallery: [
       exhibition,
@@ -221,6 +226,7 @@ export const serviceStories = {
     preset: ['Before the event', [0, 1, 2]],
   },
   'video-flyers-reels': {
+    briefTitle: ['Plan your', 'film.'],
     accent: 'Short Films',
     gallery: [tourmaline, podcast, invitation],
     heading: ['Give the story', 'a rhythm.'],
@@ -253,6 +259,7 @@ export const serviceStories = {
     preset: ['Product launch', [1, 3]],
   },
   'social-media-creative-management': {
+    briefTitle: ['Plan your', 'month.'],
     accent: 'Content',
     gallery: [loom, journey, podcast],
     heading: ['A month of content,', 'mapped out.'],
@@ -285,6 +292,7 @@ export const serviceStories = {
     preset: ['Monthly planning', [0, 1, 2]],
   },
   'website-design': {
+    briefTitle: ['Plan your', 'website.'],
     accent: 'Design',
     heading: ['From first click', 'to enquiry.'],
     ideas: [
@@ -316,6 +324,7 @@ export const serviceStories = {
     preset: ['Portfolio website', [0, 1, 2, 3]],
   },
   'business-automation': {
+    briefTitle: ['Plan your', 'workflow.'],
     accent: 'Automation',
     heading: ['Follow a request', 'through the studio.'],
     ideas: [

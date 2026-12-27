@@ -388,6 +388,8 @@ h3 {
 .service-opening :focus-visible {
   outline-color: var(--brass);
 }
+.studio-board .study-clock circle + circle,
+.cover-turn .study-clock circle + circle,
 .service-opening .study-clock circle + circle,
 .story-toggle circle + circle {
   stroke: #946e36;
@@ -1540,7 +1542,7 @@ h3 {
   padding: 11px 20px;
 }
 .cover-turn .pager {
-  gap: 10px;
+  gap: 6px;
   font-variant-numeric: tabular-nums;
 }
 .cover-turn .circle {
@@ -1603,6 +1605,10 @@ h3 {
   );
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .journal-spread span,
+  .cover-synopsis [aria-hidden='false'] {
+    animation: journal-enter 0.38s ease-out;
+  }
   .journal-spread:hover span {
     transform: rotate(-1deg) translateY(-4px);
   }
@@ -1673,10 +1679,13 @@ h3 {
     padding: 9px 12px;
   }
   .cover-turn .pager {
-    gap: 5px;
+    gap: 3px;
   }
   .cover-turn {
     gap: 8px;
+  }
+  .feature-number {
+    display: none;
   }
   .journal-edition .journal-heading h2 {
     font-size: clamp(2rem, 4.4vw, 2.6rem);
@@ -1760,6 +1769,9 @@ h3 {
     gap: 0;
     justify-content: center;
     min-width: 44px;
+  }
+  .cover-turn .button svg {
+    display: none;
   }
   .cover-turn .button {
     font-size: 0.92rem;
