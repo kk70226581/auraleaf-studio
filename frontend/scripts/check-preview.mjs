@@ -116,11 +116,25 @@ try {
     await p.locator('.footer-talk a[href^="tel:"]').getAttribute('href'),
     'tel:+919101480274',
   )
-  assert.equal(await p.locator('.shortcuts > div a').count(), 3)
-  assert.deepEqual(
-    await p.locator('.shortcuts > div a:nth-child(-n+3)').allTextContents(),
-    ['Website Design', 'Monthly Social Content', 'Business Automation'],
-  )
+  const previews = p.locator('#services .service-preview')
+  assert.equal(await previews.count(), 3)
+  for (const [index, service] of catalog.services.slice(0, 3).entries()) {
+    const preview = previews.nth(index)
+    assert.ok(
+      (await preview.getAttribute('href')).endsWith(
+        '/services/' + service.slug,
+      ),
+    )
+    assert.ok((await preview.locator('p').innerText()).trim())
+    await preview.scrollIntoViewIfNeeded()
+    await preview.locator('img').evaluate((i) => i.decode())
+  }
+  await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  assert.deepEqual(await p.locator('.service-preview h3').allTextContents(), [
+    'Website Design',
+    'Monthly Social Content',
+    'Business Automation',
+  ])
   assert.ok(
     (await p.locator('#portfolio .project-image').first().boundingBox()).y <
       665,

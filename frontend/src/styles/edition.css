@@ -195,39 +195,6 @@ h3 {
 .project .play-preview {
   box-shadow: none;
 }
-.shortcuts > div {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 3.2%;
-  margin-top: 26px;
-}
-.shortcuts > div a:nth-child(n) {
-  justify-content: flex-start;
-  flex-direction: row;
-  padding: 22px 0;
-  gap: 14px;
-  text-align: left;
-  background: none;
-  color: var(--forest);
-  border-radius: 0;
-  border-top: 1px solid var(--line);
-}
-.shortcuts > div a:nth-child(n) svg {
-  color: var(--brass);
-  stroke-width: 1.45;
-  transition: transform 0.28s;
-}
-.shortcuts > div a:nth-child(n):hover {
-  color: var(--brass);
-  background: none;
-}
-.shortcuts > div a:hover svg {
-  transform: rotate(-7deg) scale(1.12);
-}
-@media (max-width: 780px) {
-  .shortcuts > div {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 @media (max-width: 700px) {
   :is(
     .portfolio,
@@ -250,14 +217,6 @@ h3 {
   }
   .portfolio:not(.page-start) .section-heading {
     margin-bottom: 14px;
-  }
-  .shortcuts > div a:nth-child(n) {
-    gap: 9px;
-    padding: 16px 0;
-    line-height: 1.25;
-  }
-  .shortcuts > div svg {
-    width: 20px;
   }
 }
 /* Separate each page title from its artwork. */

@@ -3,6 +3,7 @@ import { serviceFeatures } from './journalData'
 import { useState } from 'react'
 import { Link, useParams, useLocation } from 'react-router-dom'
 import {
+  ArrowUpRight,
   PenTool,
   CalendarDays,
   Clapperboard,
@@ -273,22 +274,51 @@ export function Services({ services, fullPage = false, process }) {
   const [finding, setFinding] = useState(false)
   if (!fullPage)
     return (
-      <section className="wrap section shortcuts" id="services">
+      <section
+        className="wrap section shortcuts"
+        id="services"
+        aria-labelledby="services-title"
+      >
         <header className="shortcut-title">
-          <h2>
+          <h2 id="services-title">
             Our <em>services.</em>
           </h2>
           <Link to="/services" className="ink-link">
-            <LayoutGrid size={17} /> All services
+            <LayoutGrid size={17} aria-hidden="true" /> All services
           </Link>
         </header>
-        <div>
-          {services.slice(0, 3).map((service) => {
-            const Icon = icons[service.slug] || Layers
+        <div className="service-previews">
+          {services.slice(0, 3).map(({ slug, title, description }) => {
+            const guide = guides[slug]
+            const Icon = icons[slug] || Layers
             return (
-              <Link key={service.slug} to={'/services/' + service.slug}>
-                <Icon size={30} strokeWidth={1.45} />
-                {guides[service.slug]?.label || service.title}
+              <Link
+                key={slug}
+                to={'/services/' + slug}
+                className="service-preview"
+                aria-labelledby={slug + '-title'}
+                aria-describedby={slug + '-summary'}
+              >
+                <div className={'preview-art ' + (guide?.illustration || '')}>
+                  {guide?.illustration ? (
+                    <img
+                      src={'/media/service-' + guide.illustration + '.svg'}
+                      width="300"
+                      height="220"
+                      loading="lazy"
+                      alt=""
+                    />
+                  ) : (
+                    <Icon size={42} aria-hidden="true" />
+                  )}
+                </div>
+                <div className="preview-caption">
+                  <h3 id={slug + '-title'}>{title}</h3>
+                  <p id={slug + '-summary'}>{guide?.summary || description}</p>
+                  <span aria-hidden="true">
+                    <ArrowUpRight size={21} strokeWidth={1.6} />
+                  </span>
+                </div>
               </Link>
             )
           })}

@@ -267,8 +267,7 @@ main:has(> :is(.cover, .film-room, .instagram-journal)) {
   margin-bottom: 4px;
   white-space: nowrap;
 }
-.all-link:hover,
-.shortcuts > div a:hover {
+.all-link:hover {
   background: #e9e7db;
 }
 .project-grid {
@@ -337,42 +336,6 @@ main:has(> :is(.cover, .film-room, .instagram-journal)) {
 }
 .empty {
   padding: 32px 0;
-}
-.shortcuts {
-  padding-block: clamp(35px, 4vw, 60px);
-  border-top: 1px solid var(--line);
-}
-.shortcuts > div {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 32px;
-}
-.shortcuts > div a {
-  padding: 26px 16px;
-  display: flex;
-  gap: 15px;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  border-radius: 14px;
-  background: #eeece3;
-  transition: background 0.2s;
-  font-size: 1.1rem;
-}
-.shortcuts > div a:nth-child(-n + 3) {
-  background: var(--forest);
-  color: var(--paper);
-}
-.shortcuts > div a:nth-child(-n + 3) svg {
-  color: #edcf93;
-}
-.shortcuts > div a:nth-child(-n + 3):hover {
-  background: #2f5244;
-}
-.shortcuts svg {
-  flex: none;
-  color: #88662f;
 }
 .contact-layout,
 .faq {
@@ -674,10 +637,6 @@ cite {
   }
 }
 @media (min-width: 701px) and (max-width: 920px) {
-  .shortcuts > div a {
-    flex-direction: column;
-    font-size: 1rem;
-  }
   .contact-layout {
     grid-template-columns: 1fr 1.5fr;
   }
@@ -700,16 +659,6 @@ cite {
 @media (max-width: 700px) {
   .wrap {
     width: calc(100% - 40px);
-  }
-  .shortcuts > div {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .shortcuts > div a {
-    font-size: 0.96rem;
-    padding: 20px 8px;
-    gap: 10px;
-    flex-direction: column;
   }
   .brand {
     gap: 6px;

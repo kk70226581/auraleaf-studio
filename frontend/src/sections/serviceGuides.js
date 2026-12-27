@@ -244,10 +244,10 @@ export const guides = {
   'social-media-creative-management': {
     group: 'Social & motion',
     label: 'Monthly Social Content',
+    illustration: 'social',
     image: 'jhbh-handloom',
     alt: 'JHBH handloom campaign artwork',
-    summary:
-      'A creative calendar and coordinated batches of artwork for a consistent feed.',
+    summary: 'Get a month of graphics, stories and carousels ready to share.',
     intro:
       'Plan the month around launches, seasonal moments and everyday stories. Review the feed as a whole before individual pieces go out.',
     options: [
@@ -293,11 +293,11 @@ export const guides = {
   'website-design': {
     group: 'Web & automation',
     label: 'Website Design',
+    illustration: 'website',
     image: 'portfolio-studio-mood',
     alt: 'Auraleaf Studio website layout study',
     demo: 'web',
-    summary:
-      'Responsive pages that help people explore your work and get in touch.',
+    summary: 'Help visitors explore your work and get in touch on any device.',
     intro:
       'Start with the journey from a first visit to an enquiry. Give the work room to breathe, keep navigation simple and make contact easy on any screen.',
     options: [
@@ -340,11 +340,12 @@ export const guides = {
   'business-automation': {
     group: 'Web & automation',
     label: 'Business Automation',
+    illustration: 'automation',
     image: 'studio-founder-desk',
     alt: 'Design studio desk',
     demo: 'flow',
     summary:
-      'Enquiry routing and follow-up reminders built around how your team works.',
+      'Send enquiries to the right person and set reminders to follow up.',
     intro:
       'Trace what happens after a customer reaches out. Decide who receives the details, when a reminder helps and where a person should take over.',
     options: [

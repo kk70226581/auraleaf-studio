@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" fill="none">
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="#fffef7"/><stop offset="1" stop-color="#f6ead3"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="1" y2=".6">
+      <stop stop-color="#aa7434"/><stop offset=".4" stop-color="#eac581"/><stop offset="1" stop-color="#bf8d47"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2=".85" y2=".9">
+      <stop stop-color="#85a081"/><stop offset="1" stop-color="#214634"/>
+    </linearGradient>
+    <linearGradient id="pine" x2=".8" y2="1">
+      <stop stop-color="#355e4c"/><stop offset="1" stop-color="#0e3229"/>
+    </linearGradient>
+    <linearGradient id="sunset" x2=".7" y2="1">
+      <stop stop-color="#c47d54"/><stop offset=".8" stop-color="#f4d09d"/>
+    </linearGradient>
+    <filter id="shadow" x="-40%" y="-35%" width="185%" height="180%">
+      <feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#643719" flood-opacity=".22"/>
+      <feDropShadow dx="1" dy="1.5" stdDeviation="1.5" flood-color="#4d321e" flood-opacity=".21"/>
+    </filter>
+    <g id="petal">
+      <path d="M0 1C-8-8-12-27 1-25C16-28 7-6 0 1" fill="url(#paper)"/>
+      <path d="M0 0Q-4-10 0-20M0 0Q3-6 4-14" stroke="#e4c497" stroke-width=".6"/>
+    </g>
+  </defs>
+  <g transform="rotate(-14 104 116)" filter="url(#shadow)">
+    <rect x="40" y="48" width="104" height="132" rx="4" fill="url(#paper)"/>
+    <rect x="46" y="54" width="92" height="120" rx="1" fill="url(#sunset)"/>
+    <circle cx="81" cy="98" r="16" fill="#fff0c8"/>
+    <circle cx="81" cy="98" r="20" stroke="#ffdfb4" stroke-width=".8"/>
+    <path d="M46 115q15 1 29 6t63 5v48H46z" fill="#ca895d"/>
+    <path d="M46 151c16-36 36-17 59-39l33 4v58H46Z" fill="#a05c41"/>
+    <path d="M46 149q36 10 70-8v33H46Z" fill="#733e2c"/>
+    <path d="M46 154q35 10 70-8M46 158q35 10 70-8M46 162q35 10 70-8" stroke="#e7a86c" stroke-width=".8"/>
+  </g>
+  <g transform="rotate(14 196 116)" filter="url(#shadow)">
+    <rect x="156" y="48" width="104" height="132" rx="4" fill="url(#paper)"/>
+    <rect x="162" y="54" width="92" height="120" rx="1" fill="url(#leaf)"/>
+    <g stroke="#f2d09b" stroke-width="1.1">
+      <ellipse cx="209" cy="114" rx="39" ry="52"/>
+      <path d="M189 160q36-33 44-78m-6 24c-1-8-15-15-9-26 13 12 9 20 9 26Zm-8 16c5-18 20-8 25-25q0 24-25 25Zm-10 18c8-16 23-5 32-19-4 17-21 23-32 19Z"/>
+    </g>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="90" y="25" width="120" height="164" rx="8" fill="url(#paper)" stroke="#dfc79f"/>
+    <circle cx="105" cy="39" r="6.2" fill="url(#gold)"/>
+    <path d="M117 38h29" stroke="#44614d" stroke-linecap="round" stroke-width="2.7"/>
+    <path d="M117 43h20" stroke="#c2ac87" stroke-linecap="round" stroke-width="1.6"/>
+    <path d="M190 39h11" stroke="#486255" stroke-dasharray=".1 5" stroke-linecap="round" stroke-width="2.5"/>
+    <rect x="98" y="52" width="104" height="108" rx="2" fill="url(#pine)"/>
+    <path d="M106 151V103a44 44 0 0 1 88 0v48Z" stroke="#ddbb7c" stroke-width=".8"/>
+    <path fill="url(#leaf)" d="M139 138c-19-6-24-15-26-34 20 7 26 17 26 34Zm11-16c4-20 31-26 35-26-4 19-15 24-35 26Zm-2 9c9-2 26-13 38-3-7 4-23 13-38 3Z"/>
+    <g stroke="#d7b776" stroke-linecap="round">
+      <path d="M126 158c15-13 22-32 23-60m-12 46q2-12-19-32m25 19q9-16 37-31m-44 46q11-18 42-19"/>
+      <path d="M139 138c-19-6-24-15-26-34 20 7 26 17 26 34Zm11-16c4-20 31-26 35-26-4 19-15 24-35 26Zm-2 9c9-2 26-13 38-3-7 4-23 13-38 3Z" stroke-width=".8"/>
+    </g>
+    <g transform="translate(144 94) rotate(-9)">
+      <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+      <circle r="4.5" fill="url(#gold)"/>
+    </g>
+    <path d="M105 180c-5-4-9-7-5-10q3-2 5 1 2-3 5-1 4 3-5 10Z" fill="#b6704d"/>
+    <path d="M118 179l.7-3a5 5 0 1 1 2.5 2.5Zm15-9 11-1-4 10-2-5Zm5 4 6-5m46 0h9v11l-4.5-3-4.5 3Z" stroke="#335143" stroke-width="1.35" stroke-linejoin="round"/>
+  </g>
+  <g filter="url(#shadow)">
+    <circle cx="215" cy="66" r="19" fill="url(#gold)" stroke="#fff5d7" stroke-width="1.4"/>
+    <path d="M215 75c-3-2-14-10-8-16q4-3 8 2 4-5 8-2c6 6-5 14-8 16Z" fill="#fffbed"/>
+  </g>
+</svg>
