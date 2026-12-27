@@ -234,8 +234,7 @@ img {
   align-items: center;
 }
 .ink-link,
-.all-link,
-.footnote a {
+.all-link {
   display: inline-flex;
   align-items: center;
   gap: 9px;

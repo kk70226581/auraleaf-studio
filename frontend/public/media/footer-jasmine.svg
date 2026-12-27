@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 256" fill="none" stroke="#ecc98b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="wash" x1="0" y1="1" x2=".8" y2=".12">
+      <stop stop-color="#cfb076" stop-opacity=".1"/>
+      <stop offset=".48" stop-color="#ecc98b" stop-opacity=".035"/>
+      <stop offset="1" stop-color="#f2d494" stop-opacity=".22"/>
+    </linearGradient>
+    <g id="leaf">
+      <path d="M0 0C-2-37 57-36 87-49 68-30 66 4 0 0Z" fill="url(#wash)"/>
+      <path d="M0 0C19-19 57-22 87-49M9-7Q12-15 27-23M23-14Q26-22 42-28M38-20Q42-26 53-31M51-26Q57-32 68-37M19-12Q39-9 51-17M32-18Q52-16 61-24M46-24Q61-25 69-32M8-6Q22-2 35-6" stroke-width=".7"/>
+    </g>
+    <g id="bud">
+      <path d="M0 0Q-4-11 2-20Q11-34 20-31Q21-22 17-12Q12-2 0 0Z" fill="url(#wash)"/>
+      <path d="M0 0C1-18 14-19 20-31M-1 2L-7-8L1-3L7-13L5-2L15-6Q10 1-1 2M2-14Q5-24 15-29" stroke-width=".8"/>
+    </g>
+    <g id="petal">
+      <path d="M0 0C-5-8-21-18-17-29C-14-37-6-43 1-44C13-44 20-34 18-26C16-17 5-14 0 0Z" fill="#1d4033"/>
+      <path d="M0 0C-5-8-21-18-17-29C-14-37-6-43 1-44C13-44 20-34 18-26C16-17 5-14 0 0Z" fill="url(#wash)"/>
+      <path d="M0-4Q-10-17-12-26M0-6Q-7-19-7-24M0-5Q5-25 10-30M0-5Q-2-15 2-31M-11-34Q-7-40 0-41" stroke-width=".65"/>
+    </g>
+    <g id="jasmine">
+      <use href="#petal" transform="rotate(-8) scale(.93 1.06)"/>
+      <use href="#petal" transform="rotate(62) scale(1 .95)"/>
+      <use href="#petal" transform="rotate(138) scale(.96 1.02)"/>
+      <use href="#petal" transform="rotate(208) scale(1 .94)"/>
+      <use href="#petal" transform="rotate(279) scale(.95 1.05)"/>
+      <g stroke-width=".7" fill="#efcc8c">
+        <path d="M0 0L-9-5M0 0L-2-9M0 0L6-6M0 0L10 2M0 0L3 8M0 0L-7 6"/>
+        <circle r="4"/><circle cx="-9" cy="-5" r="1.7"/><circle cx="-2" cy="-9" r="1.5"/>
+        <circle cx="6" cy="-6" r="1.8"/><circle cx="10" cy="2" r="1.6"/><circle cx="3" cy="8" r="1.5"/><circle cx="-7" cy="6" r="1.9"/>
+      </g>
+    </g>
+  </defs>
+  <g opacity=".82">
+    <path d="M41 266C120 166 193 192 249 107Q276 67 320 50M110 208Q158 168 148 112M148 156Q131 128 101 111M148 137Q153 96 196 67M190 163Q242 146 309 171M259 94Q280 98 323 84M223 139Q236 102 219 66" stroke-width="1.7"/>
+    <path d="M48 265Q88 217 132 197M205 162Q248 149 290 165M142 174Q155 154 151 129M263 90Q280 68 310 55"/>
+    <use href="#leaf" transform="translate(112 207) rotate(24) scale(-.99 1.01)"/>
+    <use href="#leaf" transform="translate(135 188) rotate(64) scale(.97 .94)"/>
+    <use href="#leaf" transform="translate(150 149) rotate(-4) scale(-.81 .83)"/>
+    <use href="#leaf" transform="translate(148 118) rotate(-7) scale(-.78 1.03)"/>
+    <use href="#leaf" transform="translate(157 108) rotate(-37) scale(-.77 -.71) rotate(131)"/>
+    <use href="#leaf" transform="translate(224 156) rotate(48) scale(.83 1)"/>
+    <use href="#leaf" transform="translate(243 157) rotate(12) scale(.82 .93)"/>
+    <use href="#leaf" transform="translate(279 76) rotate(-19) scale(.89 .9)"/>
+    <use href="#leaf" transform="translate(288 94) rotate(29) scale(.94 .83)"/>
+    <use href="#leaf" transform="translate(230 109) rotate(-44) scale(.68 .8)"/>
+    <use href="#bud" transform="translate(217 69) rotate(-54) scale(.88)"/>
+    <use href="#bud" transform="translate(191 71) rotate(-4) scale(.8)"/>
+    <use href="#bud" transform="translate(319 86) rotate(29) scale(.85)"/>
+    <use href="#bud" transform="translate(302 169) rotate(75) scale(.94)"/>
+  </g>
+  <use href="#jasmine" transform="translate(164 135) rotate(-19) scale(1.18)"/>
+  <use href="#jasmine" transform="translate(258 92) rotate(26) scale(.84)"/>
+</svg>

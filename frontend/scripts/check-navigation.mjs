@@ -138,6 +138,12 @@ async function test(engine) {
       ],
     )
     await button('Close menu').tap()
+    assert.equal(
+      await link('.footer-whatsapp').getAttribute('href'),
+      'https://wa.me/919101480274',
+    )
+    await link('footer a[href$="/about#questions"]').tap()
+    await link('.studio-page #questions').waitFor()
     await link('.footer-talk a[href$="/contact"]').tap()
     await link('.contact').waitFor()
     await link('footer a[href*=saved]').tap()

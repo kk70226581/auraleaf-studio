@@ -44,8 +44,6 @@ h3 {
   .directory-end,
   .service-spread,
   .work-inner,
-  .footer-main,
-  .footnote,
   .contact-layout,
   .faq
 ).wrap {
@@ -199,8 +197,6 @@ h3 {
     .directory-end,
     .service-spread,
     .work-inner,
-    .footer-main,
-    .footnote,
     .contact-layout,
     .faq
   ).wrap {
@@ -329,15 +325,11 @@ h3 {
 .studio-opening {
   border-bottom: 1px solid var(--line);
 }
-.studio-footer,
 .contact {
   background: #103229;
 }
 .contact .button {
   border-radius: 4px;
-}
-.footer-main .eyebrow {
-  letter-spacing: 0.15em;
 }
 @media (prefers-reduced-motion: reduce) {
   .desktop-nav .nav-entry:after {

@@ -202,12 +202,6 @@
   }
 }
 
-.footnote button,
-.socials a,
-.contact-line,
-.contact-line a,
-.contact-line button,
-.footer-main nav :is(a, button),
 .gallery-head,
 .studio-actions,
 .compare-controls,
@@ -659,118 +653,6 @@
   font-size: clamp(2.6rem, 4.2vw, 5.2rem);
 }
 
-/* Contact and navigation */
-.studio-footer {
-  background: #10281f;
-  color: #f7f4e9;
-  border-top: 1px solid #d4be8d45;
-}
-.footer-main {
-  display: grid;
-  grid-template-columns: 1.3fr 0.72fr 0.95fr auto;
-  gap: 5%;
-  padding-block: clamp(44px, 5vw, 88px);
-}
-.footer-main .eyebrow {
-  color: #e7c995;
-  margin-bottom: 16px;
-}
-.footer-identity .brand > span {
-  font-size: 2.2rem;
-}
-.footer-identity .brand img {
-  width: 46px;
-  height: 46px;
-}
-.footer-identity > p {
-  color: #d6d9ce;
-  max-width: 28ch;
-  margin-top: 19px;
-}
-.footer-main nav {
-  display: flex;
-  align-items: start;
-  flex-direction: column;
-}
-.footer-main nav :is(a, button),
-.contact-line a,
-.footnote button {
-  min-height: 40px;
-  gap: 10px;
-  text-align: left;
-}
-.footer-main nav :is(a, button):hover,
-.contact-line a:hover,
-.footnote button:hover {
-  color: #efce94;
-}
-.footer-main nav svg,
-.contact-line svg {
-  color: #e3c899;
-  width: 17px;
-  height: 17px;
-  stroke-width: 1.65;
-}
-.socials {
-  display: flex;
-  gap: 10px;
-  margin-top: 22px;
-}
-.socials a {
-  border: 1px solid #fcf1cc55;
-  border-radius: 50%;
-  width: 43px;
-  height: 43px;
-  justify-content: center;
-  transition:
-    color 0.2s,
-    background 0.2s;
-}
-.socials a:hover {
-  background: var(--sand);
-  color: var(--forest);
-}
-.contact-line {
-  position: relative;
-  gap: 8px;
-  justify-content: space-between;
-}
-.contact-line button {
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-}
-.contact-line button:hover {
-  background: #ffffff15;
-}
-.copy-notice {
-  position: absolute;
-  bottom: 100%;
-  right: 0;
-  color: var(--forest);
-  background: var(--sand);
-  border-radius: 12px;
-  padding: 6px 14px;
-  font-size: 0.88rem;
-}
-.footer-talk .button {
-  margin-top: 18px;
-}
-.footnote {
-  border-top: 1px solid #f1e6c636;
-  padding-block: 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: #d9dbd2;
-  gap: 8px;
-}
-.footnote small,
-.footnote button {
-  font-size: 0.91rem;
-}
-
 @media (max-width: 1100px) {
   .studio-opening {
     grid-template-columns: 0.84fr 1.16fr;
@@ -791,9 +673,6 @@
   .founder-section > .wrap,
   .design-study > .wrap {
     gap: 5%;
-  }
-  .footer-main {
-    gap: 3%;
   }
 }
 @media (min-width: 701px) and (max-width: 960px) {
@@ -820,19 +699,6 @@
   }
   .founder-section > .wrap {
     grid-template-columns: 0.9fr 1.1fr;
-  }
-}
-@media (max-width: 940px) {
-  .footer-main {
-    grid-template-columns: 1fr 1fr;
-    gap: 40px 8%;
-  }
-  .footer-identity {
-    order: -2;
-  }
-  .footer-talk {
-    order: -1;
-    justify-self: start;
   }
 }
 @media (max-width: 700px) {
@@ -903,9 +769,6 @@
   .studio-next h2 {
     font-size: clamp(2.6rem, 10.9vw, 4rem);
   }
-  .footer-main {
-    gap: 34px 5%;
-  }
   .search-head {
     padding: 14px;
     gap: 9px;
@@ -918,32 +781,6 @@
   }
   .search-matches a {
     gap: 10px;
-  }
-}
-@media (max-width: 590px) {
-  .footer-identity,
-  .footer-talk {
-    grid-column: 1/-1;
-  }
-  .footer-identity > p {
-    max-width: 38ch;
-  }
-  .footer-talk {
-    order: 1;
-    justify-self: stretch;
-  }
-  .socials {
-    margin-top: 16px;
-  }
-  .footer-main .eyebrow {
-    margin-bottom: 10px;
-  }
-  .footer-main nav :is(a, button) {
-    min-height: 43px;
-  }
-  .footnote button,
-  .footnote small {
-    font-size: 0.84rem;
   }
 }
 @media (max-width: 375px) {
@@ -960,13 +797,6 @@
   .compare-controls svg {
     width: 14px;
   }
-  .footer-main nav :is(a, button) {
-    gap: 7px;
-    font-size: 0.95rem;
-  }
-  .footnote button {
-    gap: 3px;
-  }
   .search-matches small {
     display: none;
   }
@@ -975,14 +805,8 @@
   }
 }
 
-.copy-notice:empty {
-  padding: 0;
-}
 .guide input {
   min-width: 0;
-}
-.contact-line button {
-  flex: none;
 }
 .founder-prints {
   display: grid;
