@@ -55,7 +55,7 @@ const pages = [
     'My IIM Journey',
     '/portfolio/jewellery-house-by-harshitah#journey',
     BookOpen,
-    'jhbh carousel',
+    'jhbh carousel harshitah agarwal IIM Lucknow learning journal Goldman Sachs 10000 women Assam Bihu',
   ],
   [
     'JHBH podcast',

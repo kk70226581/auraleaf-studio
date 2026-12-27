@@ -83,14 +83,18 @@ try {
     await play(file)
     await page.getByLabel('Close films').tap()
   }
-  await page.getByText('Watch films', { exact: true }).tap()
-  assert.equal(await page.locator('.cinema option').count(), titles.length)
+  assert.equal(await page.locator('.cover .watch').count(), 0)
+  await page.getByLabel('Open menu').tap()
+  await page.locator('#mobile-nav a[href="/films"]').tap()
+  await page.locator('.film-room header button').tap()
+  assert.ok((await page.locator('.cinema option').count()) >= titles.length)
   for (const file of titles) {
     if (file !== titles[0]) await page.getByLabel('Next film').tap()
     await play(file)
   }
   await page.getByLabel('Close films').tap()
-  await page.locator('.project h3 a').first().tap()
+  await page.locator('.mast-row .brand').tap()
+  await page.locator('.journey-link').tap()
   await page.locator('#journey').waitFor()
   assert.equal(await page.locator('.films video').count(), 4)
   assert.equal(

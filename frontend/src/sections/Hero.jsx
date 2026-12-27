@@ -49,7 +49,7 @@ const exhibits = [
   },
   {
     title: 'My IIM Journey',
-    kind: 'Social carousel · JHBH',
+    kind: 'Photo journal · JHBH',
     to: jhbh + '#journey',
     photo: 'iim-01-preview',
     ratio: '420/521',
@@ -381,7 +381,22 @@ export default function Hero({ projects }) {
       <div className="cover-inner">
         <div className="cover-copy">
           <h1>
-            Design with <em>character.</em>
+            Design with{' '}
+            <em>
+              character.
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 74 64"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.35"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M2 60Q40 42 61 9M26 45Q14 23 33 6Q41 26 26 45ZM41 31Q46 9 69 3Q63 24 41 31ZM22 48Q40 35 63 45Q43 60 22 48Z" />
+                <path d="M26 45 31 18M41 31 58 14M22 48 51 46" />
+              </svg>
+            </em>
           </h1>
           <p className="cover-description">
             An online creative studio for branding, social media content, brand
@@ -391,14 +406,6 @@ export default function Hero({ projects }) {
             <Link className="scroll-link" to="#portfolio">
               View work <ArrowDownRight size={17} />
             </Link>
-            {playlist.length > 0 && (
-              <button className="watch" onClick={() => setWatching(0)}>
-                <span>
-                  <Play size={13} fill="currentColor" />
-                </span>
-                Watch films
-              </button>
-            )}
           </div>
         </div>
         <button

@@ -1,5 +1,6 @@
 .cover {
   --brass: #91652f;
+  scroll-margin-top: 78px;
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -28,6 +29,15 @@
   position: relative;
   white-space: nowrap;
 }
+.cover h1 svg {
+  position: absolute;
+  width: 0.56em;
+  height: auto;
+  left: 101%;
+  bottom: 0.34em;
+  color: #b08a50;
+  pointer-events: none;
+}
 .cover-description {
   margin: clamp(20px, 1.8vw, 30px) 0 clamp(24px, 2.25vw, 39px);
   max-width: 39ch;
@@ -37,7 +47,6 @@
   line-height: 1.48;
 }
 .cover-links,
-.cover-links .watch,
 .cover-links .scroll-link,
 .cover-bar,
 .cover-credit,
@@ -47,7 +56,6 @@
   align-items: center;
 }
 .cover-links {
-  gap: clamp(18px, 2vw, 36px);
   font-weight: 500;
   font-size: clamp(1rem, 1.12vw, 1.16rem);
 }
@@ -59,20 +67,7 @@
   padding: 0.8em 1.5em;
   border-radius: 6px;
 }
-.cover-links .watch {
-  gap: 0.68em;
-  min-height: 46px;
-}
-.cover-links .watch span {
-  display: grid;
-  place-items: center;
-  padding-left: 2px;
-  height: 36px;
-  width: 36px;
-  border: 1px solid #bda06d;
-  border-radius: 50%;
-  color: var(--brass);
-}
+
 .cover-carousel {
   position: relative;
   min-width: 0;
@@ -233,13 +228,11 @@
   .cover-links .scroll-link:hover {
     background: #295346;
   }
-  .cover-links .watch:hover,
   .cover-caption:hover strong {
     color: var(--brass);
   }
   .cover-controls button:hover,
-  .cover-source:hover,
-  .cover-links .watch:hover span {
+  .cover-source:hover {
     background: #eae3d6;
   }
 }
@@ -252,8 +245,7 @@
   }
   .cover-links .scroll-link,
   .cover-controls button,
-  .cover-source,
-  .cover-links .watch span {
+  .cover-source {
     transition: background-color 0.23s;
   }
   @media (hover: hover) {
@@ -302,8 +294,11 @@
     text-align: center;
   }
   .cover h1 {
-    font-size: min(9.8vw, 4.25rem);
+    font-size: min(9.35vw, 4.15rem);
     line-height: 0.98;
+  }
+  .cover h1 svg {
+    display: none;
   }
   .cover h1 em {
     display: inline;
@@ -328,6 +323,9 @@
     display: block;
     margin: auto;
   }
+  .cover h1 svg {
+    display: block;
+  }
   .cover-description {
     margin: 14px auto 16px;
     max-width: 36ch;
@@ -337,14 +335,6 @@
     min-height: 44px;
     padding: 0.55em 1.1em;
     gap: 0.6em;
-  }
-  .cover-links .watch {
-    min-height: 44px;
-    gap: 0.45em;
-  }
-  .cover-links .watch span {
-    width: 32px;
-    height: 32px;
   }
 
   .cover-bar {
@@ -384,7 +374,6 @@
     width: 33px;
   }
   .cover-links {
-    gap: 14px;
     font-size: 0.94rem;
   }
   .cover-caption span {
@@ -412,14 +401,16 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #fcfaf4f5;
+  background: #13332bc9;
+  color: #fffdf7;
+  border: 1px solid #fff8;
   border-radius: 4px;
   padding: 9px 15px;
   font-weight: 500;
   font-size: 0.92rem;
 }
 .cover-still:hover span {
-  background: white;
+  background: var(--forest);
 }
 .work-slideshow {
   width: min(850px, 96vw);

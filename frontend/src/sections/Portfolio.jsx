@@ -13,6 +13,7 @@ import { stories } from './projectStories'
 import { SaveButton, useSavedWork } from '../components/SavedWork'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import {
+  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   Expand,
@@ -327,6 +328,25 @@ export default function Portfolio({ projects, fullPage = false }) {
                       {project.title}
                     </Link>
                   </h3>
+                  {!fullPage &&
+                    (project.slug === jhbh ? (
+                      <Link
+                        className="work-note journey-link"
+                        to={'/portfolio/' + jhbh + '#journey'}
+                      >
+                        My IIM Journey <ArrowUpRight size={15} />
+                      </Link>
+                    ) : (
+                      <p className="work-note">
+                        {project.slug === 'amyra-turns-one'
+                          ? 'First birthday film & reminder'
+                          : project.slug === 'the-plant-pantry'
+                            ? 'Visual identity & packaging'
+                            : project.slug === 'harmony-exhibition-2026'
+                              ? 'Exhibition campaign'
+                              : project.category}
+                      </p>
+                    ))}
                   {project.concept && (
                     <span className="concept-tag">
                       <Sparkles size={14} /> Studio concept

@@ -228,7 +228,11 @@ try {
     'https://www.instagram.com/p/DghpWCFI5Nm/',
   )
   await go('/')
-  await p.getByText('Watch films').tap()
+  assert.equal(await p.locator('.cover').getByText('Watch films').count(), 0)
+  await p.locator('.journey-link').tap()
+  await p.locator('#journey').waitFor()
+  await go('/films')
+  await p.locator('.film-room header button').tap()
   await p.waitForFunction(
     () => document.querySelector('.cinema video')?.currentTime > 0,
   )
@@ -378,6 +382,21 @@ try {
   await p.locator('.project-links a').first().tap()
   await p.waitForTimeout(160)
 
+  const journey = p.locator('#journey')
+  await journey.getByLabel('Enlarge page 1').tap()
+  await journey.getByLabel('Zoom in', { exact: true }).tap()
+  assert.ok(
+    await journey
+      .locator('.journey-large')
+      .evaluate((el) => el.scrollWidth > el.clientWidth),
+  )
+  await journey.locator('dialog').getByLabel('Next slide').tap()
+  await journey.getByLabel('Zoom in', { exact: true }).waitFor()
+  await journey.getByLabel('Close journey viewer').tap()
+  assert.equal(await journey.locator('.pager span').textContent(), '2 / 9')
+  await journey.getByText('All pages').tap()
+  assert.equal(await journey.locator('.journey-index button').count(), 9)
+  await journey.locator('.journey-index button').first().tap()
   const next = p.getByLabel('Next slide')
   for (let slide = 1; slide <= 9; slide++) {
     await p.locator('.journey figure :is(img,video)').waitFor()
