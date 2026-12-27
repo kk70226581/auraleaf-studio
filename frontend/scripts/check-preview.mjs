@@ -113,13 +113,10 @@ try {
     0,
   )
   assert.equal(
-    await p.locator('.contact a[href^="tel:"]').getAttribute('href'),
+    await p.locator('.footer-talk a[href^="tel:"]').getAttribute('href'),
     'tel:+919101480274',
   )
-  assert.equal(
-    await p.locator('.shortcuts > div a').count(),
-    catalog.services.length,
-  )
+  assert.equal(await p.locator('.shortcuts > div a').count(), 3)
   assert.deepEqual(
     await p.locator('.shortcuts > div a:nth-child(-n+3)').allTextContents(),
     ['Website Design', 'Monthly Social Content', 'Business Automation'],
@@ -129,6 +126,11 @@ try {
       665,
   )
   assert.equal(await p.locator('#portfolio a[href*=sawan-mela]').count(), 0)
+  assert.equal(
+    await p.locator('.cover-carousel, #journal, #films, #process').count(),
+    0,
+  )
+  await p.getByLabel('Open selected work slideshow').tap()
   const slides = p.locator('.cover-print')
   await p.locator('.cover-neighbour.after').tap()
   assert.equal(await slides.nth(1).getAttribute('data-active'), 'true')
@@ -139,7 +141,7 @@ try {
   const destinations = [
     'jewellery-house-by-harshitah',
     'harmony-exhibition-2026',
-    'animated-birthday-invitation',
+    'amyra-turns-one',
     'jewellery-house-by-harshitah#journey',
     'the-plant-pantry',
   ]
@@ -212,7 +214,7 @@ try {
             .querySelector('.cinema video')
             ?.currentSrc.endsWith('/' + file + '.mp4') &&
           document.querySelector('.cinema video').currentTime > 0,
-        ['jhbh-tourmaline', 'harmony-campaign', 'make-a-wish'][i],
+        ['jhbh-tourmaline', 'harmony-campaign', 'amyra'][i],
       )
       await p.getByLabel('Close films').tap()
     }
@@ -236,12 +238,13 @@ try {
   )
   await p
     .getByLabel('Choose film')
-    .selectOption({ label: 'Make a Wish · Invitation concept' })
+    .selectOption({ label: 'Amyra Turns One · Birthday film' })
   await p.waitForFunction(() =>
-    document.querySelector('.cinema video')?.src.includes('make-a-wish'),
+    document.querySelector('.cinema video')?.src.includes('amyra'),
   )
   await p.keyboard.press('Escape')
   assert.equal(await p.locator('.cinema').count(), 0)
+  await go('/about')
   await p.locator('.process-map button').last().tap()
   await p.getByText('Ready to share', { exact: true }).waitFor()
   // Reduced motion starts paused. Explicit playback should loop from Craft to Understand.
@@ -255,6 +258,8 @@ try {
   await p.locator('.process-map button').nth(1).tap()
   await p.getByText('A visual direction', { exact: true }).waitFor()
   assert.equal(await processHeight(), initialHeight)
+  await go('/films')
+  await check('Film Room')
   await p.locator('#films .screening-art').last().tap()
   await p.waitForFunction(
     () =>
@@ -436,17 +441,21 @@ try {
     await founder.locator('a.button').getAttribute('href'),
     /^https:\/\/wa\.me\/919101480274\?text=Hi%20Rekha/,
   )
-  for (const [i, file] of [
-    'studio-jasmine',
+  await founder.getByLabel('Open studio moodboard').tap()
+  for (const file of [
     'studio-wall',
+    'studio-jasmine',
     'services-atelier',
-  ].entries()) {
-    await founder.locator('.about-studies button').nth(i).tap()
+    'studio-founder-desk',
+  ]) {
     const study = founder.locator('dialog[open] img')
     await study.evaluate((image) => image.decode())
     assert.equal(await study.getAttribute('src'), '/media/' + file + '.webp')
-    await founder.getByLabel('Close moodboard').tap()
+    await founder.getByLabel('Next study').tap()
   }
+  await founder.getByLabel('Close moodboard').tap()
+  await go('/journal')
+  await check('Studio Journal')
   await p
     .locator('#journal .journal-filters')
     .getByText('Films', { exact: true })

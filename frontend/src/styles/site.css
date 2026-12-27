@@ -240,7 +240,7 @@ img {
   align-items: center;
   gap: 9px;
 }
-main:has(.cover) {
+main:has(> :is(.cover, .film-room, .instagram-journal)) {
   padding-top: 78px;
 }
 .portfolio:not(.page-start) {
@@ -724,7 +724,7 @@ cite {
   .brand small {
     font-size: 0.55rem;
   }
-  main:has(.cover) {
+  main:has(> :is(.cover, .film-room, .instagram-journal)) {
     padding-top: 67px;
   }
   .section {

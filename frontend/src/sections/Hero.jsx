@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowDownRight,
+  Images,
+  X,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
@@ -14,6 +16,7 @@ import {
 import FilmPlayer, { films } from '../components/FilmPlayer'
 import { Preview } from './Portfolio'
 import { journeyPost, plantIdentityPost } from '../projectLinks'
+import { useViewer } from '../hooks/useViewer'
 import { useTimedSlides } from '../hooks/useTimedSlides'
 
 const harmonySlug = 'harmony-exhibition-2026'
@@ -37,12 +40,12 @@ const exhibits = [
     alt: 'Harmony Exhibition countdown invitation with tea and yellow roses',
   },
   {
-    title: 'Make a Wish',
-    kind: 'Invitation · Concept',
-    to: '/portfolio/animated-birthday-invitation',
-    photo: 'make-a-wish-still',
-    film: 'make-a-wish',
-    alt: 'A gold crescent moon and stars on a plum birthday invitation',
+    title: 'Amyra Turns One',
+    kind: 'Birthday invitation',
+    to: '/portfolio/amyra-turns-one',
+    photo: 'amyra-still',
+    film: 'amyra',
+    alt: 'Amyra in a pink dress with gold butterflies and balloons',
   },
   {
     title: 'My IIM Journey',
@@ -67,56 +70,28 @@ const exhibits = [
 const count = exhibits.length
 const number = (i) => String(i + 1).padStart(2, '0')
 
-function BotanicalAccent() {
+function Slideshow({ close, children }) {
+  const viewer = useViewer(() => {}, close)
   return (
-    <svg
-      className="cover-branch"
-      aria-hidden="true"
-      viewBox="0 0 390 350"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.1"
+    <dialog
+      className="work-slideshow"
+      aria-label="Selected work slideshow"
+      {...viewer}
     >
-      <defs>
-        <g id="cover-leaf">
-          <path d="M0 0C12 -21 33 -33 60 -30C85 -28 110 -16 126 -20C94 14 51 28 0 0Z" />
-          <path d="M0 0C37 -14 75 0 126 -20M21 -5Q39 -20 55 -24M38 -7Q64 -25 80 -22M56 -7Q77 -18 96 -17M74 -9Q93 -14 109 -15M14 -3Q31 3 44 11M30 -6Q52 0 63 10M50 -7Q67 -4 81 4M69 -8Q84 -8 93 -3" />
-        </g>
-      </defs>
-      <path d="M409 -13C357 3 287 49 223 96S110 144 25 143M266 65C243 117 211 164 150 210M329 26Q277 39 216 30M180 119Q124 122 78 106M190 176Q153 215 138 266" />
-      <use
-        href="#cover-leaf"
-        transform="translate(225 95)rotate(188)scale(1.14)"
-      />
-      <use
-        href="#cover-leaf"
-        transform="translate(134 135)rotate(162)scale(.98)"
-      />
-      <use
-        href="#cover-leaf"
-        transform="translate(258 82)rotate(112)scale(.9)"
-      />
-      <use
-        href="#cover-leaf"
-        transform="translate(223 142)rotate(93)scale(1.24)"
-      />
-      <use
-        href="#cover-leaf"
-        transform="translate(166 196)rotate(151)scale(.86)"
-      />
-      <use
-        href="#cover-leaf"
-        transform="translate(148 235)rotate(109)scale(.86)"
-      />
-      <use
-        href="#cover-leaf"
-        transform="translate(300 46)rotate(81)scale(1.14)"
-      />
-      <use
-        href="#cover-leaf"
-        transform="translate(240 33)rotate(201)scale(.83)"
-      />
-    </svg>
+      <div>
+        <header>
+          <p>Selected work</p>
+          <button
+            className="circle"
+            onClick={close}
+            aria-label="Close slideshow"
+          >
+            <X size={20} />
+          </button>
+        </header>
+        {children}
+      </div>
+    </dialog>
   )
 }
 
@@ -171,7 +146,11 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
     active,
     setActive,
     count,
-    { duration: 5200, suspended: watching || focused || dragging || hovering },
+    {
+      autoplay: true,
+      duration: 5200,
+      suspended: watching || focused || dragging || hovering,
+    },
   )
   const advance = (step) => select((active + count + step) % count)
   const item = exhibits[active]
@@ -388,6 +367,7 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
 }
 
 export default function Hero({ projects }) {
+  const [showSlides, setShowSlides] = useState(false)
   const [watching, setWatching] = useState(null)
   const [poster, setPoster] = useState(null)
   const project =
@@ -398,29 +378,10 @@ export default function Hero({ projects }) {
     .flatMap((p) => films[p.slug] || [])
   return (
     <section className="cover" id="home" aria-label="Design studio">
-      <BotanicalAccent />
       <div className="cover-inner">
         <div className="cover-copy">
           <h1>
-            Design with{' '}
-            <em>
-              character.
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 84 84"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M3 79Q44 59 65 21M35 57Q20 36 39 10Q49 35 35 57ZM47 45Q69 43 79 3Q48 12 47 45ZM29 62Q55 48 77 57Q58 75 29 62Z" />
-                <path
-                  strokeWidth="1"
-                  d="M35 56Q34 37 38 23M30 62Q52 62 68 59M47 45L71 13M53 35L56 24M54 35L65 29M36 44L32 38M47 62L56 57"
-                />
-              </svg>
-            </em>
+            Design with <em>character.</em>
           </h1>
           <p className="cover-description">
             An online creative studio for branding, social media content, brand
@@ -440,22 +401,47 @@ export default function Hero({ projects }) {
             )}
           </div>
         </div>
-        <OpeningGallery
-          watching={watching !== null || Boolean(project)}
-          onExpand={setPoster}
-          onWatch={
-            playlist.length
-              ? (file) =>
-                  setWatching(
-                    Math.max(
-                      0,
-                      playlist.findIndex(([, id]) => id === file),
-                    ),
-                  )
-              : undefined
-          }
-        />
+        <button
+          type="button"
+          className="cover-still"
+          onClick={() => setShowSlides(true)}
+          aria-haspopup="dialog"
+          aria-label="Open selected work slideshow"
+        >
+          <img
+            src="/media/services-atelier.webp"
+            srcSet="/media/services-atelier-mobile.webp 640w, /media/services-atelier.webp 1536w"
+            sizes="(max-width: 760px) 90vw, 48vw"
+            width="1536"
+            height="1024"
+            alt="Gold jasmine illustration on ivory stationery with a deep green envelope"
+            fetchPriority="high"
+          />
+          <span>
+            <Images size={17} />
+            Slideshow
+          </span>
+        </button>
       </div>
+      {showSlides && (
+        <Slideshow close={() => setShowSlides(false)}>
+          <OpeningGallery
+            watching={watching !== null || Boolean(project)}
+            onExpand={setPoster}
+            onWatch={
+              playlist.length
+                ? (file) =>
+                    setWatching(
+                      Math.max(
+                        0,
+                        playlist.findIndex(([, id]) => id === file),
+                      ),
+                    )
+                : undefined
+            }
+          />
+        </Slideshow>
+      )}
 
       {project && (
         <Preview

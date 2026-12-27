@@ -24,8 +24,8 @@ export const scenes = [
     'Green and natural linen, handmade paper and drafting tools on a worktable',
   ],
 ]
-export function StudioGallery({ close, initial = 0 }) {
-  const [active, setActive] = useState(initial)
+export function StudioGallery({ close }) {
+  const [active, setActive] = useState(0)
   const move = (n) => setActive((i) => (i + n + scenes.length) % scenes.length)
   const viewer = useViewer(move, close)
   const [file, title, alt] = scenes[active]

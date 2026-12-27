@@ -27,13 +27,13 @@ const pages = [
   ['How we work', '/about#process', Palette, 'process'],
   [
     'Film Room',
-    '/#films',
+    '/films',
     Film,
     'cinema films reels movies watch video invitation',
   ],
   [
     'Studio Journal',
-    '/#journal',
+    '/journal',
     BookOpen,
     'instagram artwork films reels posts stories someday luxury ganesh chaturthi gupta sweets birthday star packaging t-shirts',
   ],

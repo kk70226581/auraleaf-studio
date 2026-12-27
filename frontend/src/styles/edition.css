@@ -196,6 +196,7 @@ h3 {
   box-shadow: none;
 }
 .shortcuts > div {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 3.2%;
   margin-top: 26px;
 }
@@ -222,9 +223,9 @@ h3 {
 .shortcuts > div a:hover svg {
   transform: rotate(-7deg) scale(1.12);
 }
-@media (max-width: 1000px) {
+@media (max-width: 780px) {
   .shortcuts > div {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 700px) {
@@ -642,7 +643,7 @@ h3 {
     display: block;
     margin-bottom: 17px;
   }
-  .film-room h2 {
+  .film-room h1 {
     font-size: clamp(2.45rem, 10.9vw, 3.5rem);
   }
   .film-room header .ink-link {
@@ -930,7 +931,7 @@ h3 {
     flex-direction: column;
     gap: 18px;
   }
-  .journal-heading h2 {
+  .journal-heading :is(h1, h2) {
     font-size: clamp(2.7rem, 11vw, 4rem);
   }
   .journal-filters {
@@ -1204,7 +1205,7 @@ h3 {
     gap: clamp(28px, 3.5vw, 60px) clamp(16px, 2vw, 36px);
   }
   .portfolio:not(.page-start) .project-image {
-    aspect-ratio: 1.64;
+    aspect-ratio: 1.15;
   }
   .work-hero .work-intro {
     min-width: 0;
@@ -1253,7 +1254,6 @@ h3 {
   color: #e6ebdf;
 }
 
-/* The founder introduction pairs a tall sketch with two full landscape studies. */
 .about {
   background: linear-gradient(108deg, #f5f1e6, #ede6d6);
   color: var(--forest);
@@ -1303,70 +1303,32 @@ h3 {
   color: var(--brass);
 }
 .about-studies {
-  --mat: clamp(6px, 0.75vw, 14px);
-  position: relative;
-  display: grid;
-  gap: var(--mat);
-  /* Align the tall print with two 3:2 prints and the space between them. */
-  grid-template-columns: calc(51.62% - var(--mat) * 0.13) 1fr;
-  align-items: center;
-  background: var(--paper);
-  padding: var(--mat);
-  border-radius: 4px;
-  box-shadow:
-    0 2px 6px #462f1510,
-    0 20px 42px -18px #49301350;
-}
-.about-studies button {
+  display: block;
   position: relative;
   cursor: zoom-in;
-  min-width: 0;
 }
-.about-studies button:first-child {
-  grid-row: span 2;
-}
-.about-studies button img {
+.about-studies img {
   width: 100%;
+  height: auto;
+  aspect-ratio: 3/2;
   object-fit: contain;
-  aspect-ratio: 3 / 2;
+  border-radius: var(--image-radius);
 }
-.about-studies button:first-child img {
-  aspect-ratio: 1122/1402;
-}
-.about-studies button span {
+.about-studies span {
   position: absolute;
-  right: 8px;
-  bottom: 8px;
-  width: 34px;
-  height: 34px;
+  right: 14px;
+  bottom: 14px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   color: var(--forest);
-  background: #fcfaf4ed;
+  background: var(--paper);
   border-radius: 50%;
-  box-shadow: 0 2px 8px #24170721;
 }
-.about-studies .studio-seal {
-  inset: 8% auto auto 0;
-  width: clamp(68px, 7.1vw, 110px);
-  transform: translateX(-45%) rotate(-15deg);
-}
-.about-studies .studio-seal img {
-  transform: rotate(15deg);
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .about-studies:hover .studio-seal svg {
-    transform: rotate(30deg);
-  }
-  .about-studies button span {
-    transition:
-      background 0.25s,
-      color 0.25s;
-  }
-  .about-studies button:hover span {
-    color: var(--paper);
-    background: var(--forest);
-  }
+.about-studies:hover span {
+  background: var(--forest);
+  color: var(--paper);
 }
 @media (max-width: 1050px) {
   .about-copy {
@@ -1414,20 +1376,6 @@ h3 {
     justify-content: center;
     gap: 10px 21px;
   }
-  .about-studies .studio-seal {
-    inset: auto auto -8px -6px;
-    transform: rotate(-15deg);
-    width: clamp(58px, 15vw, 82px);
-  }
-  .about-studies button span {
-    width: 28px;
-    height: 28px;
-    bottom: 5px;
-    right: 5px;
-  }
-  .about-studies button span svg {
-    width: 14px;
-  }
 }
 @media (max-width: 390px) {
   .about-actions {
@@ -1444,4 +1392,71 @@ h3 {
   .about-copy .intro {
     font-size: 1rem;
   }
+}
+
+/* Give the four featured projects a single image and one clear title. */
+.portfolio:not(.page-start) .project-image {
+  animation: none;
+}
+.portfolio:not(.page-start) .project-image a > img {
+  padding: 4%;
+  filter: none;
+}
+.portfolio:not(.page-start) .project-image a:has(img[src*='amyra']) {
+  background: #f4e2d2;
+}
+.portfolio:not(.page-start) .project-image a:has(img[src*='harmony']) {
+  background: #e3dac8;
+}
+.portfolio:not(.page-start) .project-meta {
+  min-height: 44px;
+  flex-direction: row;
+  align-items: center;
+}
+.portfolio:not(.page-start) .project-tools:empty {
+  display: none;
+}
+.portfolio:not(.page-start) .project .project-meta h3 {
+  font-size: clamp(1.52rem, 5.6cqw, 2.05rem);
+  line-height: 1.12;
+}
+.portfolio:not(.page-start) .play-preview {
+  height: 44px;
+  width: 44px;
+  background: transparent;
+  color: var(--forest);
+  border-color: #bbb6a9;
+}
+.portfolio:not(.page-start) .play-preview:hover {
+  background: var(--forest);
+  color: var(--paper);
+}
+@media (min-width: 1060px) {
+  .portfolio:not(.page-start) .project-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(18px, 1.7vw, 32px);
+  }
+  .portfolio:not(.page-start) .project-image {
+    aspect-ratio: 4/5;
+  }
+}
+@media (max-width: 700px) {
+  .portfolio:not(.page-start) .project-image {
+    aspect-ratio: 1.12;
+  }
+  .portfolio:not(.page-start) .project-grid {
+    row-gap: 28px;
+  }
+  .portfolio:not(.page-start) .project-meta {
+    margin-top: 10px;
+  }
+}
+@media (min-width: 701px) {
+  .film-room h1,
+  .journal-heading h1 {
+    font-size: clamp(3.2rem, 5.1vw, 5.8rem);
+  }
+}
+.nav-actions .saved-nav:not(:has(span)):not([aria-current]) {
+  display: none;
 }

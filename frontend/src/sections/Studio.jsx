@@ -16,12 +16,12 @@ import {
   Expand,
   PenTool,
 } from 'lucide-react'
-import { StudioGallery, scenes, Seal } from './StudioGallery'
+import { StudioGallery, scenes } from './StudioGallery'
 import { whatsapp } from '../contactDetails'
 const Quote = lazy(() => import('../components/Quote'))
 
 export function About({ founder }) {
-  const [study, setStudy] = useState(null)
+  const [showGallery, setShowGallery] = useState(false)
   return (
     <section
       className="about section"
@@ -39,8 +39,7 @@ export function About({ founder }) {
           </h2>
           <p className="intro">
             You’ll work directly with {founder.name}, from the first sketch to
-            the final artwork. She’ll help you choose the colours, lettering and
-            details that make your brand recognisable.
+            the final artwork.
           </p>
           <div className="about-actions">
             <a
@@ -64,39 +63,29 @@ export function About({ founder }) {
             </Link>
           </div>
         </div>
-        <div
+        <button
+          type="button"
           className="about-studies"
-          role="group"
-          aria-label="Studio moodboard"
+          aria-label="Open studio moodboard"
+          aria-haspopup="dialog"
+          onClick={() => setShowGallery(true)}
         >
-          {[1, 0, 2].map((index) => {
-            const [file, title, alt] = scenes[index]
-            return (
-              <button
-                key={file}
-                type="button"
-                aria-label={'Enlarge ' + title}
-                aria-haspopup="dialog"
-                onClick={() => setStudy(index)}
-              >
-                <img
-                  src={'/media/' + file + '-mobile.webp'}
-                  loading="lazy"
-                  decoding="async"
-                  alt={alt}
-                />
-                <span aria-hidden="true">
-                  <Expand size={16} />
-                </span>
-              </button>
-            )
-          })}
-          <Seal />
-        </div>
+          <img
+            src="/media/studio-wall-mobile.webp"
+            srcSet="/media/studio-wall-mobile.webp 640w, /media/studio-wall.webp 1536w"
+            sizes="(max-width:830px) 90vw, 45vw"
+            width="1536"
+            height="1024"
+            loading="lazy"
+            decoding="async"
+            alt={scenes[0][2]}
+          />
+          <span aria-hidden="true">
+            <Expand size={17} />
+          </span>
+        </button>
       </div>
-      {study !== null && (
-        <StudioGallery initial={study} close={() => setStudy(null)} />
-      )}
+      {showGallery && <StudioGallery close={() => setShowGallery(false)} />}
     </section>
   )
 }

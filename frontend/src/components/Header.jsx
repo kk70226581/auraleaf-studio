@@ -30,12 +30,12 @@ export const links = [
   { to: '/about', label: 'Studio', icon: Sprout },
 ]
 const destinations = [
-  { to: '/', label: 'Home', icon: House },
   ...links,
-  { to: '/#films', label: 'Film Room', icon: Clapperboard },
-  { to: '/#journal', label: 'Journal', icon: Instagram },
+  { to: '/films', label: 'Films', icon: Clapperboard },
+  { to: '/journal', label: 'Journal', icon: Instagram },
 ]
 const phoneDestinations = [
+  { to: '/', label: 'Home', icon: House },
   ...destinations,
   { to: '/contact', label: 'Contact', icon: MessageCircle },
 ]
@@ -138,8 +138,12 @@ function WorkLinks({ projects, mobile }) {
       </div>
       {!mobile && (
         <div className="work-extras">
-          <Link tabIndex={0} to="/#films">
+          <Link tabIndex={0} to="/films">
             <Clapperboard size={16} /> Film Room
+          </Link>
+          <Link to="/journal">
+            <Instagram size={16} />
+            Studio Journal
           </Link>
           <Link tabIndex={0} to="/portfolio?saved=1">
             <Heart size={16} /> Saved work
@@ -228,7 +232,7 @@ function NavigationLinks({
 
 export default function Header({ openSearch, openGuide, projects, services }) {
   const { saved } = useSavedWork()
-  const { key, hash, pathname, search } = useLocation()
+  const { key, pathname, search } = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [section, setSection] = useState(null)
   const toggle = useRef(null)
@@ -237,15 +241,11 @@ export default function Header({ openSearch, openGuide, projects, services }) {
   const savedPage =
     pathname === '/portfolio' &&
     new URLSearchParams(search).get('saved') === '1'
-  // Static HTML is rendered without the URL fragment. Apply section state after hydration.
+  // Apply the saved-work query after hydration.
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
   const current =
-    mounted && savedPage
-      ? 'saved'
-      : mounted && pathname === '/' && ['#films', '#journal'].includes(hash)
-        ? '/' + hash
-        : '/' + (pathname.split('/')[1] || '')
+    mounted && savedPage ? 'saved' : '/' + (pathname.split('/')[1] || '')
   const close = () => {
     setSection(null)
     setMobileOpen(false)

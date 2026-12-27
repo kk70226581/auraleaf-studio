@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Routes, Route, Link, useLocation } from 'react-router-dom'
+import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import SiteSearch from './components/SiteSearch'
@@ -8,9 +8,8 @@ import { SavedWorkProvider } from './components/SavedWork'
 import FilmRoom from './sections/FilmRoom'
 import InstagramJournal from './sections/InstagramJournal'
 import Hero from './sections/Hero'
-import StudioIntro from './sections/StudioIntro'
 import Portfolio, { ProjectPage } from './sections/Portfolio'
-import { About, FAQ, Process, Testimonials } from './sections/Studio'
+import { About, FAQ, Testimonials } from './sections/Studio'
 import { Services, ServicePage } from './sections/Services'
 import Contact from './sections/Contact'
 import { useCatalog } from './hooks/useCatalog'
@@ -24,7 +23,6 @@ function PortfolioPage({ projects }) {
   return (
     <>
       <Portfolio fullPage projects={projects} />
-      <InstagramJournal />
       {open ? (
         <Suspense fallback={<p className="wrap">Loading archive…</p>}>
           <Archive projects={projects} />
@@ -56,6 +54,7 @@ export default function App() {
   const catalog = useCatalog()
   const { services, projects, testimonials, founder, process } = catalog
   const { pathname, hash, key, search } = useLocation()
+  const navigate = useNavigate()
   const [guide, setGuide] = useState(false)
   const [searching, setSearching] = useState(false)
   const openGuide = () => setGuide(true)
@@ -76,14 +75,25 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const target = hash
-      ? document.getElementById(hash === '#concepts' ? 'films' : hash.slice(1))
-      : null
+    const oldLink =
+      pathname === '/' &&
+      {
+        '#contact': '/contact',
+        '#films': '/films',
+        '#concepts': '/films',
+        '#journal': '/journal',
+        '#process': '/about#process',
+      }[hash]
+    if (oldLink) {
+      navigate(oldLink, { replace: true })
+      return
+    }
+    const target = hash ? document.getElementById(hash.slice(1)) : null
     if (target) {
       target.scrollIntoView()
       if (hash === '#main') target.focus({ preventScroll: true })
     } else window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [pathname, hash, key])
+  }, [pathname, hash, key, navigate])
   useEffect(() => {
     const meta = pageMeta(pathname, catalog)
     document.title = meta.title
@@ -130,14 +140,9 @@ export default function App() {
                 <>
                   <Hero projects={projects} />
                   <Portfolio projects={projects} />
-                  <InstagramJournal />
                   <Services services={services} />
-                  <StudioIntro />
-                  <FilmRoom projects={projects} />
-                  <Process process={process} />
                   <About founder={founder} />
                   <Testimonials items={testimonials} />
-                  <Contact services={services} projects={projects} />
                 </>
               }
             />
@@ -185,6 +190,8 @@ export default function App() {
                 </>
               }
             />
+            <Route path="/films" element={<FilmRoom projects={projects} />} />
+            <Route path="/journal" element={<InstagramJournal />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

@@ -115,6 +115,19 @@
       "displayOrder": 3
     },
     {
+      "title": "Amyra Turns One",
+      "slug": "amyra-turns-one",
+      "category": "Bespoke Invitations",
+      "description": "A first birthday film and matching reminder for Amyra, in peach, pink and gold.",
+      "coverImage": "/media/amyra-reminder.webp",
+      "images": [
+        "/media/amyra-reminder.webp",
+        "/media/amyra-still.webp"
+      ],
+      "featured": true,
+      "displayOrder": 4
+    },
+    {
       "title": "Animated birthday invitation",
       "slug": "animated-birthday-invitation",
       "category": "Bespoke Invitations",
@@ -124,8 +137,8 @@
         "/media/concept-paper.webp",
         "/media/make-a-wish-still.webp"
       ],
-      "featured": true,
-      "displayOrder": 4,
+      "featured": false,
+      "displayOrder": 5,
       "concept": true
     },
     {
@@ -139,7 +152,7 @@
       ],
       "concept": true,
       "featured": false,
-      "displayOrder": 5
+      "displayOrder": 6
     },
     {
       "title": "Bhajan Jamming 2026",
@@ -152,7 +165,7 @@
         "/media/bhajan-jamming-landscape.webp"
       ],
       "featured": false,
-      "displayOrder": 6
+      "displayOrder": 7
     },
     {
       "title": "Sawan Mela 2026",
@@ -164,7 +177,7 @@
         "/media/sawan-mela.webp"
       ],
       "featured": false,
-      "displayOrder": 7
+      "displayOrder": 8
     },
     {
       "title": "Father–Daughter Storytelling",
@@ -177,7 +190,7 @@
         "/media/father-daughter-storytelling-still.webp"
       ],
       "featured": false,
-      "displayOrder": 8
+      "displayOrder": 9
     },
     {
       "title": "25th Anniversary Customised T-Shirt Design",
@@ -190,7 +203,7 @@
         "/media/anniversary-tshirt-original-still.webp"
       ],
       "featured": false,
-      "displayOrder": 9
+      "displayOrder": 10
     }
   ],
   "process": [

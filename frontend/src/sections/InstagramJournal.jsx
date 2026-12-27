@@ -195,6 +195,7 @@ export default function InstagramJournal({ service }) {
   const [film, setFilm] = useState(null)
   const section = useRef(null)
   const sequence = serviceFeatures[service]
+  const Heading = sequence ? 'h2' : 'h1'
   const items = sequence
     ? sequence.map((id) => journal.find((post) => post.id === id))
     : journal.filter(
@@ -226,10 +227,10 @@ export default function InstagramJournal({ service }) {
               <GalleryVerticalEnd size={17} />
               {sequence ? 'From the studio journal' : '@auraleafstudio'}
             </p>
-            <h2 id="journal-heading">
+            <Heading id="journal-heading">
               {sequence ? 'In' : 'Studio'}{' '}
               <em>{sequence ? 'practice.' : 'journal.'}</em>
-            </h2>
+            </Heading>
           </div>
           {!sequence && (
             <div

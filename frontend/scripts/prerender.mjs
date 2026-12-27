@@ -17,6 +17,8 @@ const routes = [
   '/',
   '/about',
   '/portfolio',
+  '/films',
+  '/journal',
   '/services',
   '/contact',
   ...catalog.projects.map((p) => '/portfolio/' + p.slug),

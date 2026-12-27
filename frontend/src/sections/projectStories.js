@@ -89,6 +89,31 @@ export const stories = {
     ],
     related: ['animated-birthday-invitation', 'jewellery-house-by-harshitah'],
   },
+  'amyra-turns-one': {
+    accent: 'Turns One',
+    enquiry: 'Could we plan a birthday invitation and reminder?',
+    question: ['Planning a', 'celebration?'],
+    prompts: ['Birthday film', 'Digital reminder', 'Matching stationery'],
+    frames: [
+      [
+        'The reminder',
+        'amyra-reminder',
+        'A glowing number one sits beside Amyra’s portrait. Gold lettering and a little bell introduce the birthday reminder.',
+      ],
+      [
+        'The film',
+        'amyra-still',
+        'Butterflies flutter into view as Amyra blows a kiss. Soft pink balloons and flecks of gold carry the colours of the card into the film.',
+        'portrait',
+      ],
+    ],
+    film: [
+      'A birthday',
+      'kiss.',
+      'An 18-second birthday film made for sharing with family and friends on their phones.',
+    ],
+    related: ['animated-birthday-invitation', 'harmony-exhibition-2026'],
+  },
   'animated-birthday-invitation': {
     accent: 'birthday invitation',
     enquiry: 'Could we plan an invitation for my celebration?',

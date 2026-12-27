@@ -17,6 +17,14 @@ export function pageMeta(pathname, catalog) {
       'All Work',
       'Explore original jewellery campaigns, exhibition artwork, films and occasion storytelling.',
     ],
+    '/films': [
+      'Film Room',
+      'Watch Auraleaf’s jewellery films, exhibition campaigns and animated invitations.',
+    ],
+    '/journal': [
+      'Studio Journal',
+      'Explore short films, illustrated stories and brand artwork from Auraleaf Studio.',
+    ],
     '/contact': [
       'Project Enquiries',
       'Contact Auraleaf Studio or send a brief for your next design project.',

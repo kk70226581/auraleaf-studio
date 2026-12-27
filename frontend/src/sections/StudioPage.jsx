@@ -23,6 +23,7 @@ import { Process, FAQ } from './Studio'
 const projectFilms = [
   'jewellery-house-by-harshitah',
   'harmony-exhibition-2026',
+  'amyra-turns-one',
   'animated-birthday-invitation',
 ].flatMap((slug) => films[slug])
 const playlist = [

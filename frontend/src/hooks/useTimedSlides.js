@@ -4,16 +4,16 @@ export function useTimedSlides(
   active,
   setActive,
   count,
-  { duration = 5000, suspended = false } = {},
+  { duration = 5000, suspended = false, autoplay = false } = {},
 ) {
   const map = useRef(null)
   const ring = useRef(null)
   const clock = useRef(null)
   const [visible, setVisible] = useState(false)
-  const [paused, setPaused] = useState(false)
+  const [paused, setPaused] = useState(!autoplay)
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const applyPreference = () => setPaused(motion.matches)
+    const applyPreference = () => setPaused(!autoplay || motion.matches)
     applyPreference()
     motion.addEventListener('change', applyPreference)
     let onScreen = false
@@ -32,7 +32,7 @@ export function useTimedSlides(
       observer.disconnect()
       document.removeEventListener('visibilitychange', update)
     }
-  }, [])
+  }, [autoplay])
   useEffect(() => {
     if (!map.current || count < 2) return
     const frames = ring.current

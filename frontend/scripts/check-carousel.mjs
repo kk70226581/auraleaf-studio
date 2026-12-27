@@ -14,6 +14,8 @@ async function check(engine) {
     const errors = []
     page.on('pageerror', (e) => errors.push(e.message))
     await page.goto(url)
+    assert.equal(await page.locator('.cover-carousel').count(), 0)
+    await page.getByLabel('Open selected work slideshow').tap()
     const carousel = page.locator('.cover-carousel')
     const slide = (i) => carousel.locator('.cover-print').nth(i)
     const current = async (i) => {

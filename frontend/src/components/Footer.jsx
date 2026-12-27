@@ -82,8 +82,8 @@ export default function Footer({ founder, openGuide, openSearch }) {
               {l.label}
             </Link>
           ))}
-          <Link to="/#films">Film Room</Link>
-          <Link to="/#journal">Studio Journal</Link>
+          <Link to="/films">Film Room</Link>
+          <Link to="/journal">Studio Journal</Link>
         </nav>
         <nav aria-label="Studio tools">
           <p className="eyebrow">Quick links</p>

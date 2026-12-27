@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, ListVideo, X } from 'lucide-react'
 import { useViewer } from '../hooks/useViewer'
 
 export const films = {
+  'amyra-turns-one': [['Amyra Turns One · Birthday film', 'amyra']],
   'jewellery-house-by-harshitah': [
     ['House Journal 001 — Tourmaline', 'jhbh-tourmaline'],
     ['Our Clients Became the Faces of JHBH', 'jhbh-client-shoot'],

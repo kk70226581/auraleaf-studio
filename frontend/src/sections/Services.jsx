@@ -283,7 +283,7 @@ export function Services({ services, fullPage = false, process }) {
           </Link>
         </header>
         <div>
-          {services.map((service) => {
+          {services.slice(0, 3).map((service) => {
             const Icon = icons[service.slug] || Layers
             return (
               <Link key={service.slug} to={'/services/' + service.slug}>

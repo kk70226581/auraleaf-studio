@@ -26,7 +26,7 @@ async function check(engine) {
     const journal = p.locator('#journal')
     await journal.locator('.journal-card').first().waitFor()
     await p.waitForFunction(() =>
-      document.querySelector('a[href="/#journal"][aria-current]'),
+      document.querySelector('a[href="/journal"][aria-current]'),
     )
     const filter = async (name) =>
       journal.locator('.journal-filters').getByText(name, { exact: true }).tap()
@@ -40,6 +40,7 @@ async function check(engine) {
         }),
       ),
     )
+    await p.evaluate(() => document.fonts.ready)
     for (const w of [320, 390, 740, 905, 1024, 1440, 390]) {
       await p.setViewportSize({ width: w, height: 844 })
       await p.waitForFunction((x) => innerWidth === x, w)

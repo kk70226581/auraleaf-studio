@@ -34,6 +34,10 @@ const covers = {
 }
 const jhbh = 'jewellery-house-by-harshitah'
 export const artDescriptions = {
+  'amyra-reminder':
+    'Amyra’s first birthday reminder in peach and gold, with balloons and a glowing number one',
+  'amyra-still':
+    'Amyra in a pink dress surrounded by gold butterflies and balloons',
   'plant-pantry':
     'The Plant Pantry wordmark with interlocking green initials, a leafy sprig and a gold pot',
   'plant-stamp':
@@ -277,9 +281,9 @@ export default function Portfolio({ projects, fullPage = false }) {
                   to={'/portfolio/' + project.slug}
                   aria-label={'View ' + project.title}
                 >
-                  {nameOf(src) === 'harmony-exhibition' ? (
+                  {fullPage && nameOf(src) === 'harmony-exhibition' ? (
                     <HarmonyArtwork loading="lazy" alt={altOf(src, project)} />
-                  ) : project.slug === jhbh ? (
+                  ) : fullPage && project.slug === jhbh ? (
                     <div className="jewellery-pair">
                       <img
                         src="/media/jhbh-portrait.webp"
@@ -339,14 +343,18 @@ export default function Portfolio({ projects, fullPage = false }) {
                       <Play fill="currentColor" size={16} />
                     </button>
                   )}
-                  <button
-                    className="expand circle"
-                    onClick={() => setPreview({ project, src })}
-                    aria-label={'Preview ' + project.title}
-                  >
-                    <Expand size={16} />
-                  </button>
-                  <SaveButton project={project} />
+                  {fullPage && (
+                    <>
+                      <button
+                        className="expand circle"
+                        onClick={() => setPreview({ project, src })}
+                        aria-label={'Preview ' + project.title}
+                      >
+                        <Expand size={16} />
+                      </button>
+                      <SaveButton project={project} />
+                    </>
+                  )}
                 </div>
               </div>
             </article>

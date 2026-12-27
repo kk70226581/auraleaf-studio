@@ -81,10 +81,10 @@ async function test(engine) {
     await button('Show featured projects').tap()
     assert.equal(await link('.menu-services').count(), 0)
     await link('.mobile-nav .menu-projects a').last().tap()
-    await page.waitForURL(/animated-birthday-invitation/)
+    await page.waitForURL(/amyra-turns-one/)
     await page
       .locator('.work-hero h1')
-      .filter({ hasText: /birthday invitation/i })
+      .filter({ hasText: /Amyra Turns One/i })
       .waitFor()
     await closed()
     await button('Open menu').tap()
@@ -132,7 +132,7 @@ async function test(engine) {
     await button('Close menu').tap()
     await link('.footer-talk a[href$="/contact"]').tap()
     await link('.contact').waitFor()
-    await link('.saved-nav').tap()
+    await link('footer a[href*=saved]').tap()
     await link('.saved-filter').waitFor()
     for (const width of [
       320, 370, 375, 390, 430, 540, 700, 701, 755, 756, 820, 840, 841, 961,

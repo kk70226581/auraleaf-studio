@@ -76,7 +76,7 @@ try {
     'royal-fables-postcard',
     'harmony-exhibition-film',
     'harmony-campaign',
-    'make-a-wish',
+    'amyra',
   ]
   for (const [i, file] of [titles[0], titles[4], titles[6]].entries()) {
     await page.locator('.play-preview').nth(i).tap()

@@ -9,6 +9,8 @@ const { projects, services } = JSON.parse(
 const pages = [
   '/',
   '/services',
+  '/films',
+  '/journal',
   '/about',
   '/portfolio',
   '/contact',

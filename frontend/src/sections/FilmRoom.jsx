@@ -8,7 +8,7 @@ import FilmPlayer, { films } from '../components/FilmPlayer'
 const screenings = [
   ['jhbh-tourmaline', 'Tourmaline', 'JHBH · House Journal 001', '0:27'],
   ['harmony-campaign', 'Harmony Exhibition', 'Campaign film', '0:18'],
-  ['make-a-wish', 'Make a Wish', 'Birthday invitation · Concept', '0:14'],
+  ['amyra', 'Amyra Turns One', 'Birthday invitation', '0:18'],
   [
     'royal-fables-invitation',
     'Royal Fables',
@@ -20,7 +20,7 @@ const screenings = [
 export default function FilmRoom({ projects }) {
   const [start, setStart] = useState(null)
   const collection = projects
-    .filter((p) => p.featured)
+    .filter((p) => p.featured || p.slug === 'animated-birthday-invitation')
     .flatMap((project) =>
       (films[project.slug] || []).map((film) => ({ project, film })),
     )
@@ -40,9 +40,9 @@ export default function FilmRoom({ projects }) {
             <p className="eyebrow">
               <Clapperboard size={18} /> Film Room
             </p>
-            <h2 id="film-room-heading">
+            <h1 id="film-room-heading">
               Stories in <em>motion.</em>
-            </h2>
+            </h1>
           </div>
           <button className="ink-link" onClick={() => setStart(0)}>
             <ListVideo size={19} /> Browse {playlist.length} films
