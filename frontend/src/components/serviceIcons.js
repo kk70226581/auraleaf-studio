@@ -1,5 +1,6 @@
 import {
   PenTool,
+  MailOpen,
   PanelsTopLeft,
   Megaphone,
   CalendarDays,
@@ -9,6 +10,7 @@ import {
   Monitor,
 } from 'lucide-react'
 export const icons = {
+  'bespoke-invitations': MailOpen,
   'brand-identity-logo-design': PenTool,
   'social-media-design': PanelsTopLeft,
   'promotional-design': Megaphone,

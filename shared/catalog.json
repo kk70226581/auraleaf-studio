@@ -17,18 +17,18 @@
       "isActive": true
     },
     {
-      "title": "Business Automation",
-      "description": "Enquiry routing, WhatsApp connections and follow-up workflows for your business.",
-      "image": "/media/studio-founder-desk.webp",
-      "slug": "business-automation",
-      "displayOrder": 3,
-      "isActive": true
-    },
-    {
       "title": "Brand Identity & Logo Design",
       "description": "Logos, visual direction and supporting assets that give your brand a recognisable identity.",
       "image": "/media/plant-pantry.webp",
       "slug": "brand-identity-logo-design",
+      "displayOrder": 3,
+      "isActive": true
+    },
+    {
+      "title": "Video Flyers & Short Films",
+      "description": "Animated invitations, product films and campaign videos designed for phones.",
+      "image": "/media/father-daughter-storytelling-poster.webp",
+      "slug": "video-flyers-reels",
       "displayOrder": 4,
       "isActive": true
     },
@@ -57,11 +57,19 @@
       "isActive": true
     },
     {
-      "title": "Video Flyers & Short Films",
-      "description": "Animated invitations, product films and campaign videos designed for phones.",
-      "image": "/media/father-daughter-storytelling-poster.webp",
-      "slug": "video-flyers-reels",
+      "title": "Bespoke Invitations",
+      "description": "Personalised invitations, short films and matching reminders for birthdays, anniversaries and family celebrations.",
+      "image": "/media/concept-paper.webp",
+      "slug": "bespoke-invitations",
       "displayOrder": 8,
+      "isActive": true
+    },
+    {
+      "title": "Business Automation",
+      "description": "Enquiry routing, WhatsApp connections and follow-up workflows for your business.",
+      "image": "/media/studio-founder-desk.webp",
+      "slug": "business-automation",
+      "displayOrder": 9,
       "isActive": true
     }
   ],

@@ -41,7 +41,6 @@ h3 {
   .shortcuts,
   .studio-opening,
   .directory-choices,
-  .category-list,
   .directory-end,
   .service-spread,
   .work-inner,
@@ -183,8 +182,7 @@ h3 {
   color: var(--brass);
   background: transparent;
 }
-.project-grid,
-.directory-grid {
+.project-grid {
   column-gap: clamp(12px, 1.1vw, 22px);
 }
 .project h3 a:hover {
@@ -201,7 +199,6 @@ h3 {
     .shortcuts,
     .studio-opening,
     .directory-choices,
-    .category-list,
     .directory-end,
     .service-spread,
     .work-inner,
@@ -220,81 +217,28 @@ h3 {
   }
 }
 /* Separate each page title from its artwork. */
-.directory-hero,
 .service-opening,
 .work-hero {
   color: var(--forest);
   background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
-.directory-hero {
-  width: min(92%, 1580px);
-  margin: auto;
-  display: grid;
-  align-items: center;
-  grid-template-columns: 42% 54%;
-  gap: 4%;
-  padding-block: clamp(30px, 3vw, 60px);
-}
-.directory-hero img {
-  position: static;
-  z-index: auto;
-  grid-area: 1 / 2;
-  height: 100%;
-  max-height: clamp(270px, 24vw, 415px);
-  border-radius: var(--image-radius);
-  object-position: 70% center;
-}
-.directory-hero .wrap {
-  grid-area: 1 / 1;
-  margin: 0;
-  width: 100%;
-  padding: 0;
-}
-.directory-hero:after,
 .service-mount:before,
 .service-engraving,
 .work-scenes:after {
   display: none;
 }
-.directory-hero p {
-  max-width: 34ch;
-  color: var(--muted);
-}
-.directory-hero em,
 .service-opening h1 em,
 .work-intro h1 em {
   color: var(--brass);
 }
-.directory-hero .button.light,
 .service-opening .button.light,
 .work-actions .button.light {
   color: var(--paper);
   background: var(--forest);
 }
-:is(.directory-hero, .service-opening, .work-actions) .button.light:hover {
+:is(.service-opening, .work-actions) .button.light:hover {
   background: #295443;
-}
-.category-list {
-  gap: clamp(14px, 2.5vw, 47px);
-  padding-block: 22px 32px;
-}
-.category-list button,
-.category-list button[aria-pressed='true'] {
-  background: transparent;
-  color: var(--forest);
-  border: 0;
-  border-radius: 0;
-  padding: 6px 0;
-  border-bottom: 2px solid transparent;
-}
-.category-list button[aria-pressed='true'],
-.category-list button:hover {
-  border-color: var(--brass);
-  color: var(--brass);
-}
-.category-list button[aria-pressed='true'] svg {
-  color: inherit;
 }
 .service-opening {
   --champagne: var(--brass);
@@ -355,32 +299,6 @@ h3 {
   color: var(--forest);
 }
 @media (max-width: 700px) {
-  .directory-hero {
-    width: 90%;
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    align-items: start;
-    padding: 24px 0;
-  }
-  .directory-hero img {
-    width: 100%;
-    max-height: 160px;
-  }
-  .directory-hero h1 {
-    font-size: clamp(3.2rem, 12vw, 4.4rem);
-  }
-  .directory-hero p {
-    margin: 12px 0 16px;
-  }
-  .category-list {
-    gap: 5px 16px;
-    padding: 16px 0 22px;
-  }
-  .category-list button {
-    font-size: 0.92rem;
-    min-height: 40px;
-  }
   .work-hero {
     --art-height: clamp(265px, 78vw, 415px);
   }
@@ -1142,22 +1060,6 @@ h3 {
   border: 0;
   min-width: 0;
 }
-.directory-hero > img {
-  height: auto;
-  max-height: none;
-  object-position: center;
-  align-self: center;
-}
-.service-tile h2 {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-.service-tile h2 svg {
-  flex: none;
-  color: var(--brass);
-}
-
 @media (min-width: 701px) {
   .portfolio:not(.page-start) .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -1,12 +1,14 @@
 // Only the option keys in the catalogue can be included in an enquiry.
 export const guides = {
   'brand-identity-logo-design': {
-    group: 'Branding',
+    group: 'Brand & web',
+    shortTitle: 'Brand Identity',
+    illustration: 'identity',
     label: 'Branding',
     image: 'plant-pantry',
     alt: 'The Plant Pantry botanical PP monogram in green and gold',
     summary:
-      'A logo, colours and type that work together on a label, a screen or a shop sign.',
+      'Give your brand a distinctive logo, colour palette and type style.',
     intro:
       'Start with the name on your door. See how the same lettering, colours and details carry through to a tiny profile picture and a printed card.',
     options: [
@@ -53,12 +55,14 @@ export const guides = {
     related: 'website-design',
   },
   'social-media-design': {
-    group: 'Social & motion',
+    group: 'Social media',
     label: 'Social design',
+    illustration: 'graphics',
+    example: 'iim-01-preview',
+    exampleAlt: 'Opening page of the My IIM Journey carousel',
     image: 'jhbh-portrait',
     alt: 'Jewellery House by Harshitah campaign portrait',
-    summary:
-      'Graphics, stories and carousels that carry one idea across a feed.',
+    summary: 'Share a single launch or story with a graphic or carousel.',
     intro:
       'Give every swipe a purpose. Introduce a collection, show a detail up close and finish with a clear invitation to visit or enquire.',
     options: [
@@ -101,10 +105,10 @@ export const guides = {
   'promotional-design': {
     group: 'Campaigns & events',
     label: 'Campaigns',
+    illustration: 'campaign',
     image: 'jhbh-royal-fables-billboard',
     alt: 'Royal Fables outdoor campaign for JHBH',
-    summary:
-      'Posters, flyers and banners with a message people can read at a glance.',
+    summary: 'Promote an offer with posters, flyers and outdoor artwork.',
     intro:
       'A billboard has seconds to get noticed. A flyer has room for the details. We adapt the same campaign to the distance and time each reader has.',
     options: [
@@ -144,9 +148,64 @@ export const guides = {
     ],
     related: 'event-exhibition-design',
   },
+  'bespoke-invitations': {
+    group: 'Films & invitations',
+    label: 'Bespoke Invitations',
+    illustration: 'invites',
+    image: 'concept-paper',
+    alt: 'A cream birthday invitation on a burgundy envelope with a gold seal',
+    summary:
+      'Invite guests with a personalised card, film or matching reminder.',
+    intro:
+      'Start with a favourite photograph, a family tradition or a colour you love. We’ll turn it into an invitation your guests can watch, save and share.',
+    options: [
+      [
+        'Save the date',
+        'An early announcement with the occasion, date and city.',
+      ],
+      [
+        'Digital invitation',
+        'A shareable card with the time, venue and RSVP contact.',
+      ],
+      [
+        'Invitation film',
+        'A short animated reveal using your photos and wording.',
+      ],
+      [
+        'Reminder card',
+        'A companion graphic for the day before the celebration.',
+      ],
+    ],
+    steps: [
+      [
+        'Discover',
+        'Choose a personal detail',
+        'Share the story behind the celebration, a photo you love and the names as they should appear.',
+      ],
+      [
+        'Design',
+        'Set the scene',
+        'See how your theme looks on a phone. For a film, we’ll plan the first frame and the order of the details.',
+      ],
+      [
+        'Proof',
+        'Check the guest details',
+        'Review the names, date, time, venue and RSVP contact before we prepare the files for sharing.',
+      ],
+    ],
+    prepare:
+      'The occasion, names, date, time, venue and preferred RSVP contact. Please only share photos you have permission to use.',
+    faq: [
+      'Can I send a matching reminder with the invitation?',
+      'Yes. We can reuse the colours, lettering and artwork on a shorter card that puts the date and directions first.',
+    ],
+    related: 'event-exhibition-design',
+  },
   'event-exhibition-design': {
     group: 'Campaigns & events',
     label: 'Events',
+    shortTitle: 'Events & Exhibitions',
+    illustration: 'events',
     image: 'harmony-exhibition',
     alt: 'Harmony Exhibition invitation with a floral border',
     summary: 'Invitations, countdowns and venue artwork in one visual style.',
@@ -193,12 +252,13 @@ export const guides = {
     related: 'video-flyers-reels',
   },
   'video-flyers-reels': {
-    group: 'Social & motion',
+    group: 'Films & invitations',
+    shortTitle: 'Brand Films',
+    illustration: 'films',
     label: 'Films & animation',
-    image: 'concept-paper',
-    alt: 'Burgundy and ivory birthday stationery with a gold moon',
-    summary:
-      'Animated invitations, product films and short stories for mobile viewing.',
+    image: 'jhbh-tourmaline-still-thumb',
+    alt: 'Natural tourmaline crystals from the JHBH film',
+    summary: 'Show a collection in motion or tell the story behind a product.',
     intro:
       'Turn a still design or a handful of clips into a short film. We plan the opening frame, pace each reveal and leave time to read the final details.',
     options: [
@@ -242,7 +302,7 @@ export const guides = {
     related: 'social-media-design',
   },
   'social-media-creative-management': {
-    group: 'Social & motion',
+    group: 'Social media',
     label: 'Monthly Social Content',
     illustration: 'social',
     image: 'jhbh-handloom',
@@ -291,7 +351,7 @@ export const guides = {
     related: 'social-media-design',
   },
   'website-design': {
-    group: 'Web & automation',
+    group: 'Brand & web',
     label: 'Website Design',
     illustration: 'website',
     image: 'portfolio-studio-mood',
@@ -340,7 +400,6 @@ export const guides = {
   'business-automation': {
     group: 'Web & automation',
     label: 'Business Automation',
-    illustration: 'automation',
     image: 'studio-founder-desk',
     alt: 'Design studio desk',
     demo: 'flow',

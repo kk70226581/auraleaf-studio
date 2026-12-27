@@ -8,11 +8,12 @@ function reply(text, { founder, services, projects }) {
   const matches = [
     ['website-design', /web|site/],
     ['business-automation', /automat|workflow/],
+    ['bespoke-invitations', /birthday|invite|invitation|anniversary/],
     ['video-flyers-reels', /film|reel|motion|video/],
     ['social-media-creative-management', /monthly|management/],
     ['social-media-design', /social|carousel/],
     ['brand-identity-logo-design', /brand|logo|identity/],
-    ['event-exhibition-design', /event|exhibition|invitation/],
+    ['event-exhibition-design', /event|exhibition/],
     ['promotional-design', /poster|billboard|flyer/],
   ]
   for (const [slug, pattern] of matches) {

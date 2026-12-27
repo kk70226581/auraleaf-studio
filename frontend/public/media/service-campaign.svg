@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" fill="none">
+  <defs>
+    <linearGradient id="paper" x2=".7" y2="1">
+      <stop stop-color="#fffef8"/><stop offset="1" stop-color="#f4e7ce"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".75" y2="1">
+      <stop stop-color="#ad7834"/><stop offset=".45" stop-color="#f6d899"/><stop offset="1" stop-color="#a56926"/>
+    </linearGradient>
+    <linearGradient id="pine" x2=".7" y2="1">
+      <stop stop-color="#426c57"/><stop offset="1" stop-color="#0e3229"/>
+    </linearGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="175%" height="185%">
+      <feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#503418" flood-opacity=".22"/>
+      <feDropShadow dx="1" dy="1.5" stdDeviation="1" flood-color="#543a20" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <g transform="rotate(-16 145 114)" filter="url(#shadow)">
+    <path d="m88 126 4 56q0 6 6 6h15q8 0 7-7l-7-55" fill="url(#pine)" stroke="#275443"/>
+    <path d="M89 149h26l-2-10H88z" fill="url(#gold)"/>
+    <rect x="42" y="86" width="40" height="45" rx="15" fill="url(#gold)"/>
+    <rect x="60" y="76" width="74" height="65" rx="9" fill="url(#pine)"/>
+    <path d="M72 77h7v63h-7zm46 0h8v63h-8Z" fill="url(#gold)"/>
+    <path d="M125 77q53-5 86-35v133q-38-28-86-35Z" fill="url(#paper)" stroke="#ca9d51"/>
+    <path d="M125 129q44 3 85 22v22q-41-29-85-33Z" fill="#e0cca4"/>
+    <ellipse cx="207" cy="109" rx="26" ry="70" fill="url(#gold)"/>
+    <ellipse cx="208" cy="109" rx="20" ry="62" fill="url(#pine)"/>
+    <path d="M189 92q23-4 23 17t-23 18Z" fill="url(#gold)"/>
+    <path d="M90 105h15m-15 7h15" stroke="#f2d599" stroke-width="2" stroke-linecap="round"/>
+    <path d="M241 108h24m-29-22 18-12m-19 56 18 13" stroke="#ae7b36" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

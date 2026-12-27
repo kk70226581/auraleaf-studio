@@ -3,9 +3,10 @@ import assert from 'node:assert/strict'
 import { chromium, webkit } from 'playwright-core'
 import { pathToFileURL } from 'node:url'
 import { readFile } from 'node:fs/promises'
-const { services, projects } = JSON.parse(
+const { services: allServices, projects } = JSON.parse(
   await readFile('shared/catalog.json', 'utf-8'),
 )
+const services = allServices.filter((s) => s.slug !== 'business-automation')
 const url = process.argv[2]
   ? pathToFileURL(process.argv[2]).href + '#'
   : 'http://127.0.0.1:4173'
@@ -52,8 +53,15 @@ async function test(engine) {
       'Show service links',
     )
     await button('Show service links').tap()
-    await link('.menu-services a[href$="/business-automation"]').tap()
-    await link('.flow-study button').waitFor()
+    await link('.menu-services a[href$="/bespoke-invitations"]').tap()
+    await page.waitForURL('**/services/bespoke-invitations')
+    await page
+      .getByRole('heading', {
+        name: 'Bespoke Invitations',
+        exact: true,
+        level: 1,
+      })
+      .waitFor()
     await closed()
     await button('Show featured projects').tap()
     assert.equal(

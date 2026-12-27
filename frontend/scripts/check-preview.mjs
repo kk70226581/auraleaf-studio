@@ -133,7 +133,7 @@ try {
   assert.deepEqual(await p.locator('.service-preview h3').allTextContents(), [
     'Website Design',
     'Monthly Social Content',
-    'Business Automation',
+    'Brand Identity',
   ])
   assert.ok(
     (await p.locator('#portfolio .project-image').first().boundingBox()).y <
@@ -617,13 +617,32 @@ try {
   )
   await go('/services')
   await check('services')
-  for (const [i, n] of [8, 1, 3, 2, 2, 8].entries()) {
-    await p
-      .locator('.category-list button')
-      .nth(i % 5)
-      .tap()
-    assert.equal(await p.locator('.service-tile').count(), n)
+  const directory = p.locator('.directory-grid')
+  assert.equal(await directory.getByText('Business Automation').count(), 0)
+  assert.equal(await directory.locator('.service-tile').count(), 8)
+  assert.equal(
+    await directory.locator('.service-tile h2').nth(2).textContent(),
+    'Brand Identity',
+  )
+  const picker = p.locator('.category-picker select')
+  for (const category of [
+    'Brand & web',
+    'Social media',
+    'Films & invitations',
+    'Campaigns & events',
+    'All services',
+  ]) {
+    await picker.selectOption({ label: category })
+    assert.equal(
+      await directory.locator('.service-tile').count(),
+      category === 'All services' ? 8 : 2,
+    )
   }
+  const view = p.getByRole('switch', { name: 'Show examples' })
+  await view.tap()
+  assert.equal(await directory.locator('.service-thumb').count(), 8)
+  await view.tap()
+  assert.equal(await directory.locator('.preview-art').count(), 8)
   await p.getByText('Help me choose').tap()
   assert.equal(await p.locator('.goal-list a').count(), 8)
   await p.keyboard.press('Escape')
@@ -768,7 +787,7 @@ try {
     )
   }
   console.log(
-    'Passed service filters, chooser, examples, diagrams, FAQs and editable briefs for all eight services',
+    'Passed service filters, chooser, examples, diagrams, FAQs and editable briefs for all service guides',
   )
   await go('/contact?service=website-design')
   assert.match(

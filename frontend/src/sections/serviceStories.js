@@ -143,6 +143,42 @@ export const serviceStories = {
     ],
     preset: ['A launch story', [0, 1, 2]],
   },
+  'bespoke-invitations': {
+    accent: 'Invitations',
+    gallery: [
+      ['amyra-still', 'Amyra Turns One', 'amyra-turns-one', 'amyra'],
+      ['amyra-reminder', 'Birthday reminder', 'amyra-turns-one'],
+      invitation,
+    ],
+    heading: ['One celebration,', 'four ways to invite.'],
+    ideas: [
+      [
+        'calendar',
+        'Give guests time to plan',
+        'Share the date and city while the finer details are still coming together. One small illustration can hint at the theme.',
+        'The occasion, date and city.',
+      ],
+      [
+        'envelope',
+        'Make the details easy to save',
+        'Put the date, time and venue on a single screen so guests can find everything in their photo library.',
+        'Final wording, names and RSVP contact.',
+      ],
+      [
+        'moon',
+        'Build up to the reveal',
+        'In Amyra’s film, butterflies and balloons frame the birthday portrait. Choose a detail your family will recognise and give it a moment on screen.',
+        'A favourite photo and the theme or colours.',
+      ],
+      [
+        'countdown',
+        'Send a gentle reminder',
+        'Keep the lettering and palette from the invitation. Bring the start time and venue forward so guests can check both at a glance.',
+        'Confirmed timings and any last directions.',
+      ],
+    ],
+    preset: ['Birthday invitation set', [1, 2, 3]],
+  },
   'event-exhibition-design': {
     accent: 'Design',
     gallery: [
@@ -186,7 +222,7 @@ export const serviceStories = {
   },
   'video-flyers-reels': {
     accent: 'Short Films',
-    gallery: [invitation, tourmaline, podcast],
+    gallery: [tourmaline, podcast, invitation],
     heading: ['Give the story', 'a rhythm.'],
     ideas: [
       [

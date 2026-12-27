@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" fill="none">
+  <defs>
+    <linearGradient id="paper" x2=".7" y2="1">
+      <stop stop-color="#fffef8"/><stop offset="1" stop-color="#f4e7ce"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".75" y2="1">
+      <stop stop-color="#ad7834"/><stop offset=".45" stop-color="#f6d899"/><stop offset="1" stop-color="#a56926"/>
+    </linearGradient>
+    <linearGradient id="pine" x2=".7" y2="1">
+      <stop stop-color="#426c57"/><stop offset="1" stop-color="#0e3229"/>
+    </linearGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="175%" height="185%">
+      <feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#503418" flood-opacity=".22"/>
+      <feDropShadow dx="1" dy="1.5" stdDeviation="1" flood-color="#543a20" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="M66 79h170v93H66Z" fill="url(#paper)" stroke="#ae8648"/>
+    <path d="M86 171v-51a18 18 0 0 1 36 0v51Zm46 0v-51a18 18 0 0 1 36 0v51Zm46 0v-51a18 18 0 0 1 36 0v51Z" fill="url(#pine)"/>
+    <g stroke="#c8a35e">
+      <path d="M92 170v-50a12 12 0 0 1 24 0v50m68 0v-50a12 12 0 0 1 24 0v50M85 141h37m56 0h36m-64-39v69"/>
+      <path d="M75 96v76m150-76v76"/>
+    </g>
+    <rect x="52" y="171" width="196" height="9" rx="2" fill="url(#gold)"/>
+    <path d="M66 49h168l17 39H49Z" fill="url(#pine)"/>
+    <path d="m90 49-8 39H65l13-39Zm25 0-3 39H96l7-39Zm27 0-1 39h-16l4-39Zm68 0 8 39h17l-13-39Zm-25 0 3 39h16l-7-39Zm-27 0 1 39h16l-4-39Z" fill="url(#paper)"/>
+    <path d="M49 88h202" stroke="#cfa451" stroke-width="4" stroke-linecap="round"/>
+    <rect x="111" y="30" width="78" height="38" rx="4" fill="url(#paper)" stroke="#bc914f" stroke-width="2"/>
+    <path d="M140 60q14-10 20-21m-15 17q-6-12 19-19-5 22-19 19Z" stroke="#3f644e" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M129 50h-9m60 0h-9" stroke="#c5a266" stroke-width="2"/>
+    <g fill="#597254">
+      <ellipse cx="62" cy="145" rx="12" ry="18"/><ellipse cx="238" cy="145" rx="12" ry="18"/>
+    </g>
+    <path d="M49 157h26l-5 24H54Zm176 0h26l-5 24h-16Z" fill="#b36a47"/>
+  </g>
+</svg>

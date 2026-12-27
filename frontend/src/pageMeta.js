@@ -3,11 +3,11 @@ export function pageMeta(pathname, catalog) {
   const pages = {
     '/': [
       'Branding, Social Content, Films & Websites',
-      'Explore branding, monthly social content, brand videos, website design and business automation from Auraleaf Studio.',
+      'Explore branding, monthly social content, brand videos, website design and bespoke invitations from Auraleaf Studio.',
     ],
     '/services': [
       'Design Services',
-      'Explore website design, monthly social content, business automation, visual identity, campaign design and films from Auraleaf Studio.',
+      'Explore website design, monthly social content, brand identity, short films, event campaigns and bespoke invitations from Auraleaf Studio.',
     ],
     '/about': [
       'The Studio',

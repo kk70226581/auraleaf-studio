@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" fill="none">
+  <defs>
+    <linearGradient id="paper" x2=".7" y2="1">
+      <stop stop-color="#fffef8"/><stop offset="1" stop-color="#f4e7ce"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".75" y2="1">
+      <stop stop-color="#ad7834"/><stop offset=".45" stop-color="#f6d899"/><stop offset="1" stop-color="#a56926"/>
+    </linearGradient>
+    <linearGradient id="pine" x2=".7" y2="1">
+      <stop stop-color="#426c57"/><stop offset="1" stop-color="#0e3229"/>
+    </linearGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="175%" height="185%">
+      <feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#503418" flood-opacity=".22"/>
+      <feDropShadow dx="1" dy="1.5" stdDeviation="1" flood-color="#543a20" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)" transform="rotate(-13 121 121)">
+    <rect x="54" y="39" width="130" height="139" rx="4" fill="url(#pine)"/>
+    <rect x="61" y="46" width="116" height="125" rx="2" stroke="#d5b174"/>
+  </g>
+  <g filter="url(#shadow)" transform="rotate(5 150 110)">
+    <rect x="84" y="26" width="128" height="159" rx="4" fill="url(#paper)"/>
+    <rect x="91" y="33" width="114" height="145" rx="1" stroke="#d0af78"/>
+    <path d="M105 94a43 43 0 0 1 86 0v35h-86Z" fill="url(#pine)"/>
+    <path d="M130 124q22-21 27-59m-14 43c-2-19-20-12-20-36 17 11 20 18 20 36Zm8-22c-1-12 6-22 17-26q1 17-17 26Zm-4 15c3-17 20-12 28-24-3 18-19 19-28 24Zm-12 20c8-20 21-6 35-20q-7 22-35 20Z" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M123 144h51" stroke="#284436" stroke-linecap="round" stroke-width="3"/>
+    <path d="M135 151h27" stroke="#ac8549" stroke-linecap="round" stroke-width="1.6"/>
+  </g>
+  <g transform="translate(176 122) rotate(13)" filter="url(#shadow)">
+    <rect width="83" height="37" rx="3" fill="#fffaf0"/>
+    <path d="M4 5h17v27H4z" fill="#173d33"/>
+    <path d="M23 5h17v27H23z" fill="#8c9d77"/>
+    <path d="M42 5h17v27H42z" fill="#dbb775"/>
+    <path d="M61 5h17v27H61z" fill="#b06c49"/>
+  </g>
+  <g transform="translate(54 77) rotate(-27)" filter="url(#shadow)">
+    <path d="M0 0h9v100l-4.5 12L0 100Z" fill="url(#gold)" stroke="#946427" stroke-width=".8"/>
+    <path d="M0 34h9v60H0z" fill="url(#pine)"/>
+    <path d="M-2 4v26" stroke="#fbdea1" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

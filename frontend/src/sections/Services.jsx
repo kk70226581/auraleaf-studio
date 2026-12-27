@@ -4,9 +4,9 @@ import { useState } from 'react'
 import { Link, useParams, useLocation } from 'react-router-dom'
 import {
   ArrowUpRight,
+  ChevronDown,
   PenTool,
   CalendarDays,
-  Clapperboard,
   Monitor,
   Layers,
   LayoutGrid,
@@ -71,14 +71,15 @@ const briefIcons = {
     ListVideo,
   ],
   'website-design': [Map, Monitor, Images, MessageCircle],
+  'bespoke-invitations': [CalendarDays, Mail, Film, BellRing],
   'business-automation': [NotebookPen, MessageCircle, Route, BellRing],
 }
 const categories = [
-  ['All services', LayoutGrid],
-  ['Branding', PenTool],
-  ['Social & motion', Clapperboard],
-  ['Campaigns & events', CalendarDays],
-  ['Web & automation', Monitor],
+  'All services',
+  'Brand & web',
+  'Social media',
+  'Films & invitations',
+  'Campaigns & events',
 ]
 
 function GoalFinder({ services, onClose }) {
@@ -102,10 +103,10 @@ function GoalFinder({ services, onClose }) {
             ['Create a graphic or carousel', 'social-media-design'],
             ['Plan a month of content', 'social-media-creative-management'],
             ['Promote a sale or opening', 'promotional-design'],
-            ['Invite guests to an event', 'event-exhibition-design'],
+            ['Plan an event or exhibition', 'event-exhibition-design'],
             ['Bring a story to life on film', 'video-flyers-reels'],
             ['Show my work online', 'website-design'],
-            ['Follow up on new enquiries', 'business-automation'],
+            ['Invite guests to a celebration', 'bespoke-invitations'],
           ].map(([goal, slug]) => {
             const service = services.find((s) => s.slug === slug)
             if (!service) return null
@@ -148,13 +149,7 @@ function Example({ service, compact = false }) {
             <span>
               Design with <em>character.</em>
             </span>
-          </div>
-          <div className="web-thumbs">
-            {['jhbh-portrait', 'harmony-exhibition', 'make-a-wish-still'].map(
-              (f) => (
-                <img key={f} src={'/media/' + f + '.webp'} alt="" />
-              ),
-            )}
+            <img src="/media/services-atelier-mobile.webp" alt="" />
           </div>
         </div>
         {!compact && (
@@ -247,128 +242,144 @@ function Example({ service, compact = false }) {
   return (
     <img
       className={'sample-art sample-' + service.slug}
-      src={guide ? '/media/' + guide.image + '.webp' : service.image}
-      alt={compact ? '' : guide?.alt || service.title}
+      src={
+        guide
+          ? '/media/' + (guide.example || guide.image) + '.webp'
+          : service.image
+      }
+      alt={guide?.exampleAlt || guide?.alt || service.title}
       loading={compact ? 'lazy' : 'eager'}
     />
   )
 }
-function ServiceTile({ service }) {
-  const guide = guides[service.slug]
-  const Icon = icons[service.slug] || Layers
+function ServiceTile({ service, featured = false, examples = false }) {
+  const { slug, title, description } = service
+  const guide = guides[slug]
+  const Title = featured ? 'h3' : 'h2'
+  const illustration = guide?.illustration
   return (
-    <Link className="service-tile" to={'/services/' + service.slug}>
-      <div className="service-thumb">
-        <Example service={service} compact />
+    <Link
+      to={'/services/' + slug}
+      className={featured ? 'service-preview' : 'service-tile'}
+      aria-labelledby={slug + '-title'}
+      aria-describedby={slug + '-summary'}
+    >
+      {examples || !illustration ? (
+        <div className="service-thumb">
+          <Example service={service} compact />
+        </div>
+      ) : (
+        <div className={'preview-art ' + illustration}>
+          <img
+            src={'/media/service-' + illustration + '.svg'}
+            width="300"
+            height="220"
+            loading="lazy"
+            alt=""
+          />
+        </div>
+      )}
+      <div className="preview-caption">
+        <Title id={slug + '-title'}>{guide?.shortTitle || title}</Title>
+        <p id={slug + '-summary'}>{guide?.summary || description}</p>
+        <span aria-hidden="true">
+          <ArrowUpRight size={21} strokeWidth={1.6} />
+        </span>
       </div>
-      <h2>
-        <Icon size={23} strokeWidth={1.6} />
-        {service.title}
-      </h2>
-      <p>{guide?.summary || service.description}</p>
     </Link>
   )
 }
-export function Services({ services, fullPage = false, process }) {
-  const [category, setCategory] = useState('All services')
+
+function ServiceDirectory({ services, process }) {
+  const [category, setCategory] = useState(categories[0])
+  const [examples, setExamples] = useState(false)
   const [finding, setFinding] = useState(false)
-  if (!fullPage)
-    return (
-      <section
-        className="wrap section shortcuts"
-        id="services"
-        aria-labelledby="services-title"
-      >
-        <header className="shortcut-title">
-          <h2 id="services-title">
-            Our <em>services.</em>
-          </h2>
-          <Link to="/services" className="ink-link">
-            <LayoutGrid size={17} aria-hidden="true" /> All services
-          </Link>
-        </header>
-        <div className="service-previews">
-          {services.slice(0, 3).map(({ slug, title, description }) => {
-            const guide = guides[slug]
-            const Icon = icons[slug] || Layers
-            return (
-              <Link
-                key={slug}
-                to={'/services/' + slug}
-                className="service-preview"
-                aria-labelledby={slug + '-title'}
-                aria-describedby={slug + '-summary'}
-              >
-                <div className={'preview-art ' + (guide?.illustration || '')}>
-                  {guide?.illustration ? (
-                    <img
-                      src={'/media/service-' + guide.illustration + '.svg'}
-                      width="300"
-                      height="220"
-                      loading="lazy"
-                      alt=""
-                    />
-                  ) : (
-                    <Icon size={42} aria-hidden="true" />
-                  )}
-                </div>
-                <div className="preview-caption">
-                  <h3 id={slug + '-title'}>{title}</h3>
-                  <p id={slug + '-summary'}>{guide?.summary || description}</p>
-                  <span aria-hidden="true">
-                    <ArrowUpRight size={21} strokeWidth={1.6} />
-                  </span>
-                </div>
-              </Link>
-            )
-          })}
-        </div>
-      </section>
-    )
   const visible = services.filter(
-    (s) => category === 'All services' || guides[s.slug]?.group === category,
+    (s) => category === categories[0] || guides[s.slug]?.group === category,
   )
   return (
     <div className="service-directory">
-      <section className="directory-hero">
-        <img src="/media/services-atelier.webp" alt="" fetchPriority="high" />
+      <header className="directory-hero">
         <div className="wrap">
           <h1>
             Our <em>services.</em>
           </h1>
           <p>
-            From the first sketch of your logo to the way a customer gets in
-            touch.
+            Explore the work, see what’s included and put together a brief for
+            your project.
           </p>
-          <button className="button light" onClick={() => setFinding(true)}>
-            <Compass size={19} />
-            Help me choose
+          <button
+            className="button light"
+            aria-haspopup="dialog"
+            onClick={() => setFinding(true)}
+          >
+            <Compass size={19} aria-hidden="true" /> Help me choose
           </button>
         </div>
-      </section>
+        <picture>
+          <source media="(max-width:700px)" srcSet="/media/service-sprig.svg" />
+          <img
+            src="/media/auraleaf-identity.webp"
+            srcSet="/media/auraleaf-identity-mobile.webp 640w, /media/auraleaf-identity.webp 2048w"
+            sizes="(max-width: 700px) 100vw, 62vw"
+            alt=""
+            fetchPriority="high"
+          />
+        </picture>
+      </header>
       <section
         className="wrap directory-choices"
         aria-label="Explore our services"
       >
-        <div
-          className="category-list"
-          role="group"
-          aria-label="Filter services"
-        >
-          {categories.map(([label, Icon]) => (
-            <button
-              key={label}
-              aria-pressed={category === label}
-              onClick={() => setCategory(label)}
+        <div className="directory-toolbar">
+          <div
+            className="category-list"
+            role="group"
+            aria-label="Filter services"
+          >
+            {categories.map((label) => (
+              <button
+                key={label}
+                aria-pressed={category === label}
+                onClick={() => setCategory(label)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <label className="category-picker">
+            <select
+              aria-label="Filter services"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
             >
-              <Icon size={18} />
-              {label}
-            </button>
-          ))}
+              {categories.map((label) => (
+                <option key={label}>{label}</option>
+              ))}
+            </select>
+            <ChevronDown size={17} aria-hidden="true" />
+          </label>
+          <button
+            type="button"
+            className="examples-switch"
+            role="switch"
+            aria-label="Show examples"
+            aria-checked={examples}
+            onClick={() => setExamples(!examples)}
+          >
+            <span aria-hidden="true" />{' '}
+            <span className="switch-label">
+              <span>Show </span>examples
+            </span>
+          </button>
         </div>
-        <div className="directory-grid" key={category} aria-live="polite">
+        <p role="status" className="sr-only">
+          {visible.length} services in {category}. Showing{' '}
+          {examples ? 'work examples' : 'illustrations'}.
+        </p>
+        <div className="directory-grid">
           {visible.map((s) => (
-            <ServiceTile service={s} key={s.slug} />
+            <ServiceTile service={s} key={s.slug} examples={examples} />
           ))}
         </div>
       </section>
@@ -388,6 +399,32 @@ export function Services({ services, fullPage = false, process }) {
         <GoalFinder services={services} onClose={() => setFinding(false)} />
       )}
     </div>
+  )
+}
+
+export function Services({ services, fullPage = false, process }) {
+  if (fullPage)
+    return <ServiceDirectory services={services} process={process} />
+  return (
+    <section
+      className="wrap section shortcuts"
+      id="services"
+      aria-labelledby="services-title"
+    >
+      <header className="shortcut-title">
+        <h2 id="services-title">
+          Our <em>services.</em>
+        </h2>
+        <Link to="/services" className="ink-link">
+          <LayoutGrid size={17} aria-hidden="true" /> All services
+        </Link>
+      </header>
+      <div className="service-previews">
+        {services.slice(0, 3).map((service) => (
+          <ServiceTile key={service.slug} service={service} featured />
+        ))}
+      </div>
+    </section>
   )
 }
 
