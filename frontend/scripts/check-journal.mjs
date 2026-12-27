@@ -30,6 +30,24 @@ async function check(engine) {
     )
     const filter = async (name) =>
       journal.locator('.journal-filters').getByText(name, { exact: true }).tap()
+    await journal.getByLabel('Next featured story').tap()
+    await journal.getByRole('button', { name: 'Read story', exact: true }).tap()
+    assert.match(
+      await journal.locator('.reader-page img').getAttribute('src'),
+      /someday-1/,
+    )
+    await journal.getByLabel('Zoom in').tap()
+    await journal
+      .locator('.reader-page.is-zoomed img')
+      .evaluate((i) => i.decode())
+    assert.ok(
+      await journal
+        .locator('.reader-page')
+        .evaluate((e) => e.scrollWidth > e.clientWidth),
+    )
+    await journal.getByLabel('Next page', { exact: true }).tap()
+    assert.equal(await journal.locator('.reader-page.is-zoomed').count(), 0)
+    await journal.getByLabel('Close story').tap()
     await journal.getByText('See all 12 stories').tap()
     assert.equal(await journal.locator('.journal-card').count(), 12)
     await journal.locator('img').evaluateAll((is) =>

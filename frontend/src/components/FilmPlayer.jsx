@@ -26,8 +26,14 @@ export const films = {
   ],
 }
 
-export default function FilmPlayer({ playlist, onClose, initialIndex = 0 }) {
+export default function FilmPlayer({
+  playlist,
+  onClose,
+  initialIndex = 0,
+  continuous = false,
+}) {
   const [index, setIndex] = useState(initialIndex)
+  const [autoNext, setAutoNext] = useState(continuous)
   const [label, file] = playlist[index]
   const move = (step) =>
     setIndex((i) => (i + step + playlist.length) % playlist.length)
@@ -62,10 +68,23 @@ export default function FilmPlayer({ playlist, onClose, initialIndex = 0 }) {
         controls
         playsInline
         autoPlay
+        onEnded={() => {
+          if (autoNext && index + 1 < playlist.length) move(1)
+        }}
         aria-label={label}
         poster={'/media/' + file + '-still.webp'}
         src={'/media/' + file + '.mp4'}
       />
+      {continuous && playlist.length > 1 && (
+        <label className="cinema-next">
+          <input
+            type="checkbox"
+            checked={autoNext}
+            onChange={(e) => setAutoNext(e.target.checked)}
+          />{' '}
+          Play next automatically
+        </label>
+      )}
       {playlist.length > 1 && (
         <div className="pager">
           <button

@@ -1,86 +1,185 @@
-import { journalFilms } from './journalData'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Clapperboard, ListVideo, Play } from 'lucide-react'
+import { ArrowUpRight, Clapperboard, ListVideo, Play } from 'lucide-react'
 import { SaveButton } from '../components/SavedWork'
 import FilmPlayer, { films } from '../components/FilmPlayer'
+import { journalFilms } from './journalData'
 
 const screenings = [
-  ['jhbh-tourmaline', 'Tourmaline', 'JHBH · House Journal 001', '0:27'],
-  ['harmony-campaign', 'Harmony Exhibition', 'Campaign film', '0:18'],
-  ['amyra', 'Amyra Turns One', 'Birthday invitation', '0:18'],
+  ['jhbh-tourmaline', 'Tourmaline', 'Brands', '0:27', 'JHBH'],
+  ['harmony-campaign', 'Harmony Exhibition', 'Events', '0:18', 'Harmony'],
+  ['amyra', 'Amyra Turns One', 'Celebrations', '0:18', 'Birthday invitation'],
+  ['gupta-sweets', 'Gupta Sweets', 'Brands', '0:57'],
+  ['make-a-wish', 'Make a Wish', 'Celebrations', '0:14', 'Invitation concept'],
+  [
+    'jhbh-client-shoot',
+    'The Faces of JHBH',
+    'Brands',
+    '1:22',
+    'Client stories',
+  ],
+  ['birthday-star', 'The Magical Birthday Star', 'Stories', '0:31'],
   [
     'royal-fables-invitation',
     'Royal Fables',
-    'JHBH · Exhibition invite',
+    'Events',
     '0:11',
+    'JHBH invitation',
+  ],
+  [
+    'father-daughter-storytelling',
+    'Father & Daughter',
+    'Stories',
+    '0:34',
+    'Illustrated story',
+  ],
+  [
+    'silver-anniversary',
+    'A Journey in Print',
+    'Celebrations',
+    '0:24',
+    'Anniversary collection',
+  ],
+  [
+    'harmony-exhibition-film',
+    'Inside Harmony',
+    'Events',
+    '0:27',
+    'Exhibition film',
+  ],
+  ['first-ganesh-chaturthi', 'A Little Friend', 'Stories', '0:30'],
+  ['auraleaf-studio', 'Inside Auraleaf', 'Brands', '0:12'],
+  [
+    'anniversary-tshirt-original',
+    'Anniversary Keepsakes',
+    'Celebrations',
+    '0:28',
+    'Custom T-shirts',
+  ],
+  [
+    'royal-fables-postcard',
+    'A Royal Postcard',
+    'Events',
+    '0:07',
+    'JHBH postcard',
   ],
 ]
+const categories = ['All films', 'Brands', 'Events', 'Celebrations', 'Stories']
 
 export default function FilmRoom({ projects }) {
+  const [category, setCategory] = useState(categories[0])
   const [start, setStart] = useState(null)
-  const collection = projects
-    .filter((p) => p.featured || p.slug === 'animated-birthday-invitation')
-    .flatMap((project) =>
-      (films[project.slug] || []).map((film) => ({ project, film })),
-    )
+  const collection = projects.flatMap((project) =>
+    (films[project.slug] || []).map((film) => ({ project, film })),
+  )
   const playlist = collection.map((entry) => entry.film)
-  for (const reel of journalFilms)
-    if (!playlist.some(([, id]) => id === reel[1])) playlist.push(reel)
-  if (!playlist.length) return null
+  for (const film of journalFilms) {
+    if (!playlist.some(([, id]) => id === film[1])) playlist.push(film)
+  }
+  const visible = screenings.filter(
+    ([, , group]) => category === categories[0] || group === category,
+  )
+  const queue = playlist.filter(([, id]) =>
+    visible.some(([file]) => file === id),
+  )
   return (
     <section
       id="films"
       className="film-room"
       aria-labelledby="film-room-heading"
     >
-      <div className="wrap">
-        <header>
+      <header className="film-marquee">
+        <div className="wrap">
           <div>
             <p className="eyebrow">
-              <Clapperboard size={18} /> Film Room
+              <Clapperboard size={18} aria-hidden="true" /> Film Room
             </p>
             <h1 id="film-room-heading">
               Stories in <em>motion.</em>
             </h1>
+            <p>
+              Short films about the people, products and occasions behind our
+              designs.
+            </p>
           </div>
-          <button className="ink-link" onClick={() => setStart(0)}>
-            <ListVideo size={19} /> Browse {playlist.length} films
+          <button
+            className="button light"
+            aria-haspopup="dialog"
+            onClick={() => setStart({ index: 0, continuous: true })}
+          >
+            <ListVideo size={20} aria-hidden="true" /> Play collection{' '}
+            <span>{queue.length}</span>
           </button>
-        </header>
+        </div>
+      </header>
+      <div className="wrap film-library">
+        <div className="film-categories" role="group" aria-label="Filter films">
+          {categories.map((label) => (
+            <button
+              key={label}
+              aria-pressed={category === label}
+              onClick={() => setCategory(label)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <p role="status" className="sr-only">
+          {visible.length} films · {category}
+        </p>
         <div className="screenings">
-          {screenings.map(([file, title, category, duration]) => {
-            const index = collection.findIndex(({ film }) => film[1] === file)
-            if (index === -1) return null
-            const { project, film } = collection[index]
+          {visible.map(([file, title, , duration, credit], position) => {
+            const index = queue.findIndex(([, id]) => id === file)
+            if (index < 0) return null
+            const project = collection.find(
+              (entry) => entry.film[1] === file,
+            )?.project
+            const thumb = ['jhbh-tourmaline', 'birthday-star'].includes(file)
+              ? '-thumb'
+              : ''
             return (
               <article key={file}>
                 <button
                   className="screening-art"
-                  aria-label={'Play ' + film[0] + ', ' + duration}
-                  onClick={() => setStart(index)}
+                  aria-label={'Play ' + title + ', ' + duration}
+                  aria-haspopup="dialog"
+                  onClick={() => setStart({ index })}
                 >
                   <img
-                    src={'/media/' + file + '-still.webp'}
+                    src={'/media/' + file + '-still' + thumb + '.webp'}
                     alt=""
-                    loading="lazy"
+                    loading={position < 2 ? 'eager' : 'lazy'}
                     width="432"
                     height="768"
                   />
-                  <span>
-                    <Play size={14} fill="currentColor" /> Play film{' '}
-                    <time>{duration}</time>
+                  <span className="screening-name">
+                    <span className="film-play">
+                      <Play size={15} fill="currentColor" />
+                    </span>
+                    {title}
                   </span>
                 </button>
                 <div className="screening-credit">
-                  <Link
-                    to={'/portfolio/' + project.slug}
-                    aria-label={'Explore ' + title + ' in ' + project.title}
-                  >
-                    <h3>{title}</h3>
-                    <p>{category}</p>
-                  </Link>
-                  <SaveButton project={project} />
+                  <time>{duration}</time>
+                  {project ? (
+                    <Link
+                      to={'/portfolio/' + project.slug}
+                      aria-label={'View ' + project.title + ' project'}
+                    >
+                      <span className="credit-full">{credit}</span>
+                      <span className="credit-short">Project</span>
+                      <ArrowUpRight size={14} />
+                    </Link>
+                  ) : file === 'auraleaf-studio' ? (
+                    <Link to="/about">
+                      Studio <ArrowUpRight size={14} />
+                    </Link>
+                  ) : (
+                    <Link to={'/journal#story-' + file}>
+                      Journal <ArrowUpRight size={14} />
+                    </Link>
+                  )}
+                  {project && <SaveButton project={project} />}
                 </div>
               </article>
             )
@@ -89,9 +188,10 @@ export default function FilmRoom({ projects }) {
       </div>
       {start !== null && (
         <FilmPlayer
-          playlist={playlist}
-          initialIndex={start}
+          playlist={queue}
+          initialIndex={start.index}
           onClose={() => setStart(null)}
+          continuous={start.continuous}
         />
       )}
     </section>

@@ -278,7 +278,10 @@ try {
   assert.equal(await processHeight(), initialHeight)
   await go('/films')
   await check('Film Room')
-  await p.locator('#films .screening-art').last().tap()
+  assert.equal(await p.locator('#films .screening-art').count(), 15)
+  await p.locator('.film-categories').getByText('Events', { exact: true }).tap()
+  assert.equal(await p.locator('#films .screening-art').count(), 4)
+  await p.getByRole('button', { name: /^Play Royal Fables,/ }).tap()
   await p.waitForFunction(
     () =>
       document
@@ -287,6 +290,10 @@ try {
       document.querySelector('.cinema video').currentTime > 0,
   )
   await p.getByLabel('Close films').tap()
+  await p
+    .locator('.film-categories')
+    .getByText('All films', { exact: true })
+    .tap()
   await p.locator('#films .save-project').nth(1).tap()
   await p.locator('.saved-nav').tap()
   await p.locator('.saved-filter').waitFor()
@@ -510,6 +517,18 @@ try {
   await p.keyboard.press('Escape')
   await go('/about')
   await check('studio')
+  await p.getByLabel('Next moodboard image').tap()
+  await p.getByLabel('Open studio moodboard').tap()
+  assert.match(
+    await p.locator('.studio-gallery img').getAttribute('src'),
+    /studio-jasmine/,
+  )
+  await p.getByLabel('Previous study').tap()
+  await p.getByLabel('Close moodboard').tap()
+  assert.match(
+    await p.locator('.board-art img').getAttribute('src'),
+    /studio-wall/,
+  )
   await p.getByLabel('Open studio moodboard').tap()
   for (const file of [
     'studio-wall',

@@ -14,10 +14,12 @@ import {
   Compass,
   PencilLine,
   Layers,
-  Images,
+  ChevronLeft,
+  ChevronRight,
+  ArrowUpRight,
 } from 'lucide-react'
 import FilmPlayer, { films } from '../components/FilmPlayer'
-import { StudioGallery, scenes, Seal } from './StudioGallery'
+import { StudioGallery, scenes } from './StudioGallery'
 import { Process, FAQ } from './Studio'
 
 const projectFilms = [
@@ -58,7 +60,7 @@ const questions = [
 ]
 
 function DesignStudy({ play }) {
-  const [split, setSplit] = useState(46)
+  const [split, setSplit] = useState(100)
   return (
     <section className="design-study" id="study">
       <div className="wrap">
@@ -102,6 +104,8 @@ function DesignStudy({ play }) {
               loading="lazy"
               className="sketch-layer"
               src="/media/concept-paper.webp"
+              srcSet="/media/concept-paper-preview.webp 960w, /media/concept-paper.webp 1536w"
+              sizes="(max-width: 700px) 90vw, 48vw"
               alt="The invitation card on a plum envelope"
             />
             <span className="compare-handle">
@@ -146,7 +150,80 @@ function DesignStudy({ play }) {
     </section>
   )
 }
+const palettes = [
+  ['#293325', '#90603f', '#bb905b', '#ddbe95', '#f7e7ca'],
+  ['#394329', '#ad6f4e', '#d19b69', '#dbbea0', '#faf1df'],
+  ['#132919', '#5a6b44', '#a0462c', '#c5934d', '#ebd4ae'],
+  ['#334133', '#766449', '#b99861', '#d1bc9d', '#f3ede5'],
+]
+function StudioBoard({ index, onChange, onOpen }) {
+  const [file, title, alt] = scenes[index]
+  const move = (n) => onChange((index + n + scenes.length) % scenes.length)
+  return (
+    <figure
+      className="studio-board"
+      aria-label="Studio moodboard"
+      aria-roledescription="carousel"
+    >
+      <button
+        className="board-art"
+        aria-label="Open studio moodboard"
+        aria-haspopup="dialog"
+        onClick={onOpen}
+      >
+        <img
+          key={file}
+          src={'/media/' + file + '.webp'}
+          srcSet={
+            '/media/' +
+            file +
+            '-mobile.webp 640w, /media/' +
+            file +
+            '.webp ' +
+            [1536, 1122, 1536, 1152][index] +
+            'w'
+          }
+          sizes="(max-width: 700px) 90vw, 53vw"
+          fetchPriority="high"
+          alt={alt}
+        />
+        <span>
+          <Maximize2 size={17} />
+        </span>
+      </button>
+      <figcaption>
+        <span className="board-title" aria-live="polite" aria-atomic="true">
+          <small>
+            0{index + 1} / 0{scenes.length}
+          </small>{' '}
+          {title}
+        </span>
+        <span className="board-tones" aria-hidden="true">
+          {palettes[index].map((tone) => (
+            <i key={tone} style={{ backgroundColor: tone }} />
+          ))}
+        </span>
+        <button
+          aria-label="Previous moodboard image"
+          className="circle"
+          onClick={() => move(-1)}
+        >
+          <ChevronLeft size={19} />
+        </button>
+        <button
+          aria-label="Next moodboard image"
+          className="circle"
+          onClick={() => move(1)}
+        >
+          <ChevronRight size={19} />
+        </button>
+      </figcaption>
+    </figure>
+  )
+}
+
 export default function StudioPage({ founder, process, openGuide }) {
+  const [scene, setScene] = useState(0)
   const [viewer, setViewer] = useState(null)
   const close = () => setViewer(null)
   return (
@@ -163,8 +240,8 @@ export default function StudioPage({ founder, process, openGuide }) {
             <em>Auraleaf.</em>
           </h1>
           <p>
-            {founder.name} leads Auraleaf, a design studio working across brand
-            identity, print and motion.
+            A look at the sketches, colours and people behind our brand
+            identities, invitations and films.
           </p>
           <div className="studio-actions">
             <Link to="#founder" className="button dark">
@@ -173,42 +250,43 @@ export default function StudioPage({ founder, process, openGuide }) {
             </Link>
             <button className="ink-link" onClick={() => setViewer('films')}>
               <Play size={15} fill="currentColor" />
-              Studio film
+              Studio film · 0:12
             </button>
           </div>
         </div>
-        <div className="studio-window">
-          <button
-            aria-label="Open studio moodboard"
-            onClick={() => setViewer('gallery')}
-          >
-            <img
-              fetchPriority="high"
-              src="/media/studio-wall.webp"
-              alt={scenes[0][2]}
-            />
-            <span>
-              <Images size={18} />
-              Moodboard
-              <Maximize2 size={15} />
-            </span>
-          </button>
-          <Seal />
-        </div>
+        <StudioBoard
+          index={scene}
+          onChange={setScene}
+          onOpen={() => setViewer('gallery')}
+        />
       </section>
       <section id="founder" className="founder-section">
         <div className="wrap">
-          <div className="studio-portrait">
-            <img
-              loading="lazy"
-              src="/media/studio-jasmine.webp"
-              alt={scenes[1][2]}
-            />
-            <img
-              loading="lazy"
-              src="/media/services-atelier.webp"
-              alt={scenes[2][2]}
-            />
+          <div className="founder-prints">
+            <Link to="/portfolio/jewellery-house-by-harshitah">
+              <img
+                loading="lazy"
+                width="560"
+                height="995"
+                src="/media/jhbh-handloom-print.webp"
+                alt="A weaver working in gold thread for World Handloom Day"
+              />
+              <span>
+                JHBH <ArrowUpRight size={16} />
+              </span>
+            </Link>
+            <Link to="/portfolio/harmony-exhibition-2026">
+              <img
+                loading="lazy"
+                width="560"
+                height="841"
+                src="/media/harmony-exhibition-print.webp"
+                alt="The five-day countdown for Harmony Exhibition"
+              />
+              <span>
+                Harmony Exhibition <ArrowUpRight size={16} />
+              </span>
+            </Link>
           </div>
           <div className="founder-text">
             <p className="eyebrow">
@@ -219,21 +297,13 @@ export default function StudioPage({ founder, process, openGuide }) {
               Rekha <em>Bukhredia.</em>
             </h2>
             <p>
-              Rekha leads every Auraleaf project, from the first conversation to
-              the final artwork. You’ll work with her to decide what people
-              should notice first, what they need to know and how the design
-              should feel.
+              You’ll work directly with Rekha, from sharing your first
+              references to reviewing the final artwork.
             </p>
             <p>
-              For{' '}
-              <Link to="/portfolio/jewellery-house-by-harshitah">
-                Jewellery House by Harshitah
-              </Link>
-              , that might mean a close look at the weave of Assam silk. For{' '}
-              <Link to="/portfolio/harmony-exhibition-2026">
-                Harmony Exhibition
-              </Link>
-              , a countdown brings the invitation to life, one day at a time.
+              For Jewellery House by Harshitah, she drew attention to a weaver’s
+              hands and a single gold thread. For Harmony Exhibition, a gold
+              countdown card became the centrepiece of the campaign.
             </p>
             <div className="studio-actions">
               <Link className="button dark" to="/contact">
@@ -269,7 +339,7 @@ export default function StudioPage({ founder, process, openGuide }) {
         </div>
       </div>
       {viewer === 'gallery' ? (
-        <StudioGallery close={close} />
+        <StudioGallery close={close} initialIndex={scene} onChange={setScene} />
       ) : (
         viewer && (
           <FilmPlayer

@@ -24,9 +24,13 @@ export const scenes = [
     'Green and natural linen, handmade paper and drafting tools on a worktable',
   ],
 ]
-export function StudioGallery({ close }) {
-  const [active, setActive] = useState(0)
-  const move = (n) => setActive((i) => (i + n + scenes.length) % scenes.length)
+export function StudioGallery({ close, initialIndex = 0, onChange }) {
+  const [active, setActive] = useState(initialIndex)
+  const move = (n) => {
+    const next = (active + n + scenes.length) % scenes.length
+    setActive(next)
+    onChange?.(next)
+  }
   const viewer = useViewer(move, close)
   const [file, title, alt] = scenes[active]
   return (
@@ -71,26 +75,5 @@ export function StudioGallery({ close }) {
         </div>
       </div>
     </dialog>
-  )
-}
-
-export function Seal() {
-  return (
-    <div className="studio-seal" aria-hidden="true">
-      <svg viewBox="0 0 120 120">
-        <defs>
-          <path
-            id="stamp-ring"
-            d="M 60 60 m -44 0 a 44 44 0 1 1 88 0 a 44 44 0 1 1 -88 0"
-          />
-        </defs>
-        <text>
-          <textPath href="#stamp-ring" textLength="275">
-            AURALEAF STUDIO ✦ BRAND &amp; DIGITAL DESIGN ✦{' '}
-          </textPath>
-        </text>
-      </svg>
-      <img src="/media/auraleaf-mark.webp" alt="" />
-    </div>
   )
 }

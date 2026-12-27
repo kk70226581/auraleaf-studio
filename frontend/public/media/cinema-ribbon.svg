@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" fill="none">
+  <defs>
+    <linearGradient id="foil">
+      <stop stop-color="#dab573" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#e4c37e"/>
+      <stop offset=".82" stop-color="#e4c37e"/>
+      <stop offset="1" stop-color="#dab573" stop-opacity=".25"/>
+    </linearGradient>
+    <path id="ribbon" d="M0 268C291 436 258 6 526 112S740 46 815-24"/>
+  </defs>
+  <g stroke="url(#foil)">
+    <use href="#ribbon" stroke-width="96" opacity=".09"/>
+    <use href="#ribbon" transform="translate(0 -52)"/>
+    <use href="#ribbon" transform="translate(0 52)"/>
+    <use href="#ribbon" transform="translate(0 -32)"/>
+    <use href="#ribbon" transform="translate(0 32)"/>
+    <use href="#ribbon" transform="translate(0 -42)" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 15"/>
+    <use href="#ribbon" transform="translate(0 42)" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 15"/>
+    <path d="M280 220v64m62-133v64m73-124v64m83-53v64m82-35v64m83-56v64m78-118v64" opacity=".72"/>
+    <path d="M0 201C235 403 245-63 554 72S692-5 813-51M0 192C235 394 245-72 554 63S692-14 813-60" opacity=".48"/>
+  </g>
+</svg>
