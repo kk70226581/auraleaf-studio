@@ -110,6 +110,15 @@
   position: relative;
   height: calc(78cqw + 62px);
 }
+/* Keep the caption and film controls in view on wide, short laptop screens. */
+@media (min-width: 1101px) and (min-aspect-ratio: 17/9) {
+  .service-spread:has(.service-gallery) {
+    padding-block: clamp(24px, 4.5svh, 52px);
+  }
+  .service-gallery {
+    height: clamp(calc(68cqw + 62px), 91svh - 80px, calc(78cqw + 62px));
+  }
+}
 .service-frame {
   inset: 0 0 62px;
 }

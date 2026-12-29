@@ -26,7 +26,7 @@ try {
     await p.locator('main h1').first().waitFor()
     await p.evaluate(() => document.fonts.ready)
     for (const w of [1536, 1280, 1024, 760, 390, 320]) {
-      await p.setViewportSize({ width: w, height: 900 })
+      await p.setViewportSize({ width: w, height: w === 1536 ? 735 : 900 })
       await p.evaluate(async () => {
         await new Promise(requestAnimationFrame)
         await Promise.all(
@@ -38,6 +38,12 @@ try {
       })
       const findings = await p.evaluate(() => {
         const errors = []
+        const controls = document.querySelector('.service-reel')
+        if (
+          innerWidth === 1536 &&
+          controls?.getBoundingClientRect().bottom > innerHeight
+        )
+          errors.push(['controls below viewport', location.pathname])
         if (document.documentElement.scrollWidth > innerWidth + 1)
           errors.push(['overflow', document.documentElement.scrollWidth])
         for (const i of document.images) {
