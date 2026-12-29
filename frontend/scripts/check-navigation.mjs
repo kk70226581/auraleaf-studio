@@ -3,10 +3,9 @@ import assert from 'node:assert/strict'
 import { chromium, webkit } from 'playwright-core'
 import { pathToFileURL } from 'node:url'
 import { readFile } from 'node:fs/promises'
-const { services: allServices, projects } = JSON.parse(
+const { services, projects } = JSON.parse(
   await readFile('shared/catalog.json', 'utf-8'),
 )
-const services = allServices.filter((s) => s.slug !== 'business-automation')
 const url = process.argv[2]
   ? pathToFileURL(process.argv[2]).href + '#'
   : 'http://127.0.0.1:4173'
@@ -42,6 +41,7 @@ async function test(engine) {
     await button('Show service links').press('ArrowDown')
     await link('.menu-feature:focus').waitFor()
     assert.equal(await link('.menu-services a').count(), services.length)
+    await link('.menu-services a[href$="/business-automation"]').waitFor()
     await page.keyboard.press('Tab')
     await link('.menu-services a:focus').waitFor()
     await page.keyboard.press('Escape')
@@ -97,11 +97,11 @@ async function test(engine) {
     await closed()
     await button('Open menu').tap()
     await button('Show service links').tap()
-    await link('.menu-services a[href$="/promotional-design"]').tap()
+    await link('.menu-services a[href$="/business-automation"]').tap()
     await link('.service-opening h1').waitFor()
     assert.equal(
       await link('.service-opening h1').textContent(),
-      'Promotional Design',
+      'Business Automation',
     )
     await closed()
     await button('Open menu').tap()
@@ -168,6 +168,11 @@ async function test(engine) {
       })
       assert.equal(issues, false, 'header overlap at ' + width)
       if (width <= 700) await button('Open menu').tap()
+      const nav = width <= 700 ? '.mobile-nav' : '.desktop-nav'
+      assert.ok(
+        await link(nav + ' .nav-destination[href$="/portfolio"]').isVisible(),
+        'portfolio link hidden at ' + width,
+      )
       await button('Show service links').tap()
       await link('.menu-services').waitFor()
       assert.ok(

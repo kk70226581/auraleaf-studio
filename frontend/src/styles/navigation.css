@@ -379,9 +379,6 @@
   padding: 11px 5px 0;
 }
 @media (max-width: 1199px) {
-  .desktop-nav .nav-entry:first-child {
-    display: none;
-  }
   .desktop-nav {
     gap: 3px;
   }

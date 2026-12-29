@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
+  ArrowDown,
   ArrowDownRight,
   ArrowUpRight,
   ChevronLeft,
@@ -371,6 +372,9 @@ export default function Hero({ projects }) {
           <div className="cover-links">
             <Link className="scroll-link" to="#portfolio">
               View work <ArrowDownRight size={17} />
+            </Link>
+            <Link className="ink-link" to="#services">
+              Explore services <ArrowDown size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>

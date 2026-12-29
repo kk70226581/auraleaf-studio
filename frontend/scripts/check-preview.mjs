@@ -135,10 +135,12 @@ try {
     'Monthly Social Content',
     'Brand Identity',
   ])
-  assert.ok(
-    (await p.locator('#portfolio .project-image').first().boundingBox()).y <
-      665,
-  )
+  assert.equal(await p.locator('#home + #services + #portfolio').count(), 1)
+  assert.ok((await p.locator('#services-title').boundingBox()).y < 844)
+  await p.locator('.cover-links a[href$="#services"]').tap()
+  const serviceTop = (await p.locator('#services').boundingBox()).y
+  assert.ok(serviceTop >= 60 && serviceTop < 100)
+  await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
   assert.equal(await p.locator('#portfolio a[href*=sawan-mela]').count(), 0)
   assert.equal(await p.locator('#journal, #films, #process').count(), 0)
   await p.locator('.cover-carousel').waitFor()
@@ -320,6 +322,13 @@ try {
     await p.locator('.project h3').allTextContents(),
     catalog.projects.filter((x) => x.featured).map((x) => x.title),
   )
+  await p.locator('#portfolio .all-link').tap()
+  await p.getByLabel('Search projects').waitFor()
+  assert.deepEqual(
+    await p.locator('.project h3').allTextContents(),
+    catalog.projects.map((project) => project.title),
+  )
+  await go('/')
 
   await p.getByLabel('Open menu').tap()
 
@@ -634,37 +643,44 @@ try {
   await go('/services')
   await check('services')
   const directory = p.locator('.directory-grid')
-  assert.equal(await directory.getByText('Business Automation').count(), 0)
-  assert.equal(await directory.locator('.service-tile').count(), 8)
+  const serviceCount = catalog.services.length
+  const automation = directory.locator('a[href$="/business-automation"]')
+  assert.equal(
+    await automation.locator('h2').textContent(),
+    'Business Automation',
+  )
+  assert.equal(await directory.locator('.service-tile').count(), serviceCount)
   assert.equal(
     await directory.locator('.service-tile h2').nth(2).textContent(),
     'Brand Identity',
   )
   const picker = p.locator('.category-picker select')
-  for (const category of [
-    'Brand & web',
-    'Social media',
-    'Films & invitations',
-    'Campaigns & events',
-    'All services',
+  for (const [category, count] of [
+    ['Brand & web', 2],
+    ['Social media', 2],
+    ['Films & invitations', 2],
+    ['Campaigns & events', 2],
+    ['Automation', 1],
+    ['All services', serviceCount],
   ]) {
     await picker.selectOption({ label: category })
-    assert.equal(
-      await directory.locator('.service-tile').count(),
-      category === 'All services' ? 8 : 2,
-    )
+    assert.equal(await directory.locator('.service-tile').count(), count)
+    if (category === 'Automation') await automation.waitFor()
   }
   const view = p.getByRole('switch', { name: 'Show examples' })
   await view.tap()
-  assert.equal(await directory.locator('.service-thumb').count(), 8)
+  assert.equal(await directory.locator('.service-thumb').count(), serviceCount)
+  await automation.locator('.flow-diagram').waitFor()
   await view.tap()
-  assert.equal(await directory.locator('.preview-art').count(), 8)
+  assert.equal(await directory.locator('.preview-art').count(), serviceCount)
+  await automation.locator('.preview-art img').evaluate((i) => i.decode())
   await p.getByText('Help me choose').tap()
-  assert.equal(await p.locator('.goal-list a').count(), 8)
+  assert.equal(await p.locator('.goal-list a').count(), serviceCount)
   await p.keyboard.press('Escape')
   await p.getByText('Help me choose').tap()
-  await p.locator('.goal-list a').first().tap()
+  await p.locator('.goal-list a[href$="/business-automation"]').tap()
   await p.locator('.service-guide').waitFor()
+  assert.equal(await p.locator('h1').textContent(), 'Business Automation')
   for (const service of catalog.services) {
     await go('/services/' + service.slug)
     await check(service.slug)

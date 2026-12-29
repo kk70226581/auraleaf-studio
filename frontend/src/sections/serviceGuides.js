@@ -398,8 +398,9 @@ export const guides = {
     related: 'business-automation',
   },
   'business-automation': {
-    group: 'Web & automation',
+    group: 'Automation',
     label: 'Business Automation',
+    illustration: 'automation',
     image: 'studio-founder-desk',
     alt: 'Design studio desk',
     demo: 'flow',

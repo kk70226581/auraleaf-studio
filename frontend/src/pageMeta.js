@@ -7,7 +7,7 @@ export function pageMeta(pathname, catalog) {
     ],
     '/services': [
       'Design Services',
-      'Explore website design, monthly social content, brand identity, short films, event campaigns and bespoke invitations from Auraleaf Studio.',
+      'Explore website design, brand identity, monthly social content, films, campaigns, invitations and business automation from Auraleaf Studio.',
     ],
     '/about': [
       'The Studio',

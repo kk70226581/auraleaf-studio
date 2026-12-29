@@ -53,10 +53,6 @@ function NotFound() {
 export default function App() {
   const catalog = useCatalog()
   const { services, projects, testimonials, founder, process } = catalog
-  // Keep the automation guide available to existing links and website enquiries.
-  const designServices = services.filter(
-    (service) => service.slug !== 'business-automation',
-  )
   const { pathname, hash, key, search } = useLocation()
   const navigate = useNavigate()
   const [guide, setGuide] = useState(false)
@@ -131,7 +127,7 @@ export default function App() {
           Skip to content
         </Link>
         <Header
-          services={designServices}
+          services={services}
           projects={projects}
           openSearch={openSearch}
           openGuide={openGuide}
@@ -143,8 +139,8 @@ export default function App() {
               element={
                 <>
                   <Hero projects={projects} />
+                  <Services services={services} />
                   <Portfolio projects={projects} />
-                  <Services services={designServices} />
                   <About founder={founder} />
                   <Testimonials items={testimonials} />
                 </>
@@ -163,11 +159,7 @@ export default function App() {
             <Route
               path="/services"
               element={
-                <Services
-                  fullPage
-                  services={designServices}
-                  process={process}
-                />
+                <Services fullPage services={services} process={process} />
               }
             />
             <Route

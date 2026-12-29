@@ -237,7 +237,7 @@ export default function Portfolio({ projects, fullPage = false }) {
         )}
         {!fullPage && (
           <Link className="all-link" to="/portfolio">
-            <LayoutGrid size={17} /> All Work
+            <LayoutGrid size={17} aria-hidden="true" /> Full portfolio
           </Link>
         )}
       </div>

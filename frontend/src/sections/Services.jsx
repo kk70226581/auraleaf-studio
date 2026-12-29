@@ -42,6 +42,7 @@ const categories = [
   'Social media',
   'Films & invitations',
   'Campaigns & events',
+  'Automation',
 ]
 
 function GoalFinder({ services, onClose }) {
@@ -68,6 +69,7 @@ function GoalFinder({ services, onClose }) {
             ['Plan an event or exhibition', 'event-exhibition-design'],
             ['Bring a story to life on film', 'video-flyers-reels'],
             ['Show my work online', 'website-design'],
+            ['Follow up on new enquiries', 'business-automation'],
             ['Invite guests to a celebration', 'bespoke-invitations'],
           ].map(([goal, slug]) => {
             const service = services.find((s) => s.slug === slug)

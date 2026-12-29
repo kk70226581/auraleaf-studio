@@ -56,8 +56,17 @@
   align-items: center;
 }
 .cover-links {
+  flex-wrap: wrap;
+  gap: 8px clamp(18px, 2vw, 32px);
   font-weight: 500;
   font-size: clamp(1rem, 1.12vw, 1.16rem);
+}
+.cover-links .ink-link {
+  min-height: 44px;
+  border-color: var(--brass);
+}
+.cover-links .ink-link svg {
+  color: var(--brass);
 }
 .cover-links .scroll-link {
   gap: 1em;
@@ -274,6 +283,10 @@
   }
 }
 @media (max-width: 960px) {
+  .cover-links .scroll-link {
+    padding-inline: 1em;
+    gap: 0.6em;
+  }
   .cover-caption strong svg {
     display: none;
   }
