@@ -142,8 +142,14 @@ async function test(engine) {
       await link('.footer-whatsapp').getAttribute('href'),
       'https://wa.me/919101480274',
     )
-    await link('footer a[href$="/about#questions"]').tap()
-    await link('.studio-page #questions').waitFor()
+    await link('footer a[href$="/faq"]').tap()
+    await link('.studio-info summary').first().tap()
+    await link('.studio-info details[open] p').waitFor()
+    for (const route of ['/privacy', '/terms']) {
+      await link('footer a[href$="' + route + '"]').tap()
+      await page.waitForURL('**' + route)
+      await link('.studio-info a[href^="mailto:"]').waitFor()
+    }
     await link('.footer-talk a[href$="/contact"]').tap()
     await link('.contact').waitFor()
     await link('footer a[href*=saved]').tap()

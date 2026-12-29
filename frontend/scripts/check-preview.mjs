@@ -740,6 +740,16 @@ try {
       for (let i = 0; i < 3; i++) {
         const img = p.locator('.service-frame[aria-hidden=false] img').first()
         await img.evaluate((i) => i.decode())
+        for (const print of await p
+          .locator('.service-frame[aria-hidden=false] .art-spread button')
+          .all()) {
+          const src = await print.locator('img').getAttribute('src')
+          await print.tap()
+          const enlarged = p.locator('.lightbox-photo')
+          await enlarged.evaluate((i) => i.decode())
+          assert.equal(await enlarged.getAttribute('src'), src)
+          await p.getByLabel('Close preview').tap()
+        }
         assert.match(await sample.getAttribute('href'), /portfolio\//)
         if (await p.locator('.reel-play').count()) {
           await p.locator('.reel-play').tap()

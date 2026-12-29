@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Expand } from 'lucide-react'
 import { Preview } from './Portfolio'
+import { paper } from '../components/Artwork'
 
 const galleryWorks = [
   {
@@ -191,7 +192,7 @@ export default function VisualStrip({ projects = [] }) {
                 onClick={() => setSelection({ project, image: item.src })}
                 aria-label={'View ' + item.title}
               >
-                <span className="archive-image">
+                <span className="archive-image" data-paper={paper(item.src)}>
                   <img
                     src={item.src}
                     alt={item.alt || item.title}

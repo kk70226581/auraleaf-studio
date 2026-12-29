@@ -26,6 +26,7 @@ import { SaveButton } from '../components/SavedWork'
 import { useTimedSlides } from '../hooks/useTimedSlides'
 import { channels } from './Contact'
 import { films } from '../components/FilmPlayer'
+import Artwork from '../components/Artwork'
 
 export function ProjectHero({
   project,
@@ -36,12 +37,13 @@ export function ProjectHero({
   describe,
 }) {
   const [active, setActive] = useState(0)
+  const [focused, setFocused] = useState(false)
   const { frames } = story
   const { map, ring, paused, select, toggle } = useTimedSlides(
     active,
     setActive,
     frames.length,
-    { duration: 6000, suspended: modalOpen },
+    { duration: 6000, suspended: modalOpen || focused },
   )
   const touch = useRef(null)
   const move = (n) => select((active + n + frames.length) % frames.length)
@@ -64,6 +66,8 @@ export function ProjectHero({
     >
       <div
         className="work-scenes"
+        onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
+        onBlur={() => setFocused(false)}
         onTouchStart={(e) => {
           touch.current = e.touches.length === 1 ? e.touches[0] : null
         }}
@@ -84,11 +88,13 @@ export function ProjectHero({
               aria-hidden={i !== active}
               className={'work-scene ' + (mode || 'wide')}
             >
-              <img
+              <Artwork
                 className="scene-art"
                 src={image(frame)}
-                alt={describe(image(frame), project)}
-                fetchPriority={i === 0 ? 'high' : 'low'}
+                describe={(src) => describe(src, project)}
+                priority={i === 0 ? 'high' : 'low'}
+                active={i === active}
+                onOpen={expand}
               />
             </div>
           )
@@ -416,7 +422,7 @@ export function RelatedWork({ story, projects, cover }) {
           {related.map((item) => (
             <Link key={item.slug} to={'/portfolio/' + item.slug}>
               <div>
-                <img loading="lazy" src={cover(item)} alt="" />
+                <Artwork src={cover(item)} describe={() => ''} lazy />
               </div>
               <p>
                 {item.concept ? 'Studio concept · ' : ''}

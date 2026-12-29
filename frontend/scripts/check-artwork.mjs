@@ -2,21 +2,12 @@
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { sitePaths } from '../src/pageMeta.js'
 const root = process.argv[2] || 'http://127.0.0.1:4173'
 const { projects, services } = JSON.parse(
   fs.readFileSync('shared/catalog.json'),
 )
-const pages = [
-  '/',
-  '/services',
-  '/films',
-  '/journal',
-  '/about',
-  '/portfolio',
-  '/contact',
-  ...projects.map((x) => '/portfolio/' + x.slug),
-  ...services.map((x) => '/services/' + x.slug),
-]
+const pages = sitePaths({ projects, services })
 const b = await chromium.launch({ channel: 'chrome' })
 const issues = new Map(),
   seen = new Set()
@@ -34,7 +25,7 @@ try {
     }
     await p.locator('main h1').first().waitFor()
     await p.evaluate(() => document.fonts.ready)
-    for (const w of [1280, 760, 390, 320]) {
+    for (const w of [1536, 1280, 1024, 760, 390, 320]) {
       await p.setViewportSize({ width: w, height: 900 })
       await p.evaluate(async () => {
         await new Promise(requestAnimationFrame)
@@ -65,6 +56,25 @@ try {
           }
           if (!r.width || !r.height) continue
           const ratio = i.naturalWidth / i.naturalHeight
+          if (i.closest('.art-spread') && cs.objectFit === 'contain') {
+            // Reject the original wide, mostly empty poster mounts as well as crops.
+            const spread = i.closest('.art-spread')
+            const { width, height } = spread.getBoundingClientRect()
+            const scale = Math.min(
+              r.width / i.naturalWidth,
+              r.height / i.naturalHeight,
+            )
+            const area =
+              (scale ** 2 * i.naturalWidth * i.naturalHeight) / (width * height)
+            if (
+              area < 0.14 ||
+              (area < 0.34 &&
+                spread.dataset.count === '1' &&
+                !spread.dataset.portrait)
+            ) {
+              errors.push(['small print', key, Math.round(area * 100) + '%'])
+            }
+          }
           const diff = Math.abs(
             Math.log(i.clientWidth / i.clientHeight / ratio),
           )

@@ -4,6 +4,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import SiteSearch from './components/SiteSearch'
 import StudioPage from './sections/StudioPage'
+import StudioInfo from './sections/StudioInfo'
 import { SavedWorkProvider } from './components/SavedWork'
 import FilmRoom from './sections/FilmRoom'
 import InstagramJournal from './sections/InstagramJournal'
@@ -192,6 +193,9 @@ export default function App() {
             />
             <Route path="/films" element={<FilmRoom projects={projects} />} />
             <Route path="/journal" element={<InstagramJournal />} />
+            <Route path="/faq" element={<StudioInfo page="faq" />} />
+            <Route path="/privacy" element={<StudioInfo page="privacy" />} />
+            <Route path="/terms" element={<StudioInfo page="terms" />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

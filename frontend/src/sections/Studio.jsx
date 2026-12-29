@@ -224,7 +224,7 @@ export function Process({ process, stages = steps }) {
   )
 }
 
-const questions = [
+export const projectQuestions = [
   [
     'What should I include in my brief?',
     'Tell us about your audience, the pieces you need and where they will appear. Include existing brand assets and your target date.',
@@ -242,7 +242,7 @@ const questions = [
     'Yes. The studio works across social graphics, invitations, print flyers and outdoor displays.',
   ],
 ]
-export function FAQ({ items = questions }) {
+export function FAQ({ items = projectQuestions }) {
   return (
     <section className="wrap section faq">
       <div>

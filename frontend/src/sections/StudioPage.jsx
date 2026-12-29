@@ -42,7 +42,7 @@ const playlist = [
   ),
   ...projectFilms,
 ]
-const questions = [
+export const studioQuestions = [
   [
     'Who will I work with?',
     'Rekha Bukhredia leads each project. You’ll discuss the brief, review a design direction with her and give feedback before the final artwork is prepared.',
@@ -339,7 +339,7 @@ export default function StudioPage({ founder, process, openGuide }) {
       <DesignStudy play={() => setViewer('invitation')} />
       <Process process={process} />
       <div id="questions">
-        <FAQ items={questions} />
+        <FAQ items={studioQuestions} />
       </div>
       <div className="wrap studio-next">
         <h2>

@@ -5,7 +5,7 @@ import { createServer, loadEnv } from 'vite'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
-import { pageMeta } from '../src/pageMeta.js'
+import { pageMeta, sitePaths } from '../src/pageMeta.js'
 
 const dist = fileURLToPath(new URL('../../dist/', import.meta.url))
 const env = loadEnv('production', process.cwd(), 'VITE_')
@@ -13,17 +13,7 @@ const origin = env.VITE_SITE_URL ? new URL(env.VITE_SITE_URL).origin : ''
 const catalog = JSON.parse(
   await readFile(new URL('../../shared/catalog.json', import.meta.url), 'utf8'),
 )
-const routes = [
-  '/',
-  '/about',
-  '/portfolio',
-  '/films',
-  '/journal',
-  '/services',
-  '/contact',
-  ...catalog.projects.map((p) => '/portfolio/' + p.slug),
-  ...catalog.services.map((s) => '/services/' + s.slug),
-]
+const routes = sitePaths(catalog)
 const escape = (s) =>
   s
     .replaceAll('&', '&amp;')

@@ -46,6 +46,19 @@ const pages = [
   ],
   ['Home', '/', House, 'auraleaf studio'],
   [
+    'FAQs',
+    '/faq',
+    BookOpen,
+    'frequently asked questions timing fees cost process revisions files',
+  ],
+  ['Privacy policy', '/privacy', BookOpen, 'data saved work storage cookies'],
+  [
+    'Terms of use',
+    '/terms',
+    BookOpen,
+    'copyright permissions licences credits',
+  ],
+  [
     'Make a Wish comparison',
     '/about#study',
     BookOpen,

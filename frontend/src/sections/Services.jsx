@@ -29,6 +29,8 @@ import {
   FileCheck2,
 } from 'lucide-react'
 import ServiceDrawing from './ServiceDrawing'
+import Artwork from '../components/Artwork'
+import { altOf } from './Portfolio'
 import { guides } from './serviceGuides'
 import { Process, FAQ } from './Studio'
 import { useViewer } from '../hooks/useViewer'
@@ -203,6 +205,18 @@ function Example({ service, compact = false }) {
         ))}
       </div>
     )
+  if (compact && guide) {
+    const src = '/media/' + (guide.example || guide.image) + '.webp'
+    return (
+      <Artwork
+        src={src}
+        describe={(file) =>
+          file === src ? guide.exampleAlt || guide.alt : altOf(file)
+        }
+        lazy
+      />
+    )
+  }
   return (
     <img
       className={'sample-art sample-' + service.slug}

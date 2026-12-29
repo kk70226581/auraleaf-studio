@@ -34,16 +34,11 @@
     ),
     linear-gradient(0deg, #0c1a1445, transparent 20%);
 }
-.work-scene,
-.work-scene > img {
+.work-scene {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  background: #10281f;
-}
-.work-scene {
   opacity: 0;
   overflow: hidden;
   transition: opacity 0.78s ease;
@@ -517,9 +512,6 @@
     font-size: 0.95rem;
     gap: 7px;
   }
-  .work-scene.square img {
-    object-position: 59% 50%;
-  }
   .single-film {
     padding-inline: 0;
   }
@@ -758,11 +750,6 @@
 }
 .project-draft[open] {
   margin-bottom: 19px;
-}
-@media (min-width: 701px) and (max-width: 980px) {
-  .scene-art[src*='concept-perfume'] {
-    object-position: 24% 50%;
-  }
 }
 @media (max-width: 700px) {
   .work-hero:has(.work-scene.portrait:first-child) {

@@ -125,7 +125,7 @@ export default function Footer({ founder, openGuide, openSearch }) {
               <MessagesSquare />
               Studio guide
             </button>
-            <Link to="/about#questions">
+            <Link to="/faq">
               <CircleHelp />
               FAQs
             </Link>
@@ -142,6 +142,10 @@ export default function Footer({ founder, openGuide, openSearch }) {
       </div>
       <div className="wrap footnote">
         <small>© {new Date().getFullYear()} Auraleaf Studio</small>
+        <nav aria-label="Website information">
+          <Link to="/privacy">Privacy policy</Link>
+          <Link to="/terms">Terms of use</Link>
+        </nav>
         <button
           onClick={() => {
             document.getElementById('main')?.focus({ preventScroll: true })

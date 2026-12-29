@@ -14,6 +14,8 @@ import './styles/projects.css'
 import './styles/navigation.css'
 import './styles/edition.css'
 import './styles/footer.css'
+import './styles/artwork.css'
+import './styles/info.css'
 import App from './App'
 
 const Router = location.protocol === 'file:' ? HashRouter : BrowserRouter
@@ -23,6 +25,15 @@ const app = (
   </Router>
 )
 const root = document.getElementById('root')
-if (root.dataset.page === (location.pathname.replace(/\/+$/, '') || '/'))
+// Static HTML contains the default gallery, journal and brief. Shared links
+// can open a different selection, which needs its own initial render.
+const params = new URLSearchParams(location.search)
+const customView =
+  location.hash.startsWith('#story-') ||
+  ['saved', 'service', 'project', 'item'].some((key) => params.has(key))
+if (
+  !customView &&
+  root.dataset.page === (location.pathname.replace(/\/+$/, '') || '/')
+)
   hydrateRoot(root, app)
 else createRoot(root).render(app)

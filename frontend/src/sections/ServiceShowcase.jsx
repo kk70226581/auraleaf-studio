@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowUpRight,
+  Expand,
   ChevronLeft,
   ChevronRight,
   Play,
@@ -17,18 +18,24 @@ import {
 import { useTimedSlides } from '../hooks/useTimedSlides'
 import SlideClock from '../components/SlideClock'
 import FilmPlayer, { films } from '../components/FilmPlayer'
-import { artDescriptions } from './Portfolio'
+import Artwork, { artworkFiles } from '../components/Artwork'
+import { altOf, Preview } from './Portfolio'
 import ServiceDrawing from './ServiceDrawing'
 
 function ServiceGallery({ items }) {
   const [active, setActive] = useState(0)
   const [watching, setWatching] = useState(false)
+  const [preview, setPreview] = useState(null)
   const [focused, setFocused] = useState(false)
   const timer = useTimedSlides(active, setActive, items.length, {
     duration: 7000,
-    suspended: watching || focused,
+    suspended: watching || focused || !!preview,
   })
-  const [, label, slug, film] = items[active]
+  const [file, label, slug, film] = items[active]
+  const source = (file) => (file === 'iim' ? file : '/media/' + file + '.webp')
+  const collection = [
+    ...new Set(items.flatMap(([file]) => artworkFiles(source(file)))),
+  ]
   const touch = useRef(null)
   const move = (delta) =>
     timer.select((active + delta + items.length) % items.length)
@@ -42,8 +49,10 @@ function ServiceGallery({ items }) {
       role="region"
       aria-label="Service examples"
       aria-roledescription="carousel"
+      onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
+      onBlur={() => setFocused(false)}
       onKeyDown={(e) => {
-        if (watching || e.altKey || e.ctrlKey || e.metaKey) return
+        if (preview || watching || e.altKey || e.ctrlKey || e.metaKey) return
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
           e.preventDefault()
           move(e.key === 'ArrowRight' ? 1 : -1)
@@ -51,7 +60,7 @@ function ServiceGallery({ items }) {
       }}
       onTouchStart={(e) => {
         touch.current =
-          e.touches.length === 1 && !e.target.closest('button,a,dialog')
+          e.touches.length === 1 && e.target.closest('.service-frame')
             ? e.touches[0]
             : null
       }}
@@ -66,31 +75,19 @@ function ServiceGallery({ items }) {
     >
       {items.map(([file], i) => (
         <div key={file} className="service-frame" aria-hidden={i !== active}>
-          {file === 'iim' ? (
-            <div
-              className="campaign-samples"
-              role="img"
-              aria-label="Three slides from My IIM Journey"
-            >
-              {[1, 2, 3].map((n) => (
-                <img key={n} src={'/media/iim-0' + n + '.jpg'} alt="" />
-              ))}
-            </div>
-          ) : (
-            <img
-              src={'/media/' + file + '.webp'}
-              alt={artDescriptions[file]}
-              fetchPriority={i === 0 ? 'high' : 'low'}
-            />
-          )}
+          <Artwork
+            src={source(file)}
+            describe={altOf}
+            active={active === i}
+            priority={i === 0 ? 'high' : 'low'}
+            onOpen={setPreview}
+          />
         </div>
       ))}
       <div className="service-reel">
         <div
           className="service-caption"
           aria-live={timer.paused ? 'polite' : 'off'}
-          onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
-          onBlur={() => setFocused(false)}
         >
           {film && (
             <button
@@ -108,6 +105,13 @@ function ServiceGallery({ items }) {
           </Link>
         </div>
         <div className="reel-nav">
+          <button
+            aria-label="Enlarge example"
+            aria-haspopup="dialog"
+            onClick={() => setPreview(artworkFiles(source(file))[0])}
+          >
+            <Expand />
+          </button>
           <button aria-label="Previous example" onClick={() => move(-1)}>
             <ChevronLeft />
           </button>
@@ -122,6 +126,14 @@ function ServiceGallery({ items }) {
           <i key={item[0]} className={i === active ? 'current' : ''} />
         ))}
       </div>
+      {preview && (
+        <Preview
+          project={{ title: 'Service examples' }}
+          initialImage={preview}
+          collection={collection}
+          onClose={() => setPreview(null)}
+        />
+      )}
       {watching && film && (
         <FilmPlayer
           playlist={films[slug.split('#')[0]].filter(

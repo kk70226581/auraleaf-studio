@@ -1,3 +1,20 @@
+export function sitePaths({ projects, services }) {
+  return [
+    '/',
+    '/about',
+    '/portfolio',
+    '/films',
+    '/journal',
+    '/services',
+    '/contact',
+    '/faq',
+    '/privacy',
+    '/terms',
+    ...projects.map((project) => '/portfolio/' + project.slug),
+    ...services.map((service) => '/services/' + service.slug),
+  ]
+}
+
 export function pageMeta(pathname, catalog) {
   const path = pathname.replace(/\/+$/, '') || '/'
   const pages = {
@@ -28,6 +45,18 @@ export function pageMeta(pathname, catalog) {
     '/contact': [
       'Project Enquiries',
       'Contact Auraleaf Studio or send a brief for your next design project.',
+    ],
+    '/faq': [
+      'Frequently Asked Questions',
+      'Learn how to start a design project with Auraleaf Studio, share examples, request a quote and review the artwork.',
+    ],
+    '/privacy': [
+      'Privacy Policy',
+      'How Auraleaf Studio handles saved projects, browsing data and enquiries sent through WhatsApp or email.',
+    ],
+    '/terms': [
+      'Terms of Use',
+      'Guidance on using the Auraleaf Studio website, sharing portfolio work and discussing a project.',
     ],
   }
   const [, section, slug] = path.split('/')

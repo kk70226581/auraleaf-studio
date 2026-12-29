@@ -1,0 +1,184 @@
+/* The paper around a print picks up its colours. All artwork keeps its own proportions. */
+[data-paper],
+.campaign-art [data-paper] {
+  background:
+    url('/media/service-light.svg') center / cover no-repeat,
+    linear-gradient(
+      126deg,
+      var(--paper-shadow, #c8af91),
+      var(--paper-light, #f4e9d6) 44%,
+      var(--paper-shadow, #c8af91)
+    );
+}
+[data-paper='velvet'] {
+  --paper-light: #54443f;
+  --paper-shadow: #1b1319;
+}
+[data-paper='pine'] {
+  --paper-light: #546451;
+  --paper-shadow: #102d23;
+}
+[data-paper='sage'] {
+  --paper-light: #e9efdc;
+  --paper-shadow: #a6b29d;
+}
+[data-paper='stone'] {
+  --paper-light: #ede7df;
+  --paper-shadow: #aaa9a4;
+}
+[data-paper='peach'] {
+  --paper-light: #ffedd8;
+  --paper-shadow: #dfad91;
+}
+[data-paper='rose'] {
+  --paper-light: #d4a99b;
+  --paper-shadow: #613541;
+}
+[data-paper='clay'] {
+  --paper-light: #e0ad80;
+  --paper-shadow: #9b472c;
+}
+[data-paper='slate'] {
+  --paper-light: #636775;
+  --paper-shadow: #1c2032;
+}
+.art-spread {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 2.5%;
+  padding: 3.5%;
+  width: 100%;
+  height: 100%;
+}
+.art-spread[data-portrait] {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.art-spread[data-portrait]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -12%;
+  background: var(--ambient-art) center / cover;
+  filter: blur(26px);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.art-spread > button {
+  display: block;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  cursor: zoom-in;
+}
+.art-spread > button:focus-visible {
+  outline: 3px double var(--paper);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--forest);
+}
+.art-spread img {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: var(--art-position, center);
+  filter: drop-shadow(0 5px 8px #20130733);
+}
+.art-spread:not([data-count='1']) > :first-child {
+  --art-position: right;
+}
+.art-spread:not([data-count='1']) > :last-child {
+  --art-position: left;
+}
+:is(.work-scene, .service-frame)[aria-hidden='true'] {
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 0.55s,
+    visibility 0s 0.55s;
+}
+:is(.work-scene, .service-frame)[aria-hidden='false'] {
+  z-index: 1;
+}
+.service-mount .guide-example:has(.service-gallery) {
+  aspect-ratio: auto;
+}
+.service-gallery {
+  position: relative;
+  height: calc(78cqw + 62px);
+}
+.service-frame {
+  inset: 0 0 62px;
+}
+.service-reel {
+  min-height: 50px;
+}
+.service-caption a {
+  overflow-wrap: anywhere;
+}
+.reel-nav button:first-child {
+  margin-right: 6px;
+}
+.reel-nav button:first-child svg {
+  width: 17px;
+}
+@container (max-width: 440px) {
+  .service-gallery {
+    height: calc(84cqw + 64px);
+  }
+  .reel-nav button:first-child {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .service-mount {
+    margin-left: 0;
+  }
+}
+.lightbox .lightbox-photo {
+  height: min(68svh, 940px);
+  padding: 1%;
+}
+@media (max-height: 760px) {
+  .lightbox .lightbox-photo {
+    height: 54svh;
+  }
+}
+@media (max-height: 480px) {
+  .lightbox .lightbox-photo {
+    height: 60svh;
+    margin-block: 6px;
+  }
+}
+.campaign-art:has(.journey-tile) .detail-art {
+  aspect-ratio: 3 / 4;
+}
+.campaign-art .detail-art .circle,
+.archive-expand {
+  color: var(--ink);
+  background: var(--paper);
+}
+.archive-grid {
+  align-items: start;
+}
+.archive-image {
+  padding: 4% 4% 44px;
+  aspect-ratio: 4 / 5;
+}
+.archive-image img {
+  position: absolute;
+  inset: 4% 4% 44px;
+  width: 92%;
+  height: calc(96% - 44px);
+}
+.archive-image:has(img[src*='landscape']),
+.archive-image:has(img[src*='concept-']) {
+  aspect-ratio: 1.2;
+}
+.archive-image:has(img[src*='plant-']),
+.archive-image:has(img[src*='billboard']) {
+  aspect-ratio: 0.86;
+}

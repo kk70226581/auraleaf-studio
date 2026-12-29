@@ -1,4 +1,9 @@
 import HarmonyArtwork from '../components/HarmonyArtwork'
+import Artwork, {
+  artworkFiles,
+  fileName as nameOf,
+  paper,
+} from '../components/Artwork'
 import { useState } from 'react'
 import FilmPlayer, { films } from '../components/FilmPlayer'
 import { useViewer } from '../hooks/useViewer'
@@ -35,6 +40,13 @@ const covers = {
 }
 const jhbh = 'jewellery-house-by-harshitah'
 export const artDescriptions = {
+  'iim-01': 'A New Chapter Begins, the opening page of My IIM Journey',
+  'iim-02': 'A Seat at the Learning Table, inside the IIM classroom',
+  'iim-03': 'Learning Through Interaction, photographs from the programme',
+  'harmony-exhibition-showcase':
+    'Visitors browsing the floral displays at Harmony Exhibition',
+  'silver-anniversary-still':
+    'White anniversary T-shirts with a gold travel motif',
   'amyra-reminder':
     'Amyra’s first birthday reminder in peach and gold, with balloons and a glowing number one',
   'amyra-still':
@@ -86,11 +98,6 @@ export const artDescriptions = {
   'anniversary-tshirt-original-still':
     'Anniversary T-shirts with gold travel illustrations',
 }
-const nameOf = (src) =>
-  src
-    .split('/')
-    .pop()
-    .replace(/\.webp$/, '')
 const coverOf = (project) =>
   covers[project.slug]
     ? '/media/' + covers[project.slug] + '.webp'
@@ -103,8 +110,9 @@ const imagesOf = (project) =>
       ...(project.images || []),
     ]),
   ].filter(Boolean)
-const altOf = (src, project) =>
-  artDescriptions[nameOf(src)] || project.title + ' artwork'
+export const altOf = (src, project) =>
+  artDescriptions[nameOf(src).replace(/-(preview|thumb)$/, '')] ||
+  (project?.title || 'Studio') + ' artwork'
 const coverWidths = {
   'jhbh-royal-fables-billboard': 928,
   'bhajan-jamming-landscape': 908,
@@ -112,9 +120,13 @@ const coverWidths = {
 }
 
 export function Preview({ project, initialImage, onClose, collection }) {
-  const images = collection || imagesOf(project)
-  if (initialImage && !images.includes(initialImage))
-    images.unshift(initialImage)
+  const available = collection || [
+    ...new Set(imagesOf(project).flatMap(artworkFiles)),
+  ]
+  const images =
+    initialImage && !available.includes(initialImage)
+      ? [initialImage, ...available]
+      : available
   const [index, setIndex] = useState(Math.max(0, images.indexOf(initialImage)))
   const move = (offset) =>
     setIndex((current) => (current + offset + images.length) % images.length)
@@ -139,6 +151,7 @@ export function Preview({ project, initialImage, onClose, collection }) {
       <img
         key={index}
         className="lightbox-photo"
+        data-paper={paper(images[index])}
         src={images[index]}
         alt={altOf(images[index], project)}
       />
@@ -281,6 +294,7 @@ export default function Portfolio({ projects, fullPage = false }) {
                 <Link
                   to={'/portfolio/' + project.slug}
                   aria-label={'View ' + project.title}
+                  data-paper={paper(src)}
                 >
                   {fullPage && nameOf(src) === 'harmony-exhibition' ? (
                     <HarmonyArtwork loading="lazy" alt={altOf(src, project)} />
@@ -297,6 +311,10 @@ export default function Portfolio({ projects, fullPage = false }) {
                         loading="lazy"
                       />
                     </div>
+                  ) : fullPage &&
+                    (artworkFiles(src).length > 1 ||
+                      nameOf(src) === 'sawan-mela') ? (
+                    <Artwork src={src} describe={altOf} lazy />
                   ) : (
                     <img
                       src={
@@ -429,7 +447,7 @@ export function ProjectPage({ projects, missing }) {
     ...new Set([
       ...story.frames
         .filter((f) => f[1])
-        .map((f) => '/media/' + f[1] + '.webp'),
+        .flatMap((f) => artworkFiles('/media/' + f[1] + '.webp')),
       ...gallery,
     ]),
   ]
@@ -483,6 +501,7 @@ export function ProjectPage({ projects, missing }) {
               <button
                 key={src}
                 className="detail-art"
+                data-paper={paper(src)}
                 aria-label={'Enlarge ' + altOf(src, project)}
                 onClick={() => setImage(src)}
               >

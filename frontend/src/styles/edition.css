@@ -1035,24 +1035,11 @@ h3 {
 .project-image {
   aspect-ratio: 1.42;
 }
-.project-image > a,
-.service-thumb:has(> .sample-art),
-.pair-links a > div,
-.work-scene,
-.service-frame,
 .menu-projects a > span {
   background: #ece7dc;
 }
-.project-image > a:has(img[src*='wish']),
-.service-frame:has(img[src*='wish']),
-.work-scene:has(img[src*='wish']) {
-  background: #e8dcdf;
-}
 .project-image > a > img,
-.pair-links img,
-.service-frame > img,
-.sample-art,
-.work-hero .work-scene img.scene-art {
+.sample-art {
   object-fit: contain;
   object-position: center;
   background: transparent;
@@ -1125,11 +1112,6 @@ h3 {
     align-items: flex-start;
   }
 }
-.work-hero .work-scene img.scene-art {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
 .pair-links a > div {
   aspect-ratio: 1.55;
   overflow: hidden;
@@ -1182,12 +1164,6 @@ h3 {
     min-width: 0;
     max-width: 46%;
   }
-}
-.project-image > a:has(img[src*='plant-pantry']),
-.service-frame:has(img[src*='plant-']),
-.work-scene:has(img[src*='plant-']),
-.service-thumb:has(.sample-brand-identity-logo-design) {
-  background: #dbe1d4;
 }
 .cinema video,
 .work-videos video {
@@ -1367,12 +1343,6 @@ h3 {
   padding: 4%;
   filter: none;
 }
-.portfolio:not(.page-start) .project-image a:has(img[src*='amyra']) {
-  background: #f4e2d2;
-}
-.portfolio:not(.page-start) .project-image a:has(img[src*='harmony']) {
-  background: #e3dac8;
-}
 .portfolio:not(.page-start) .project-meta {
   min-height: 44px;
   flex-direction: row;
@@ -1402,7 +1372,7 @@ h3 {
     gap: clamp(18px, 1.7vw, 32px);
   }
   .portfolio:not(.page-start) .project-image {
-    aspect-ratio: 4/5;
+    aspect-ratio: 1;
   }
 }
 @media (max-width: 700px) {

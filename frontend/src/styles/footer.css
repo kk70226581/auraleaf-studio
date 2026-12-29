@@ -211,8 +211,31 @@
   padding-block: 10px max(10px, env(safe-area-inset-bottom));
 }
 .footnote small,
+.footnote nav,
 .footnote button {
   font-size: 0.925rem;
+}
+.footnote nav {
+  display: flex;
+  gap: 24px;
+}
+.footnote nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.footnote nav a:hover {
+  color: var(--footer-gold);
+}
+@media (max-width: 600px) {
+  .footnote {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .footnote nav {
+    order: -1;
+    flex-basis: 100%;
+  }
 }
 .footnote button {
   min-height: 44px;
