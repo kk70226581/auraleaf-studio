@@ -521,6 +521,14 @@ try {
   await p.locator('.archive-print').first().tap()
   await p.locator('.lightbox-photo').evaluate((i) => i.decode())
   await p.keyboard.press('Escape')
+  await p.locator('.archive-switch').getByText('Print & campaigns').tap()
+  assert.equal(await p.locator('.archive-print').count(), 12)
+  await p.locator('.archive-print').getByText('Amyra Turns One').tap()
+  assert.equal(
+    await p.locator('.lightbox-photo').getAttribute('src'),
+    '/media/amyra-reminder.webp',
+  )
+  await p.keyboard.press('Escape')
   await go('/about')
   await check('studio')
   await p.getByLabel('Next moodboard image').tap()

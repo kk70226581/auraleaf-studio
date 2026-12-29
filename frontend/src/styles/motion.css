@@ -1,0 +1,140 @@
+/* A botanical detail just behind the prints, clear of the captions. */
+.cover-track::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 28%;
+  aspect-ratio: 2/3;
+  top: -6%;
+  right: 4%;
+  rotate: 25deg;
+  opacity: 0.57;
+  background: url('/media/service-sprig.svg') center / contain no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ink-stroke {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .cover h1 svg path {
+    stroke-dasharray: 1;
+    animation: ink-stroke 1.65s 0.16s ease-out backwards;
+  }
+  .cover h1 svg path + path {
+    animation-duration: 0.6s;
+    animation-delay: 1.1s;
+  }
+  @keyframes unfold-sprig {
+    from {
+      opacity: 0;
+      transform: translate(-8%, 16%) rotate(-16deg);
+    }
+  }
+  .cover-track::before {
+    transform-origin: 55% 95%;
+    animation: unfold-sprig 1.2s 0.22s cubic-bezier(0.18, 0.7, 0.25, 1)
+      backwards;
+  }
+
+  @keyframes art-arrival {
+    from {
+      opacity: 0.54;
+      translate: 0 14px;
+    }
+  }
+  .art-arrival {
+    animation: art-arrival 0.62s var(--arrival-delay)
+      cubic-bezier(0.21, 0.78, 0.2, 1) backwards;
+  }
+  @keyframes settle-print {
+    from {
+      opacity: 0.68;
+      transform: translateY(6px) scale(0.98);
+    }
+  }
+  :is(.service-frame, .work-scene)[aria-hidden='false'] .art-spread img,
+  .lightbox-photo,
+  .studio-gallery img,
+  .archive-print .archive-image {
+    animation: settle-print 0.53s cubic-bezier(0.16, 0.72, 0.23, 1) backwards;
+  }
+  :is(.service-frame, .work-scene)[aria-hidden='false']
+    .art-spread
+    > button
+    + button
+    img {
+    animation-delay: 0.09s;
+  }
+  @keyframes open-page {
+    from {
+      transform: perspective(900px) rotateY(-38deg);
+      opacity: 0.48;
+    }
+  }
+  .journal-spread img:last-child {
+    transform-origin: left center;
+    animation: open-page 0.72s cubic-bezier(0.19, 0.77, 0.19, 1);
+  }
+  .studio-info details[open] p {
+    animation: enter 0.24s ease-out;
+  }
+  :is(.studio-info, .faq) summary svg {
+    transition: transform 0.28s ease-out;
+  }
+
+  @keyframes mark-saved {
+    38% {
+      transform: scale(1.26) rotate(-6deg);
+    }
+    70% {
+      transform: scale(0.94);
+    }
+  }
+  .save-project[aria-pressed='true'] svg {
+    animation: mark-saved 0.43s ease-out;
+  }
+  .cover-links a svg,
+  .preview-caption span svg,
+  .project-image,
+  .art-spread button img,
+  .archive-print img,
+  .screening-poster {
+    transition:
+      translate 0.32s ease-out,
+      box-shadow 0.32s ease-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cover-links .scroll-link:hover svg {
+      translate: 3px 3px;
+    }
+    .cover-links .ink-link:hover svg {
+      translate: 0 3px;
+    }
+    :is(.service-preview, .service-tile):hover .preview-caption span svg {
+      translate: 2px -2px;
+    }
+    .project:has(.project-image a:hover, h3 a:hover) .project-image,
+    .screening-art:hover .screening-poster {
+      translate: 0 -4px;
+      box-shadow: 0 12px 24px -11px #35261045;
+    }
+    .art-spread button:hover img,
+    .archive-print:hover img {
+      translate: 0 -3px;
+    }
+    .preview-art::before {
+      transition:
+        background-position 0.85s ease,
+        opacity 0.65s;
+    }
+    :is(.service-preview, .service-tile):hover .preview-art::before {
+      background-position: 40% 33%;
+      opacity: 0.5;
+    }
+  }
+}

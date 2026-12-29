@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Clapperboard, ListVideo, Play } from 'lucide-react'
 import { SaveButton } from '../components/SavedWork'
@@ -66,9 +66,58 @@ const screenings = [
 ]
 const categories = ['All films', 'Brands', 'Events', 'Celebrations', 'Stories']
 
+// Only one preview can be mounted. Wait for a deliberate hover before fetching
+// any video, and release the request when the visitor moves away.
+function FilmPreview({ file }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const clip = ref.current
+    const allowed = window.matchMedia(
+      '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+    )
+    if (!allowed.matches || navigator.connection?.saveData) return
+    const timer = window.setTimeout(() => {
+      if (document.hidden || document.querySelector('dialog[open]')) return
+      clip.src = '/media/' + file + '.mp4'
+      clip.play().catch(() => clip.classList.remove('playing'))
+    }, 400)
+    function stop() {
+      window.clearTimeout(timer)
+      clip.classList.remove('playing')
+      if (clip.hasAttribute('src')) {
+        clip.pause()
+        clip.removeAttribute('src')
+        clip.load()
+      }
+    }
+    document.addEventListener('visibilitychange', stop)
+    allowed.addEventListener('change', stop)
+    return () => {
+      document.removeEventListener('visibilitychange', stop)
+      allowed.removeEventListener('change', stop)
+      stop()
+    }
+  }, [file])
+  return (
+    <video
+      ref={ref}
+      muted
+      playsInline
+      aria-hidden="true"
+      disablePictureInPicture
+      onPlaying={(e) => e.currentTarget.classList.add('playing')}
+      onPause={(e) => e.currentTarget.classList.remove('playing')}
+      onTimeUpdate={(e) => {
+        if (e.currentTarget.currentTime >= 4) e.currentTarget.pause()
+      }}
+    />
+  )
+}
+
 export default function FilmRoom({ projects }) {
   const [category, setCategory] = useState(categories[0])
   const [start, setStart] = useState(null)
+  const [preview, setPreview] = useState(null)
   const collection = projects.flatMap((project) =>
     (films[project.slug] || []).map((film) => ({ project, film })),
   )
@@ -143,15 +192,25 @@ export default function FilmRoom({ projects }) {
                   className="screening-art"
                   aria-label={'Play ' + title + ', ' + duration}
                   aria-haspopup="dialog"
-                  onClick={() => setStart({ index })}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === 'mouse') setPreview(file)
+                  }}
+                  onPointerLeave={() => setPreview(null)}
+                  onClick={() => {
+                    setPreview(null)
+                    setStart({ index })
+                  }}
                 >
-                  <img
-                    src={'/media/' + file + '-still' + thumb + '.webp'}
-                    alt=""
-                    loading={position < 2 ? 'eager' : 'lazy'}
-                    width="432"
-                    height="768"
-                  />
+                  <span className="screening-poster">
+                    <img
+                      src={'/media/' + file + '-still' + thumb + '.webp'}
+                      alt=""
+                      loading={position < 2 ? 'eager' : 'lazy'}
+                      width="432"
+                      height="768"
+                    />
+                    {preview === file && !start && <FilmPreview file={file} />}
+                  </span>
                   <span className="screening-name">
                     <span className="film-play">
                       <Play size={15} fill="currentColor" />

@@ -21,6 +21,7 @@ const ratios = {
   'harmony-exhibition': 0.666,
   'harmony-exhibition-showcase': 0.578,
   'harmony-exhibition-film-still': 0.578,
+  'father-daughter-storytelling-poster': 406 / 522,
 }
 
 export const fileName = (src) =>
@@ -61,7 +62,7 @@ export default function Artwork({
   const files = artworkFiles(src).slice(0, 2)
   const portrait =
     files.length === 1 &&
-    /^(sawan-mela|make-a-wish-still|bhajan-jamming-poster|father-daughter-storytelling-poster|anniversary-tshirt-original-poster)$/.test(
+    /^(sawan-mela|make-a-wish-still|bhajan-jamming-poster|father-daughter-storytelling-poster|anniversary-tshirt-original-poster|silver-anniversary-still)$/.test(
       fileName(src),
     )
   const columns =

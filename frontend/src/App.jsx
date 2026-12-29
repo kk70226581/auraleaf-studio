@@ -14,6 +14,7 @@ import { About, FAQ, Testimonials } from './sections/Studio'
 import { Services, ServicePage } from './sections/Services'
 import Contact from './sections/Contact'
 import { useCatalog } from './hooks/useCatalog'
+import { useArtworkMotion } from './hooks/useArtworkMotion'
 import { Images } from 'lucide-react'
 import { pageMeta } from './pageMeta'
 
@@ -55,6 +56,7 @@ export default function App() {
   const catalog = useCatalog()
   const { services, projects, testimonials, founder, process } = catalog
   const { pathname, hash, key, search } = useLocation()
+  useArtworkMotion(pathname)
   const navigate = useNavigate()
   const [guide, setGuide] = useState(false)
   const [searching, setSearching] = useState(false)

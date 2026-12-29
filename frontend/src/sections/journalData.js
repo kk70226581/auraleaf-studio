@@ -1,4 +1,4 @@
-// Published Auraleaf Studio posts. Media is local so the journal works without Instagram.
+// Studio stories use local artwork so readers can view every page here.
 const series = (slug, descriptions) =>
   descriptions.map((alt, i) => [slug + '-' + (i + 1), alt])
 export const journal = [
@@ -94,15 +94,23 @@ export const journal = [
   },
   {
     id: 'launch',
-    title: 'A New Chapter Begins',
-    type: 'Studio news',
+    title: 'Royal Fables in Three Formats',
+    type: 'JHBH · Campaign design',
     square: true,
     detail:
-      'A look back at the announcement for Auraleaf’s first online portfolio.',
+      'How a single ruby ring connects a city billboard, a personal invitation and a thank-you card.',
     slides: [
       [
-        'studio-launch',
-        'The Auraleaf portfolio launch announcement with an open laptop in an ivory setting.',
+        'jhbh-royal-fables-billboard',
+        'On the billboard, a single ruby ring draws the eye to the Royal Fables invitation.',
+      ],
+      [
+        'royal-fables-invitation-still',
+        'On a phone, the ring sits beneath the invitation so guests can read the details first.',
+      ],
+      [
+        'royal-fables-postcard-still',
+        'The cream postcard brings back the same fine gold lettering, with room for a personal message.',
       ],
     ],
   },

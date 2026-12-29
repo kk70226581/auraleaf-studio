@@ -265,11 +265,10 @@ export const stories = {
         'portrait',
       ],
       [
-        'A closer look',
-        'anniversary-tshirt-original-still',
-        'A fine line circles the initials on one shirt. On the other, a plane traces a route around the world.',
-        'detail',
-        '58% 41%',
+        'The white edition',
+        'silver-anniversary-still',
+        'On white cotton, a fine gold line circles the initials on one shirt. On the other, a plane traces a route around the world.',
+        'portrait',
       ],
       [
         'Opening title',

@@ -87,6 +87,23 @@
   object-position: var(--art-position, center);
   filter: drop-shadow(0 5px 8px #20130733);
 }
+/* Keep the photograph inside the letterboxed video frame. Constrain the
+   box to its visible ratio so the bars can't bleed into the spare space. */
+@supports (object-view-box: inset(1%)) {
+  :is(.art-spread, .lightbox)
+    img[src$='/father-daughter-storytelling-poster.webp'] {
+    object-view-box: inset(13.75% 0);
+    aspect-ratio: 406/522;
+    height: auto;
+    max-height: var(--photo-height, 100%);
+    align-self: center;
+  }
+  .art-spread
+    button:has(img[src$='/father-daughter-storytelling-poster.webp']) {
+    display: flex;
+    align-items: center;
+  }
+}
 .art-spread:not([data-count='1']) > :first-child {
   --art-position: right;
 }
@@ -148,17 +165,18 @@
   }
 }
 .lightbox .lightbox-photo {
-  height: min(68svh, 940px);
+  --photo-height: min(68svh, 940px);
+  height: var(--photo-height);
   padding: 1%;
 }
 @media (max-height: 760px) {
   .lightbox .lightbox-photo {
-    height: 54svh;
+    --photo-height: 54svh;
   }
 }
 @media (max-height: 480px) {
   .lightbox .lightbox-photo {
-    height: 60svh;
+    --photo-height: 60svh;
     margin-block: 6px;
   }
 }
@@ -187,7 +205,17 @@
 .archive-image:has(img[src*='concept-']) {
   aspect-ratio: 1.2;
 }
-.archive-image:has(img[src*='plant-']),
+.archive-image:has(img[src*='plant-pantry']),
+.archive-image:has(img[src*='amyra-reminder']),
 .archive-image:has(img[src*='billboard']) {
   aspect-ratio: 0.86;
+}
+@media (max-width: 700px) {
+  .archive-grid .archive-image {
+    aspect-ratio: 0.73;
+  }
+  .archive-grid .archive-image:has(img[src*='landscape']),
+  .archive-grid .archive-image:has(img[src*='concept-perfume']) {
+    aspect-ratio: 1;
+  }
 }

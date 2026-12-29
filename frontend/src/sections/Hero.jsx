@@ -92,8 +92,31 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
         rotate: getComputedStyle(print).rotate,
       }
       placements.set(print, position)
-      if (reduced || !width || !old || old.rowWidth !== row.clientWidth)
+      if (reduced || !width) continue
+      if (!old) {
+        // Unfold the two side prints once. The main artwork is readable immediately.
+        const side = Number(print.dataset.place)
+        if (side) {
+          position.animation = print.animate(
+            [
+              {
+                opacity: 0,
+                rotate: '0deg',
+                transform: 'translateX(' + -side * 68 + '%) scale(.93)',
+              },
+              { opacity: 1, rotate: position.rotate, transform: 'none' },
+            ],
+            {
+              duration: 850,
+              delay: side < 0 ? 80 : 155,
+              fill: 'backwards',
+              easing: 'cubic-bezier(.2,.76,.2,1)',
+            },
+          )
+        }
         continue
+      }
+      if (old.rowWidth !== row.clientWidth) continue
       const dx = old.left - left + (old.width - width) / 2
       const wrap = !old.width || Math.abs(dx) > row.clientWidth * 0.57
       position.animation = print.animate(
@@ -360,8 +383,11 @@ export default function Hero({ projects }) {
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
-                <path d="M2 60Q40 42 61 9M26 45Q14 23 33 6Q41 26 26 45ZM41 31Q46 9 69 3Q63 24 41 31ZM22 48Q40 35 63 45Q43 60 22 48Z" />
-                <path d="M26 45 31 18M41 31 58 14M22 48 51 46" />
+                <path
+                  pathLength="1"
+                  d="M2 60Q40 42 61 9M26 45Q14 23 33 6Q41 26 26 45ZM41 31Q46 9 69 3Q63 24 41 31ZM22 48Q40 35 63 45Q43 60 22 48Z"
+                />
+                <path pathLength="1" d="M26 45 31 18M41 31 58 14M22 48 51 46" />
               </svg>
             </em>
           </h1>

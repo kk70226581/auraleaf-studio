@@ -5,14 +5,35 @@ import { paper } from '../components/Artwork'
 
 const galleryWorks = [
   {
+    src: '/media/jhbh-royal-fables-billboard.webp',
+    title: 'Royal Fables Billboard',
+    tag: 'Outdoor campaign',
+  },
+  {
     src: '/media/plant-pantry.webp',
     title: 'The Plant Pantry',
     tag: 'Brand identity',
   },
   {
-    src: '/media/plant-applications.webp',
-    title: 'The Plant Pantry in use',
-    tag: 'Packaging & stationery',
+    src: '/media/amyra-reminder.webp',
+    title: 'Amyra Turns One',
+    tag: 'Birthday reminder',
+    alt: 'Amyra beside a glowing number one on a peach and gold birthday reminder',
+  },
+  {
+    src: '/media/jhbh-handloom.webp',
+    title: 'Crafted by Hand',
+    tag: 'Assam handloom campaign',
+  },
+  {
+    src: '/media/harmony-exhibition.webp',
+    title: 'Harmony Exhibition',
+    tag: 'Event countdown',
+  },
+  {
+    src: '/media/jhbh-independence.webp',
+    title: 'When India Came to Assam',
+    tag: 'Independence tribute',
   },
   {
     src: '/media/concept-perfume.webp',
@@ -20,54 +41,29 @@ const galleryWorks = [
     tag: 'Fragrance concept',
   },
   {
+    src: '/media/bhajan-jamming-landscape.webp',
+    title: 'Bhajan Jamming · Dibrugarh',
+    tag: 'Event banner',
+  },
+  {
     src: '/media/concept-paper.webp',
     title: 'Make a Wish',
     tag: 'Invitation concept',
   },
   {
-    src: '/media/jhbh-handloom.webp',
-    title: 'Crafted by Hand',
-    tag: 'Assam Handloom Campaign',
-  },
-  {
-    src: '/media/harmony-exhibition.webp',
-    title: 'Harmony Exhibition',
-    tag: 'Event & Exhibition',
-  },
-  {
-    src: '/media/jhbh-royal-fables-billboard.webp',
-    title: 'Royal Fables Billboard',
-    tag: 'Outdoor Luxury Campaign',
-  },
-  {
     src: '/media/bhajan-jamming-poster.webp',
     title: 'Bhajan Jamming · Sivasagar',
-    tag: 'Devotional Event Invite',
+    tag: 'Devotional event invitation',
   },
   {
-    src: '/media/jhbh-independence.webp',
-    title: 'When India Came to Assam',
-    tag: 'Independence Tribute',
+    src: '/media/plant-applications.webp',
+    title: 'The Plant Pantry in use',
+    tag: 'Packaging & stationery',
   },
   {
     src: '/media/sawan-mela.webp',
     title: 'Sawan Mela 2026',
-    tag: 'Civic Clock-Tower Display',
-  },
-  {
-    src: '/media/bhajan-jamming-landscape.webp',
-    title: 'Bhajan Jamming · Dibrugarh',
-    tag: 'Wide Event Banner',
-  },
-  {
-    src: '/media/anniversary-tshirt-original-poster.webp',
-    title: '25th Anniversary Keepsake',
-    tag: 'Custom Merchandise',
-  },
-  {
-    src: '/media/father-daughter-storytelling-poster.webp',
-    title: 'Father–Daughter Story',
-    tag: 'Illustrated Storytelling',
+    tag: 'Clock tower display',
   },
 ]
 

@@ -109,7 +109,7 @@ async function check(engine) {
     assert.equal(stories.length, 5)
     let total = 0
     for (const [i, card] of stories.entries()) {
-      const expected = [6, 11, 5, 1, 2][i]
+      const expected = [6, 11, 5, 3, 2][i]
       await card.locator('.journal-media button').tap()
       const img = p.locator('.reader-page img')
       await img.waitFor()

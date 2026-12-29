@@ -16,6 +16,7 @@ import './styles/edition.css'
 import './styles/footer.css'
 import './styles/artwork.css'
 import './styles/info.css'
+import './styles/motion.css'
 import App from './App'
 
 const Router = location.protocol === 'file:' ? HashRouter : BrowserRouter
