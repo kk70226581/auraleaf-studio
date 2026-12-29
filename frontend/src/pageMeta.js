@@ -40,7 +40,7 @@ export function pageMeta(pathname, catalog) {
     ],
     '/journal': [
       'Studio Journal',
-      'Explore short films, illustrated stories and brand artwork from Auraleaf Studio.',
+      'Watch a baby’s first Ganesh Chaturthi, read Amyra’s illustrated birthday story and explore family films, design essays and brand artwork by Auraleaf Studio.',
     ],
     '/contact': [
       'Project Enquiries',

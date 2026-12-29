@@ -3,6 +3,68 @@ const series = (slug, descriptions) =>
   descriptions.map((alt, i) => [slug + '-' + (i + 1), alt])
 export const journal = [
   {
+    id: 'first-ganesh-chaturthi',
+    video: true,
+    family: true,
+    duration: '0:30',
+    title: 'A Little Friend',
+    type: 'First Ganesh Chaturthi',
+    alt: 'A baby and a tiny Ganesha smiling at one another',
+    detail:
+      'A baby meets a tiny Ganesha in a shower of light. Between the toys and a shared modak, a friendship begins.',
+    frames: ['ganesh-meeting', 'ganesh-smile', 'ganesh-toys'],
+  },
+  {
+    id: 'birthday-star',
+    video: true,
+    family: true,
+    duration: '0:31',
+    title: 'The Magical Birthday Star',
+    type: 'Personalised storybook',
+    alt: 'Amyra and a smiling golden star in a flower garden',
+    detail:
+      'A star lands in Amyra’s garden the night before her birthday. In eight illustrated chapters, she helps it shine again.',
+    slides: [
+      [
+        'birthday-star-still',
+        'Amyra hugs the golden star on the cover of her birthday fairy tale.',
+      ],
+      ...series('birthday-page', [
+        'The Birthday Princess. Amyra sits among the flowers, counting down to her birthday.',
+        'The Falling Golden Star. A little star lands in the garden. Its sparkle has gone.',
+        'The Fairy’s Invitation. A fairy tells Amyra to look for kindness, sharing and joy.',
+        'The Little Bunny’s Secret. Amyra comforts a lost bird. Kindness brings back the first spark.',
+        'The Butterfly’s Magical Garden. Amyra shares her favourite things with her friends.',
+        'The Birthday Star Shines Again. Amyra’s laughter brings the last spark back.',
+        'The Royal Birthday Celebration. A crown and a birthday cake await Amyra at the castle.',
+        'A Wish for the Years Ahead. Amyra holds the star close as the fairy makes a wish for her.',
+        'A birthday wish for Amyra, with a stack of books titled Kindness, Sharing and Joy.',
+      ]),
+    ],
+  },
+  {
+    id: 'father-daughter-storytelling',
+    video: true,
+    family: true,
+    duration: '0:34',
+    title: 'Father & Daughter',
+    type: 'Illustrated family film',
+    alt: 'A father and his daughter on a park bench, drawn in black and white',
+    detail:
+      'One photograph on a park bench becomes a comic strip, told in a father’s voice.',
+  },
+  {
+    id: 'amyra',
+    video: true,
+    family: true,
+    duration: '0:18',
+    title: 'Amyra Turns One',
+    type: 'First birthday film',
+    alt: 'Amyra in pink, surrounded by balloons and glowing butterflies',
+    detail:
+      'A first birthday portrait comes to life as Amyra waves and blows a handful of gold stars towards the camera.',
+  },
+  {
     id: 'gupta-sweets',
     video: true,
     duration: '0:57',
@@ -26,16 +88,6 @@ export const journal = [
       'She walks towards a cottage, leaving the suitcase behind. Its label now reads Today.',
       'The traveller watches the sunrise. Her dreams are waiting for her.',
     ]),
-  },
-  {
-    id: 'birthday-star',
-    video: true,
-    duration: '0:31',
-    title: 'The Magical Birthday Star',
-    type: 'Personalised storybook',
-    alt: 'Amyra and a smiling golden star in a flower garden',
-    detail:
-      'A birthday story in eight illustrated chapters follows Amyra as she helps a fallen star shine again.',
   },
   {
     id: 'luxury',
@@ -81,16 +133,6 @@ export const journal = [
       ['plant-applications', 'The palette, tags and stationery'],
       ['plant-closing', 'The final page of the visual identity presentation'],
     ],
-  },
-  {
-    id: 'first-ganesh-chaturthi',
-    video: true,
-    duration: '0:30',
-    title: 'A Little Friend',
-    type: 'Festival film',
-    alt: 'A baby playing with a tiny animated Ganesha',
-    detail:
-      'A first Ganesh Chaturthi becomes a little story about two friends and a room full of toys.',
   },
   {
     id: 'launch',

@@ -14,6 +14,7 @@ import {
   House,
 } from 'lucide-react'
 import { useViewer } from '../hooks/useViewer'
+import { journal } from '../sections/journalData'
 
 const pages = [
   ['All Work', '/portfolio', LayoutGrid, 'portfolio gallery visual archive'],
@@ -35,7 +36,7 @@ const pages = [
     'Studio Journal',
     '/journal',
     BookOpen,
-    'instagram artwork films reels posts stories someday luxury ganesh chaturthi gupta sweets birthday star packaging t-shirts',
+    'instagram artwork films reels posts stories',
   ],
   ['Saved work', '/portfolio?saved=1', Heart, 'favourites favorites'],
   [
@@ -123,6 +124,19 @@ export default function SiteSearch({ catalog, close }) {
       image: p.coverImage,
       kind: p.concept ? 'Concept' : 'Project',
       to: '/portfolio/' + p.slug,
+    })),
+    ...journal.map((story) => ({
+      title: story.title,
+      keywords: [
+        story.type,
+        story.detail,
+        story.family ? 'family child children kids' : '',
+        story.video ? 'film' : '',
+        story.slides ? 'artwork' : '',
+      ].join(' '),
+      icon: story.video ? Film : BookOpen,
+      kind: 'Journal',
+      to: '/journal#story-' + story.id,
     })),
   ]
   const matches = words.length

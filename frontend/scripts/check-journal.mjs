@@ -30,6 +30,21 @@ async function check(engine) {
     )
     const filter = async (name) =>
       journal.locator('.journal-filters').getByText(name, { exact: true }).tap()
+    const cards = journal.locator('.journal-card')
+    assert.equal(await cards.count(), 8)
+    assert.equal(await journal.locator('.journal-scenes img').count(), 3)
+    assert.equal(await journal.locator('video').count(), 0)
+    await journal.getByRole('button', { name: 'Watch film', exact: true }).tap()
+    await p.waitForFunction(() => {
+      const v = document.querySelector('#journal dialog video')
+      return (
+        v?.currentSrc.endsWith('/first-ganesh-chaturthi.mp4') &&
+        v.currentTime > 0.15 &&
+        v.videoWidth > 0 &&
+        v.playsInline
+      )
+    })
+    await journal.getByLabel('Close films').tap()
     await journal.getByLabel('Next featured story').tap()
     await journal.getByRole('button', { name: 'Read story', exact: true }).tap()
     assert.match(
@@ -48,8 +63,36 @@ async function check(engine) {
     await journal.getByLabel('Next page', { exact: true }).tap()
     assert.equal(await journal.locator('.reader-page.is-zoomed').count(), 0)
     await journal.getByLabel('Close story').tap()
-    await journal.getByText('See all 12 stories').tap()
-    assert.equal(await journal.locator('.journal-card').count(), 12)
+    await journal.getByLabel('Next featured story').tap()
+    await journal.locator('.journal-stage').tap()
+    assert.match(
+      await journal.locator('.reader-page img').getAttribute('src'),
+      /birthday-star-still/,
+    )
+    await journal.getByLabel('Close story').tap()
+    await filter('Family')
+    assert.deepEqual(
+      await cards.evaluateAll((cs) => cs.map((c) => c.dataset.post)),
+      [
+        'first-ganesh-chaturthi',
+        'birthday-star',
+        'father-daughter-storytelling',
+        'amyra',
+      ],
+    )
+    await journal.getByText('Read storybook').tap()
+    await journal.getByLabel('Page 10', { exact: true }).tap()
+    assert.match(
+      await journal.locator('.reader-page img').getAttribute('src'),
+      /birthday-page-9/,
+    )
+    await journal.getByLabel('Close story').tap()
+    await journal.getByText('Watch family films').tap()
+    assert.equal(await journal.locator('dialog option').count(), 4)
+    await journal.getByLabel('Close films').tap()
+    await filter('All')
+    await journal.getByText('See all 14 stories').tap()
+    assert.equal(await cards.count(), 14)
     await journal.locator('img').evaluateAll((is) =>
       Promise.all(
         is.map((i) => {
@@ -77,9 +120,9 @@ async function check(engine) {
       )
     }
     await filter('Films')
-    const reels = await journal.locator('.journal-card').all()
-    assert.equal(reels.length, 7)
-    for (const card of reels) {
+    const films = await cards.all()
+    assert.equal(films.length, 9)
+    for (const card of films) {
       await card.locator('.journal-media button').tap()
       const id = await card.getAttribute('data-post')
       await p.waitForFunction((id) => {
@@ -101,15 +144,15 @@ async function check(engine) {
       )
     }
     await journal.getByText('Browse films').tap()
-    assert.equal(await journal.locator('dialog option').count(), 7)
+    assert.equal(await journal.locator('dialog option').count(), films.length)
     await journal.getByLabel('Next film').tap()
     await journal.getByLabel('Close films').tap()
     await filter('Artwork')
     const stories = await journal.locator('.journal-card').all()
-    assert.equal(stories.length, 5)
+    assert.equal(stories.length, 6)
     let total = 0
     for (const [i, card] of stories.entries()) {
-      const expected = [6, 11, 5, 3, 2][i]
+      const expected = [10, 6, 11, 5, 3, 2][i]
       await card.locator('.journal-media button').tap()
       const img = p.locator('.reader-page img')
       await img.waitFor()
@@ -126,11 +169,32 @@ async function check(engine) {
     }
     await filter('All')
     assert.equal(await journal.locator('a[href*="instagram.com"]').count(), 0)
+    await filter('Artwork')
+    await p.keyboard.press('Control+k')
+    const search = p.locator('.site-search input')
+    await search.fill('child ganesha')
+    await p
+      .locator(
+        '.search-matches a[href="/journal#story-first-ganesh-chaturthi"]',
+      )
+      .tap()
+    const target = journal.locator('.journal-card[aria-current="location"]')
+    await target.waitFor()
+    assert.equal(
+      await target.getAttribute('data-post'),
+      'first-ganesh-chaturthi',
+    )
+    await p.waitForFunction(() => {
+      const top = document
+        .querySelector('#story-first-ganesh-chaturthi')
+        ?.getBoundingClientRect().top
+      return top > 64 && top < 110
+    })
     assert.deepEqual(issues, [])
     console.log(
       engine.name(),
       origin,
-      '12 journal entries, 7 inline films, playlist,',
+      '14 journal entries, 9 inline films, family playlist,',
       total,
       'full images, navigation, filters and widths passed',
     )

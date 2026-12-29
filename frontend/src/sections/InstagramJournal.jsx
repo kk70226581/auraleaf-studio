@@ -12,6 +12,7 @@ import {
   Expand,
   Clapperboard,
   Grid2X2,
+  Heart,
   GalleryHorizontal,
   GalleryVerticalEnd,
   ArrowDown,
@@ -20,14 +21,13 @@ import {
   ZoomOut,
 } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
-import { useViewer } from '../hooks/useViewer'
+import { useSwipe, useViewer } from '../hooks/useViewer'
 import FilmPlayer from '../components/FilmPlayer'
 import { journal, journalFilms, serviceFeatures } from './journalData'
 
 const path = (id) => '/media/' + id + '.webp'
-const thumbnail = (post) => {
-  const cover = post.video ? post.id + '-still' : post.slides[0][0]
-  return path(
+const thumbnail = (cover) =>
+  path(
     [
       'someday-1',
       'luxury-1',
@@ -37,59 +37,87 @@ const thumbnail = (post) => {
       ? cover + '-thumb'
       : cover,
   )
+const filters = {
+  All: { icon: Grid2X2, matches: () => true },
+  Family: { icon: Heart, matches: (post) => post.family },
+  Films: { icon: Clapperboard, matches: (post) => post.video },
+  Artwork: { icon: Images, matches: (post) => post.slides },
 }
-const filters = [
-  ['All', Grid2X2],
-  ['Films', Clapperboard],
-  ['Artwork', Images],
-]
 
-const coverStories = ['luxury', 'someday', 'plant'].map((id) =>
-  journal.find((post) => post.id === id),
-)
-const spreadImages = coverStories.map((post) =>
-  post.slides.slice(0, 2).map(([file]) => ({ src: path(file) })),
-)
-function JournalCover({ onRead, suspended }) {
+const coverStories = [
+  'first-ganesh-chaturthi',
+  'someday',
+  'birthday-star',
+  'luxury',
+  'plant',
+].map((id) => journal.find((post) => post.id === id))
+const spreadImages = coverStories.map((post) => {
+  const files = post.frames || post.slides.slice(0, 2).map(([file]) => file)
+  return files.map((file) => ({ src: thumbnail(file) }))
+})
+function JournalCover({ onOpen, suspended }) {
   const [index, setIndex] = useState(0)
+  const [focused, setFocused] = useState(false)
   const timer = useTimedSlides(index, setIndex, coverStories.length, {
     duration: 8500,
     images: spreadImages,
-    suspended,
+    suspended: suspended || focused,
   })
   const post = coverStories[index]
+  const film = Boolean(post.frames)
+  const open = () => onOpen(post, !film)
   const move = (step) =>
     timer.select((index + step + coverStories.length) % coverStories.length)
+  const stage = useRef(null)
+  const swipe = useSwipe(move, stage)
   return (
     <section
       className="journal-cover"
       ref={timer.map}
-      aria-label="Featured reading"
+      aria-label="Featured stories"
       aria-roledescription="carousel"
+      onFocus={(e) =>
+        setFocused(
+          e.target.matches(':focus-visible') && !e.target.closest('.pager'),
+        )
+      }
+      onBlur={() => setFocused(false)}
+      onKeyDown={(e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault()
+          move(e.key === 'ArrowRight' ? 1 : -1)
+        }
+      }}
     >
       <div className="cover-notes">
-        <p className="eyebrow ruled">
-          {post.type} · {post.slides.length} pages
-        </p>
         <div
           className="cover-synopsis"
-          aria-live={timer.paused ? 'polite' : 'off'}
+          aria-live={timer.running ? 'off' : 'polite'}
           aria-atomic="true"
         >
           {coverStories.map((story) => (
             <div key={story.id} aria-hidden={story !== post}>
+              <p className="eyebrow ruled">
+                {story.type} ·{' '}
+                {story.frames ? story.duration : story.slides.length + ' pages'}
+              </p>
               <h2>{story.title}</h2>
               <p>{story.detail}</p>
             </div>
           ))}
         </div>
         <div className="cover-turn">
-          <button
-            className="button dark"
-            onClick={() => onRead(post)}
-            aria-haspopup="dialog"
-          >
-            <BookOpen size={18} /> Read story
+          <button className="button dark" onClick={open} aria-haspopup="dialog">
+            {film ? (
+              <>
+                <Play size={16} fill="currentColor" /> Watch film
+              </>
+            ) : (
+              <>
+                <BookOpen size={18} /> Read story
+              </>
+            )}
           </button>
           <div className="pager">
             <span className="feature-number">
@@ -114,14 +142,33 @@ function JournalCover({ onRead, suspended }) {
         </div>
       </div>
       <button
-        className="journal-spread"
-        onClick={() => onRead(post)}
+        className={
+          'journal-stage ' + (film ? 'journal-scenes' : 'journal-spread')
+        }
+        onClick={open}
+        ref={stage}
+        {...swipe}
         aria-haspopup="dialog"
-        aria-label={'Open ' + post.title}
+        aria-label={(film ? 'Watch ' : 'Read ') + post.title}
       >
-        <span key={post.id} className={post.square ? 'is-square' : ''}>
-          {post.slides.slice(0, 2).map(([file]) => (
-            <img key={file} src={path(file)} alt="" decoding="async" />
+        <span
+          key={post.id}
+          className={
+            post.square
+              ? 'is-square'
+              : post.video && post.slides
+                ? 'is-tall'
+                : ''
+          }
+        >
+          {spreadImages[index].map(({ src }) => (
+            <img
+              key={src}
+              src={src}
+              alt=""
+              decoding="async"
+              draggable="false"
+            />
           ))}
         </span>
       </button>
@@ -138,10 +185,15 @@ function Reader({ post, close }) {
     setIndex(i)
   }
   const move = (step) => turn((index + step + total) % total)
-  const viewer = useViewer(move, close)
+  const page = useRef(null)
+  const viewer = useViewer(move, close, page)
   const [file, alt] = post.slides[index]
   return (
-    <dialog className="journal-reader" aria-label={post.title} {...viewer}>
+    <dialog
+      className={'journal-reader' + (post.video ? ' portrait-book' : '')}
+      aria-label={post.title}
+      {...viewer}
+    >
       <header>
         <h3>{post.title}</h3>
         <button
@@ -162,6 +214,7 @@ function Reader({ post, close }) {
       </header>
       <div
         className={'reader-page' + (zoomed ? ' is-zoomed' : '')}
+        ref={page}
         tabIndex={zoomed ? 0 : undefined}
         onKeyDown={zoomed ? (e) => e.stopPropagation() : undefined}
         onTouchStart={zoomed ? (e) => e.stopPropagation() : undefined}
@@ -207,7 +260,17 @@ function Reader({ post, close }) {
   )
 }
 
-function JournalCard({ post, active, onPlay, onOpen }) {
+const ratioOf = (post) => (post.video ? 9 / 16 : post.square ? 1 : 0.8065)
+
+function JournalCard({
+  post,
+  active,
+  targeted,
+  onPlay,
+  onOpen,
+  showArtwork,
+  onRead,
+}) {
   const player = useRef(null)
   useEffect(() => {
     const video = player.current
@@ -224,7 +287,8 @@ function JournalCard({ post, active, onPlay, onOpen }) {
     observer.observe(video)
     return () => observer.disconnect()
   }, [active])
-  const { video, title, id } = post
+  const { title, id } = post
+  const video = post.video && !showArtwork
   const Icon = video
     ? Play
     : post.slides.length > 1
@@ -235,13 +299,13 @@ function JournalCard({ post, active, onPlay, onOpen }) {
     : post.slides.length > 1
       ? 'Read story'
       : 'View artwork'
-  const ratio = video ? 9 / 16 : post.square ? 1 : 0.8065
   return (
     <article
       className="journal-card"
-      style={{ '--ratio': ratio }}
+      style={{ '--ratio': ratioOf(post) }}
       data-post={id}
       id={'story-' + id}
+      aria-current={targeted ? 'location' : undefined}
     >
       <div className="journal-media">
         {active ? (
@@ -260,7 +324,7 @@ function JournalCard({ post, active, onPlay, onOpen }) {
             onClick={video ? onPlay : onOpen}
           >
             <img
-              src={thumbnail(post)}
+              src={thumbnail(video ? id + '-still' : post.slides[0][0])}
               alt={video ? post.alt : post.slides[0][1]}
               loading="lazy"
               decoding="async"
@@ -289,6 +353,16 @@ function JournalCard({ post, active, onPlay, onOpen }) {
         </span>
         {active && <span className="journal-note">{post.detail}</span>}
       </button>
+      {video && post.slides && onRead && (
+        <button
+          type="button"
+          className="journal-book"
+          onClick={onRead}
+          aria-haspopup="dialog"
+        >
+          <BookOpen size={16} /> Read storybook
+        </button>
+      )}
     </article>
   )
 }
@@ -301,7 +375,7 @@ function pairs(items) {
 }
 export default function InstagramJournal({ service }) {
   const [filter, setFilter] = useState('All')
-  const { hash } = useLocation()
+  const { hash, key } = useLocation()
   const linked = hash.startsWith('#story-')
   const [expanded, setExpanded] = useState(linked)
   useEffect(() => {
@@ -312,7 +386,7 @@ export default function InstagramJournal({ service }) {
       document.getElementById(hash.slice(1))?.scrollIntoView(),
     )
     return () => cancelAnimationFrame(frame)
-  }, [hash, linked, service])
+  }, [hash, key, linked, service])
   const [active, setActive] = useState(null)
   const [reading, setReading] = useState(null)
   const [film, setFilm] = useState(null)
@@ -320,14 +394,16 @@ export default function InstagramJournal({ service }) {
   const sequence = serviceFeatures[service]
   const items = sequence
     ? sequence.map((id) => journal.find((post) => post.id === id))
-    : journal.filter(
-        (post) =>
-          filter === 'All' || Boolean(post.video) === (filter === 'Films'),
-      )
-  const visible = expanded || filter !== 'All' ? items : items.slice(0, 4)
-  const open = (post) => {
+    : journal.filter(filters[filter].matches)
+  const visible = expanded || filter !== 'All' ? items : items.slice(0, 8)
+  const playlist =
+    filter === 'Family'
+      ? items.filter((post) => post.video).map(({ title, id }) => [title, id])
+      : journalFilms
+  const open = (post, read = false) => {
     setActive(null)
-    if (post.video) setFilm(journalFilms.findIndex(([, id]) => id === post.id))
+    if (post.video && !read)
+      setFilm(playlist.findIndex(([, id]) => id === post.id))
     else setReading(post)
   }
   const change = (label) => {
@@ -341,7 +417,6 @@ export default function InstagramJournal({ service }) {
         sequence ? 'instagram-journal' : 'instagram-journal journal-edition'
       }
       id="journal"
-
       aria-labelledby="journal-heading"
     >
       <div className="wrap">
@@ -356,7 +431,7 @@ export default function InstagramJournal({ service }) {
               </Link>
             </div>
             <JournalCover
-              onRead={open}
+              onOpen={open}
               suspended={Boolean(reading) || film !== null}
             />
           </>
@@ -377,7 +452,7 @@ export default function InstagramJournal({ service }) {
             </div>
           ) : (
             <h2>
-              Explore the <em>archive.</em>
+              Explore <em>stories.</em>
             </h2>
           )}
           {!sequence && (
@@ -386,7 +461,7 @@ export default function InstagramJournal({ service }) {
               aria-label="Filter journal"
               className="journal-filters"
             >
-              {filters.map(([label, Icon]) => (
+              {Object.entries(filters).map(([label, { icon: Icon }]) => (
                 <button
                   key={label}
                   aria-pressed={label === filter}
@@ -407,20 +482,19 @@ export default function InstagramJournal({ service }) {
                   key={pair[0].id}
                   className="journal-pair"
                   style={{
-                    '--weight': pair.reduce(
-                      (sum, p) =>
-                        sum + (p.video ? 9 / 16 : p.square ? 1 : 0.8065),
-                      0,
-                    ),
+                    '--weight': pair.reduce((sum, p) => sum + ratioOf(p), 0),
                   }}
                 >
                   {pair.map((post) => (
                     <JournalCard
                       key={post.id}
                       post={post}
+                      targeted={!sequence && hash === '#story-' + post.id}
                       active={active === post.id}
                       onPlay={() => setActive(post.id)}
-                      onOpen={() => open(post)}
+                      showArtwork={filter === 'Artwork'}
+                      onOpen={() => open(post, filter === 'Artwork')}
+                      onRead={sequence ? undefined : () => open(post, true)}
                     />
                   ))}
                 </div>
@@ -433,7 +507,12 @@ export default function InstagramJournal({ service }) {
             <span aria-live="polite">
               {filter === 'All'
                 ? visible.length + ' of ' + items.length + ' stories'
-                : items.length + (filter === 'Films' ? ' films' : ' artworks')}
+                : items.length +
+                  (filter === 'Films'
+                    ? ' films'
+                    : filter === 'Family'
+                      ? ' family stories'
+                      : ' artworks')}
             </span>
             {filter === 'All' && (
               <button
@@ -452,9 +531,14 @@ export default function InstagramJournal({ service }) {
                 {expanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
               </button>
             )}
-            <button onClick={() => open(journal.find((post) => post.video))}>
+            <button
+              onClick={() => {
+                setActive(null)
+                setFilm(0)
+              }}
+            >
               <Play size={14} fill="currentColor" />
-              Browse films
+              {filter === 'Family' ? 'Watch family films' : 'Browse films'}
             </button>
           </footer>
         )}
@@ -462,7 +546,7 @@ export default function InstagramJournal({ service }) {
       {reading && <Reader post={reading} close={() => setReading(null)} />}
       {film !== null && (
         <FilmPlayer
-          playlist={journalFilms}
+          playlist={playlist}
           initialIndex={film}
           onClose={() => setFilm(null)}
         />

@@ -109,6 +109,46 @@ try {
   assert.equal(await phone.locator('.screening-poster video').count(), 0)
   assert.deepEqual(errors, [])
   console.log('Phone tap plays film directly')
+
+  const journalFilms = []
+  phone.on('request', (r) => {
+    if (r.url().endsWith('.mp4')) journalFilms.push(r.url())
+  })
+  await phone.goto(root + '/journal', { waitUntil: 'domcontentloaded' })
+  await phone.getByLabel('Watch A Little Friend').waitFor()
+  await phone
+    .getByLabel('Read A Suitcase Called Someday')
+    .waitFor({ timeout: 15000 })
+  await phone.getByLabel('Pause featured stories').tap()
+  const cdp = await phone.context().newCDPSession(phone)
+  async function swipeLeft(selector) {
+    const box = await phone.locator(selector).boundingBox()
+    for (const [type, offset] of [
+      ['touchStart', 0.8],
+      ['touchMove', 0.6],
+      ['touchMove', 0.2],
+      ['touchEnd', 0],
+    ]) {
+      await cdp.send('Input.dispatchTouchEvent', {
+        type,
+        touchPoints: offset
+          ? [{ x: box.x + box.width * offset, y: box.y + box.height / 2 }]
+          : [],
+      })
+    }
+  }
+  await swipeLeft('.journal-stage')
+  await phone.getByLabel('Read The Magical Birthday Star').tap()
+  await phone.locator('.reader-page img').waitFor()
+  await swipeLeft('.reader-page')
+  await phone.locator('.reader-page img[src$="birthday-page-1.webp"]').waitFor()
+  await phone.getByLabel('Close story').tap()
+  await phone.locator('.journal-reader').waitFor({ state: 'detached' })
+  assert.deepEqual(journalFilms, [])
+  assert.deepEqual(errors, [])
+  console.log(
+    'Journal rotation, swipe followed by a tap, and book reading without video downloads passed',
+  )
 } finally {
   await b.close()
 }
