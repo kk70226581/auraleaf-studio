@@ -1,6 +1,6 @@
 import { useTimedSlides } from '../hooks/useTimedSlides'
 import SlideClock from '../components/SlideClock'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   ChevronLeft,
   ChevronRight,
@@ -378,7 +378,9 @@ export default function InstagramJournal({ service }) {
   const { hash, key } = useLocation()
   const linked = hash.startsWith('#story-')
   const [expanded, setExpanded] = useState(linked)
-  useEffect(() => {
+  // A search result can be hidden by the current filter. Mount it before
+  // the next frame so that scrolling never races the archive update.
+  useLayoutEffect(() => {
     if (!linked || service) return
     setExpanded(true)
     setFilter('All')
