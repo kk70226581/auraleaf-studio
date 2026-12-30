@@ -6,6 +6,7 @@ export function sitePaths({ projects, services }) {
     '/films',
     '/journal',
     '/services',
+    '/plan',
     '/contact',
     '/faq',
     '/privacy',
@@ -41,6 +42,10 @@ export function pageMeta(pathname, catalog) {
     '/journal': [
       'Studio Journal',
       'Watch a baby’s first Ganesh Chaturthi, read Amyra’s illustrated birthday story and explore family films, design essays and brand artwork by Auraleaf Studio.',
+    ],
+    '/plan': [
+      'Plan a Project',
+      'Choose creative services, deliverables and a preferred launch date for your project with Auraleaf Studio.',
     ],
     '/contact': [
       'Project Enquiries',

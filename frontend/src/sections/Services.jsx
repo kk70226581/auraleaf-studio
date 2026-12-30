@@ -286,13 +286,18 @@ function ServiceDirectory({ services, process }) {
             Explore the work, see what’s included and put together a brief for
             your project.
           </p>
-          <button
-            className="button light"
-            aria-haspopup="dialog"
-            onClick={() => setFinding(true)}
-          >
-            <Compass size={19} aria-hidden="true" /> Help me choose
-          </button>
+          <div className="directory-actions">
+            <button
+              className="button light"
+              aria-haspopup="dialog"
+              onClick={() => setFinding(true)}
+            >
+              <Compass size={19} aria-hidden="true" /> Help me choose
+            </button>
+            <Link className="ink-link" to="/plan">
+              Plan a project <ArrowUpRight size={17} />
+            </Link>
+          </div>
         </div>
         <picture>
           <source media="(max-width:700px)" srcSet="/media/service-sprig.svg" />

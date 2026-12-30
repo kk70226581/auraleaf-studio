@@ -3,6 +3,9 @@ import { useEffect } from 'react'
 // Content stays visible when scripting or motion is disabled. Only animate
 // the artwork, once per visit, so links and captions remain in place.
 const surfaces = [
+  '.studio-process li',
+  '.project-overview',
+  '.offer-list',
   '.service-preview .preview-art',
   '.service-tile .preview-art',
   '.project-image',

@@ -60,11 +60,6 @@ const galleryWorks = [
     title: 'The Plant Pantry in use',
     tag: 'Packaging & stationery',
   },
-  {
-    src: '/media/sawan-mela.webp',
-    title: 'Sawan Mela 2026',
-    tag: 'Clock tower display',
-  },
 ]
 
 const filmStills = [

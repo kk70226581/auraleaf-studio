@@ -1,5 +1,12 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
-import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import {
+  Routes,
+  Route,
+  Link,
+  useLocation,
+  useNavigate,
+  useNavigationType,
+} from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import SiteSearch from './components/SiteSearch'
@@ -13,6 +20,7 @@ import SelectedWork from './sections/SelectedWork'
 import Portfolio, { ProjectPage } from './sections/Portfolio'
 import { About, FAQ, Process, Testimonials } from './sections/Studio'
 import { Services, ServicePage } from './sections/Services'
+import ProjectPlan from './sections/ProjectPlan'
 import Contact from './sections/Contact'
 import { useCatalog } from './hooks/useCatalog'
 import { useArtworkMotion } from './hooks/useArtworkMotion'
@@ -56,7 +64,21 @@ function NotFound() {
 export default function App() {
   const catalog = useCatalog()
   const { services, projects, testimonials, founder, process } = catalog
-  const { pathname, hash, key, search } = useLocation()
+  const { pathname, hash, key, state } = useLocation()
+  const action = useNavigationType()
+  const positions = useRef(new Map())
+  useEffect(() => {
+    const store = positions.current
+    const remember = () => store.set(key, window.scrollY)
+    const previous = history.scrollRestoration
+    history.scrollRestoration = 'manual'
+    window.addEventListener('scroll', remember, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', remember)
+      history.scrollRestoration = previous
+      if (store.size > 70) store.delete(store.keys().next().value)
+    }
+  }, [key])
   useArtworkMotion(pathname)
   const navigate = useNavigate()
   const [guide, setGuide] = useState(false)
@@ -79,6 +101,14 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    if (action === 'REPLACE' && state?.refine) {
+      positions.current.set(key, window.scrollY)
+      return
+    }
+    if (action === 'POP' && positions.current.has(key)) {
+      window.scrollTo({ top: positions.current.get(key), behavior: 'instant' })
+      return
+    }
     const oldLink =
       pathname === '/' &&
       {
@@ -112,7 +142,7 @@ export default function App() {
         return cancel
       }
     } else window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [pathname, hash, key, navigate])
+  }, [pathname, hash, key, navigate, action, state])
   useEffect(() => {
     const meta = pageMeta(pathname, catalog)
     document.title = meta.title
@@ -168,7 +198,7 @@ export default function App() {
             />
             <Route
               path="/portfolio"
-              element={<PortfolioPage key={search} projects={projects} />}
+              element={<PortfolioPage projects={projects} />}
             />
             <Route
               path="/portfolio/:slug"
@@ -201,6 +231,7 @@ export default function App() {
                 </>
               }
             />
+            <Route path="/plan" element={<ProjectPlan />} />
             <Route
               path="/contact"
               element={

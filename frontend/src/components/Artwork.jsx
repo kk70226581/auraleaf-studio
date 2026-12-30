@@ -36,7 +36,7 @@ export function paper(src) {
   if (/^harmony-/.test(file)) return 'pine'
   if (/^amyra-/.test(file)) return 'peach'
   if (/^(concept-paper|make-a-wish)/.test(file)) return 'rose'
-  if (/^(bhajan-jamming|sawan-mela)/.test(file)) return 'slate'
+  if (/^bhajan-jamming/.test(file)) return 'slate'
   if (/^jhbh-(portrait|tourmaline)/.test(file)) return 'velvet'
   if (/^father-daughter/.test(file)) return 'stone'
   if (/^concept-perfume/.test(file)) return 'clay'
@@ -62,7 +62,7 @@ export default function Artwork({
   const files = artworkFiles(src).slice(0, 2)
   const portrait =
     files.length === 1 &&
-    /^(sawan-mela|make-a-wish-still|bhajan-jamming-poster|father-daughter-storytelling-poster|anniversary-tshirt-original-poster|silver-anniversary-still)$/.test(
+    /^(make-a-wish-still|bhajan-jamming-poster|father-daughter-storytelling-poster|anniversary-tshirt-original-poster|silver-anniversary-still)$/.test(
       fileName(src),
     )
   const columns =

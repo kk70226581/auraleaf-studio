@@ -1,3 +1,4 @@
+import { readPlan } from './ProjectPlan'
 import EnquiryForm from './EnquiryForm'
 import { offerings } from './Offerings'
 import { stories } from './projectStories'
@@ -5,7 +6,13 @@ import { choicesFor } from './serviceGuides'
 import { useState } from 'react'
 import { useSavedWork } from '../components/SavedWork'
 import { Link, useLocation } from 'react-router-dom'
-import { MessageCircle, Mail, Phone, Instagram } from 'lucide-react'
+import {
+  ArrowUpRight,
+  MessageCircle,
+  Mail,
+  Phone,
+  Instagram,
+} from 'lucide-react'
 import {
   callNumber,
   callLink,
@@ -30,7 +37,12 @@ export default function Contact({ services, projects, fullPage = false }) {
   const { saved } = useSavedWork()
   const [include, setInclude] = useState(false)
   const params = new URLSearchParams(search)
+  const { items, timing, summary } = readPlan(params)
+  const planned = items.length > 0 || params.has('timing')
   const service =
+    (items.length
+      ? { title: items.length === 1 ? items[0].title : 'Multiple services' }
+      : null) ||
     offerings.find((s) => s.slug === params.get('offering')) ||
     services.find((s) => s.slug === params.get('service'))
   const project = projects.find((p) => p.slug === params.get('project'))
@@ -43,8 +55,13 @@ export default function Contact({ services, projects, fullPage = false }) {
   const topic = service?.title || (project && 'a project like ' + project.title)
   const message =
     'Hi Auraleaf, I’d like to discuss ' +
-    (topic || 'a new project') +
-    ' with Auraleaf Studio.' +
+    (items.length > 1
+      ? 'a project with several services'
+      : topic || 'a new project') +
+    '.' +
+    (planned
+      ? '\n' + [...summary, 'Preferred launch — ' + timing].join('\n')
+      : '') +
     (choices.length ? '\nI’m interested in ' + choices.join(', ') + '.' : '') +
     (interests.length
       ? '\nThe details I liked were ' + interests.join(', ') + '.'
@@ -65,7 +82,20 @@ export default function Contact({ services, projects, fullPage = false }) {
           <Heading>
             Let’s work <em>together.</em>
           </Heading>
-          {topic ? (
+          {planned ? (
+            <div className="plan-review">
+              {items.map(({ slug, title, selected }) => (
+                <div className="plan-entry" key={slug}>
+                  <strong>{title}</strong>
+                  {selected.length > 0 && <p>{selected.join(' · ')}</p>}
+                </div>
+              ))}
+              <p>Preferred launch · {timing}</p>
+              <Link className="ink-link" to={'/plan' + search}>
+                Edit your brief <ArrowUpRight size={16} />
+              </Link>
+            </div>
+          ) : topic ? (
             <p className="intro">About {topic}</p>
           ) : (
             <p className="intro">
@@ -73,6 +103,21 @@ export default function Contact({ services, projects, fullPage = false }) {
               timing and the right scope for your project.
             </p>
           )}
+          {!planned &&
+            !project &&
+            !choices.length &&
+            (!service || offerings.some((o) => o.slug === service.slug)) && (
+              <Link
+                className="ink-link plan-link"
+                to={
+                  service && offerings.some((o) => o.slug === service.slug)
+                    ? '/plan?plan=' + service.slug
+                    : '/plan'
+                }
+              >
+                Combine services <ArrowUpRight size={16} />
+              </Link>
+            )}
           {interests.length > 0 && (
             <ul className="enquiry-items">
               {interests.map((name) => (
@@ -137,7 +182,9 @@ export default function Contact({ services, projects, fullPage = false }) {
         <EnquiryForm
           key={search}
           service={service}
-          context={topic || (include && references.length) ? message : ''}
+          context={
+            planned || topic || (include && references.length) ? message : ''
+          }
         />
       </div>
     </section>

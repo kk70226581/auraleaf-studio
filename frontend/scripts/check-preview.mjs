@@ -134,15 +134,17 @@ try {
     const guide = await panel.locator('a').first().getAttribute('href')
     assert.match(guide, /services\//)
     assert.ok(
-      (await panel.locator('a').last().getAttribute('href')).endsWith(
-        '?offering=' + guide.split('/').at(-1),
-      ),
+      (
+        await panel.locator('a[href*="contact?offering="]').getAttribute('href')
+      ).endsWith('?offering=' + guide.split('/').at(-1)),
     )
     await offer.tap()
     assert.equal(await offer.getAttribute('aria-expanded'), 'false')
   }
   await p.locator('#choose-business-automation').tap()
-  await p.locator('#scope-business-automation .offer-actions a').last().tap()
+  await p
+    .locator('#scope-business-automation a[href*="contact?offering="]')
+    .tap()
   await p.locator('.project-enquiry').waitFor()
   assert.equal(
     await p.locator('.project-enquiry [name="service"]').inputValue(),
@@ -537,7 +539,7 @@ try {
   await p.locator('.lightbox-photo').evaluate((i) => i.decode())
   await p.keyboard.press('Escape')
   await p.locator('.archive-switch').getByText('Print & campaigns').tap()
-  assert.equal(await p.locator('.archive-print').count(), 12)
+  assert.equal(await p.locator('.archive-print').count(), 11)
   await p.locator('.archive-print').getByText('Amyra Turns One').tap()
   assert.equal(
     await p.locator('.lightbox-photo').getAttribute('src'),

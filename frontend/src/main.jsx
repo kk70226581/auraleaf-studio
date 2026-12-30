@@ -18,6 +18,7 @@ import './styles/artwork.css'
 import './styles/info.css'
 import './styles/motion.css'
 import './styles/studio-offer.css'
+import './styles/flow.css'
 import App from './App'
 
 const Router = location.protocol === 'file:' ? HashRouter : BrowserRouter
@@ -32,9 +33,18 @@ const root = document.getElementById('root')
 const params = new URLSearchParams(location.search)
 const customView =
   location.hash.startsWith('#story-') ||
-  ['saved', 'service', 'offering', 'project', 'item'].some((key) =>
-    params.has(key),
-  )
+  [
+    'plan',
+    'timing',
+    'view',
+    'type',
+    'q',
+    'saved',
+    'service',
+    'offering',
+    'project',
+    'item',
+  ].some((key) => params.has(key))
 if (
   !customView &&
   root.dataset.page === (location.pathname.replace(/\/+$/, '') || '/')

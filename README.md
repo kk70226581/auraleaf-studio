@@ -1,12 +1,14 @@
 # Auraleaf Studio
 
-The homepage introduces Auraleaf’s five service areas before Selected Work. Jewellery House by Harshitah, Harmony Exhibition and The Plant Pantry lead to their full galleries. All ten projects remain available under All Work.
+The homepage introduces Auraleaf’s five service areas before Selected Work. Jewellery House by Harshitah, Harmony Exhibition and The Plant Pantry lead to their full galleries. All nine projects remain available under All Work.
 
 ## Preview features
 
 The opening uses Auraleaf’s stationery photograph. Below the service list, Selected Work cycles through three projects every 9.5 seconds while visible. Selecting a project pauses rotation. It supports swipes, arrow keys, previous and next controls, and pause. Reduced motion starts it paused. Run `node frontend/scripts/check-carousel.mjs` against the local preview on port 4173 to test the gallery in Chromium and WebKit.
 
 Visitors can search the portfolio, save projects in their browser and attach their choices to an enquiry. WhatsApp and email open drafts for the visitor to review.
+
+Portfolio filters, search and layout are reflected in the address bar. The project planner at `/plan` carries catalogue selections and a launch window into an editable enquiry, WhatsApp or email. The studio confirms fees and dates after review. Run `node frontend/scripts/check-flow.mjs` against port 4173 to check navigation, brief editing and contact drafts in Chrome and WebKit.
 
 ## Run the prototype
 

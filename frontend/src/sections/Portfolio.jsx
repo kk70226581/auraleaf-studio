@@ -4,7 +4,8 @@ import Artwork, {
   fileName as nameOf,
   paper,
 } from '../components/Artwork'
-import { useState } from 'react'
+import ProjectOverview, { inDiscipline, projectTypes } from './ProjectOverview'
+import { useLayoutEffect, useRef, useState } from 'react'
 import FilmPlayer, { films } from '../components/FilmPlayer'
 import { useViewer } from '../hooks/useViewer'
 import Journey from './Journey'
@@ -16,7 +17,8 @@ import {
 } from './ProjectStory'
 import { stories } from './projectStories'
 import { SaveButton, useSavedWork } from '../components/SavedWork'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
+import { useRefinements } from '../hooks/useRefinements'
 import {
   ChevronLeft,
   ChevronRight,
@@ -25,6 +27,7 @@ import {
   X,
   Play,
   LayoutGrid,
+  List,
   GalleryHorizontal,
   Heart,
   Sparkles,
@@ -86,8 +89,6 @@ export const artDescriptions = {
     'Sepia illustrated invitation to Bhajan Jamming in Sivasagar',
   'bhajan-jamming-landscape':
     'Midnight-blue Bhajan Jamming invitation with gold lettering',
-  'sawan-mela':
-    'Sawan Mela campaign displayed beside the Sivasagar clock tower',
   'father-daughter-storytelling-poster':
     'A father and daughter sitting together on a park bench',
   'father-daughter-storytelling-still':
@@ -196,27 +197,74 @@ export function Preview({ project, initialImage, onClose, collection }) {
 }
 
 export default function Portfolio({ projects }) {
-  const [query, setQuery] = useState('')
   const { saved } = useSavedWork()
-  const [params, setParams] = useSearchParams()
+  const [params, refine, setParams] = useRefinements()
   const savedOnly = params.get('saved') === '1'
-  const [category, setCategory] = useState('')
+  const query = params.get('q') || ''
+  const category =
+    projectTypes.find((t) => t.id === params.get('type'))?.id || ''
+  const compact = params.get('view') === 'list'
+  const grid = useRef(null)
+  const before = useRef(null)
+  useLayoutEffect(() => {
+    if (!before.current) return
+    const positions = before.current
+    before.current = null
+    for (const card of grid.current.children) {
+      const old = positions.get(card)
+      const now = card.getBoundingClientRect()
+      if (now.top > window.innerHeight || now.bottom < 0) continue
+      const dx = old ? old.left - now.left : 0,
+        dy = old ? old.top - now.top : 10
+      if (!dx && !dy && old.width === now.width && old.height === now.height)
+        continue
+      const start =
+        old && Math.abs(dy) < now.height * 1.5 && old.width === now.width
+          ? { transform: 'translate(' + dx + 'px,' + dy + 'px)', opacity: 0.65 }
+          : { transform: 'translateY(9px)', opacity: 0.25 }
+      card.animate([start, { transform: 'none', opacity: 1 }], {
+        duration: 340,
+        easing: 'cubic-bezier(.2,.76,.24,1)',
+      })
+    }
+  }, [category, compact, query])
+  function update(changes) {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      before.current = new Map(
+        [...grid.current.children].map((card) => [
+          card,
+          card.getBoundingClientRect(),
+        ]),
+      )
+    const next = new URLSearchParams(params)
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) next.set(key, value)
+      else next.delete(key)
+    }
+    refine(next)
+  }
   const [preview, setPreview] = useState(null)
   const [playing, setPlaying] = useState(null)
-  const shown = (savedOnly ? saved : projects).filter(
-    (p) =>
-      (!category || p.category === category) &&
-      [
-        p.title,
-        p.category,
-        p.description,
-        p.concept ? 'Studio concept' : '',
-        ...(films[p.slug] || []).map(([label]) => label),
-        ...(p.slug === jhbh ? ['My IIM Journey', 'podcast'] : []),
-      ]
-        .join(' ')
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
+  const matching = (savedOnly ? saved : projects).filter((p) =>
+    [
+      p.title,
+      p.category,
+      p.description,
+      p.concept ? 'Studio concept' : '',
+      ...(films[p.slug] || []).map(([label]) => label),
+      ...(p.slug === jhbh ? ['My IIM Journey', 'podcast'] : []),
+    ]
+      .join(' ')
+      .toLowerCase()
+      .includes(query.trim().toLowerCase()),
+  )
+  const shown = matching.filter((p) => inDiscipline(p.slug, category))
+  const filters = [{ id: '', label: 'All' }, ...projectTypes].map(
+    ({ id, label }) => ({
+      id,
+      label,
+      count: matching.filter((p) => inDiscipline(p.slug, id)).length,
+    }),
   )
   return (
     <section className="section wrap portfolio page-start" id="portfolio">
@@ -248,24 +296,50 @@ export default function Portfolio({ projects }) {
             type="search"
             placeholder="Search projects"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            maxLength={100}
+            onChange={(e) => update({ q: e.target.value })}
           />
         </label>
-        <label className="sr-only" htmlFor="category">
-          Project category
-        </label>
-        <select
-          id="category"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-        >
-          <option value="">All disciplines</option>
-          {[...new Set(projects.map((p) => p.category))].map((c) => (
-            <option key={c}>{c}</option>
-          ))}
-        </select>
+        <div className="work-views" role="group" aria-label="Portfolio layout">
+          <button
+            aria-label="Gallery view"
+            aria-pressed={!compact}
+            onClick={() => update({ view: '' })}
+          >
+            <LayoutGrid size={19} />
+          </button>
+          <button
+            aria-label="List view"
+            aria-pressed={compact}
+            onClick={() => update({ view: 'list' })}
+          >
+            <List size={20} />
+          </button>
+        </div>
       </div>
-      <div className="project-grid">
+      <div
+        className="work-filters"
+        role="group"
+        aria-label="Filter work by discipline"
+      >
+        {filters.map(({ id, label, count }) => (
+          <button
+            key={id}
+            onClick={() => update({ type: id })}
+            aria-pressed={category === id}
+            disabled={!!id && !count && category !== id}
+          >
+            {label} <span>{count}</span>
+          </button>
+        ))}
+      </div>
+      <p role="status" className="sr-only">
+        {shown.length} projects shown
+      </p>
+      <div
+        ref={grid}
+        className={'project-grid' + (compact ? ' work-list' : '')}
+      >
         {shown.map((project) => {
           const src =
             project.slug === jhbh
@@ -295,8 +369,7 @@ export default function Portfolio({ projects }) {
                         loading="lazy"
                       />
                     </div>
-                  ) : artworkFiles(src).length > 1 ||
-                    nameOf(src) === 'sawan-mela' ? (
+                  ) : artworkFiles(src).length > 1 ? (
                     <Artwork src={src} describe={altOf} lazy />
                   ) : (
                     <img
@@ -329,6 +402,7 @@ export default function Portfolio({ projects }) {
                       {project.title}
                     </Link>
                   </h3>
+                  <p className="project-category">{project.category}</p>
                   {project.concept && (
                     <span className="concept-tag">
                       <Sparkles size={14} /> Studio concept
@@ -367,9 +441,7 @@ export default function Portfolio({ projects }) {
           <button
             className="ink-link"
             onClick={() => {
-              setQuery('')
-              setCategory('')
-              if (savedOnly) setParams({})
+              update({ q: '', type: '', saved: '' })
             }}
           >
             {savedOnly ? 'View all work' : 'Clear filters'}
@@ -443,6 +515,7 @@ export function ProjectPage({ projects, missing }) {
         modalOpen={!!image || playing}
         describe={altOf}
       />
+      <ProjectOverview project={project} />
       {artwork.length > 0 && (
         <section className="wrap campaign-art" id="artwork">
           <h2>

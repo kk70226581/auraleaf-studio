@@ -178,6 +178,9 @@ export default function Offerings({ directory = false }) {
                   <Link className="ink-link" to={'/contact?offering=' + slug}>
                     Enquire <ArrowUpRight size={16} />
                   </Link>
+                  <Link className="ink-link" to={'/plan?plan=' + slug}>
+                    Combine services <ArrowUpRight size={16} />
+                  </Link>
                 </div>
               </div>
             </Fragment>

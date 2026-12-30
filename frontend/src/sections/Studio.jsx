@@ -224,7 +224,7 @@ export const projectQuestions = [
 ]
 export function FAQ({ items = projectQuestions }) {
   return (
-    <section className="wrap section faq">
+    <section className="wrap section faq" id="questions">
       <div>
         <h2>FAQs</h2>
       </div>

@@ -19,6 +19,7 @@ import { useTimedSlides } from '../hooks/useTimedSlides'
 import SlideClock from '../components/SlideClock'
 import FilmPlayer, { films } from '../components/FilmPlayer'
 import Artwork, { artworkFiles } from '../components/Artwork'
+import { workTypeForService } from './ProjectOverview'
 import { altOf, Preview } from './Portfolio'
 import ServiceDrawing from './ServiceDrawing'
 
@@ -154,6 +155,7 @@ export function ServiceOpening({
   href,
   children,
 }) {
+  const related = workTypeForService(service.slug)
   const accent = story?.accent || service.title
   return (
     <section className="service-opening">
@@ -207,6 +209,25 @@ export function ServiceOpening({
               Enquire
             </Link>
           </div>
+          {guide && story && (
+            <nav className="service-jumps" aria-label="Service shortcuts">
+              <Link to="#formats">
+                Options <ArrowDown size={14} />
+              </Link>
+              <Link to="#questions">
+                FAQs <ArrowDown size={14} />
+              </Link>
+              {related ? (
+                <Link to={'/portfolio?type=' + related}>
+                  Related work <ArrowUpRight size={14} />
+                </Link>
+              ) : (
+                <Link to={'/plan?plan=' + service.slug}>
+                  Plan a project <ArrowUpRight size={14} />
+                </Link>
+              )}
+            </nav>
+          )}
         </div>
         <div className="service-mount">
           <div className="guide-example">

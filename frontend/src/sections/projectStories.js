@@ -176,29 +176,6 @@ export const stories = {
     ],
     related: ['animated-birthday-invitation', 'jewellery-house-by-harshitah'],
   },
-  'sawan-mela-2026': {
-    accent: 'Mela 2026',
-    enquiry: 'Could we discuss the artwork for my event?',
-    question: ['Where will your', 'event be seen?'],
-    prompts: ['Outdoor displays', 'Event posters', 'Campaign design'],
-    swatches: ['#39322a', '#a76830', '#e5b971', '#f1e4c3'],
-    frames: [
-      [
-        'On location',
-        'sawan-mela',
-        'An outdoor announcement for ABMMS at Sivasagar’s clock tower. A warm ivory panel stands out against the evening sky.',
-        'portrait',
-      ],
-      [
-        'At a distance',
-        'sawan-mela',
-        'The event name sits high on the panel, where passing visitors can see it against the dark structure of the tower.',
-        'detail',
-        '67% 45%',
-      ],
-    ],
-    related: ['harmony-exhibition-2026', 'jewellery-house-by-harshitah'],
-  },
   'bhajan-jamming-2026': {
     accent: 'Jamming 2026',
     enquiry: 'Could we discuss a design for my gathering?',
