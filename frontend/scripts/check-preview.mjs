@@ -102,6 +102,11 @@ try {
     )
     played.add(info[0])
   }
+  await go('/contact?offering=business-automation')
+  assert.equal(
+    await p.locator('.project-enquiry [name="service"]').inputValue(),
+    'AI & Business Automation',
+  )
   await go('/')
   await check('home')
   assert.equal(await p.locator('h1').textContent(), 'Design with character.')

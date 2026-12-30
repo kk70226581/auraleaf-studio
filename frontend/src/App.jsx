@@ -94,6 +94,23 @@ export default function App() {
     if (target) {
       target.scrollIntoView()
       if (hash === '#main') target.focus({ preventScroll: true })
+      // On a cold visit, swapping in the studio fonts can move a deep link
+      // behind the fixed header. Restore it unless the visitor has moved on.
+      if (document.fonts.status === 'loading') {
+        const controller = new AbortController()
+        const cancel = () => controller.abort()
+        for (const event of ['wheel', 'touchstart', 'keydown', 'pointerdown'])
+          window.addEventListener(event, cancel, {
+            passive: true,
+            signal: controller.signal,
+          })
+        document.fonts.ready.then(() => {
+          if (!controller.signal.aborted)
+            target.scrollIntoView({ behavior: 'instant' })
+          cancel()
+        })
+        return cancel
+      }
     } else window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname, hash, key, navigate])
   useEffect(() => {

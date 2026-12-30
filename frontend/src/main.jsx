@@ -32,7 +32,9 @@ const root = document.getElementById('root')
 const params = new URLSearchParams(location.search)
 const customView =
   location.hash.startsWith('#story-') ||
-  ['saved', 'service', 'project', 'item'].some((key) => params.has(key))
+  ['saved', 'service', 'offering', 'project', 'item'].some((key) =>
+    params.has(key),
+  )
 if (
   !customView &&
   root.dataset.page === (location.pathname.replace(/\/+$/, '') || '/')
