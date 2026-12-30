@@ -1,3 +1,4 @@
+import EnquiryForm from './EnquiryForm'
 import { stories } from './projectStories'
 import { choicesFor } from './serviceGuides'
 import { useState } from 'react'
@@ -38,7 +39,7 @@ export default function Contact({ services, projects, fullPage = false }) {
   const choices = choicesFor(service, params)
   const topic = service?.title || (project && 'a project like ' + project.title)
   const message =
-    'Hi Rekha, I’d like to discuss ' +
+    'Hi Auraleaf, I’d like to discuss ' +
     (topic || 'a new project') +
     ' with Auraleaf Studio.' +
     (choices.length ? '\nI’m interested in ' + choices.join(', ') + '.' : '') +
@@ -59,9 +60,16 @@ export default function Contact({ services, projects, fullPage = false }) {
       <div className="wrap contact-layout">
         <div>
           <Heading>
-            Let’s <em>talk.</em>
+            Let’s work <em>together.</em>
           </Heading>
-          {topic && <p className="intro">About {topic}</p>}
+          {topic ? (
+            <p className="intro">About {topic}</p>
+          ) : (
+            <p className="intro">
+              Send a brief or get in touch directly. We’ll discuss your goals,
+              timing and the right scope for your project.
+            </p>
+          )}
           {interests.length > 0 && (
             <ul className="enquiry-items">
               {interests.map((name) => (
@@ -84,45 +92,50 @@ export default function Contact({ services, projects, fullPage = false }) {
               </Link>
             </>
           )}
-        </div>
-        <div className="contact-choices">
-          {references.length > 0 && (
-            <label className="include-saved">
-              <input
-                type="checkbox"
-                checked={include}
-                onChange={(e) => setInclude(e.target.checked)}
-              />
-              Include saved examples ({references.length})
-            </label>
-          )}
-          <div className="contact-actions">
-            <a
-              className="button light"
-              href={whatsapp + '?text=' + encodeURIComponent(message)}
-            >
-              <MessageCircle size={19} /> WhatsApp
-            </a>
-            <div className="direct-links">
-              {channels.slice(0, 2).map(([label, href, display, Icon]) => (
-                <a
-                  key={label}
-                  className="button"
-                  href={
-                    label === 'Email'
-                      ? href +
-                        '?subject=Project%20enquiry&body=' +
-                        encodeURIComponent(message)
-                      : href
-                  }
-                  title={display}
-                >
-                  <Icon size={18} /> {label === 'Phone' ? 'Call' : label}
-                </a>
-              ))}
+          <div className="contact-choices">
+            {references.length > 0 && (
+              <label className="include-saved">
+                <input
+                  type="checkbox"
+                  checked={include}
+                  onChange={(e) => setInclude(e.target.checked)}
+                />
+                Include saved examples ({references.length})
+              </label>
+            )}
+            <div className="contact-actions">
+              <a
+                className="button light"
+                href={whatsapp + '?text=' + encodeURIComponent(message)}
+              >
+                <MessageCircle size={19} /> WhatsApp
+              </a>
+              <div className="direct-links">
+                {channels.slice(0, 2).map(([label, href, display, Icon]) => (
+                  <a
+                    key={label}
+                    className="button"
+                    href={
+                      label === 'Email'
+                        ? href +
+                          '?subject=Project%20enquiry&body=' +
+                          encodeURIComponent(message)
+                        : href
+                    }
+                    title={display}
+                  >
+                    <Icon size={18} /> {label === 'Phone' ? 'Call' : label}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
+        <EnquiryForm
+          key={search}
+          service={service}
+          context={topic || (include && references.length) ? message : ''}
+        />
       </div>
     </section>
   )

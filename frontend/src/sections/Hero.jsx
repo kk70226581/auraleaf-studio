@@ -14,7 +14,7 @@ import {
 } from 'lucide-react'
 import FilmPlayer, { films } from '../components/FilmPlayer'
 import { Preview } from './Portfolio'
-import { journeyPost, plantIdentityPost } from '../projectLinks'
+import { plantIdentityPost } from '../projectLinks'
 import { useTimedSlides } from '../hooks/useTimedSlides'
 
 const harmonySlug = 'harmony-exhibition-2026'
@@ -36,24 +36,6 @@ const exhibits = [
     film: 'harmony-campaign',
     ratio: '666/1000',
     alt: 'Harmony Exhibition countdown invitation with tea and yellow roses',
-  },
-  {
-    title: 'Amyra Turns One',
-    kind: 'Birthday invitation',
-    to: '/portfolio/amyra-turns-one',
-    photo: 'amyra-still',
-    film: 'amyra',
-    alt: 'Amyra in a pink dress with gold butterflies and balloons',
-  },
-  {
-    title: 'My IIM Journey',
-    kind: 'Photo journal · JHBH',
-    to: jhbh + '#journey',
-    photo: 'iim-01-preview',
-    ratio: '420/521',
-    original: '/media/iim-01.jpg',
-    alt: 'Opening page of the IIM Lucknow photo journal',
-    instagram: journeyPost,
   },
   {
     title: 'The Plant Pantry',
@@ -93,29 +75,7 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
       }
       placements.set(print, position)
       if (reduced || !width) continue
-      if (!old) {
-        // Unfold the two side prints once. The main artwork is readable immediately.
-        const side = Number(print.dataset.place)
-        if (side) {
-          position.animation = print.animate(
-            [
-              {
-                opacity: 0,
-                rotate: '0deg',
-                transform: 'translateX(' + -side * 68 + '%) scale(.93)',
-              },
-              { opacity: 1, rotate: position.rotate, transform: 'none' },
-            ],
-            {
-              duration: 850,
-              delay: side < 0 ? 80 : 155,
-              fill: 'backwards',
-              easing: 'cubic-bezier(.2,.76,.2,1)',
-            },
-          )
-        }
-        continue
-      }
+      if (!old) continue
       if (old.rowWidth !== row.clientWidth) continue
       const dx = old.left - left + (old.width - width) / 2
       const wrap = !old.width || Math.abs(dx) > row.clientWidth * 0.57
@@ -143,7 +103,7 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
     count,
     {
       autoplay: true,
-      duration: 5200,
+      duration: 9500,
       suspended: watching || focused || dragging,
     },
   )
@@ -221,7 +181,7 @@ function OpeningGallery({ watching, onExpand, onWatch }) {
         onBlur={() => setFocused(false)}
       >
         {exhibits.map((work, i) => {
-          const offset = ((i - active + count + 2) % count) - 2
+          const offset = ((i - active + count + 1) % count) - 1
           const artwork = (
             <img
               className={
@@ -392,12 +352,13 @@ export default function Hero({ projects }) {
             </em>
           </h1>
           <p className="cover-description">
-            An online creative studio for branding, social media content, brand
-            videos and websites.
+            Auraleaf is an online creative studio bringing creativity, strategy
+            and technology together across branding, social media, video,
+            websites and AI automation.
           </p>
           <div className="cover-links">
-            <Link className="scroll-link" to="#portfolio">
-              View work <ArrowDownRight size={17} />
+            <Link className="scroll-link" to="#contact">
+              Start a Project <ArrowDownRight size={17} />
             </Link>
             <Link className="ink-link" to="#services">
               Explore services <ArrowDown size={16} aria-hidden="true" />

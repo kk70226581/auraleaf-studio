@@ -89,10 +89,10 @@ async function test(engine) {
     await button('Show featured projects').tap()
     assert.equal(await link('.menu-services').count(), 0)
     await link('.mobile-nav .menu-projects a').last().tap()
-    await page.waitForURL(/amyra-turns-one/)
+    await page.waitForURL(/harmony-exhibition-2026/)
     await page
       .locator('.work-hero h1')
-      .filter({ hasText: /Amyra Turns One/i })
+      .filter({ hasText: /Harmony Exhibition/i })
       .waitFor()
     await closed()
     await button('Open menu').tap()

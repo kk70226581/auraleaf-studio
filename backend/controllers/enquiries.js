@@ -20,9 +20,24 @@ export async function createEnquiry(req, res) {
     !body ||
     typeof body !== 'object' ||
     Array.isArray(body) ||
-    body.website
+    body.website ||
+    body.company_url
   ) {
     return res.status(422).json({ message: 'Please check the enquiry form.' })
+  }
+  // The studio form sends an optional service category and project context.
+  // Keep accepting legacy catalogue submissions with a required service slug.
+  const studioForm = Object.hasOwn(body, 'brief')
+  if (studioForm) {
+    const { brief, context = '', service = '' } = body
+    if (
+      typeof brief !== 'string' || brief.trim().length < 10 || brief.length > 2000 ||
+      typeof context !== 'string' || context.length > 2000 ||
+      typeof service !== 'string' || service.length > 120
+    )
+      return res.status(422).json({ error: 'Please check your project details.' })
+    body.message = brief
+    body.service = service.trim() || 'General enquiry'
   }
   const data = {}
   const errors = {}
@@ -45,11 +60,14 @@ export async function createEnquiry(req, res) {
   ) {
     errors.phone = 'Enter a valid phone number.'
   }
-  const services = await activeServices()
-  const service = services.find(
-    (item) => item.slug === data.service || item.title === data.service,
-  )
-  if (!service) errors.service = 'Choose a service from the list.'
+  if (!studioForm) {
+    const services = await activeServices()
+    const service = services.find(
+      (item) => item.slug === data.service || item.title === data.service,
+    )
+    if (!service) errors.service = 'Choose a service from the list.'
+    else data.service = service.slug
+  }
   if (Object.keys(errors).length)
     return res
       .status(422)
@@ -57,10 +75,11 @@ export async function createEnquiry(req, res) {
   const record = {
     ...data,
     email: data.email.toLowerCase(),
-    service: service.slug,
+    ...(studioForm && body.context ? { context: body.context.trim() } : {}),
   }
-  if (hasDatabase()) await Enquiry.create(record)
-  else if (useLocalInbox) await saveLocalEnquiry(record)
+  let reference
+  if (hasDatabase()) reference = (await Enquiry.create(record)).id
+  else if (useLocalInbox) reference = await saveLocalEnquiry(record)
   else
     return res
       .status(503)
@@ -71,6 +90,7 @@ export async function createEnquiry(req, res) {
   res
     .status(201)
     .json({
+      reference,
       message: 'Your enquiry has been saved in the private preview inbox.',
     })
 }

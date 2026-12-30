@@ -48,7 +48,10 @@ try {
   }
   const check = async (label) => {
     assert.equal(await p.locator('h1').count(), 1, label)
-    assert.equal(await p.locator('.contact form').count(), 0)
+    assert.equal(
+      await p.locator('.contact form').count(),
+      await p.locator('main #contact').count(),
+    )
     const dims = await p.evaluate(() => [
       document.documentElement.scrollWidth,
       window.innerWidth,
@@ -104,7 +107,7 @@ try {
   assert.equal(await p.locator('h1').textContent(), 'Design with character.')
   assert.equal(
     await p.locator('.cover-description').textContent(),
-    'An online creative studio for branding, social media content, brand videos and websites.',
+    'Auraleaf is an online creative studio bringing creativity, strategy and technology together across branding, social media, video, websites and AI automation.',
   )
   assert.equal(
     await p
@@ -113,28 +116,19 @@ try {
     0,
   )
   assert.equal(
-    await p.locator('.footer-talk a[href^="tel:"]').getAttribute('href'),
+    await p.locator('.contact-actions a[href^="tel:"]').getAttribute('href'),
     'tel:+919101480274',
   )
-  const previews = p.locator('#services .service-preview')
-  assert.equal(await previews.count(), 3)
-  for (const [index, service] of catalog.services.slice(0, 3).entries()) {
-    const preview = previews.nth(index)
-    assert.ok(
-      (await preview.getAttribute('href')).endsWith(
-        '/services/' + service.slug,
-      ),
-    )
-    assert.ok((await preview.locator('p').innerText()).trim())
-    await preview.scrollIntoViewIfNeeded()
-    await preview.locator('img').evaluate((i) => i.decode())
+  const offers = p.locator('#services details')
+  assert.equal(await offers.count(), 5)
+  for (const offer of await offers.all()) {
+    await offer.locator('summary').tap()
+    await offer.getByText('What Your Brand Receives').waitFor()
+    assert.ok((await offer.locator('li').count()) >= 4)
+    assert.match(await offer.locator('a').getAttribute('href'), /services\//)
+    await offer.locator('summary').tap()
   }
   await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
-  assert.deepEqual(await p.locator('.service-preview h3').allTextContents(), [
-    'Website Design',
-    'Monthly Social Content',
-    'Brand Identity',
-  ])
   assert.equal(await p.locator('#home + #services + #portfolio').count(), 1)
   assert.ok((await p.locator('#services-title').boundingBox()).y < 844)
   await p.locator('.cover-links a[href$="#services"]').tap()
@@ -142,7 +136,7 @@ try {
   assert.ok(serviceTop >= 60 && serviceTop < 100)
   await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
   assert.equal(await p.locator('#portfolio a[href*=sawan-mela]').count(), 0)
-  assert.equal(await p.locator('#journal, #films, #process').count(), 0)
+  assert.equal(await p.locator('#journal, #films').count(), 0)
   await p.locator('.cover-carousel').waitFor()
   const slides = p.locator('.cover-print')
   await p.locator('.cover-neighbour.after').tap()
@@ -154,8 +148,6 @@ try {
   const destinations = [
     'jewellery-house-by-harshitah',
     'harmony-exhibition-2026',
-    'amyra-turns-one',
-    'jewellery-house-by-harshitah#journey',
     'the-plant-pantry',
   ]
   assert.equal(await slides.count(), destinations.length)
@@ -210,13 +202,11 @@ try {
       await p.getByLabel('Close preview').tap()
       await p.locator('.lightbox').waitFor({ state: 'detached' })
     }
-    if (i === 3 || i === 4) {
+    if (i === 2) {
       assert.equal(await source.getAttribute('target'), '_blank')
       assert.equal(
         await source.getAttribute('href'),
-        i === 4
-          ? 'https://www.instagram.com/p/DeLk14HD9Xq/'
-          : 'https://www.instagram.com/p/DghpWCFI5Nm/',
+        'https://www.instagram.com/p/DeLk14HD9Xq/',
       )
     } else {
       assert.equal(await source.count(), 0)
@@ -227,13 +217,14 @@ try {
             .querySelector('.cinema video')
             ?.currentSrc.endsWith('/' + file + '.mp4') &&
           document.querySelector('.cinema video').currentTime > 0,
-        ['jhbh-tourmaline', 'harmony-campaign', 'amyra'][i],
+        ['jhbh-tourmaline', 'harmony-campaign'][i],
       )
       await p.getByLabel('Close films').tap()
     }
   }
-  await p.getByLabel('Previous project', { exact: true }).tap()
   await mainLink.tap()
+  await p.waitForURL('**/portfolio/the-plant-pantry')
+  await go('/portfolio/jewellery-house-by-harshitah#journey')
   await p.locator('#journey').waitFor()
   assert.ok(p.url().endsWith('/portfolio/jewellery-house-by-harshitah#journey'))
   assert.equal(
@@ -262,19 +253,10 @@ try {
   await p.keyboard.press('Escape')
   assert.equal(await p.locator('.cinema').count(), 0)
   await go('/about')
-  await p.locator('.process-map button').last().tap()
-  await p.getByText('Ready to share', { exact: true }).waitFor()
-  // Reduced motion starts paused. Explicit playback should loop from Craft to Understand.
-  const processHeight = async () =>
-    (await p.locator('#step-info').boundingBox()).height
-  const initialHeight = await processHeight()
-  await p.getByLabel('Play process steps').tap()
-  await p.getByRole('button', { name: 'Understand', pressed: true }).waitFor()
-  await p.getByLabel('Pause process steps').tap()
-  assert.equal(await processHeight(), initialHeight)
-  await p.locator('.process-map button').nth(1).tap()
-  await p.getByText('A visual direction', { exact: true }).waitFor()
-  assert.equal(await processHeight(), initialHeight)
+  assert.deepEqual(
+    await p.locator('#process li h3').allTextContents(),
+    catalog.process.map((x) => x.title),
+  )
   await go('/films')
   await check('Film Room')
   assert.equal(await p.locator('#films .screening-art').count(), 15)
@@ -305,7 +287,9 @@ try {
   )
   await p.locator('.nav-cta').tap()
   await p.getByText('Include saved examples', { exact: false }).tap()
-  for (const a of await p.locator('.contact a:not([href^="tel:"])').all())
+  for (const a of await p
+    .locator('.contact-actions a:not([href^="tel:"])')
+    .all())
     assert.match(
       decodeURIComponent(await a.getAttribute('href')),
       /Harmony Exhibition 2026/,
@@ -317,11 +301,12 @@ try {
 
   await p.locator('.scroll-link').tap()
   await p.waitForTimeout(220)
-  assert.ok((await p.locator('#portfolio').boundingBox()).y < 100)
-  assert.deepEqual(
-    await p.locator('.project h3').allTextContents(),
-    catalog.projects.filter((x) => x.featured).map((x) => x.title),
-  )
+  assert.ok(Math.abs((await p.locator('#contact').boundingBox()).y - 78) < 12)
+  assert.deepEqual(await p.locator('.project h3').allTextContents(), [
+    'Jewellery House by Harshitah',
+    'Harmony Exhibition 2026',
+    'The Plant Pantry',
+  ])
   await p.locator('#portfolio .all-link').tap()
   await p.getByLabel('Search projects').waitFor()
   assert.deepEqual(
@@ -483,10 +468,8 @@ try {
   await p.getByLabel('Close films').tap()
   await go('/')
   const founder = p.locator('#about')
-  assert.match(
-    await founder.locator('a.button').getAttribute('href'),
-    /^https:\/\/wa\.me\/919101480274\?text=Hi%20Rekha/,
-  )
+  assert.equal(await founder.locator('li').count(), 4)
+  assert.equal(await founder.locator('a').getAttribute('href'), '/about')
   await founder.getByLabel('Open studio moodboard').tap()
   for (const file of [
     'studio-wall',

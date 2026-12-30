@@ -23,6 +23,7 @@ export async function saveLocalEnquiry(data) {
       { flag: 'wx', mode: 0o600 },
     )
     await rename(pending, join(directory, id + '.json'))
+    return id
   } finally {
     await rm(pending, { force: true })
   }

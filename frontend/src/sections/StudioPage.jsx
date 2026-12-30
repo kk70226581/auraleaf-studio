@@ -22,7 +22,7 @@ import {
 } from 'lucide-react'
 import FilmPlayer, { films } from '../components/FilmPlayer'
 import { StudioGallery, scenes } from './StudioGallery'
-import { Process, FAQ } from './Studio'
+import { Process, FAQ, Disciplines } from './Studio'
 
 const projectFilms = [
   'jewellery-house-by-harshitah',
@@ -45,7 +45,7 @@ const playlist = [
 export const studioQuestions = [
   [
     'Who will I work with?',
-    'Rekha Bukhredia leads each project. You’ll discuss the brief, review a design direction with her and give feedback before the final artwork is prepared.',
+    'Rekha Bukhredia leads creative direction. At the start of your project, we’ll introduce the collaborators working on your brief and agree on who will handle reviews.',
   ],
   [
     'Can I bring an existing identity?',
@@ -257,13 +257,13 @@ export default function StudioPage({ founder, process, openGuide }) {
             <em>Auraleaf.</em>
           </h1>
           <p>
-            A look at the sketches, colours and people behind our brand
-            identities, invitations and films.
+            We bring creative and technical specialists together to shape how
+            your brand looks, speaks and works online.
           </p>
           <div className="studio-actions">
             <Link to="#founder" className="button dark">
               <UserRound size={18} />
-              Meet Rekha
+              Meet the studio
             </Link>
             <button className="ink-link" onClick={() => setViewer('films')}>
               <Play size={15} fill="currentColor" />
@@ -307,30 +307,19 @@ export default function StudioPage({ founder, process, openGuide }) {
             </Link>
           </div>
           <div className="founder-text">
-            <p className="eyebrow">
-              <Sprout />
-              {founder.role}
-            </p>
             <h2>
-              Rekha <em>Bukhredia.</em>
+              Working <em>together.</em>
             </h2>
-            <p>
-              You’ll work directly with Rekha, from sharing your first
-              references to reviewing the final artwork.
-            </p>
-            <p>
-              For Jewellery House by Harshitah, she drew attention to a weaver’s
-              hands and a single gold thread. For Harmony Exhibition, a gold
-              countdown card became the centrepiece of the campaign.
-            </p>
+            <p>{founder.description}</p>
+            <Disciplines />
             <div className="studio-actions">
               <Link className="button dark" to="/contact">
                 <MessageCircle size={18} />
-                Talk to Rekha
+                Start a Project
               </Link>
               <a className="ink-link" href={founder.linkedin}>
                 <Linkedin size={17} />
-                LinkedIn
+                Rekha on LinkedIn
               </a>
             </div>
           </div>

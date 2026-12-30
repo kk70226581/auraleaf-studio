@@ -1,0 +1,437 @@
+/* Shared editorial sections for the home, studio and services pages. */
+.wrap.offers,
+.wrap.studio-process,
+.wrap.contact-layout,
+.wrap.about-layout,
+.wrap.portfolio:not(.page-start) {
+  width: min(90%, 1500px);
+}
+.cover .cover-description {
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+.cover h1 svg path,
+.cover-track::before {
+  animation: none;
+}
+.offers,
+.studio-process,
+.contact {
+  scroll-margin-top: 78px;
+}
+.offers {
+  padding-block: clamp(40px, 4.2vw, 76px);
+}
+.offers h2 em,
+.studio-process h2 em {
+  color: var(--brass);
+}
+.offers .shortcut-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 clamp(22px, 2.6vw, 42px);
+}
+.offers .shortcut-title h2,
+.studio-process h2,
+.about-copy h2,
+.contact:not(.page-start) h2 {
+  font-size: clamp(2.65rem, 4.7vw, 5rem);
+  line-height: 1.04;
+}
+.offers .ink-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: 40px;
+}
+.offer-list {
+  border-bottom: 1px solid var(--line);
+}
+.offer-list details {
+  border-top: 1px solid var(--line);
+}
+.offer-list summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) 36px;
+  gap: clamp(18px, 3.3vw, 62px);
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+  padding: clamp(19px, 1.8vw, 30px) 0;
+}
+.offer-list summary::-webkit-details-marker {
+  display: none;
+}
+.offer-name {
+  display: flex;
+  gap: clamp(14px, 1.5vw, 26px);
+  align-items: center;
+  font: 500 clamp(1.65rem, 2.25vw, 2.65rem)/1.1 var(--serif);
+  letter-spacing: -0.041em;
+  text-wrap: balance;
+}
+.offer-name svg {
+  width: clamp(22px, 2vw, 32px);
+  height: auto;
+  flex: none;
+  color: var(--brass);
+}
+.offer-description,
+.scope-note,
+.studio-process li p {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.13vw, 1.21rem);
+  line-height: 1.52;
+  text-wrap: pretty;
+}
+.offer-more {
+  justify-self: center;
+  color: var(--brass);
+}
+.offer-list details[open] .offer-more {
+  transform: rotate(45deg);
+}
+.offer-list summary:hover .offer-name,
+.offer-list details[open] .offer-name {
+  color: var(--brass);
+}
+.offer-scope {
+  padding: clamp(20px, 2.1vw, 36px);
+  margin: 0 0 22px;
+  background: #f1ede2;
+  border-radius: 4px;
+}
+.offer-scope h3 {
+  font: 500 1rem/1.4 var(--sans);
+  letter-spacing: 0.03em;
+}
+.offer-scope ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 26px;
+  margin: 16px 0 12px;
+  color: var(--muted);
+  list-style: disc;
+  padding-left: 1.05em;
+}
+.offer-scope li::marker {
+  color: var(--brass);
+}
+.scope-note {
+  margin-top: 18px;
+  font-size: 1rem;
+}
+#service-guides {
+  scroll-margin-top: 90px;
+  padding-top: 0;
+}
+.portfolio:not(.page-start) {
+  padding-block: clamp(44px, 4.9vw, 84px);
+  border-top: 1px solid var(--line);
+}
+.portfolio:not(.page-start) .project-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.2vw, 36px);
+}
+.portfolio:not(.page-start) .project-image {
+  aspect-ratio: 1/1.02;
+}
+.portfolio:not(.page-start) .project-image a > img {
+  padding: 0;
+}
+.portfolio:not(.page-start)
+  .project-image
+  a
+  > img[src$='harmony-exhibition.webp'] {
+  padding: 3%;
+}
+.portfolio:not(.page-start) .project-meta {
+  margin-top: 17px;
+}
+.work-note .journey-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.portfolio:not(.page-start) .work-note {
+  display: block;
+  margin-top: 9px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.disciplines {
+  padding: 0;
+  list-style: none;
+  margin: 22px 0;
+  max-width: 48ch;
+}
+.disciplines li {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  font-size: clamp(1rem, 1.22vw, 1.25rem);
+  line-height: 1.38;
+}
+.disciplines li::before {
+  content: '';
+  width: 16px;
+  height: 1px;
+  background: var(--brass);
+  flex: none;
+}
+.about-copy .intro {
+  max-width: 43ch;
+  margin: 20px 0;
+}
+.about-copy .about-actions {
+  margin-top: 10px;
+}
+.studio-process ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(23px, 3vw, 55px);
+  margin-top: clamp(28px, 3.5vw, 56px);
+  padding: 0;
+  list-style: none;
+}
+.studio-process li {
+  border-top: 1px solid #b59b70;
+  padding-top: 16px;
+}
+.studio-process li span {
+  color: var(--brass);
+  letter-spacing: 0.13em;
+  font-size: 0.9rem;
+}
+.studio-process li h3 {
+  font-size: clamp(1.75rem, 2.25vw, 2.6rem);
+  line-height: 1.06;
+  min-height: 2.12em;
+  text-wrap: balance;
+  margin: 12px 0;
+}
+.contact.section .contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 110px);
+}
+.contact .contact-choices {
+  margin-top: 28px;
+}
+.contact .contact-actions,
+.contact .direct-links {
+  justify-content: flex-start;
+}
+.contact .contact-actions .button {
+  min-height: 46px;
+  padding: 10px 16px;
+  gap: 8px;
+}
+.project-enquiry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  position: relative;
+}
+.project-enquiry label {
+  display: block;
+  font-weight: 500;
+  font-size: 1rem;
+}
+.project-enquiry label span {
+  font-weight: 400;
+  color: #e2e5d7;
+}
+.project-enquiry :is(input:not(.enquiry-trap), textarea, select) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #fcfaf47a;
+  border-radius: 4px;
+  color: var(--paper);
+  background: #ffffff08;
+  padding: 11px 14px;
+  font: 400 1rem/1.48 var(--sans);
+  margin-top: 7px;
+}
+.project-enquiry option {
+  background: var(--paper);
+  color: var(--forest);
+}
+.project-enquiry textarea {
+  resize: vertical;
+}
+.project-enquiry textarea::placeholder {
+  color: #d1d7cf;
+}
+.project-enquiry :focus-visible {
+  outline: 2px solid #f1d198;
+  outline-offset: 3px;
+}
+.enquiry-trap {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.form-wide {
+  grid-column: 1/-1;
+}
+.enquiry-send {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.enquiry-send .button {
+  flex: none;
+}
+.enquiry-send p {
+  color: #e0e5db;
+  font-size: 0.94rem;
+  max-width: 38ch;
+  line-height: 1.45;
+}
+.enquiry-send a,
+.enquiry-receipt .ink-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.enquiry-receipt h3 {
+  font-size: clamp(2rem, 3vw, 3.3rem);
+  margin: 16px 0;
+}
+.enquiry-receipt .ink-link {
+  margin-top: 22px;
+  color: var(--paper);
+}
+.project-enquiry [role='alert'] {
+  color: #ffdcad;
+}
+@media (max-width: 1000px) {
+  .studio-process ol {
+    grid-template-columns: 1fr 1fr;
+  }
+  .studio-process li h3 {
+    min-height: 0;
+  }
+  .contact.section .contact-layout {
+    gap: 32px;
+  }
+  .enquiry-send {
+    flex-wrap: wrap;
+  }
+  .offer-scope ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 820px) {
+  .contact.section .contact-layout {
+    grid-template-columns: 1fr;
+  }
+  .contact .intro {
+    max-width: 46ch;
+  }
+  .offer-list summary {
+    grid-template-columns: 1fr 28px;
+    gap: 10px;
+  }
+  .offer-description {
+    grid-column: 1/2;
+    padding-left: 36px;
+  }
+  .offer-more {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .offer-name {
+    font-size: clamp(1.48rem, 4.6vw, 2rem);
+  }
+  .portfolio:not(.page-start) .project-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .portfolio:not(.page-start) .project {
+    max-width: 510px;
+    margin-inline: auto;
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .offers .shortcut-title h2 {
+    font-size: clamp(2rem, 8vw, 2.8rem);
+  }
+  .offers .shortcut-title .ink-link {
+    font-size: 0.94rem;
+    gap: 4px;
+  }
+  .offer-scope ul,
+  .studio-process ol,
+  .project-enquiry {
+    grid-template-columns: 1fr;
+  }
+  .offer-description {
+    padding-left: 36px;
+    font-size: 0.97rem;
+    line-height: 1.43;
+    grid-column: 1/-1;
+  }
+  .offer-name {
+    text-wrap: pretty;
+  }
+  .studio-process li {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 9px 8px;
+    align-items: baseline;
+  }
+  .studio-process li h3 {
+    margin: 0;
+  }
+  .studio-process li p {
+    grid-column: 2;
+  }
+  .contact .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .contact .direct-links {
+    display: flex;
+    gap: 10px;
+  }
+  .contact .contact-actions .button {
+    width: auto;
+    padding: 8px 12px;
+  }
+  .project-enquiry {
+    gap: 16px;
+  }
+  .enquiry-send {
+    gap: 12px;
+  }
+  .enquiry-send .button {
+    width: 100%;
+    justify-content: center;
+  }
+  .cover-links {
+    gap: 8px 16px;
+  }
+}
+@media (max-width: 370px) {
+  .offers .shortcut-title {
+    flex-wrap: wrap;
+  }
+  .cover-links .scroll-link {
+    padding-inline: 10px;
+  }
+  .cover-links {
+    gap: 8px;
+  }
+}

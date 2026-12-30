@@ -246,7 +246,7 @@ export function ProjectHero({
 export function ProjectConversation({ project, story }) {
   const [chosen, setChosen] = useState([])
   const message =
-    'Hi Rekha, I saw ' +
+    'Hi Auraleaf, I saw ' +
     project.title +
     ' on Auraleaf Studio. ' +
     (chosen.length
@@ -263,7 +263,7 @@ export function ProjectConversation({ project, story }) {
       <div>
         <p className="eyebrow">
           <MessageCircle size={17} />
-          Talk to Rekha
+          Talk to the studio
         </p>
         <h2>
           {story.question[0]} <em>{story.question[1]}</em>

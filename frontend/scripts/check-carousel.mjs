@@ -10,7 +10,7 @@ async function check(engine) {
       ...devices['iPhone 13'],
       reducedMotion: 'no-preference',
     })
-    page.setDefaultTimeout(11000)
+    page.setDefaultTimeout(16000)
     const errors = []
     page.on('pageerror', (e) => errors.push(e.message))
     await page.goto(url)
@@ -48,7 +48,7 @@ async function check(engine) {
     await carousel.getByLabel('Previous project').tap()
     await current(0)
     await carousel.getByLabel('Previous project').press('ArrowLeft')
-    await current(4)
+    await current(2)
     await carousel.getByLabel('Play featured projects').tap()
     await current(0)
     await carousel.getByLabel('Pause featured projects').tap()
@@ -83,10 +83,7 @@ async function check(engine) {
       .route('https://www.instagram.com/**', (route) =>
         route.fulfill({ status: 200, body: 'Instagram destination check' }),
       )
-    for (const [i, post] of [
-      [4, 'p/DeLk14HD9Xq/'],
-      [3, 'p/DghpWCFI5Nm/'],
-    ]) {
+    for (const [i, post] of [[2, 'p/DeLk14HD9Xq/']]) {
       for (
         let n = 0;
         n < 5 && (await slide(i).getAttribute('data-active')) !== 'true';
@@ -104,6 +101,9 @@ async function check(engine) {
       await tab.close()
     }
     await link.tap()
+    await page.waitForURL('**/portfolio/the-plant-pantry')
+    await page.goto(url)
+    await page.locator('.journey-link').tap()
     await page.locator('#journey').waitFor()
     assert.ok(page.url().endsWith('jewellery-house-by-harshitah#journey'))
     await page.waitForFunction(

@@ -10,7 +10,7 @@ import FilmRoom from './sections/FilmRoom'
 import InstagramJournal from './sections/InstagramJournal'
 import Hero from './sections/Hero'
 import Portfolio, { ProjectPage } from './sections/Portfolio'
-import { About, FAQ, Testimonials } from './sections/Studio'
+import { About, FAQ, Process, Testimonials } from './sections/Studio'
 import { Services, ServicePage } from './sections/Services'
 import Contact from './sections/Contact'
 import { useCatalog } from './hooks/useCatalog'
@@ -81,11 +81,9 @@ export default function App() {
     const oldLink =
       pathname === '/' &&
       {
-        '#contact': '/contact',
         '#films': '/films',
         '#concepts': '/films',
         '#journal': '/journal',
-        '#process': '/about#process',
       }[hash]
     if (oldLink) {
       navigate(oldLink, { replace: true })
@@ -145,7 +143,8 @@ export default function App() {
                   <Services services={services} />
                   <Portfolio projects={projects} />
                   <About founder={founder} />
-                  <Testimonials items={testimonials} />
+                  <Process process={process} />
+                  <Contact services={services} projects={projects} />
                 </>
               }
             />
@@ -202,6 +201,7 @@ export default function App() {
           </Routes>
         </main>
         <Footer
+          showInvite={pathname !== '/' && pathname !== '/contact'}
           founder={founder}
           openGuide={openGuide}
           openSearch={openSearch}

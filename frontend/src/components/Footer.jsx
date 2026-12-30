@@ -58,36 +58,38 @@ function ContactLink({ channel }) {
     </div>
   )
 }
-export default function Footer({ founder, openGuide, openSearch }) {
+export default function Footer({ showInvite, founder, openGuide, openSearch }) {
   const { saved } = useSavedWork()
   const [, whatsapp, , Chat] = channels[2]
   const [instagram, profile, , Instagram] = channels[3]
   return (
     <footer id="footer" className="studio-footer">
-      <section className="footer-talk" aria-labelledby="footer-invite">
-        <div className="wrap footer-callout">
-          <div>
-            <h2 id="footer-invite">
-              Have a project <em>in mind?</em>
-            </h2>
-            <div className="footer-actions">
-              <Link to="/contact" className="button light">
-                Start a project <ArrowUpRight size={19} aria-hidden="true" />
-              </Link>
-              <a className="button footer-whatsapp" href={whatsapp}>
-                <Chat size={19} aria-hidden="true" /> WhatsApp
-              </a>
+      {showInvite && (
+        <section className="footer-talk" aria-labelledby="footer-invite">
+          <div className="wrap footer-callout">
+            <div>
+              <h2 id="footer-invite">
+                Have a project <em>in mind?</em>
+              </h2>
+              <div className="footer-actions">
+                <Link to="/contact" className="button light">
+                  Start a project <ArrowUpRight size={19} aria-hidden="true" />
+                </Link>
+                <a className="button footer-whatsapp" href={whatsapp}>
+                  <Chat size={19} aria-hidden="true" /> WhatsApp
+                </a>
+              </div>
+            </div>
+            <div className="footer-engraving" aria-hidden="true" />
+            <div className="footer-direct">
+              <p className="eyebrow">Get in touch</p>
+              {channels.slice(0, 2).map((c) => (
+                <ContactLink key={c[0]} channel={c} />
+              ))}
             </div>
           </div>
-          <div className="footer-engraving" aria-hidden="true" />
-          <div className="footer-direct">
-            <p className="eyebrow">Get in touch</p>
-            {channels.slice(0, 2).map((c) => (
-              <ContactLink key={c[0]} channel={c} />
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
       <div className="wrap footer-main">
         <div className="footer-identity">
           <Brand />

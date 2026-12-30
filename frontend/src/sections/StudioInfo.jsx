@@ -17,7 +17,7 @@ const information = {
     icon: CircleHelp,
     label: 'FAQs',
     introduction:
-      'From a first idea to the files you need, here’s how to plan a project with Rekha.',
+      'From a first idea to the files you need, here’s how to plan a project with the studio.',
     entries: [
       ...studioQuestions,
       ...projectQuestions,
@@ -26,8 +26,8 @@ const information = {
         <>
           Choose a service and build a brief, or{' '}
           <Link to="/contact">contact the studio</Link> with what you need, the
-          number of pieces and your deadline. Rekha can then confirm the scope
-          and cost.
+          number of pieces and your deadline. We can then confirm the scope and
+          cost.
         </>,
       ],
       [
@@ -41,7 +41,7 @@ const information = {
       ],
       [
         'Which files will I receive?',
-        'Tell us where each design will appear. A printer may need a specific PDF format, while a social campaign may need several image sizes or a vertical video. Confirm the formats and any editable files with Rekha when you plan the project.',
+        'Tell us where each design will appear. A printer may need a specific PDF format, while a social campaign may need several image sizes or a vertical video. Confirm the formats and any editable files with the studio when you plan the project.',
       ],
     ],
   },
@@ -73,7 +73,7 @@ const information = {
           <Link to="/portfolio?saved=1">Saved work</Link> or clear site data in
           your browser to remove the list. Site search and the studio guide run
           in your browser. The guide is automated and does not send your
-          questions to Rekha.
+          questions to the studio.
         </>,
       ],
       [
@@ -82,7 +82,7 @@ const information = {
       ],
       [
         'Information you send',
-        'The studio uses the contact information, files and project details you send to reply, prepare a proposal and work with you. Share only what the project needs. Please leave out passwords, payment details and private documents.',
+        'The website form saves your name, email and brief in a private Vercel storage area for the studio. The studio uses the contact information, files and project details you send to reply, prepare a proposal and work with you. Share only what the project needs. Please leave out passwords, payment details and private documents.',
       ],
       [
         'Other websites',

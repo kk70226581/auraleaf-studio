@@ -1,25 +1,21 @@
 import { useTimedSlides } from '../hooks/useTimedSlides'
 import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  MessagesSquare,
-  Pause,
-  Play,
-  Palette,
-  PackageCheck,
-  FileText,
-  SwatchBook,
-  Files,
-  Plus,
-  ArrowUpRight,
-  MessageCircle,
-  Expand,
-  PenTool,
-} from 'lucide-react'
+import { Pause, Play, Plus, ArrowUpRight, Expand } from 'lucide-react'
 import { StudioGallery, scenes } from './StudioGallery'
-import { whatsapp } from '../contactDetails'
+
 const Quote = lazy(() => import('../components/Quote'))
 
+export function Disciplines() {
+  return (
+    <ul className="disciplines">
+      <li>Brand Strategy & Creative Design</li>
+      <li>Social Media & Content Strategy</li>
+      <li>Video & Creative Production</li>
+      <li>Website Development & AI Automation</li>
+    </ul>
+  )
+}
 export function About({ founder }) {
   const [showGallery, setShowGallery] = useState(false)
   return (
@@ -30,34 +26,15 @@ export function About({ founder }) {
     >
       <div className="wrap about-layout">
         <div className="about-copy">
-          <p className="eyebrow">
-            <PenTool size={17} aria-hidden="true" />
-            {founder.role}
-          </p>
           <h2 id="about-heading">
-            Meet <em>Rekha.</em>
+            Meet the <em>studio.</em>
           </h2>
           <p className="intro">
-            You’ll work directly with {founder.name}, from the first sketch to
-            the final artwork.
+            Founded by {founder.name}, Auraleaf brings designers, content
+            creators and developers together around your brief.
           </p>
+          <Disciplines />
           <div className="about-actions">
-            <a
-              className="button dark"
-              href={
-                whatsapp +
-                '?text=' +
-                encodeURIComponent(
-                  'Hi Rekha, I’d like to talk about a project with Auraleaf Studio.',
-                )
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Talk to Rekha on WhatsApp"
-            >
-              <MessageCircle size={18} aria-hidden="true" />
-              Talk to Rekha
-            </a>
             <Link className="ink-link" to="/about">
               About the studio <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
@@ -89,26 +66,6 @@ export function About({ founder }) {
     </section>
   )
 }
-const steps = [
-  {
-    icon: MessagesSquare,
-    result: FileText,
-    title: 'A clear brief',
-    text: 'Share your audience, your deadline and a few references. Together we’ll decide what to make and where it will appear.',
-  },
-  {
-    icon: Palette,
-    result: SwatchBook,
-    title: 'A visual direction',
-    text: 'Compare colours, type and layouts. See how the idea works on a sample piece before the full set takes shape.',
-  },
-  {
-    icon: PackageCheck,
-    result: Files,
-    title: 'Ready to share',
-    text: 'Review the final details, then receive the agreed files for print, social media or your website.',
-  },
-]
 function ProcessOrnament() {
   return (
     <svg
@@ -125,7 +82,30 @@ function ProcessOrnament() {
   )
 }
 
-export function Process({ process, stages = steps }) {
+export function Process({ process, stages }) {
+  if (stages) return <ServiceProcess process={process} stages={stages} />
+  return (
+    <section
+      id="process"
+      className="wrap section studio-process"
+      aria-labelledby="process-heading"
+    >
+      <h2 id="process-heading">
+        How we <em>work.</em>
+      </h2>
+      <ol>
+        {process.map(({ title, description }, i) => (
+          <li key={title}>
+            <span aria-hidden="true">0{i + 1}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+function ServiceProcess({ process, stages }) {
   const [active, setActive] = useState(0)
   const { map, ring, paused, select, toggle } = useTimedSlides(
     active,
@@ -141,7 +121,7 @@ export function Process({ process, stages = steps }) {
     >
       <div className="process-head">
         <h2 id="process-heading">
-          How we <em>work.</em>
+          Inside this <em>service.</em>
         </h2>
         <button
           className="process-toggle"
@@ -235,7 +215,7 @@ export const projectQuestions = [
   ],
   [
     'How are revisions handled?',
-    'Rekha will discuss feedback rounds, approval stages and revisions with you when planning the brief.',
+    'We’ll discuss feedback rounds, approval stages and revisions with you when planning the brief.',
   ],
   [
     'Can you design for print and social?',

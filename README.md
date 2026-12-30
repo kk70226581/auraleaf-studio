@@ -1,12 +1,12 @@
 # Auraleaf Studio
 
-An editorial redesign of the existing MERN site, developed on `redesign/editorial-studio`. Selected Work follows the opening section and links to eight projects under All Work. The birthday invitation uses an original studio sample. The client version and Jewellery Craftsmanship are still pending. Each project and service has a direct URL. The [brand review](BRAND.md) identifies the studio’s content and imagery.
+The homepage introduces Auraleaf’s five service areas before Selected Work. Jewellery House by Harshitah, Harmony Exhibition and The Plant Pantry lead to their full galleries. All ten projects remain available under All Work.
 
 ## Preview features
 
-The opening gallery cycles through five projects every 5.2 seconds. It supports swipes, arrow keys, previous and next controls, and pause. Reduced motion starts it paused. Run `node frontend/scripts/check-carousel.mjs` against the local preview on port 4173 to test the gallery in Chromium and WebKit.
+The opening gallery cycles through three projects every 9.5 seconds. It supports swipes, arrow keys, previous and next controls, and pause. Reduced motion starts it paused. Run `node frontend/scripts/check-carousel.mjs` against the local preview on port 4173 to test the gallery in Chromium and WebKit.
 
-Studio concepts pairs two art studies with colour palettes and an invitation film. Visitors can search the portfolio and save projects in their browser. The enquiry links let visitors include saved titles in a WhatsApp or email draft. No enquiry is sent automatically.
+Visitors can search the portfolio, save projects in their browser and attach their choices to an enquiry. WhatsApp and email open drafts for the visitor to review.
 
 ## Run the prototype
 
@@ -28,19 +28,27 @@ The built website and API share http://127.0.0.1:5000. Set `PORT` to use another
 
 ## Enquiries
 
-The frontend offers WhatsApp, email and phone contact. The private preview has no live Gmail or Google Sheets integration. It keeps the enquiry form hidden and passes project or service context into WhatsApp. No message is sent automatically.
+### Vercel inbox
 
-The existing backend is separate from the preview. Its enquiry endpoint validates incoming submissions. A successful write returns HTTP 201. The enquiry endpoint accepts a name, email, service slug or title and project description, plus optional phone and budget. Invalid fields return HTTP 422. The endpoint includes a request-size limit, honeypot, origin policy and rate limit.
+The homepage and `/contact` submit to `api/enquiries.js`. A successful submission displays an on-page receipt after a private write to Vercel Blob. There are no automated email notifications, visitor emails or Google Sheets updates. Check the inbox regularly and reply using the email provided.
+
+1. In the studio’s Vercel dashboard open **Storage → auraleaf-enquiries**.
+2. Open `preview/` for test submissions or `enquiries/` for production. Choose the UTC date folder and open the JSON record for the brief and any selected examples.
+3. Restrict storage access to authorised team members. Keep `BLOB_READ_WRITE_TOKEN` server-side and out of Git. Never copy submissions into the site’s public folders.
+
+### Express development server
+
+Local Express uses the same form fields and returns a receipt on HTTP 201. It also accepts legacy requests with a service slug or title and `message`.
 
 - Local development without a MongoDB URI saves one private JSON record per enquiry under `backend/.local/enquiries/`. This directory is outside the static site and excluded from Git. `AURALEAF_INBOX_DIR` overrides its location.
 - For MongoDB, copy `backend/.env.example` to `backend/.env`, set `MONGODB_TEST_URI` to a dedicated `auraleaf_prototype_test` database, run `npm run seed -w backend` and restart Express. The seed updates catalogue records by slug and preserves existing enquiries.
-- Production mode requires MongoDB for submissions. An unavailable configured database returns HTTP 503. The form stores enquiries only. Direct email, phone, WhatsApp and social links remain available separately.
+- Express production mode requires MongoDB for submissions. An unavailable configured database returns HTTP 503. The form stores enquiries only. Direct email, phone, WhatsApp and social links remain available separately.
 
 `GET /api/health` identifies the storage mode. Catalogue routes are `/api/services`, `/api/projects`, `/api/projects/:slug` and `/api/testimonials`. Submit an enquiry to `POST /api/enquiries`.
 
 ## Rendering and deployment settings
 
-The build prerenders the homepage, studio, portfolio, services, contact, eight project pages, eight service pages and a dedicated 404. Express serves compressed responses and immutable fingerprinted assets. Project films load on demand. The site bundles images, MP4 files, posters and fonts locally. The production frontend uses the bundled catalogue unless VITE_API_BASE_URL is set. Set it to /api for a same-origin API.
+The build prerenders the homepage, studio, portfolio, services, contact, ten project pages, nine service pages, films, journal, information pages and a dedicated 404. Express serves compressed responses and immutable fingerprinted assets. Project films load on demand. The site bundles images, MP4 files, posters and fonts locally. The production frontend uses the bundled catalogue unless VITE_API_BASE_URL is set. Set it to /api for a same-origin API.
 
 Set `VITE_SITE_URL` to the intended origin at build time to create absolute canonical and Open Graph URLs, an indexable robots file and sitemap. With no origin, the build uses private-preview indexing settings. The local SEO audit used `http://127.0.0.1:4317` as its build origin.
 
@@ -58,18 +66,18 @@ The earlier homepage Lighthouse measurements are recorded in [mobile results](re
 
 ## Service enquiries
 
-The Services page filters eight services by discipline. Each service has four illustrated options with practical examples, a suggested combination, an editable brief and a three-stage process diagram. The examples in `serviceStories.js` follow the option order in `serviceGuides.js`. Six service pages have swipeable galleries that advance every seven seconds. The illustrated options rotate every nine seconds until someone chooses an item. Reduced motion starts both controls paused. The contact page resolves selected option indices against the service guide to build WhatsApp and email drafts. The website mockup and workflow demonstration do not send data. Run `node frontend/scripts/check-preview.mjs` after a build to check all eight enquiry paths in mobile Chrome emulation.
+The five service areas link to related detail pages. Selections from the brief builder travel with the enquiry. The website mockup and workflow demonstration do not send data.
 
 ## Studio and navigation
 
-The Studio page includes a four-image moodboard, founder profile, interactive invitation comparison, film player, process and FAQs. Site search runs in the browser and opens from the header, mobile menu, footer or Ctrl/Cmd + K. Footer contact buttons select the text for manual copying if the browser blocks clipboard access.
+The Studio page includes a studio gallery, collaborative capabilities, a brief founder introduction, process and FAQs. Site search runs in the browser and opens from the header, mobile menu, footer or Ctrl/Cmd + K. Footer contact buttons select the text for manual copying if the browser blocks clipboard access.
 
 The menu keeps direct links to All Work and Services beside separate buttons for their quick links. Desktop shows project thumbnails and live service previews. The mobile menu expands one group at a time. Run `node frontend/scripts/check-navigation.mjs` against the local preview on port 4173 to test touch and keyboard access in Chrome and WebKit.
 
-## Animated process diagram
+## Studio process
 
-The visible process rotates every five seconds. Visitors can pause, resume or select a step. The gold progress ring shares the animation clock with the automatic transition. Playback pauses offscreen and in background tabs. Reduced motion starts the diagram in manual mode.
+The homepage, Services and Studio pages share four steps from `shared/catalog.json`. All four are visible without waiting for a transition.
 
 ## Film Room
 
-The homepage Film Room at /#films opens featured films in the shared player. The poster links open each film directly. Project names lead to the full gallery, and hearts save the associated project on this device. The former /#concepts bookmark still reaches this section.
+The Film Room at `/films` opens films in the shared player. Older `/#films` and `/#concepts` bookmarks redirect there.

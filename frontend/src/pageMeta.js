@@ -20,7 +20,7 @@ export function pageMeta(pathname, catalog) {
   const pages = {
     '/': [
       'Branding, Social Content, Films & Websites',
-      'Explore branding, monthly social content, brand videos, website design and bespoke invitations from Auraleaf Studio.',
+      'An online creative studio for brand identity, social content, film production, website development and AI automation. See our work and start a project.',
     ],
     '/services': [
       'Design Services',
@@ -28,7 +28,7 @@ export function pageMeta(pathname, catalog) {
     ],
     '/about': [
       'The Studio',
-      'Meet founder and creative designer Rekha Bukhredia and explore the studio’s design process.',
+      'Meet Auraleaf’s creative and technical studio and see how we collaborate from discovery and strategy to development and delivery.',
     ],
     '/portfolio': [
       'All Work',

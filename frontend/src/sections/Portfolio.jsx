@@ -31,6 +31,14 @@ import {
   Sparkles,
 } from 'lucide-react'
 
+const delivered = {
+  'jewellery-house-by-harshitah':
+    'We created the Royal Fables campaign, a Tourmaline film and a photo carousel for',
+  'harmony-exhibition-2026':
+    'We designed a countdown campaign and produced a short film introducing the exhibition and its makers.',
+  'the-plant-pantry':
+    'We designed a botanical monogram and adapted it for social profiles, stationery and small packaging labels.',
+}
 const covers = {
   'jewellery-house-by-harshitah': 'jhbh-royal-fables-billboard',
   'bhajan-jamming-2026': 'bhajan-jamming-landscape',
@@ -221,7 +229,9 @@ export default function Portfolio({ projects, fullPage = false }) {
             .toLowerCase()
             .includes(query.trim().toLowerCase()),
       )
-    : projects.filter((p) => p.featured)
+    : Object.keys(delivered)
+        .map((slug) => projects.find((p) => p.slug === slug))
+        .filter(Boolean)
   return (
     <section
       className={'section wrap portfolio ' + (fullPage ? 'page-start' : '')}
@@ -346,25 +356,23 @@ export default function Portfolio({ projects, fullPage = false }) {
                       {project.title}
                     </Link>
                   </h3>
-                  {!fullPage &&
-                    (project.slug === jhbh ? (
-                      <Link
-                        className="work-note journey-link"
-                        to={'/portfolio/' + jhbh + '#journey'}
-                      >
-                        My IIM Journey <ArrowUpRight size={15} />
-                      </Link>
-                    ) : (
-                      <p className="work-note">
-                        {project.slug === 'amyra-turns-one'
-                          ? 'First birthday film & reminder'
-                          : project.slug === 'the-plant-pantry'
-                            ? 'Visual identity & packaging'
-                            : project.slug === 'harmony-exhibition-2026'
-                              ? 'Exhibition campaign'
-                              : project.category}
-                      </p>
-                    ))}
+                  {!fullPage && (
+                    <p className="work-note">
+                      {delivered[project.slug]}
+                      {project.slug === jhbh && (
+                        <>
+                          {' '}
+                          <Link
+                            className="journey-link"
+                            to={'/portfolio/' + jhbh + '#journey'}
+                          >
+                            My IIM Journey
+                          </Link>
+                          .
+                        </>
+                      )}
+                    </p>
+                  )}
                   {project.concept && (
                     <span className="concept-tag">
                       <Sparkles size={14} /> Studio concept

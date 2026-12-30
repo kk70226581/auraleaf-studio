@@ -43,9 +43,7 @@ function reply(text, { founder, services, projects }) {
     }
   if (/time|process|long|revis/.test(q))
     return {
-      text:
-        founder.name +
-        ' leads each project through Understand, Shape and Craft. Share your deliverables and target date for a schedule.',
+      text: 'We start with discovery and strategy, then create, review and deliver the work. Share your brief and target date for a schedule.',
       label: 'Explore the process',
       to: '/about#process',
     }

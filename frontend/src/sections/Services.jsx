@@ -1,3 +1,4 @@
+import Offerings from './Offerings'
 import InstagramJournal from './InstagramJournal'
 import { serviceFeatures } from './journalData'
 import { useState } from 'react'
@@ -9,7 +10,6 @@ import {
   ChevronDown,
   Monitor,
   Layers,
-  LayoutGrid,
   X,
   Compass,
   MessageCircle,
@@ -230,15 +230,15 @@ function Example({ service, compact = false }) {
     />
   )
 }
-function ServiceTile({ service, featured = false, examples = false }) {
+function ServiceTile({ service, examples = false }) {
   const { slug, title, description } = service
   const guide = guides[slug]
-  const Title = featured ? 'h3' : 'h2'
+
   const illustration = guide?.illustration
   return (
     <Link
       to={'/services/' + slug}
-      className={featured ? 'service-preview' : 'service-tile'}
+      className="service-tile"
       aria-labelledby={slug + '-title'}
       aria-describedby={slug + '-summary'}
     >
@@ -258,7 +258,7 @@ function ServiceTile({ service, featured = false, examples = false }) {
         </div>
       )}
       <div className="preview-caption">
-        <Title id={slug + '-title'}>{guide?.shortTitle || title}</Title>
+        <h2 id={slug + '-title'}>{guide?.shortTitle || title}</h2>
         <p id={slug + '-summary'}>{guide?.summary || description}</p>
         <span aria-hidden="true">
           <ArrowUpRight size={21} strokeWidth={1.6} />
@@ -305,7 +305,9 @@ function ServiceDirectory({ services, process }) {
           />
         </picture>
       </header>
+      <Offerings directory />
       <section
+        id="service-guides"
         className="wrap directory-choices"
         aria-label="Explore our services"
       >
@@ -370,7 +372,7 @@ function ServiceDirectory({ services, process }) {
         </h2>
         <Link className="button dark" to="/contact">
           <MessageCircle size={19} />
-          Talk to Rekha
+          Start a Project
         </Link>
       </div>
       {finding && (
@@ -383,27 +385,7 @@ function ServiceDirectory({ services, process }) {
 export function Services({ services, fullPage = false, process }) {
   if (fullPage)
     return <ServiceDirectory services={services} process={process} />
-  return (
-    <section
-      className="wrap section shortcuts"
-      id="services"
-      aria-labelledby="services-title"
-    >
-      <header className="shortcut-title">
-        <h2 id="services-title">
-          Our <em>services.</em>
-        </h2>
-        <Link to="/services" className="ink-link">
-          <LayoutGrid size={17} aria-hidden="true" /> All services
-        </Link>
-      </header>
-      <div className="service-previews">
-        {services.slice(0, 3).map((service) => (
-          <ServiceTile key={service.slug} service={service} featured />
-        ))}
-      </div>
-    </section>
-  )
+  return <Offerings />
 }
 
 function Brief({ guide, story, selected, toggle, href, setSelected }) {
@@ -586,7 +568,7 @@ export function ServicePage({ services, missing }) {
               guide.faq,
               [
                 'How do we agree on cost and timing?',
-                'Share the pieces you need and your target date. Rekha can then confirm the scope, review rounds, cost and delivery schedule with you.',
+                'Share the pieces you need and your target date. We can then confirm the scope, review rounds, cost and delivery schedule with you.',
               ],
             ]}
           />

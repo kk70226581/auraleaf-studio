@@ -132,7 +132,7 @@
         "/media/amyra-reminder.webp",
         "/media/amyra-still.webp"
       ],
-      "featured": true,
+      "featured": false,
       "displayOrder": 4
     },
     {
@@ -216,22 +216,26 @@
   ],
   "process": [
     {
-      "title": "Understand",
-      "description": "Tell us about your brand and audience."
+      "title": "Discovery",
+      "description": "We listen to your goals, learn about your audience and agree on the brief."
     },
     {
-      "title": "Shape",
-      "description": "We explore colour, type and imagery together."
+      "title": "Strategy & Creative Direction",
+      "description": "We set the message, visual direction and technical approach, then confirm the scope and schedule."
     },
     {
-      "title": "Craft",
-      "description": "We refine and deliver the artwork."
+      "title": "Creation & Development",
+      "description": "We design, write, film or build the agreed work, sharing drafts at key stages."
+    },
+    {
+      "title": "Review & Delivery",
+      "description": "We review your feedback, test the finished work and hand over the agreed files or website."
     }
   ],
   "founder": {
     "name": "Rekha Bukhredia",
     "role": "Founder & Creative Designer",
-    "description": "Rekha leads every project personally, from the first conversation and concept direction through to the final artwork. Her practice spans brand identities, campaigns and social creative.",
+    "description": "Rekha Bukhredia founded Auraleaf Studio and leads creative direction. Designers, content creators and technical collaborators work together according to the brief.",
     "linkedin": "https://www.linkedin.com/in/rekha-bukhredia-10944428b"
   },
   "testimonials": []
