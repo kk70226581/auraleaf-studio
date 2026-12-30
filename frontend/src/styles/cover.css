@@ -1,10 +1,11 @@
 .cover {
   position: relative;
   isolation: isolate;
-  color: #fffcf4;
-  background: #101f16;
+  color: var(--paper);
+  background: #051c14;
   scroll-margin-top: 78px;
 }
+.cover picture,
 .cover-still,
 .cover::after {
   position: absolute;
@@ -12,46 +13,47 @@
   width: 100%;
   height: 100%;
   z-index: -1;
+}
+.cover picture {
+  overflow: clip;
+}
+.cover-still {
   object-fit: cover;
-  object-position: 70% 50%;
+  object-position: 83% 33%;
 }
 .cover::after {
   content: '';
-  background: linear-gradient(
-    90deg,
-    rgba(8, 25, 17, 0.87),
-    rgba(8, 25, 17, 0.68) 34%,
-    transparent 64%
-  );
+  background:
+    linear-gradient(90deg, #02160f54, transparent 65%),
+    linear-gradient(0deg, #00100863, transparent 28%);
 }
 .cover-inner {
-  width: min(90%, 1500px);
-  margin: auto;
-  min-height: clamp(485px, 40vw, 780px);
-  padding-block: clamp(50px, 5vw, 96px);
+  width: min(89%, 1500px);
+  margin-inline: auto;
   display: flex;
   align-items: center;
+  min-height: max(432px, 41.5vw);
 }
 .cover-copy {
-  width: 48%;
+  width: 51%;
+  padding-block: clamp(42px, 4vw, 80px);
 }
 .cover h1 {
-  font-size: clamp(4.45rem, 7.65vw, 8.5rem);
-  line-height: 0.94;
-  letter-spacing: -0.05em;
-  color: inherit;
+  font-size: clamp(4.12rem, 8.05vw, 9.15rem);
+  line-height: 0.91;
+  letter-spacing: -0.052em;
 }
 .cover h1 em {
   display: block;
-  color: #eed099;
+  color: #f2cf91;
 }
 .cover-description {
-  margin: clamp(20px, 1.95vw, 36px) 0 clamp(26px, 2.3vw, 42px);
-  max-width: 44ch;
-  line-height: 1.52;
-  font-size: clamp(1rem, 1.29vw, 1.34rem);
-  text-wrap: pretty;
-  color: #f7f5ea;
+  margin: clamp(21px, 2.1vw, 36px) 0 clamp(24px, 2.35vw, 42px);
+  max-width: 41ch;
+  line-height: 1.5;
+  font-size: clamp(1.07rem, 1.4vw, 1.42rem);
+  text-wrap: balance;
+  color: #faf6ec;
 }
 .cover-links,
 .cover-links a,
@@ -65,109 +67,133 @@
   align-items: center;
 }
 .cover-links {
-  gap: clamp(20px, 2.2vw, 38px);
+  gap: clamp(20px, 2.15vw, 36px);
   flex-wrap: wrap;
 }
 .cover-links a {
   gap: 12px;
   min-height: 46px;
-  color: inherit;
   font-weight: 500;
-  font-size: clamp(1rem, 1.12vw, 1.15rem);
+  font-size: clamp(1rem, 1.12vw, 1.16rem);
 }
 .cover-links .scroll-link {
-  padding: 0.85em 1.4em;
-  border-radius: 5px;
-  background: var(--paper);
   color: var(--forest);
+  padding: 0.82em 1.4em;
+  border-radius: 40px;
+  background: var(--paper);
+  transition: background 0.28s;
 }
 .cover-links .ink-link {
-  border-color: #dfc796;
+  border-color: #ebcb8e;
 }
 .cover-links .ink-link svg {
-  color: #efd399;
+  color: #f2cf91;
 }
 .cover-links .scroll-link:hover {
-  background: #efd399;
+  background: #f2d49f;
 }
 .cover a:focus-visible {
   outline: 2px solid #ffe8b7;
   outline-offset: 5px;
 }
-@media (max-width: 1050px) and (min-width: 751px) {
-  .cover-inner {
-    min-height: 440px;
-  }
+@media (prefers-reduced-motion: no-preference) {
   .cover-still {
-    object-position: 65% 50%;
+    animation: silk-arrive 3.8s cubic-bezier(0.16, 0.61, 0.3, 1) both;
+    transform-origin: 72% 34%;
   }
-  .cover::after {
-    background: linear-gradient(
-      90deg,
-      #071b13f2,
-      #071b13c9 37%,
-      transparent 72%
-    );
-  }
-  .cover-copy {
-    width: 51%;
-  }
-  .cover h1 {
-    font-size: 8.6vw;
-  }
-  .cover-links .scroll-link {
-    padding-inline: 1em;
+  @keyframes silk-arrive {
+    from {
+      scale: 1.034;
+    }
+    to {
+      scale: 1;
+    }
   }
 }
-@media (max-width: 750px) {
-  .cover {
-    background: #0c2018;
-  }
-  .cover-still {
-    height: min(70vw, 355px);
-    object-position: 95% 50%;
-  }
-  .cover::after {
-    height: calc(min(70vw, 355px) + 2px);
-    background: linear-gradient(0deg, #0c2018 3%, transparent 42%);
-  }
+@media (min-width: 701px) and (max-width: 960px) {
   .cover-inner {
+    width: 91%;
+    min-height: 410px;
+  }
+  .cover-copy {
+    width: 53%;
+  }
+  .cover h1 {
+    font-size: 8.75vw;
+  }
+  .cover-description {
+    font-size: 1.04rem;
+    max-width: 34ch;
+  }
+  .cover-links {
+    gap: 18px;
+  }
+  .cover-links a {
+    font-size: 0.94rem;
+    gap: 7px;
+  }
+  .cover-links .scroll-link {
+    padding-inline: 1.1em;
+  }
+}
+@media (max-width: 700px) {
+  .cover-inner {
+    align-items: flex-end;
     min-height: 0;
-    padding: min(59vw, 298px) 0 34px;
   }
   .cover-copy {
     width: 100%;
+    padding: 75vw 0 clamp(32px, 8vw, 50px);
+  }
+  .cover-still {
+    object-position: 65% 0;
+  }
+  .cover::after {
+    background: linear-gradient(
+      0deg,
+      #02160f94,
+      #03170efe 16%,
+      #011a11c4 38%,
+      transparent 64%
+    );
   }
   .cover h1 {
-    font-size: clamp(3.2rem, 13.5vw, 5rem);
-    line-height: 0.95;
+    font-size: clamp(3.3rem, 14.6vw, 5rem);
   }
   .cover-description {
     margin: 18px 0 22px;
-    font-size: 1rem;
+    max-width: 38ch;
     line-height: 1.46;
+    font-size: 1.01rem;
+    text-wrap: pretty;
   }
   .cover-links {
     gap: 20px;
   }
   .cover-links a {
-    gap: 7px;
-    font-size: 1rem;
+    gap: 8px;
+    font-size: 0.97rem;
   }
   .cover-links .scroll-link {
-    padding: 0.68em 1em;
+    padding: 0.67em 1.15em;
   }
 }
 @media (max-width: 370px) {
-  .cover-links {
-    gap: 10px;
+  .cover-inner {
+    width: 91%;
   }
-  .cover-links .scroll-link {
-    padding-inline: 0.75em;
+  .cover-copy {
+    padding-top: 80vw;
+  }
+  .cover-links {
+    gap: 14px;
   }
   .cover-links a {
-    font-size: 0.89rem;
+    font-size: 0.9rem;
     gap: 5px;
+  }
+  .cover-links .scroll-link {
+    padding-inline: 0.85em;
   }
 }
 

@@ -86,13 +86,15 @@ export function pageMeta(pathname, catalog) {
     title: title + ' — Auraleaf Studio',
     description,
     image:
-      path === '/about'
-        ? '/media/studio-wall.webp'
-        : path === '/services'
-          ? '/media/services-atelier.webp'
-          : item?.coverImage ||
-            item?.image ||
-            '/media/service-brand-craft.webp',
+      path === '/'
+        ? '/media/auraleaf-silk.webp'
+        : path === '/about'
+          ? '/media/studio-wall.webp'
+          : path === '/services'
+            ? '/media/services-atelier.webp'
+            : item?.coverImage ||
+              item?.image ||
+              '/media/service-brand-craft.webp',
     found: Boolean(item || known),
   }
 }

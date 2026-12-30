@@ -112,7 +112,7 @@ try {
   assert.equal(await p.locator('h1').textContent(), 'Design with character.')
   assert.equal(
     await p.locator('.cover-description').textContent(),
-    'Auraleaf is an online creative studio bringing creativity, strategy and technology together across branding, social media, video, websites and AI automation.',
+    'Auraleaf is an online creative studio bringing brand strategy, design and technology together.',
   )
   assert.equal(
     await p
@@ -333,7 +333,11 @@ try {
   await p.getByText('Tap a heart', { exact: false }).waitFor()
   await go('/')
 
-  await p.locator('.scroll-link').tap()
+  await p.locator('.cover-links a[href$="#portfolio"]').tap()
+  await p.waitForFunction(
+    () => Math.abs(document.getElementById('portfolio').getBoundingClientRect().top - 78) < 12,
+  )
+  await p.locator('.nav-cta[href$="#contact"]').tap()
   await p.waitForTimeout(220)
   assert.ok(Math.abs((await p.locator('#contact').boundingBox()).y - 78) < 12)
   assert.deepEqual(await p.locator('.feature-text h3').allTextContents(), [

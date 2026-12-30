@@ -26,7 +26,7 @@ try {
     await p.locator('main h1').first().waitFor()
     await p.evaluate(() => document.fonts.ready)
     for (const w of route === '/'
-      ? [1920, 1536, 1280, 1024, 820, 760, 751, 750, 390, 320]
+      ? [1920, 1536, 1280, 1024, 820, 760, 701, 700, 540, 430, 390, 375, 320]
       : [1536, 1280, 1024, 760, 390, 320]) {
       await p.setViewportSize({ width: w, height: w === 1536 ? 735 : 900 })
       await p.evaluate(async () => {
@@ -86,8 +86,8 @@ try {
           const diff = Math.abs(
             Math.log(i.clientWidth / i.clientHeight / ratio),
           )
-          // The full-bleed studio photograph can trim its background. Check that
-          // the complete gold monogram and wordmark stay inside the frame.
+          // Allow the silk at the edges to crop, keeping the face, hair
+          // and earring visible in both art-directed versions of the cover.
           if (i.matches('.cover-still') && cs.objectFit === 'cover') {
             const [x, y] = cs.objectPosition
               .split(' ')
@@ -96,13 +96,17 @@ try {
             const height = width / ratio
             const left = (1 - r.width / width) * x,
               top = (1 - r.height / height) * y
-            if (!(
-              left <= 0.6 &&
-              top <= 0.16 &&
-              left + r.width / width >= 0.85 &&
-              top + r.height / height >= 0.67
-            ))
-              errors.push(['cropped wordmark', key])
+            const portrait = i.currentSrc.endsWith('-portrait.webp')
+            const [x1, y1, x2, y2] = portrait
+              ? [0.51, 0.05, 0.94, 0.32]
+              : [0.62, 0.08, 0.92, 0.71]
+            if (
+              left > x1 ||
+              top > y1 ||
+              left + r.width / width < x2 ||
+              top + r.height / height < y2
+            )
+              errors.push(['cropped portrait', key])
           } else if (
             diff > 0.026 &&
             !['contain', 'scale-down'].includes(cs.objectFit)

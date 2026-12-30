@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import {
   ArrowUpRight,
   ArrowRight,
+  Plus,
   PenTool,
   Layers,
   Clapperboard,
@@ -92,10 +93,12 @@ export default function Offerings({ directory = false }) {
     media.addEventListener('change', sync)
     return () => media.removeEventListener('change', sync)
   }, [])
-  const active = selection ?? (compact ? -1 : 0)
+  const active = selection ?? (compact || !directory ? -1 : 0)
   return (
     <section
-      className="wrap section offers"
+      className={
+        directory ? 'wrap section offers' : 'wrap section offers home-offers'
+      }
       id="services"
       aria-labelledby="services-title"
     >
@@ -125,30 +128,59 @@ export default function Offerings({ directory = false }) {
                 style={{ '--row': i + 1 }}
                 aria-controls={'scope-' + slug}
                 aria-expanded={active === i}
-                aria-disabled={!compact && active === i}
+                aria-disabled={directory && !compact && active === i}
                 onClick={(event) => {
                   const trigger = event.currentTarget
-                  setSelection(compact && active === i ? null : i)
-                  if (compact && active !== i) {
+                  setSelection(
+                    (compact || !directory) && active === i ? null : i,
+                  )
+                  if ((compact || !directory) && active !== i) {
                     requestAnimationFrame(() => {
+                      const bounds = trigger.getBoundingClientRect()
+                      const panel = trigger.nextElementSibling
+                      if (panel.hidden) return
                       if (
-                        trigger.getBoundingClientRect().top < 76 ||
-                        trigger.getBoundingClientRect().bottom >
-                          window.innerHeight / 2
-                      )
+                        compact &&
+                        (bounds.top < 76 ||
+                          bounds.bottom > window.innerHeight / 2)
+                      ) {
                         trigger.scrollIntoView({
                           block: 'start',
                           behavior: 'instant',
                         })
+                      } else if (
+                        !compact &&
+                        panel.getBoundingClientRect().bottom >
+                          window.innerHeight
+                      ) {
+                        trigger
+                          .closest('.offers')
+                          .scrollIntoView({ block: 'start' })
+                      }
                     })
                   }
                 }}
               >
-                <span className="offer-index" aria-hidden="true">
-                  0{i + 1}
-                </span>
-                {title}
-                <ArrowRight size={20} aria-hidden="true" />
+                {directory ? (
+                  <>
+                    <span className="offer-index" aria-hidden="true">
+                      0{i + 1}
+                    </span>
+                    {title}
+                    <ArrowRight size={20} aria-hidden="true" />
+                  </>
+                ) : (
+                  <>
+                    <Icon size={28} strokeWidth={1.4} aria-hidden="true" />
+                    <span>{title}</span>
+                    <Plus
+                      className="expand-offer"
+                      size={19}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
+                  </>
+                )}
               </button>
               <div
                 className="offer-scope"

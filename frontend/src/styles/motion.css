@@ -68,10 +68,10 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .cover-links .scroll-link:hover svg {
-      translate: 3px 3px;
+      translate: 0 3px;
     }
     .cover-links .ink-link:hover svg {
-      translate: 0 3px;
+      translate: 2px -2px;
     }
     :is(.service-preview, .service-tile):hover .preview-caption span svg {
       translate: 2px -2px;
