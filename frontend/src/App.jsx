@@ -9,6 +9,7 @@ import { SavedWorkProvider } from './components/SavedWork'
 import FilmRoom from './sections/FilmRoom'
 import InstagramJournal from './sections/InstagramJournal'
 import Hero from './sections/Hero'
+import SelectedWork from './sections/SelectedWork'
 import Portfolio, { ProjectPage } from './sections/Portfolio'
 import { About, FAQ, Process, Testimonials } from './sections/Studio'
 import { Services, ServicePage } from './sections/Services'
@@ -24,7 +25,7 @@ function PortfolioPage({ projects }) {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <Portfolio fullPage projects={projects} />
+      <Portfolio projects={projects} />
       {open ? (
         <Suspense fallback={<p className="wrap">Loading archive…</p>}>
           <Archive projects={projects} />
@@ -139,9 +140,9 @@ export default function App() {
               path="/"
               element={
                 <>
-                  <Hero projects={projects} />
+                  <Hero />
                   <Services services={services} />
-                  <Portfolio projects={projects} />
+                  <SelectedWork projects={projects} />
                   <About founder={founder} />
                   <Process process={process} />
                   <Contact services={services} projects={projects} />

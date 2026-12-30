@@ -25,7 +25,9 @@ try {
     }
     await p.locator('main h1').first().waitFor()
     await p.evaluate(() => document.fonts.ready)
-    for (const w of [1536, 1280, 1024, 760, 390, 320]) {
+    for (const w of route === '/'
+      ? [1920, 1536, 1280, 1024, 820, 760, 751, 750, 390, 320]
+      : [1536, 1280, 1024, 760, 390, 320]) {
       await p.setViewportSize({ width: w, height: w === 1536 ? 735 : 900 })
       await p.evaluate(async () => {
         await new Promise(requestAnimationFrame)
@@ -84,7 +86,27 @@ try {
           const diff = Math.abs(
             Math.log(i.clientWidth / i.clientHeight / ratio),
           )
-          if (diff > 0.026 && !['contain', 'scale-down'].includes(cs.objectFit))
+          // The full-bleed studio photograph can trim its background. Check that
+          // the complete gold monogram and wordmark stay inside the frame.
+          if (i.matches('.cover-still') && cs.objectFit === 'cover') {
+            const [x, y] = cs.objectPosition
+              .split(' ')
+              .map((v) => parseFloat(v) / 100)
+            const width = Math.max(r.width, r.height * ratio)
+            const height = width / ratio
+            const left = (1 - r.width / width) * x,
+              top = (1 - r.height / height) * y
+            if (!(
+              left <= 0.6 &&
+              top <= 0.16 &&
+              left + r.width / width >= 0.85 &&
+              top + r.height / height >= 0.67
+            ))
+              errors.push(['cropped wordmark', key])
+          } else if (
+            diff > 0.026 &&
+            !['contain', 'scale-down'].includes(cs.objectFit)
+          )
             errors.push([
               cs.objectFit,
               key,

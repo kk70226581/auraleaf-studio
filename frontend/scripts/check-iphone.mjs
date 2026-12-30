@@ -15,7 +15,7 @@ try {
   await page.goto(base + '/')
   await page.evaluate(() => document.fonts.ready)
   assert.equal(await page.locator('h1').textContent(), 'Design with character.')
-  assert.equal(await page.locator('.play-preview').count(), 2)
+  assert.equal(await page.locator('.cover-reel').count(), 2)
   assert.equal(
     await page
       .locator(
@@ -78,8 +78,9 @@ try {
     'harmony-campaign',
     'amyra',
   ]
-  for (const [i, file] of [titles[0], titles[4]].entries()) {
-    await page.locator('.play-preview').nth(i).tap()
+  for (const [i, file] of [titles[0], titles[5]].entries()) {
+    await page.locator('.work-index button').nth(i).tap()
+    await page.locator('.cover-reel:visible').tap()
     await play(file)
     await page.getByLabel('Close films').tap()
   }

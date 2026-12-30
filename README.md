@@ -4,7 +4,7 @@ The homepage introduces Auraleaf’s five service areas before Selected Work. Je
 
 ## Preview features
 
-The opening gallery cycles through three projects every 9.5 seconds. It supports swipes, arrow keys, previous and next controls, and pause. Reduced motion starts it paused. Run `node frontend/scripts/check-carousel.mjs` against the local preview on port 4173 to test the gallery in Chromium and WebKit.
+The opening uses Auraleaf’s stationery photograph. Below the service list, Selected Work cycles through three projects every 9.5 seconds while visible. Selecting a project pauses rotation. It supports swipes, arrow keys, previous and next controls, and pause. Reduced motion starts it paused. Run `node frontend/scripts/check-carousel.mjs` against the local preview on port 4173 to test the gallery in Chromium and WebKit.
 
 Visitors can search the portfolio, save projects in their browser and attach their choices to an enquiry. WhatsApp and email open drafts for the visitor to review.
 

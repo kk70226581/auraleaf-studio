@@ -1,7 +1,8 @@
+import { Fragment, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowUpRight,
-  Plus,
+  ArrowRight,
   PenTool,
   Layers,
   Clapperboard,
@@ -15,7 +16,7 @@ export const offerings = [
     slug: 'brand-identity-logo-design',
     icon: PenTool,
     summary:
-      'Define what your brand stands for and how people recognise it, from a shop sign to a phone screen.',
+      'We start with what makes your business distinctive, then design a visual identity that works on packaging, signage and screens.',
     deliverables: [
       'Brand strategy and positioning',
       'Logo design and variations',
@@ -29,7 +30,7 @@ export const offerings = [
     slug: 'social-media-creative-management',
     icon: Layers,
     summary:
-      'Plan what to share, build a consistent publishing rhythm and learn what your audience responds to.',
+      'We plan a month of stories around your launches and everyday work, then track which formats your audience responds to.',
     deliverables: [
       'Content strategy',
       'Content calendars',
@@ -44,7 +45,7 @@ export const offerings = [
     slug: 'video-flyers-reels',
     icon: Clapperboard,
     summary:
-      'Show a product in use, take viewers behind the scenes or turn a conversation into a short film.',
+      'We turn product details, interviews and behind-the-scenes footage into films for launches, campaigns and social feeds.',
     deliverables: [
       'Brand films',
       'Product reels',
@@ -58,7 +59,7 @@ export const offerings = [
     slug: 'website-design',
     icon: Monitor,
     summary:
-      'Give visitors a clear path from discovering your work to making an enquiry, on any device.',
+      'We design and build a mobile-friendly website that takes visitors from a first look at your work to a clear way to enquire.',
     deliverables: [
       'Custom website design',
       'Mobile-friendly development',
@@ -71,7 +72,7 @@ export const offerings = [
     slug: 'business-automation',
     icon: Workflow,
     summary:
-      'Route new enquiries to the right person and make routine follow-ups easier to manage.',
+      'We map how your team handles enquiries, then connect the tools you use to route messages, flag follow-ups and draft replies.',
     deliverables: [
       'Enquiry automation',
       'WhatsApp and direct message (DM) workflows',
@@ -82,6 +83,16 @@ export const offerings = [
 ]
 
 export default function Offerings({ directory = false }) {
+  const [selection, setSelection] = useState(null)
+  const [compact, setCompact] = useState(false)
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 820px)')
+    const sync = () => setCompact(media.matches)
+    sync()
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
+  const active = selection ?? (compact ? -1 : 0)
   return (
     <section
       className="wrap section offers"
@@ -100,35 +111,79 @@ export default function Offerings({ directory = false }) {
           <ArrowUpRight size={17} />
         </Link>
       </header>
-      <div className="offer-list">
-        {offerings.map(({ title, slug, icon: Icon, summary, deliverables }) => (
-          <details key={slug} name="studio-offering">
-            <summary>
-              <span className="offer-name">
-                <Icon aria-hidden="true" strokeWidth={1.45} />
+      <div
+        className="offer-list"
+        data-default={selection === null || undefined}
+      >
+        {offerings.map(
+          ({ title, slug, icon: Icon, summary, deliverables }, i) => (
+            <Fragment key={slug}>
+              <button
+                type="button"
+                className="offer-name"
+                id={'choose-' + slug}
+                style={{ '--row': i + 1 }}
+                aria-controls={'scope-' + slug}
+                aria-expanded={active === i}
+                aria-disabled={!compact && active === i}
+                onClick={(event) => {
+                  const trigger = event.currentTarget
+                  setSelection(compact && active === i ? null : i)
+                  if (compact && active !== i) {
+                    requestAnimationFrame(() => {
+                      if (
+                        trigger.getBoundingClientRect().top < 76 ||
+                        trigger.getBoundingClientRect().bottom >
+                          window.innerHeight / 2
+                      )
+                        trigger.scrollIntoView({
+                          block: 'start',
+                          behavior: 'instant',
+                        })
+                    })
+                  }
+                }}
+              >
+                <span className="offer-index" aria-hidden="true">
+                  0{i + 1}
+                </span>
                 {title}
-              </span>
-              <span className="offer-description">{summary}</span>
-              <Plus className="offer-more" size={21} aria-hidden="true" />
-            </summary>
-            <div className="offer-scope">
-              <h3>What Your Brand Receives</h3>
-              <ul>
-                {deliverables.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <Link className="ink-link" to={'/services/' + slug}>
-                Explore this service <ArrowUpRight size={16} />
-              </Link>
-            </div>
-          </details>
-        ))}
+                <ArrowRight size={20} aria-hidden="true" />
+              </button>
+              <div
+                className="offer-scope"
+                id={'scope-' + slug}
+                role="region"
+                aria-labelledby={'choose-' + slug}
+                hidden={active !== i}
+              >
+                <p className="offer-description">{summary}</p>
+                <h3>
+                  <Icon size={19} strokeWidth={1.5} aria-hidden="true" /> What
+                  Your Brand Receives
+                </h3>
+                <ul>
+                  {deliverables.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p className="scope-note">
+                  We agree on the exact deliverables with you before work
+                  begins.
+                </p>
+                <div className="offer-actions">
+                  <Link className="ink-link" to={'/services/' + slug}>
+                    Explore this service <ArrowUpRight size={16} />
+                  </Link>
+                  <Link className="ink-link" to={'/contact?offering=' + slug}>
+                    Enquire <ArrowUpRight size={16} />
+                  </Link>
+                </div>
+              </div>
+            </Fragment>
+          ),
+        )}
       </div>
-      <p className="scope-note">
-        We agree on the deliverables for your project before work begins. Each
-        list shows what we can provide.
-      </p>
     </section>
   )
 }

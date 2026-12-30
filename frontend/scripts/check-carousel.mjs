@@ -16,6 +16,9 @@ async function check(engine) {
     await page.goto(url)
     assert.equal(await page.locator('.cover-carousel').count(), 1)
     const carousel = page.locator('.cover-carousel')
+    await carousel.evaluate((el) =>
+      el.scrollIntoView({ block: 'center', behavior: 'instant' }),
+    )
     const slide = (i) => carousel.locator('.cover-print').nth(i)
     const current = async (i) => {
       await carousel.locator('.cover-print[data-active="true"]').waitFor()
@@ -55,6 +58,7 @@ async function check(engine) {
     const link = carousel.locator('.cover-project')
     if (chrome) {
       const cdp = await page.context().newCDPSession(page)
+      await link.scrollIntoViewIfNeeded()
       const box = await link.boundingBox()
       for (const [type, x] of [
         ['touchStart', 275],

@@ -119,19 +119,47 @@ try {
     await p.locator('.contact-actions a[href^="tel:"]').getAttribute('href'),
     'tel:+919101480274',
   )
-  const offers = p.locator('#services details')
+  const offers = p.locator('#services .offer-name')
   assert.equal(await offers.count(), 5)
   for (const offer of await offers.all()) {
-    await offer.locator('summary').tap()
-    await offer.getByText('What Your Brand Receives').waitFor()
-    assert.ok((await offer.locator('li').count()) >= 4)
-    assert.match(await offer.locator('a').getAttribute('href'), /services\//)
-    await offer.locator('summary').tap()
+    await offer.tap()
+    const panel = p.locator('#' + (await offer.getAttribute('aria-controls')))
+    await panel.getByText('What Your Brand Receives').waitFor()
+    assert.ok((await panel.locator('li').count()) >= 4)
+    const guide = await panel.locator('a').first().getAttribute('href')
+    assert.match(guide, /services\//)
+    assert.ok(
+      (await panel.locator('a').last().getAttribute('href')).endsWith(
+        '?offering=' + guide.split('/').at(-1),
+      ),
+    )
+    await offer.tap()
+    assert.equal(await offer.getAttribute('aria-expanded'), 'false')
   }
+  await p.locator('#choose-business-automation').tap()
+  await p.locator('#scope-business-automation .offer-actions a').last().tap()
+  await p.locator('.project-enquiry').waitFor()
+  assert.equal(
+    await p.locator('.project-enquiry [name="service"]').inputValue(),
+    'AI & Business Automation',
+  )
+  assert.match(
+    new URL(
+      await p.locator('.contact-actions a[href*="wa.me"]').getAttribute('href'),
+    ).searchParams.get('text'),
+    /AI & Business Automation/,
+  )
+  await go('/')
   await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
   assert.equal(await p.locator('#home + #services + #portfolio').count(), 1)
   assert.ok((await p.locator('#services-title').boundingBox()).y < 844)
   await p.locator('.cover-links a[href$="#services"]').tap()
+  await p.waitForFunction(
+    () =>
+      Math.abs(
+        document.getElementById('services').getBoundingClientRect().top - 78,
+      ) < 10,
+  )
   const serviceTop = (await p.locator('#services').boundingBox()).y
   assert.ok(serviceTop >= 60 && serviceTop < 100)
   await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
@@ -139,12 +167,12 @@ try {
   assert.equal(await p.locator('#journal, #films').count(), 0)
   await p.locator('.cover-carousel').waitFor()
   const slides = p.locator('.cover-print')
-  await p.locator('.cover-neighbour.after').tap()
+  await p.locator('.work-index button').nth(1).tap()
   assert.equal(await slides.nth(1).getAttribute('data-active'), 'true')
-  await p.locator('.cover-neighbour.before').tap()
+  await p.locator('.work-index button').first().tap()
   assert.equal(await slides.first().getAttribute('data-active'), 'true')
   const mainLink = p.locator('.cover-project')
-  const source = p.locator('a.cover-source')
+  const source = p.locator('a.cover-source:visible')
   const destinations = [
     'jewellery-house-by-harshitah',
     'harmony-exhibition-2026',
@@ -164,21 +192,20 @@ try {
       .evaluateAll((images) => Promise.all(images.map((img) => img.decode())))
     const frames = await p.locator('.cover-track').evaluate((track) => {
       const area = track.getBoundingClientRect()
-      return [...track.querySelectorAll('.cover-print')]
-        .filter((frame) => Math.abs(Number(frame.dataset.place)) <= 1)
-        .map((frame) => {
-          const art = frame.querySelector('img')
-          const r = art.getBoundingClientRect()
-          return (
-            getComputedStyle(art).objectFit === 'contain' &&
-            r.width > 0 &&
-            r.height > 0 &&
-            r.left >= area.left &&
-            r.right <= area.right &&
-            r.top >= area.top &&
-            r.bottom <= area.bottom
-          )
-        })
+      return [
+        ...track.querySelectorAll('.cover-print[data-active="true"] img'),
+      ].map((art) => {
+        const r = art.getBoundingClientRect()
+        return (
+          getComputedStyle(art).objectFit === 'contain' &&
+          r.width > 0 &&
+          r.height > 0 &&
+          r.left >= area.left &&
+          r.right <= area.right &&
+          r.top >= area.top &&
+          r.bottom <= area.bottom
+        )
+      })
     })
     assert.deepEqual(frames, [true, true, true])
     if (i === 1) {
@@ -210,7 +237,7 @@ try {
       )
     } else {
       assert.equal(await source.count(), 0)
-      await p.locator('.cover-reel').tap()
+      await p.locator('.cover-reel:visible').tap()
       await p.waitForFunction(
         (file) =>
           document
@@ -302,12 +329,12 @@ try {
   await p.locator('.scroll-link').tap()
   await p.waitForTimeout(220)
   assert.ok(Math.abs((await p.locator('#contact').boundingBox()).y - 78) < 12)
-  assert.deepEqual(await p.locator('.project h3').allTextContents(), [
+  assert.deepEqual(await p.locator('.feature-text h3').allTextContents(), [
     'Jewellery House by Harshitah',
-    'Harmony Exhibition 2026',
+    'Harmony Exhibition',
     'The Plant Pantry',
   ])
-  await p.locator('#portfolio .all-link').tap()
+  await p.locator('#portfolio .section-heading a').tap()
   await p.getByLabel('Search projects').waitFor()
   assert.deepEqual(
     await p.locator('.project h3').allTextContents(),
@@ -842,7 +869,10 @@ try {
   await p.locator('#portfolio').scrollIntoViewIfNeeded()
   await p.evaluate(() =>
     Promise.all(
-      Array.from(document.querySelectorAll('.project img'), (i) => i.decode()),
+      Array.from(
+        document.querySelectorAll('#portfolio .cover-print img'),
+        (i) => i.decode(),
+      ),
     ),
   )
 

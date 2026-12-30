@@ -1,4 +1,5 @@
 import EnquiryForm from './EnquiryForm'
+import { offerings } from './Offerings'
 import { stories } from './projectStories'
 import { choicesFor } from './serviceGuides'
 import { useState } from 'react'
@@ -29,7 +30,9 @@ export default function Contact({ services, projects, fullPage = false }) {
   const { saved } = useSavedWork()
   const [include, setInclude] = useState(false)
   const params = new URLSearchParams(search)
-  const service = services.find((s) => s.slug === params.get('service'))
+  const service =
+    offerings.find((s) => s.slug === params.get('offering')) ||
+    services.find((s) => s.slug === params.get('service'))
   const project = projects.find((p) => p.slug === params.get('project'))
   const interests = (
     (!service && stories[project?.slug]?.prompts) ||

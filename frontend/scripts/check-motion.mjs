@@ -12,6 +12,7 @@ try {
   })
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto(root + '/', { waitUntil: 'domcontentloaded' })
+  await page.locator('.cover-carousel').scrollIntoViewIfNeeded()
   await page.locator('.cover-carousel.is-moving').waitFor()
   const first = page.locator('.project-image').first()
   await first.scrollIntoViewIfNeeded()
@@ -89,7 +90,7 @@ try {
   assert.equal(await page.locator('.art-arrival').count(), 0)
   assert.equal(
     await page
-      .locator('.cover h1 svg path')
+      .locator('.cover-still')
       .first()
       .evaluate((el) => getComputedStyle(el).animationName),
     'none',

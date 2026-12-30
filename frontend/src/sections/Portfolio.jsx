@@ -18,7 +18,6 @@ import { stories } from './projectStories'
 import { SaveButton, useSavedWork } from '../components/SavedWork'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import {
-  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   Expand,
@@ -31,14 +30,6 @@ import {
   Sparkles,
 } from 'lucide-react'
 
-const delivered = {
-  'jewellery-house-by-harshitah':
-    'We created the Royal Fables campaign, a Tourmaline film and a photo carousel for',
-  'harmony-exhibition-2026':
-    'We designed a countdown campaign and produced a short film introducing the exhibition and its makers.',
-  'the-plant-pantry':
-    'We designed a botanical monogram and adapted it for social profiles, stationery and small packaging labels.',
-}
 const covers = {
   'jewellery-house-by-harshitah': 'jhbh-royal-fables-billboard',
   'bhajan-jamming-2026': 'bhajan-jamming-landscape',
@@ -204,97 +195,80 @@ export function Preview({ project, initialImage, onClose, collection }) {
   )
 }
 
-export default function Portfolio({ projects, fullPage = false }) {
+export default function Portfolio({ projects }) {
   const [query, setQuery] = useState('')
   const { saved } = useSavedWork()
   const [params, setParams] = useSearchParams()
-  const savedOnly = fullPage && params.get('saved') === '1'
+  const savedOnly = params.get('saved') === '1'
   const [category, setCategory] = useState('')
   const [preview, setPreview] = useState(null)
   const [playing, setPlaying] = useState(null)
-  const Heading = fullPage ? 'h1' : 'h2'
-  const shown = fullPage
-    ? (savedOnly ? saved : projects).filter(
-        (p) =>
-          (!category || p.category === category) &&
-          [
-            p.title,
-            p.category,
-            p.description,
-            p.concept ? 'Studio concept' : '',
-            ...(films[p.slug] || []).map(([label]) => label),
-            ...(p.slug === jhbh ? ['My IIM Journey', 'podcast'] : []),
-          ]
-            .join(' ')
-            .toLowerCase()
-            .includes(query.trim().toLowerCase()),
-      )
-    : Object.keys(delivered)
-        .map((slug) => projects.find((p) => p.slug === slug))
-        .filter(Boolean)
+  const shown = (savedOnly ? saved : projects).filter(
+    (p) =>
+      (!category || p.category === category) &&
+      [
+        p.title,
+        p.category,
+        p.description,
+        p.concept ? 'Studio concept' : '',
+        ...(films[p.slug] || []).map(([label]) => label),
+        ...(p.slug === jhbh ? ['My IIM Journey', 'podcast'] : []),
+      ]
+        .join(' ')
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  )
   return (
-    <section
-      className={'section wrap portfolio ' + (fullPage ? 'page-start' : '')}
-      id="portfolio"
-    >
+    <section className="section wrap portfolio page-start" id="portfolio">
       <div className="section-heading">
-        <Heading>
-          {fullPage ? (savedOnly ? 'Saved' : 'All') : 'Selected'} <em>Work</em>
-        </Heading>
-        {fullPage && (
-          <button
-            className="all-link saved-filter"
-            aria-pressed={savedOnly}
-            onClick={() => setParams(savedOnly ? {} : { saved: 1 })}
-          >
-            {savedOnly ? (
-              <>
-                <LayoutGrid size={17} /> All Work
-              </>
-            ) : (
-              <>
-                <Heart size={17} /> Saved ({saved.length})
-              </>
-            )}
-          </button>
-        )}
-        {!fullPage && (
-          <Link className="all-link" to="/portfolio">
-            <LayoutGrid size={17} aria-hidden="true" /> Full portfolio
-          </Link>
-        )}
+        <h1>
+          {savedOnly ? 'Saved' : 'All'} <em>Work</em>
+        </h1>
+        <button
+          className="all-link saved-filter"
+          aria-pressed={savedOnly}
+          onClick={() => setParams(savedOnly ? {} : { saved: 1 })}
+        >
+          {savedOnly ? (
+            <>
+              <LayoutGrid size={17} /> All Work
+            </>
+          ) : (
+            <>
+              <Heart size={17} /> Saved ({saved.length})
+            </>
+          )}
+        </button>
       </div>
-      {fullPage && (
-        <div className="filter-bar">
-          <label className="search-field">
-            <Search size={18} />
-            <input
-              aria-label="Search projects"
-              type="search"
-              placeholder="Search projects"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </label>
-          <label className="sr-only" htmlFor="category">
-            Project category
-          </label>
-          <select
-            id="category"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-          >
-            <option value="">All disciplines</option>
-            {[...new Set(projects.map((p) => p.category))].map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </div>
-      )}
+      <div className="filter-bar">
+        <label className="search-field">
+          <Search size={18} />
+          <input
+            aria-label="Search projects"
+            type="search"
+            placeholder="Search projects"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </label>
+        <label className="sr-only" htmlFor="category">
+          Project category
+        </label>
+        <select
+          id="category"
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+        >
+          <option value="">All disciplines</option>
+          {[...new Set(projects.map((p) => p.category))].map((c) => (
+            <option key={c}>{c}</option>
+          ))}
+        </select>
+      </div>
       <div className="project-grid">
         {shown.map((project) => {
           const src =
-            project.slug === jhbh && fullPage
+            project.slug === jhbh
               ? '/media/jhbh-portrait.webp'
               : coverOf(project)
           const playlist = films[project.slug]
@@ -306,9 +280,9 @@ export default function Portfolio({ projects, fullPage = false }) {
                   aria-label={'View ' + project.title}
                   data-paper={paper(src)}
                 >
-                  {fullPage && nameOf(src) === 'harmony-exhibition' ? (
+                  {nameOf(src) === 'harmony-exhibition' ? (
                     <HarmonyArtwork loading="lazy" alt={altOf(src, project)} />
-                  ) : fullPage && project.slug === jhbh ? (
+                  ) : project.slug === jhbh ? (
                     <div className="jewellery-pair">
                       <img
                         src="/media/jhbh-portrait.webp"
@@ -321,9 +295,8 @@ export default function Portfolio({ projects, fullPage = false }) {
                         loading="lazy"
                       />
                     </div>
-                  ) : fullPage &&
-                    (artworkFiles(src).length > 1 ||
-                      nameOf(src) === 'sawan-mela') ? (
+                  ) : artworkFiles(src).length > 1 ||
+                    nameOf(src) === 'sawan-mela' ? (
                     <Artwork src={src} describe={altOf} lazy />
                   ) : (
                     <img
@@ -356,23 +329,6 @@ export default function Portfolio({ projects, fullPage = false }) {
                       {project.title}
                     </Link>
                   </h3>
-                  {!fullPage && (
-                    <p className="work-note">
-                      {delivered[project.slug]}
-                      {project.slug === jhbh && (
-                        <>
-                          {' '}
-                          <Link
-                            className="journey-link"
-                            to={'/portfolio/' + jhbh + '#journey'}
-                          >
-                            My IIM Journey
-                          </Link>
-                          .
-                        </>
-                      )}
-                    </p>
-                  )}
                   {project.concept && (
                     <span className="concept-tag">
                       <Sparkles size={14} /> Studio concept
@@ -389,18 +345,14 @@ export default function Portfolio({ projects, fullPage = false }) {
                       <Play fill="currentColor" size={16} />
                     </button>
                   )}
-                  {fullPage && (
-                    <>
-                      <button
-                        className="expand circle"
-                        onClick={() => setPreview({ project, src })}
-                        aria-label={'Preview ' + project.title}
-                      >
-                        <Expand size={16} />
-                      </button>
-                      <SaveButton project={project} />
-                    </>
-                  )}
+                  <button
+                    className="expand circle"
+                    onClick={() => setPreview({ project, src })}
+                    aria-label={'Preview ' + project.title}
+                  >
+                    <Expand size={16} />
+                  </button>
+                  <SaveButton project={project} />
                 </div>
               </div>
             </article>
