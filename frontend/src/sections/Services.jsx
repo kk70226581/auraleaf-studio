@@ -371,15 +371,6 @@ function ServiceDirectory({ services, process }) {
       <div className="directory-process">
         <Process process={process} />
       </div>
-      <div className="wrap directory-end">
-        <h2>
-          Have a project <em>in mind?</em>
-        </h2>
-        <Link className="button dark" to="/contact">
-          <MessageCircle size={19} />
-          Start a Project
-        </Link>
-      </div>
       {finding && (
         <GoalFinder services={services} onClose={() => setFinding(false)} />
       )}

@@ -1,17 +1,14 @@
 import { useState, useEffect, useRef } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useSavedWork } from './SavedWork'
 import {
   ArrowUp,
   ArrowUpRight,
   Check,
-  CircleHelp,
   Copy,
-  MessagesSquare,
   Linkedin,
-  Search,
-  Heart,
-  Sparkles,
+  Sun,
+  Moon,
 } from 'lucide-react'
 import { Brand, links } from './Header'
 import { channels } from '../sections/Contact'
@@ -58,89 +55,106 @@ function ContactLink({ channel }) {
     </div>
   )
 }
+function StudioTime() {
+  const [local, setLocal] = useState('')
+  useEffect(() => {
+    const format = new Intl.DateTimeFormat('en-GB', {
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'Asia/Kolkata',
+    })
+    let timer
+    const tick = () => {
+      setLocal(format.format(new Date()))
+      timer = setTimeout(tick, 60000 - (Date.now() % 60000))
+    }
+    tick()
+    return () => clearTimeout(timer)
+  }, [])
+  const hour = Number(local.slice(0, 2))
+  const Icon = hour >= 6 && hour < 18 ? Sun : Moon
+  return (
+    <div className="studio-time">
+      <Icon size={16} aria-hidden="true" />
+      Studio time <span>{local} IST</span>
+    </div>
+  )
+}
+
 export default function Footer({ showInvite, founder, openGuide, openSearch }) {
   const { saved } = useSavedWork()
   const [, whatsapp, , Chat] = channels[2]
   const [instagram, profile, , Instagram] = channels[3]
+  const { pathname, search } = useLocation()
+  const contact = pathname === '/plan' ? '/contact' + search : '/contact'
   return (
     <footer id="footer" className="studio-footer">
       {showInvite && (
-        <section className="footer-talk" aria-labelledby="footer-invite">
-          <div className="wrap footer-callout">
-            <div>
-              <h2 id="footer-invite">
-                Have a project <em>in mind?</em>
-              </h2>
-              <div className="footer-actions">
-                <Link to="/contact" className="button light">
-                  Start a project <ArrowUpRight size={19} aria-hidden="true" />
-                </Link>
-                <a className="button footer-whatsapp" href={whatsapp}>
-                  <Chat size={19} aria-hidden="true" /> WhatsApp
-                </a>
-              </div>
-            </div>
-            <div className="footer-engraving" aria-hidden="true" />
-            <div className="footer-direct">
-              <p className="eyebrow">Get in touch</p>
-              {channels.slice(0, 2).map((c) => (
-                <ContactLink key={c[0]} channel={c} />
-              ))}
-            </div>
-          </div>
+        <section className="wrap footer-talk" aria-labelledby="footer-invite">
+          <h2 id="footer-invite">
+            Have a project <em>in mind?</em>
+          </h2>
+          <div className="footer-engraving" aria-hidden="true" />
+          <Link to={contact} className="footer-start">
+            Start a project <ArrowUpRight size={25} aria-hidden="true" />
+          </Link>
         </section>
       )}
       <div className="wrap footer-main">
         <div className="footer-identity">
           <Brand />
-          <Link to="/about#founder">
-            Led by {founder.name} <ArrowUpRight size={14} aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="footer-links">
-          <nav aria-label="Explore Auraleaf">
-            {links.map(({ to, label }) => (
-              <NavLink key={to} to={to}>
-                {label}
-              </NavLink>
-            ))}
-            <NavLink to="/films">Films</NavLink>
-            <NavLink to="/journal">Journal</NavLink>
-          </nav>
-          <nav aria-label="Studio tools">
-            <button onClick={openSearch} aria-haspopup="dialog">
-              <Search />
-              Site search
-            </button>
-            <Link to="/portfolio?saved=1">
-              <Heart fill={saved.length ? 'currentColor' : 'none'} />
-              Saved work
-              {saved.length > 0 && (
-                <span className="footer-saved">{saved.length}</span>
-              )}
-            </Link>
-            <Link to="/about#study">
-              <Sparkles />
-              Design study
-            </Link>
-            <button onClick={openGuide} aria-haspopup="dialog">
-              <MessagesSquare />
-              Studio guide
-            </button>
-            <Link to="/faq">
-              <CircleHelp />
-              FAQs
-            </Link>
+          <StudioTime />
+          <nav className="footer-socials" aria-label="Social profiles">
+            <a href={profile} aria-label={instagram} title={instagram}>
+              <Instagram size={19} />
+            </a>
+            <a href={founder.linkedin} aria-label="LinkedIn" title="LinkedIn">
+              <Linkedin size={19} />
+            </a>
           </nav>
         </div>
-        <nav className="footer-socials" aria-label="Social profiles">
-          <a href={profile} aria-label={instagram} title={instagram}>
-            <Instagram size={19} />
-          </a>
-          <a href={founder.linkedin} aria-label="LinkedIn" title="LinkedIn">
-            <Linkedin size={19} />
-          </a>
+        <nav className="footer-links" aria-label="Explore Auraleaf">
+          <p className="eyebrow">Explore</p>
+          {links.map(({ to, label }) => (
+            <NavLink key={to} to={to}>
+              {label}
+            </NavLink>
+          ))}
+          <NavLink to="/films">Films</NavLink>
+          <NavLink to="/journal">Journal</NavLink>
         </nav>
+        <nav className="footer-links" aria-label="Studio tools">
+          <p className="eyebrow">Resources</p>
+          <button onClick={openSearch} aria-haspopup="dialog">
+            Site search
+          </button>
+          <Link to="/portfolio?saved=1">
+            Saved work
+            {saved.length > 0 && (
+              <span className="footer-saved">{saved.length}</span>
+            )}
+          </Link>
+          <Link to="/about#study">Design study</Link>
+          <button onClick={openGuide} aria-haspopup="dialog">
+            Studio guide
+          </button>
+          <Link to="/faq">FAQs</Link>
+        </nav>
+        <div className="footer-direct">
+          <p className="eyebrow">Get in touch</p>
+          {channels.slice(0, 2).map((c) => (
+            <ContactLink key={c[0]} channel={c} />
+          ))}
+          <div className="footer-quick">
+            <a className="footer-whatsapp" href={whatsapp}>
+              <Chat size={18} aria-hidden="true" /> WhatsApp
+            </a>
+            <Link to={pathname === '/plan' ? contact : '/plan'}>
+              {pathname === '/plan' ? 'Enquire' : 'Plan a project'}{' '}
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        </div>
       </div>
       <div className="wrap footnote">
         <small>© {new Date().getFullYear()} Auraleaf Studio</small>

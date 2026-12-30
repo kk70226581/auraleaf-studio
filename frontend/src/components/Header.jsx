@@ -13,7 +13,7 @@ import {
   LayoutGrid,
   Layers,
   Sprout,
-  Instagram,
+  BookOpen,
   MessageCircle,
   Mail,
   Phone,
@@ -32,12 +32,12 @@ export const links = [
 const destinations = [
   ...links,
   { to: '/films', label: 'Films', icon: Clapperboard },
-  { to: '/journal', label: 'Journal', icon: Instagram },
+  { to: '/journal', label: 'Journal', icon: BookOpen },
 ]
 const phoneDestinations = [
   { to: '/', label: 'Home', icon: House },
   ...destinations,
-  { to: '/contact', label: 'Contact', icon: MessageCircle },
+  { to: '/plan', label: 'Plan a project', icon: Compass },
 ]
 
 export function Brand() {
@@ -98,6 +98,9 @@ function ServiceLinks({ services, mobile, pathname }) {
           )
         })}
       </div>
+      <Link className="menu-plan" to="/plan">
+        Plan a project <ArrowUpRight size={17} />
+      </Link>
     </>
   )
 }
@@ -139,10 +142,10 @@ function WorkLinks({ projects, mobile }) {
       {!mobile && (
         <div className="work-extras">
           <Link tabIndex={0} to="/films">
-            <Clapperboard size={16} /> Film Room
+            <Clapperboard size={16} /> Films
           </Link>
           <Link to="/journal">
-            <Instagram size={16} />
+            <BookOpen size={16} />
             Studio Journal
           </Link>
           <Link tabIndex={0} to="/portfolio?saved=1">
@@ -159,6 +162,7 @@ function NavigationLinks({
   current,
   section,
   changeSection,
+  hoverSection,
   projects,
   services,
   pathname,
@@ -176,6 +180,12 @@ function NavigationLinks({
           (expanded ? ' is-open' : '')
         }
         key={to}
+        onPointerEnter={
+          !mobile && name ? (e) => hoverSection(e, name) : undefined
+        }
+        onPointerLeave={
+          !mobile && name ? (e) => hoverSection(e, null) : undefined
+        }
       >
         <Link
           tabIndex={0}
@@ -238,6 +248,15 @@ export default function Header({ openSearch, openGuide, projects, services }) {
   const toggle = useRef(null)
   const trigger = useRef(null)
   const header = useRef(null)
+  const hoverTimer = useRef(null)
+  const clearHover = () => clearTimeout(hoverTimer.current)
+  useEffect(() => clearHover, [])
+  const enquiry =
+    pathname === '/' || pathname === '/contact'
+      ? search + '#contact'
+      : pathname === '/plan'
+        ? '/contact' + search
+        : '/contact'
   const savedPage =
     pathname === '/portfolio' &&
     new URLSearchParams(search).get('saved') === '1'
@@ -247,6 +266,7 @@ export default function Header({ openSearch, openGuide, projects, services }) {
   const current =
     mounted && savedPage ? 'saved' : '/' + (pathname.split('/')[1] || '')
   const close = () => {
+    clearHover()
     setSection(null)
     setMobileOpen(false)
   }
@@ -261,7 +281,32 @@ export default function Header({ openSearch, openGuide, projects, services }) {
     projects,
     services,
     section,
+    hoverSection: (event, next) => {
+      if (
+        event.pointerType !== 'mouse' ||
+        !matchMedia('(hover: hover)').matches
+      )
+        return
+      clearHover()
+      const entry = event.currentTarget
+      if (next && entry.classList.contains('is-open')) return
+      // Allow a diagonal path from the label into the full-width panel.
+      hoverTimer.current = setTimeout(
+        () => {
+          if (
+            header.current?.querySelector('.menu-panel :focus-visible') ||
+            !entry.offsetWidth ||
+            document.querySelector('dialog[open]')
+          )
+            return
+          if (next) trigger.current = entry.querySelector('.nav-disclosure')
+          setSection(next)
+        },
+        next ? 180 : 280,
+      )
+    },
     changeSection: (next, button) => {
+      clearHover()
       trigger.current = button
       setSection(next)
     },
@@ -269,6 +314,16 @@ export default function Header({ openSearch, openGuide, projects, services }) {
   useEffect(() => {
     close()
   }, [key])
+  useEffect(() => {
+    const bar = header.current
+    const update = () => {
+      clearHover()
+      bar.classList.toggle('is-raised', window.scrollY > 18)
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
   useEffect(() => {
     if (!mobileOpen && !section) return
     const dismiss = (e) => {
@@ -347,21 +402,37 @@ export default function Header({ openSearch, openGuide, projects, services }) {
             <Heart size={20} fill={saved.length ? 'currentColor' : 'none'} />
             {saved.length > 0 && <span key={saved.length}>{saved.length}</span>}
           </Link>
-          {savedPage ? (
-            <Link tabIndex={0} to="/contact" className="nav-cta">
-              <MessageCircle size={17} />
-              Let’s talk
-            </Link>
-          ) : (
-            <a
-              className="nav-cta"
-              href={whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
+          <a
+            className="nav-chat"
+            aria-label="WhatsApp"
+            title="Chat on WhatsApp"
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.65"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              <MessageCircle size={17} /> WhatsApp
-            </a>
-          )}
+              <path d="M4.15 17.1a9.35 9.35 0 1 1 3 2.95L2.7 21.3z" />
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M8.4 6.9c-.7 0-1.6 1.2-1.6 2.4 0 2.5 4.4 7.8 8.1 7.7 1.3 0 2.4-1 2.4-2.2 0-.4-2.6-1.7-2.9-1.6-.3.1-1 1.3-1.3 1.3-.8 0-3.7-2.5-3.7-3.6 0-.2 1.1-1 1-1.4-.1-.4-1-2.5-1.3-2.6z"
+              />
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+          <Link className="nav-cta" to={enquiry}>
+            {savedPage ? 'Let’s talk' : 'Start a project'}
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
           <button
             ref={toggle}
             className="menu-toggle"

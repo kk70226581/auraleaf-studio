@@ -123,8 +123,11 @@ async function test(engine) {
     await page.keyboard.press('Escape')
     await closed()
     assert.equal(
-      await link('.nav-cta').getAttribute('href'),
+      await link('.nav-chat').getAttribute('href'),
       'https://wa.me/919101480274',
+    )
+    assert.ok(
+      (await link('.nav-cta').getAttribute('href')).endsWith('/contact'),
     )
     await button('Open menu').tap()
     assert.deepEqual(
@@ -152,11 +155,18 @@ async function test(engine) {
     }
     await link('.footer-talk a[href$="/contact"]').tap()
     await link('.contact').waitFor()
+    await link('.footer-quick a[href$="/plan"]').tap()
+    await link('.plan-toggle').first().tap()
+    await link('.nav-cta').tap()
+    await link('.plan-entry').waitFor()
+    await link('.nav-cta').tap()
+    await link('.plan-entry').waitFor()
+    assert.ok((await link('.studio-time span').textContent()).includes('IST'))
     await link('footer a[href*=saved]').tap()
     await link('.saved-filter').waitFor()
     for (const width of [
-      320, 370, 375, 390, 430, 540, 700, 701, 755, 756, 820, 840, 841, 961,
-      1000, 1001, 1100, 1199, 1200, 1440, 1920,
+      320, 370, 375, 390, 430, 540, 700, 701, 755, 756, 820, 840, 841, 930, 931,
+      961, 1000, 1001, 1100, 1199, 1200, 1440, 1920,
     ]) {
       await resize(width, width === 701 ? 375 : 780)
       const issues = await page.evaluate(() => {
@@ -193,7 +203,7 @@ async function test(engine) {
     assert.deepEqual(errors, [])
     console.log(
       engine.name(),
-      'Navigation, keyboard, mobile, quick links, saved work, search, guide, contact and 21 widths passed',
+      'Navigation, keyboard, mobile, quick links, saved work, search, guide, contact and 23 widths passed',
     )
   } finally {
     await browser.close()

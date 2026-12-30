@@ -23,14 +23,12 @@ h3 {
 .eyebrow {
   letter-spacing: 0.13em;
 }
-.button,
-.nav-cta {
+.button {
   border-radius: 5px;
 }
 .button,
 .all-link,
-.ink-link,
-.nav-cta {
+.ink-link {
   transition:
     background-color 0.25s,
     color 0.25s,
@@ -48,92 +46,6 @@ h3 {
   .faq
 ).wrap {
   width: min(92%, 1580px);
-}
-.masthead {
-  background: #fcfaf4fa;
-  box-shadow: 0 1px var(--line);
-  --nav-paper: var(--paper);
-}
-.mast-row .brand img {
-  width: 35px;
-}
-.desktop-nav .nav-entry {
-  background: transparent !important;
-  box-shadow: none !important;
-}
-.desktop-nav .nav-destination {
-  position: relative;
-}
-.desktop-nav .nav-destination:after {
-  content: '';
-  position: absolute;
-  inset: auto 13px 1px;
-  height: 1px;
-  transform: scaleX(0);
-  background: var(--brass);
-  transform-origin: left;
-  transition: transform 0.28s;
-}
-.desktop-nav
-  .nav-entry:is(.is-current, .is-open, :hover)
-  .nav-destination:after {
-  transform: scaleX(1);
-}
-.desktop-nav .nav-destination {
-  font-size: 1.03rem;
-}
-.desktop-nav .nav-disclosure {
-  width: 29px;
-}
-.nav-actions .header-search,
-.nav-actions .saved-nav {
-  border: none;
-}
-.nav-actions .nav-cta {
-  font-size: 0.94rem;
-  min-height: 42px;
-}
-.nav-cta svg:first-child {
-  color: inherit;
-}
-.nav-cta:hover svg:first-child {
-  transform: none;
-}
-.menu-panel,
-.menu-feature,
-.menu-feature img,
-.mobile-search {
-  border-radius: var(--image-radius);
-}
-@media (min-width: 1001px) {
-  .desktop-nav {
-    gap: clamp(11px, 1.4vw, 32px);
-  }
-}
-@media (min-width: 701px) and (max-width: 1000px) {
-  .desktop-nav .nav-destination {
-    font-size: 0.96rem;
-  }
-}
-@media (max-width: 700px) {
-  .masthead .nav-cta {
-    min-height: 40px;
-    font-size: 0.86rem;
-  }
-  .mast-row .brand img {
-    width: 30px;
-  }
-  .mast-row .menu-toggle {
-    background: transparent;
-  }
-  .masthead .nav-cta svg:first-child {
-    display: block;
-  }
-}
-@media (max-width: 370px) {
-  .masthead .nav-cta svg:first-child {
-    display: none;
-  }
 }
 /* Artwork has a straight edge. Circles denote compact media actions. */
 .project-image,
@@ -330,11 +242,6 @@ h3 {
 }
 .contact .button {
   border-radius: 4px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .desktop-nav .nav-entry:after {
-    transition: none;
-  }
 }
 
 .service-gallery {
@@ -1029,23 +936,6 @@ h3 {
     animation: none;
   }
 }
-@media (min-width: 701px) and (max-width: 1000px) {
-  .desktop-nav .nav-entry:nth-last-child(2) {
-    display: none;
-  }
-}
-@media (min-width: 1001px) and (max-width: 1320px) {
-  .desktop-nav {
-    gap: 3px;
-  }
-  .desktop-nav .nav-destination {
-    font-size: 0.96rem;
-    padding-inline: 9px;
-  }
-  .desktop-nav .nav-entry:has(.nav-disclosure) .nav-destination {
-    padding-right: 0;
-  }
-}
 
 /* Keep complete artwork inside its mount. Controls and labels have their own space. */
 .project {
@@ -1407,9 +1297,6 @@ h3 {
   .journal-heading h1 {
     font-size: clamp(3.2rem, 5.1vw, 5.8rem);
   }
-}
-.nav-actions .saved-nav:not(:has(span)):not([aria-current]) {
-  display: none;
 }
 
 
