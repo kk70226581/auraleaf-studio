@@ -33,9 +33,9 @@ export const heroSlides = [
     ctaLabel: 'Visit the film room',
     to: '/films',
     tone: 'dark',
-    video: '/media/royal-fables-loop.mp4',
-    poster: '/media/showreel-hourglass-still.webp',
-    alt: 'A brass hourglass in the Royal Fables invitation film.',
+    video: '/media/little-friend-strip.mp4',
+    poster: '/media/little-friend-strip.webp',
+    alt: 'A Little Friend, a film about a child meeting a tiny animated Ganesha.',
   },
   {
     id: 'website-design',
