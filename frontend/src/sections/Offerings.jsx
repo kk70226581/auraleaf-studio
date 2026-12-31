@@ -1,27 +1,35 @@
-import { Fragment, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
 import {
-  ArrowUpRight,
   ArrowRight,
-  Plus,
-  PenTool,
-  Layers,
+  ArrowUpRight,
   Clapperboard,
+  Layers,
   Monitor,
+  PenTool,
+  Plus,
+  Minus,
   Workflow,
 } from 'lucide-react'
+
+const ease = [0.22, 1, 0.36, 1]
 
 export const offerings = [
   {
     title: 'Branding & Visual Identity',
     slug: 'brand-identity-logo-design',
     icon: PenTool,
-    summary:
-      'We start with what makes your business distinctive, then design a visual identity that works on packaging, signage and screens.',
+    image: '/media/auraleaf-identity.webp',
+    imageRatio: '1983 / 793',
+    imageAlt:
+      'Embossed deep emerald packaging, wax seal and stationery crafted for Auraleaf Studio.',
+    summary: 'A recognisable identity for packaging, print and digital use.',
     deliverables: [
       'Brand strategy and positioning',
       'Logo design and variations',
-      'Colour palette and typography',
+      'Colour palette',
+      'Typography',
       'Brand guidelines',
       'Brand collateral for print and digital use',
     ],
@@ -30,23 +38,31 @@ export const offerings = [
     title: 'Social Media & Content',
     slug: 'social-media-creative-management',
     icon: Layers,
+    image: '/media/offer-social-content.webp',
+    imageRatio: '1344 / 756',
+    imageAlt:
+      'Curated Instagram stories, carousel posts and monthly publishing cadence planned for studio clients.',
     summary:
-      'We plan a month of stories around your launches and everyday work, then track which formats your audience responds to.',
+      'A monthly plan for what to share, when to publish and what to measure.',
     deliverables: [
       'Content strategy',
       'Content calendars',
       'Creative posts and carousels',
-      'Short videos and reels',
+      'Reels and short videos',
       'Account management',
-      'Performance reports',
+      'Performance reports, as applicable',
     ],
   },
   {
-    title: 'Brand Videos & Creative Production',
+    title: 'Films & Creative Production',
     slug: 'video-flyers-reels',
     icon: Clapperboard,
+    image: '/media/offer-films-production.webp',
+    imageRatio: '1344 / 756',
+    imageAlt:
+      'Cinema screening suite displaying Auraleaf brand films, campaign reels and motion edit timelines.',
     summary:
-      'We turn product details, interviews and behind-the-scenes footage into films for launches, campaigns and social feeds.',
+      'From a first storyboard to a finished film, cut for each channel.',
     deliverables: [
       'Brand films',
       'Product reels',
@@ -59,8 +75,10 @@ export const offerings = [
     title: 'Website Design & Development',
     slug: 'website-design',
     icon: Monitor,
-    summary:
-      'We design and build a mobile-friendly website that takes visitors from a first look at your work to a clear way to enquire.',
+    image: '/media/hero-digital-distinction.webp',
+    imageRatio: '1344 / 756',
+    imageAlt: 'Auraleaf bespoke dark-emerald web design architecture.',
+    summary: 'Websites that help visitors explore your work and get in touch.',
     deliverables: [
       'Custom website design',
       'Mobile-friendly development',
@@ -72,20 +90,41 @@ export const offerings = [
     title: 'AI & Business Automation',
     slug: 'business-automation',
     icon: Workflow,
-    summary:
-      'We map how your team handles enquiries, then connect the tools you use to route messages, flag follow-ups and draft replies.',
+    image: '/media/offer-automation-workflow.webp',
+    imageRatio: '16 / 9',
+    imageAlt:
+      'Auraleaf automated enquiry capture, WhatsApp handoff and AI follow-up workflow pipeline.',
+    summary: 'Send enquiries to the right person and schedule follow-ups.',
     deliverables: [
       'Enquiry automation',
-      'WhatsApp and direct message (DM) workflows',
-      'Tailored business automations',
+      'WhatsApp and DM workflows',
+      'Tailored business automation solutions',
       'AI-assisted sorting and draft replies where useful',
     ],
   },
 ]
 
+function ServiceImage({ item }) {
+  return (
+    <div
+      className="service-stage-media"
+      style={{ '--service-ratio': item.imageRatio }}
+    >
+      <img
+        src={item.image}
+        alt={item.imageAlt}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  )
+}
+
 export default function Offerings({ directory = false }) {
-  const [selection, setSelection] = useState(null)
+  const [active, setActive] = useState(0)
+  const [mobileOpen, setMobileOpen] = useState(-1)
   const [compact, setCompact] = useState(false)
+
   useEffect(() => {
     const media = window.matchMedia('(max-width: 820px)')
     const sync = () => setCompact(media.matches)
@@ -93,131 +132,207 @@ export default function Offerings({ directory = false }) {
     media.addEventListener('change', sync)
     return () => media.removeEventListener('change', sync)
   }, [])
-  const active = selection ?? (compact || !directory ? -1 : 0)
+
+  useEffect(() => {
+    const onSelect = (event) => {
+      const idx = offerings.findIndex((item) => item.slug === event.detail)
+      if (idx !== -1) {
+        setActive(idx)
+        setMobileOpen(idx)
+      }
+    }
+    window.addEventListener('auraleaf:select-service', onSelect)
+    return () => window.removeEventListener('auraleaf:select-service', onSelect)
+  }, [])
+
+  const current = offerings[active]
+
   return (
     <section
       className={
-        directory ? 'wrap section offers' : 'wrap section offers home-offers'
+        'wrap section editorial-services' + (directory ? ' is-directory' : '')
       }
       id="services"
       aria-labelledby="services-title"
     >
-      <header className="shortcut-title">
-        <h2 id="services-title">
-          What we <em>offer.</em>
-        </h2>
+      <motion.header
+        className="services-head"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.55, ease }}
+      >
+        <div>
+          <h2 id="services-title">
+            What we <em>offer.</em>
+          </h2>
+        </div>
         <Link
           className="ink-link"
           to={directory ? '#service-guides' : '/services'}
         >
-          {directory ? 'Browse guides' : 'All services'}{' '}
-          <ArrowUpRight size={17} />
+          {directory ? 'Browse all guides' : 'All services'}{' '}
+          <ArrowUpRight size={17} aria-hidden="true" />
         </Link>
-      </header>
-      <div
-        className="offer-list"
-        data-default={selection === null || undefined}
-      >
-        {offerings.map(
-          ({ title, slug, icon: Icon, summary, deliverables }, i) => (
-            <Fragment key={slug}>
-              <button
-                type="button"
-                className="offer-name"
-                id={'choose-' + slug}
-                style={{ '--row': i + 1 }}
-                aria-controls={'scope-' + slug}
-                aria-expanded={active === i}
-                aria-disabled={directory && !compact && active === i}
-                onClick={(event) => {
-                  const trigger = event.currentTarget
-                  setSelection(
-                    (compact || !directory) && active === i ? null : i,
-                  )
-                  if ((compact || !directory) && active !== i) {
-                    requestAnimationFrame(() => {
-                      const bounds = trigger.getBoundingClientRect()
-                      const panel = trigger.nextElementSibling
-                      if (panel.hidden) return
-                      if (
-                        compact &&
-                        (bounds.top < 76 ||
-                          bounds.bottom > window.innerHeight / 2)
-                      ) {
-                        trigger.scrollIntoView({
-                          block: 'start',
-                          behavior: 'instant',
-                        })
-                      } else if (
-                        !compact &&
-                        panel.getBoundingClientRect().bottom >
-                          window.innerHeight
-                      ) {
-                        trigger
-                          .closest('.offers')
-                          .scrollIntoView({ block: 'start' })
-                      }
-                    })
-                  }
-                }}
-              >
-                {directory ? (
-                  <>
-                    <span className="offer-index" aria-hidden="true">
-                      0{i + 1}
-                    </span>
-                    {title}
-                    <ArrowRight size={20} aria-hidden="true" />
-                  </>
-                ) : (
-                  <>
-                    <Icon size={28} strokeWidth={1.4} aria-hidden="true" />
-                    <span>{title}</span>
-                    <Plus
-                      className="expand-offer"
-                      size={19}
-                      strokeWidth={1.6}
-                      aria-hidden="true"
-                    />
-                  </>
-                )}
-              </button>
+      </motion.header>
+
+      <div className="services-editorial-grid">
+        <div
+          className="services-index-list"
+          role={compact ? undefined : 'tablist'}
+          aria-orientation={compact ? undefined : 'vertical'}
+          aria-label="Studio services"
+        >
+          {offerings.map((item, i) => {
+            const isSelected = compact ? mobileOpen === i : active === i
+            const num = String(i + 1).padStart(2, '0')
+            const AccordIcon = isSelected ? Minus : Plus
+            return (
               <div
-                className="offer-scope"
-                id={'scope-' + slug}
-                role="region"
-                aria-labelledby={'choose-' + slug}
-                hidden={active !== i}
+                key={item.slug}
+                className={
+                  'service-row-item' + (isSelected ? ' is-selected' : '')
+                }
               >
-                <p className="offer-description">{summary}</p>
-                <h3>
-                  <Icon size={19} strokeWidth={1.5} aria-hidden="true" /> What
-                  Your Brand Receives
-                </h3>
-                <ul>
-                  {deliverables.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <p className="scope-note">
-                  We agree on the exact deliverables with you before work
-                  begins.
-                </p>
-                <div className="offer-actions">
-                  <Link className="ink-link" to={'/services/' + slug}>
-                    Explore this service <ArrowUpRight size={16} />
+                <button
+                  id={'tab-' + item.slug}
+                  type="button"
+                  role={compact ? undefined : 'tab'}
+                  aria-selected={compact ? undefined : isSelected}
+                  aria-expanded={compact ? isSelected : undefined}
+                  aria-controls={isSelected ? 'panel-' + item.slug : undefined}
+                  tabIndex={compact || isSelected ? 0 : -1}
+                  onKeyDown={(event) => {
+                    if (compact) return
+                    const last = offerings.length - 1
+                    const target = {
+                      Home: 0,
+                      End: last,
+                      ArrowUp: i === 0 ? last : i - 1,
+                      ArrowDown: i === last ? 0 : i + 1,
+                    }[event.key]
+                    if (target === undefined) return
+                    event.preventDefault()
+                    document
+                      .getElementById('tab-' + offerings[target].slug)
+                      ?.focus()
+                  }}
+                  className="service-row-trigger"
+                  onMouseEnter={() => {
+                    if (!compact) setActive(i)
+                  }}
+                  onFocus={() => {
+                    if (!compact) setActive(i)
+                  }}
+                  onClick={() => {
+                    if (compact) {
+                      setMobileOpen((prev) => (prev === i ? -1 : i))
+                    } else {
+                      setActive(i)
+                    }
+                  }}
+                >
+                  <span className="service-num" aria-hidden="true">
+                    {num} —
+                  </span>
+                  <span className="service-row-name">{item.title}</span>
+                  <span className="service-row-action" aria-hidden="true">
+                    {compact ? (
+                      <AccordIcon size={18} />
+                    ) : (
+                      <ArrowRight size={20} />
+                    )}
+                  </span>
+                </button>
+
+                {compact && isSelected && (
+                  <div
+                    id={'panel-' + item.slug}
+                    className="service-accordion-body"
+                  >
+                    <ServiceImage item={item} />
+                    <p className="service-stage-summary">{item.summary}</p>
+                    <div className="service-deliverables-plain">
+                      <h3>What Your Brand Receives</h3>
+                      <ul>
+                        {item.deliverables.map((d) => (
+                          <li key={d}>{d}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="service-stage-actions">
+                      <Link className="ink-link" to={'/services/' + item.slug}>
+                        Explore service <ArrowUpRight size={16} />
+                      </Link>
+                      <Link
+                        className="ink-link"
+                        to={'/contact?offering=' + item.slug}
+                      >
+                        Start a brief <ArrowUpRight size={16} />
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )
+          })}
+        </div>
+
+        {!compact && (
+          <div className="services-stage-pane">
+            <AnimatePresence mode="wait">
+              <motion.article
+                key={current.slug}
+                id={'panel-' + current.slug}
+                role="tabpanel"
+                aria-labelledby={'tab-' + current.slug}
+                className="service-stage-detail"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3, ease }}
+              >
+                <ServiceImage item={current} />
+                <p className="service-stage-summary">{current.summary}</p>
+                <div className="service-deliverables-plain">
+                  <h3>What Your Brand Receives</h3>
+                  <ul>
+                    {current.deliverables.map((d) => (
+                      <li key={d}>{d}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="service-stage-actions">
+                  <Link
+                    className="button dark"
+                    to={'/services/' + current.slug}
+                  >
+                    Explore service <ArrowUpRight size={16} />
                   </Link>
-                  <Link className="ink-link" to={'/contact?offering=' + slug}>
+                  <Link
+                    className="ink-link"
+                    to={'/contact?offering=' + current.slug}
+                  >
                     Enquire <ArrowUpRight size={16} />
                   </Link>
-                  <Link className="ink-link" to={'/plan?plan=' + slug}>
+                  <Link className="ink-link" to={'/plan?plan=' + current.slug}>
                     Combine services <ArrowUpRight size={16} />
                   </Link>
                 </div>
-              </div>
-            </Fragment>
-          ),
+              </motion.article>
+            </AnimatePresence>
+          </div>
         )}
+      </div>
+
+      <div className="services-editorial-foot">
+        <p className="offers-footnote">
+          These are our capabilities; the actual deliverables will depend on the
+          agreed project scope.
+        </p>
+        <Link className="ink-link" to="/plan">
+          Combine services into one brief <ArrowUpRight size={16} />
+        </Link>
       </div>
     </section>
   )

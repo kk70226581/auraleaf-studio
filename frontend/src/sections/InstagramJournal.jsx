@@ -1,21 +1,18 @@
 import { useTimedSlides } from '../hooks/useTimedSlides'
 import SlideClock from '../components/SlideClock'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
   ChevronLeft,
   ChevronRight,
   ChevronDown,
   ChevronUp,
   Play,
-  Images,
   X,
   Expand,
-  Clapperboard,
-  Grid2X2,
-  Heart,
   GalleryHorizontal,
-  GalleryVerticalEnd,
   ArrowDown,
+  ArrowUpRight,
   BookOpen,
   ZoomIn,
   ZoomOut,
@@ -24,6 +21,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { useSwipe, useViewer } from '../hooks/useViewer'
 import FilmPlayer from '../components/FilmPlayer'
 import { journal, journalFilms, serviceFeatures } from './journalData'
+
+const ease = [0.22, 1, 0.36, 1]
 
 const path = (id) => '/media/' + id + '.webp'
 const thumbnail = (cover) =>
@@ -38,10 +37,10 @@ const thumbnail = (cover) =>
       : cover,
   )
 const filters = {
-  All: { icon: Grid2X2, matches: () => true },
-  Family: { icon: Heart, matches: (post) => post.family },
-  Films: { icon: Clapperboard, matches: (post) => post.video },
-  Artwork: { icon: Images, matches: (post) => post.slides },
+  All: { matches: () => true },
+  Family: { matches: (post) => post.family },
+  Films: { matches: (post) => post.video },
+  Artwork: { matches: (post) => post.slides },
 }
 
 const coverStories = [
@@ -108,7 +107,11 @@ function JournalCover({ onOpen, suspended }) {
           ))}
         </div>
         <div className="cover-turn">
-          <button className="button dark" onClick={open} aria-haspopup="dialog">
+          <button
+            className="button light"
+            onClick={open}
+            aria-haspopup="dialog"
+          >
             {film ? (
               <>
                 <Play size={16} fill="currentColor" /> Watch film
@@ -121,7 +124,8 @@ function JournalCover({ onOpen, suspended }) {
           </button>
           <div className="pager">
             <span className="feature-number">
-              {index + 1} / {coverStories.length}
+              {String(index + 1).padStart(2, '0')} /{' '}
+              {String(coverStories.length).padStart(2, '0')}
             </span>
             <button
               className="circle"
@@ -270,6 +274,8 @@ function JournalCard({
   onOpen,
   showArtwork,
   onRead,
+  showSummary,
+  reduceMotion,
 }) {
   const player = useRef(null)
   useEffect(() => {
@@ -300,12 +306,16 @@ function JournalCard({
       ? 'Read story'
       : 'View artwork'
   return (
-    <article
+    <motion.article
       className="journal-card"
       style={{ '--ratio': ratioOf(post) }}
       data-post={id}
       id={'story-' + id}
       aria-current={targeted ? 'location' : undefined}
+      initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.48, ease }}
     >
       <div className="journal-media">
         {active ? (
@@ -338,16 +348,21 @@ function JournalCard({
         onClick={onOpen}
       >
         <span className="journal-spec">
-          <Icon size={15} fill={video ? 'currentColor' : 'none'} />
-          {video
-            ? 'Film · ' + post.duration
-            : post.slides.length === 1
-              ? 'Artwork'
-              : post.slides.length + ' pages'}
-          {Icon !== Expand && <Expand className="journal-enlarge" size={16} />}
+          <Icon size={14} fill={video ? 'currentColor' : 'none'} />
+          <span>
+            {video
+              ? 'Film · ' + post.duration
+              : post.slides.length === 1
+                ? 'Artwork'
+                : post.slides.length + ' pages'}
+          </span>
+          {Icon !== Expand && <Expand className="journal-enlarge" size={15} />}
         </span>
         <span className="journal-name">{title}</span>
         <span className="journal-type">{post.type}</span>
+        {showSummary && !active && (
+          <span className="journal-summary">{post.detail}</span>
+        )}
         <span className="sr-only">
           {video ? 'Open in film player' : 'Open story'}
         </span>
@@ -360,10 +375,10 @@ function JournalCard({
           onClick={onRead}
           aria-haspopup="dialog"
         >
-          <BookOpen size={16} /> Read storybook
+          <BookOpen size={15} /> Read storybook
         </button>
       )}
-    </article>
+    </motion.article>
   )
 }
 
@@ -375,6 +390,7 @@ function pairs(items) {
 }
 export default function InstagramJournal({ service }) {
   const [filter, setFilter] = useState('All')
+  const reduceMotion = useReducedMotion()
   const { hash, key } = useLocation()
   const linked = hash.startsWith('#story-')
   const [expanded, setExpanded] = useState(linked)
@@ -425,11 +441,16 @@ export default function InstagramJournal({ service }) {
         {!sequence && (
           <>
             <div className="journal-mast">
-              <h1 id="journal-heading">
-                Studio <em>journal.</em>
-              </h1>
+              <div>
+                <p className="eyebrow ruled">
+                  Publication · {journal.length} Studio Editions
+                </p>
+                <h1 id="journal-heading">
+                  Studio <em>journal.</em>
+                </h1>
+              </div>
               <Link to="#stories">
-                Browse stories <ArrowDown size={17} />
+                Browse archive <ArrowDown size={17} />
               </Link>
             </div>
             <JournalCover
@@ -445,17 +466,18 @@ export default function InstagramJournal({ service }) {
         >
           {sequence ? (
             <div>
-              <p className="eyebrow">
-                <GalleryVerticalEnd size={17} /> From the studio journal
-              </p>
+              <p className="eyebrow ruled">From the studio journal</p>
               <h2 id="journal-heading">
                 In <em>practice.</em>
               </h2>
             </div>
           ) : (
-            <h2>
-              Explore <em>stories.</em>
-            </h2>
+            <div>
+              <p className="eyebrow ruled">Issue Index</p>
+              <h2>
+                Explore <em>stories.</em>
+              </h2>
+            </div>
           )}
           {!sequence && (
             <div
@@ -463,13 +485,12 @@ export default function InstagramJournal({ service }) {
               aria-label="Filter journal"
               className="journal-filters"
             >
-              {Object.entries(filters).map(([label, { icon: Icon }]) => (
+              {Object.keys(filters).map((label) => (
                 <button
                   key={label}
                   aria-pressed={label === filter}
                   onClick={() => change(label)}
                 >
-                  <Icon size={16} />
                   {label}
                 </button>
               ))}
@@ -497,6 +518,8 @@ export default function InstagramJournal({ service }) {
                       showArtwork={filter === 'Artwork'}
                       onOpen={() => open(post, filter === 'Artwork')}
                       onRead={sequence ? undefined : () => open(post, true)}
+                      showSummary={!sequence}
+                      reduceMotion={reduceMotion}
                     />
                   ))}
                 </div>
@@ -541,6 +564,7 @@ export default function InstagramJournal({ service }) {
             >
               <Play size={14} fill="currentColor" />
               {filter === 'Family' ? 'Watch family films' : 'Browse films'}
+              <ArrowUpRight size={15} aria-hidden="true" />
             </button>
           </footer>
         )}

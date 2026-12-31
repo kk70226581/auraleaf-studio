@@ -256,8 +256,8 @@ export const guides = {
     shortTitle: 'Brand Films',
     illustration: 'films',
     label: 'Films & animation',
-    image: 'jhbh-tourmaline-still-thumb',
-    alt: 'Natural tourmaline crystals from the JHBH film',
+    image: 'offer-films-production',
+    alt: 'Film production screening suite featuring Auraleaf brand films and campaign reels',
     summary: 'Show a collection in motion or tell the story behind a product.',
     intro:
       'Turn a still design or a handful of clips into a short film. We plan the opening frame, pace each reveal and leave time to read the final details.',
@@ -305,8 +305,8 @@ export const guides = {
     group: 'Social media',
     label: 'Monthly Social Content',
     illustration: 'social',
-    image: 'jhbh-handloom',
-    alt: 'JHBH handloom campaign artwork',
+    image: 'offer-social-content',
+    alt: 'Monthly social media campaign posts, carousels and content calendar plan',
     summary: 'Get a month of graphics, stories and carousels ready to share.',
     intro:
       'Plan the month around launches, seasonal moments and everyday stories. Review the feed as a whole before individual pieces go out.',
@@ -354,8 +354,8 @@ export const guides = {
     group: 'Brand & web',
     label: 'Website Design',
     illustration: 'website',
-    image: 'portfolio-studio-mood',
-    alt: 'Auraleaf Studio website layout study',
+    image: 'hero-digital-distinction',
+    alt: 'Auraleaf bespoke dark-emerald website showcased on a minimalist laptop',
     demo: 'web',
     summary: 'Help visitors explore your work and get in touch on any device.',
     intro:
@@ -401,8 +401,8 @@ export const guides = {
     group: 'Automation',
     label: 'Business Automation',
     illustration: 'automation',
-    image: 'studio-founder-desk',
-    alt: 'Design studio desk',
+    image: 'offer-automation-workflow',
+    alt: 'Auraleaf automated enquiry capture, WhatsApp routing and AI follow-up workflow',
     demo: 'flow',
     summary:
       'Send enquiries to the right person and set reminders to follow up.',

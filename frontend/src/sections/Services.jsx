@@ -115,7 +115,7 @@ function Example({ service, compact = false }) {
             <span>
               Design with <em>character.</em>
             </span>
-            <img src="/media/services-atelier-mobile.webp" alt="" />
+            <img src="/media/studio-wall-mobile.webp" alt="" />
           </div>
         </div>
         {!compact && (
@@ -300,10 +300,13 @@ function ServiceDirectory({ services, process }) {
           </div>
         </div>
         <picture>
-          <source media="(max-width:700px)" srcSet="/media/service-sprig.svg" />
+          <source
+            media="(max-width:700px)"
+            srcSet="/media/services-atelier-mobile.webp"
+          />
           <img
-            src="/media/auraleaf-identity.webp"
-            srcSet="/media/auraleaf-identity-mobile.webp 640w, /media/auraleaf-identity.webp 2048w"
+            src="/media/services-atelier.webp"
+            srcSet="/media/services-atelier-mobile.webp 640w, /media/services-atelier.webp 1536w"
             sizes="(max-width: 700px) 100vw, 62vw"
             alt=""
             fetchPriority="high"

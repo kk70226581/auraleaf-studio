@@ -14,7 +14,10 @@ try {
   page.on('pageerror', (error) => problems.push(error.message))
   await page.goto(base + '/')
   await page.evaluate(() => document.fonts.ready)
-  assert.equal(await page.locator('h1').textContent(), 'Design with character.')
+  assert.equal(
+    (await page.locator('h1').textContent()).trim(),
+    'Made to be remembered.',
+  )
   assert.equal(await page.locator('.cover-reel').count(), 2)
   assert.equal(
     await page
@@ -79,8 +82,7 @@ try {
     'amyra',
   ]
   for (const [i, file] of [titles[0], titles[5]].entries()) {
-    await page.locator('.work-index button').nth(i).tap()
-    await page.locator('.cover-reel:visible').tap()
+    await page.locator('.selected-case').nth(i).locator('.cover-reel').tap()
     await play(file)
     await page.getByLabel('Close films').tap()
   }

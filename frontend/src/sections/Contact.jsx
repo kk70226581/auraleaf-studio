@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import { readPlan } from './ProjectPlan'
 import EnquiryForm from './EnquiryForm'
 import { offerings } from './Offerings'
@@ -32,6 +33,7 @@ export const channels = [
     Instagram,
   ],
 ]
+
 export default function Contact({ services, projects, fullPage = false }) {
   const { search } = useLocation()
   const { saved } = useSavedWork()
@@ -72,15 +74,34 @@ export default function Contact({ services, projects, fullPage = false }) {
         '.'
       : '')
   const Heading = fullPage ? 'h1' : 'h2'
+
   return (
     <section
-      className={'contact section ' + (fullPage ? 'page-start' : '')}
+      className={
+        'contact section ' +
+        (fullPage ? 'page-start is-contact-page' : 'is-closing-statement')
+      }
       id="contact"
     >
-      <div className="wrap contact-layout">
-        <div>
+      <motion.div
+        className="wrap contact-layout"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <div className="contact-info">
+          <p className="eyebrow ruled">Start a project</p>
           <Heading>
-            Let’s work <em>together.</em>
+            {fullPage ? (
+              <>
+                Let’s start a <em>conversation.</em>
+              </>
+            ) : (
+              <>
+                Let’s work <em>together.</em>
+              </>
+            )}
           </Heading>
           {planned ? (
             <div className="plan-review">
@@ -99,8 +120,7 @@ export default function Contact({ services, projects, fullPage = false }) {
             <p className="intro">About {topic}</p>
           ) : (
             <p className="intro">
-              Send a brief or get in touch directly. We’ll discuss your goals,
-              timing and the right scope for your project.
+              Tell us what you’re planning and when you need it.
             </p>
           )}
           {!planned &&
@@ -115,7 +135,7 @@ export default function Contact({ services, projects, fullPage = false }) {
                     : '/plan'
                 }
               >
-                Combine services <ArrowUpRight size={16} />
+                Scope multiple services <ArrowUpRight size={16} />
               </Link>
             )}
           {interests.length > 0 && (
@@ -153,16 +173,16 @@ export default function Contact({ services, projects, fullPage = false }) {
             )}
             <div className="contact-actions">
               <a
-                className="button light"
+                className="button dark whatsapp-cta"
                 href={whatsapp + '?text=' + encodeURIComponent(message)}
               >
-                <MessageCircle size={19} /> WhatsApp
+                <MessageCircle size={18} /> WhatsApp
               </a>
               <div className="direct-links">
-                {channels.slice(0, 2).map(([label, href, display, Icon]) => (
+                {channels.slice(0, 2).map(([label, href, display]) => (
                   <a
                     key={label}
-                    className="button"
+                    className="contact-line-link"
                     href={
                       label === 'Email'
                         ? href +
@@ -172,21 +192,25 @@ export default function Contact({ services, projects, fullPage = false }) {
                     }
                     title={display}
                   >
-                    <Icon size={18} /> {label === 'Phone' ? 'Call' : label}
+                    <span>{label === 'Phone' ? 'Call' : label}</span>
+                    <strong>{display}</strong>
                   </a>
                 ))}
               </div>
             </div>
           </div>
         </div>
-        <EnquiryForm
-          key={search}
-          service={service}
-          context={
-            planned || topic || (include && references.length) ? message : ''
-          }
-        />
-      </div>
+        <div className="enquiry-panel">
+          <EnquiryForm
+            key={search}
+            service={service}
+            showTimeline={fullPage}
+            context={
+              planned || topic || (include && references.length) ? message : ''
+            }
+          />
+        </div>
+      </motion.div>
     </section>
   )
 }

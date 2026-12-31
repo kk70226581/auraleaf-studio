@@ -483,7 +483,7 @@
   background: #132b23;
   color: var(--paper);
   width: min(96vw, 1050px);
-  border-radius: 18px;
+  border-radius: 2px;
   padding: 0;
 }
 .studio-gallery > div {
@@ -553,7 +553,7 @@
   position: relative;
   aspect-ratio: 1.5;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: 2px;
   background: var(--sand);
 }
 .sketch-compare > img,
@@ -615,7 +615,7 @@
 }
 .compare-controls button {
   justify-content: center;
-  border-radius: 32px;
+  border-radius: 2px;
   gap: 8px;
   min-height: 44px;
   padding: 9px 16px;

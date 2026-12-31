@@ -1,11 +1,10 @@
 .studio-footer {
   --footer-gold: #edce92;
-  --footer-rule: #e3d5b538;
+  --footer-rule: #e3d5b530;
   --footer-quiet: #c8d7cf;
   scroll-margin-top: 78px;
   color: var(--paper);
-  background:
-    radial-gradient(ellipse at 20% 0, #18473a, transparent 66%), #0b2d25;
+  background: #0b2d25;
   border-top: 1px solid var(--footer-rule);
 }
 .studio-footer .wrap {
@@ -14,29 +13,31 @@
 .studio-footer :focus-visible {
   outline-color: var(--footer-gold);
 }
+
 .footer-talk {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 3%;
+  align-items: flex-end;
+  gap: 32px;
   border-bottom: 1px solid var(--footer-rule);
-  min-height: clamp(175px, 16vw, 265px);
+  padding-block: clamp(46px, 6vw, 88px);
+}
+.footer-talk-copy .eyebrow {
+  margin: 0 0 12px;
+  color: var(--footer-gold);
+  letter-spacing: 0.16em;
 }
 .footer-talk h2 {
-  font-size: clamp(3rem, 5.9vw, 6.4rem);
-  line-height: 1.06;
-  padding-block: 32px;
+  font-size: clamp(2.8rem, 5.4vw, 5.8rem);
+  line-height: 0.96;
+  letter-spacing: -0.044em;
+  max-width: 15ch;
 }
 .footer-talk em {
   color: var(--footer-gold);
-  white-space: nowrap;
+  font-weight: 500;
 }
-.footer-engraving {
-  flex: 1;
-  align-self: stretch;
-  background: url('/media/footer-jasmine.svg') center bottom / contain no-repeat;
-  opacity: 0.8;
-}
+
 .footer-start,
 .footer-quick a,
 .footer-socials,
@@ -53,41 +54,50 @@
 }
 .footer-start {
   flex: none;
-  border-radius: 40px;
-  padding: 16px 25px;
+  border-radius: 2px;
+  padding: 15px 26px;
   background: var(--paper);
   color: var(--forest);
-  font-size: clamp(1.05rem, 1.4vw, 1.4rem);
-  gap: 22px;
+  font-size: clamp(0.98rem, 1.18vw, 1.12rem);
+  gap: 14px;
   font-weight: 500;
 }
 .footer-start:hover {
   background: var(--footer-gold);
 }
+
 .footer-main {
   display: grid;
-  grid-template-columns: 1.28fr 0.8fr 0.9fr minmax(302px, 1.12fr);
-  gap: 4%;
-  padding-block: clamp(40px, 4vw, 72px);
+  grid-template-columns: 1.24fr 0.72fr 0.98fr minmax(270px, 1.04fr);
+  gap: clamp(24px, 3.6vw, 56px);
+  padding-block: clamp(44px, 4.6vw, 76px);
 }
 .footer-main .eyebrow {
-  font-size: 0.76rem;
-  margin: 5px 0 16px;
+  font-size: 0.74rem;
+  margin: 4px 0 16px;
   color: var(--footer-gold);
   letter-spacing: 0.16em;
 }
 .footer-identity .brand > span {
-  font-size: clamp(2.35rem, 3vw, 3.4rem);
+  font-size: clamp(2.25rem, 2.8vw, 3.15rem);
 }
 .footer-identity .brand img {
-  width: clamp(42px, 4vw, 65px);
+  width: clamp(40px, 3.8vw, 58px);
   height: auto;
 }
+.footer-about {
+  margin: 16px 0 0;
+  max-width: 32ch;
+  font-size: 0.95rem;
+  line-height: 1.56;
+  color: var(--footer-quiet);
+  text-wrap: pretty;
+}
 .studio-time {
-  margin-block: 23px;
+  margin-block: 18px 20px;
   gap: 8px;
   color: var(--footer-quiet);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 .studio-time span {
   font-variant-numeric: tabular-nums;
@@ -99,26 +109,34 @@
 .footnote svg {
   color: var(--footer-gold);
 }
+
 .footer-socials a,
 .contact-line button {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  border-radius: 2px;
   flex: none;
 }
 .footer-socials a {
-  border: 1px solid #f3e9cd66;
+  border: 1px solid #f3e9cd52;
 }
 .footer-socials a:hover {
   color: var(--forest);
   background: var(--paper);
+  border-color: var(--paper);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
 }
 .footer-links :is(a, button) {
   width: fit-content;
-  min-height: 37px;
-  font-size: clamp(1rem, 1.18vw, 1.18rem);
+  min-height: 36px;
+  font-size: clamp(0.98rem, 1.1vw, 1.1rem);
+  line-height: 1.35;
   position: relative;
 }
 .footer-links :is(a, button)::before {
@@ -141,16 +159,19 @@
   :is(a, button):hover {
   color: var(--footer-gold);
 }
+
 .footer-saved {
   display: inline-grid;
   place-items: center;
   min-width: 20px;
   padding-inline: 5px;
-  border-radius: 20px;
+  border-radius: 2px;
   color: var(--forest);
   background: var(--footer-gold);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 500;
 }
+
 .contact-line {
   position: relative;
   justify-content: space-between;
@@ -158,8 +179,8 @@
   gap: 4px;
 }
 .contact-line a {
-  min-height: 53px;
-  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  min-height: 50px;
+  font-size: clamp(0.98rem, 1.15vw, 1.12rem);
   overflow-wrap: anywhere;
   min-width: 0;
 }
@@ -173,30 +194,54 @@
   pointer-events: none;
 }
 .copy-notice:not(:empty) {
-  border-radius: 4px;
+  border-radius: 2px;
   padding: 5px 12px;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   background: var(--paper);
   color: var(--forest);
 }
+
 .footer-quick {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  margin-top: 16px;
+  margin-top: 12px;
 }
 .footer-quick a {
   min-height: 44px;
   gap: 7px;
+  font-size: 0.96rem;
 }
 .footer-quick a:last-child {
   color: var(--footer-gold);
 }
+
+.footer-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+  padding-block: 14px;
+  border-top: 1px solid var(--footer-rule);
+}
+.footer-tools :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  font-size: 0.9rem;
+  color: var(--footer-quiet);
+  letter-spacing: 0.01em;
+}
+.footer-tools :is(a, button):hover {
+  color: var(--footer-gold);
+}
+
 .footnote {
   border-top: 1px solid var(--footer-rule);
   color: var(--footer-quiet);
-  padding-block: 17px max(17px, env(safe-area-inset-bottom));
-  font-size: 0.92rem;
+  padding-block: 16px max(16px, env(safe-area-inset-bottom));
+  font-size: 0.9rem;
 }
 .footnote small {
   font-size: inherit;
@@ -215,23 +260,25 @@
   min-height: 44px;
 }
 .footnote button svg {
-  width: 40px;
-  height: 40px;
-  padding: 10px;
-  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  border-radius: 2px;
   border: 1px solid var(--footer-rule);
 }
+
 @media (prefers-reduced-motion: no-preference) {
   .studio-footer :is(a, button, svg),
   .footer-links :is(a, button)::before {
     transition:
       color 0.22s,
       background-color 0.25s,
-      transform 0.32s cubic-bezier(0.2, 0.75, 0.25, 1);
+      border-color 0.25s,
+      transform 0.3s cubic-bezier(0.2, 0.75, 0.25, 1);
   }
   .footer-socials a:hover,
   .footnote button:hover svg {
-    transform: translateY(-4px);
+    transform: translateY(-2px);
   }
   .footer-start:hover svg,
   .footer-quick a:hover svg {
@@ -240,51 +287,33 @@
   .footer-links :is(a, button):hover {
     transform: translateX(4px);
   }
-  @supports (animation-timeline: view()) {
-    .footer-engraving {
-      animation: jasmine-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-      transform-origin: bottom left;
-    }
-    @keyframes jasmine-rise {
-      from {
-        opacity: 0.12;
-        transform: rotate(5deg) scale(0.9);
-        clip-path: inset(85% 90% 0 0);
-      }
-      to {
-        opacity: 0.8;
-        transform: none;
-        clip-path: inset(0);
-      }
-    }
-  }
 }
+
 @media (max-width: 960px) {
   .footer-main {
-    grid-template-columns: 1fr 0.8fr 1fr minmax(278px, 1.25fr);
-    gap: 2%;
+    grid-template-columns: 1.15fr 0.7fr 0.95fr minmax(248px, 1.15fr);
+    gap: 20px;
   }
   .studio-time {
-    font-size: 0.86rem;
-    gap: 5px;
+    font-size: 0.85rem;
+    gap: 6px;
   }
   .footer-identity .brand > span {
-    font-size: 2rem;
+    font-size: 1.95rem;
   }
   .footer-identity .brand img {
     width: 34px;
   }
   .footer-start {
-    padding: 13px 19px;
+    padding: 13px 20px;
     gap: 12px;
   }
 }
+
 @media (max-width: 860px) {
   .footer-main {
     grid-template-columns: 1fr 1fr;
-    gap: 32px;
+    gap: 32px 28px;
   }
   .footer-direct {
     grid-column: 2;
@@ -293,13 +322,16 @@
   .footer-links :is(a, button) {
     min-height: 44px;
   }
-  .footer-talk h2 em {
-    display: block;
+  .footer-talk {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 22px;
   }
   .footer-talk h2 {
-    font-size: clamp(2.65rem, 6.4vw, 3.5rem);
+    font-size: clamp(2.55rem, 6.2vw, 3.6rem);
   }
 }
+
 @media (max-width: 700px) {
   .studio-footer {
     scroll-margin-top: 67px;
@@ -308,32 +340,19 @@
     width: 90%;
   }
   .footer-talk {
-    display: block;
-    position: relative;
-    isolation: isolate;
-    padding-block: 34px;
+    padding-block: 38px;
   }
   .footer-talk h2 {
-    padding: 0;
-    margin-bottom: 22px;
-    font-size: clamp(2.55rem, 11.2vw, 3.6rem);
+    font-size: clamp(2.35rem, 10.2vw, 3.2rem);
   }
   .footer-start {
-    width: fit-content;
-    padding: 12px 18px;
-    font-size: 1rem;
-  }
-  .footer-engraving {
-    position: absolute;
-    z-index: -1;
-    inset: 0 -4% 0 auto;
-    width: 43%;
-    background-position: right 80%;
+    padding: 13px 20px;
+    font-size: 0.98rem;
   }
   .footnote {
     flex-wrap: wrap;
-    padding-block: 7px max(10px, env(safe-area-inset-bottom));
-    row-gap: 0;
+    padding-block: 10px max(12px, env(safe-area-inset-bottom));
+    row-gap: 4px;
     font-size: 0.85rem;
   }
   .footnote nav {
@@ -347,57 +366,35 @@
     padding: 7px;
   }
 }
-@media (max-width: 640px) {
+
+@media (max-width: 580px) {
   .footer-main {
-    gap: 24px 16px;
-    padding-block: 30px 20px;
-  }
-  .footer-main .eyebrow {
-    margin: 0 0 8px;
-  }
-  .footer-identity,
-  .footer-direct {
-    grid-column: 1/-1;
-  }
-  .footer-identity {
-    display: grid;
-    grid-template-columns: auto auto;
-    align-items: center;
-  }
-  .studio-time {
-    margin: 16px 0 0;
-    grid-column: 1/-1;
-  }
-  .footer-socials {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding-block: 32px 24px;
   }
   .footer-direct {
-    grid-row: 2;
-    padding-block: 23px 15px;
-    border-block: 1px solid var(--footer-rule);
-  }
-  .footer-quick {
-    margin-top: 8px;
-  }
-  .contact-line a {
-    min-height: 48px;
-  }
-}
-@media (max-width: 370px) {
-  .footnote {
-    font-size: 0.78rem;
-    gap: 0;
+    grid-column: auto;
+    grid-row: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--footer-rule);
   }
   .footer-identity .brand > span {
-    font-size: 1.8rem;
+    font-size: 1.9rem;
+  }
+  .footer-tools {
+    gap: 4px 20px;
+    padding-block: 12px;
+  }
+  .contact-line a {
+    min-height: 46px;
+  }
+}
+@media (max-width: 360px) {
+  .footnote {
+    font-size: 0.8rem;
   }
   .footer-talk h2 {
-    font-size: 2.36rem;
-  }
-  .footer-engraving {
-    width: 40%;
-    background-position: right 62%;
+    font-size: 2.15rem;
   }
 }

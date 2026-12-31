@@ -22,7 +22,21 @@ const studioPages = {
 }
 export default defineConfig({
   plugins: [react(), tailwind(), studioPages],
-  build: { outDir: '../dist', emptyOutDir: true },
+  build: {
+    outDir: '../dist',
+    emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return
+          if (id.includes('framer-motion')) return 'motion'
+          if (id.includes('lucide-react')) return 'icons'
+          if (id.includes('react-router')) return 'router'
+          return 'vendor'
+        },
+      },
+    },
+  },
   server: {
     proxy,
     fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/backend/.local/**', '**/.qa/**'] },

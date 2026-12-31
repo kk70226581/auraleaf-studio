@@ -67,7 +67,8 @@ try {
         '</head>',
         '<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/' +
           serif +
-          '"></head>',
+          '">' +
+          '<link rel="preload" as="image" fetchpriority="high" media="(max-aspect-ratio: 1/1)" href="/media/hero-identity-mobile.webp"><link rel="preload" as="image" fetchpriority="high" media="(aspect-ratio > 1/1)" href="/media/auraleaf-identity.webp"></head>',
       )
     if (origin && meta.found)
       html = html.replace(

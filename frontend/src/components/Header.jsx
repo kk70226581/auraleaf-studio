@@ -25,7 +25,7 @@ import { icons } from './serviceIcons'
 import { guides } from '../sections/serviceGuides'
 
 export const links = [
-  { to: '/portfolio', label: 'All Work', icon: LayoutGrid, section: 'work' },
+  { to: '/portfolio', label: 'Work', icon: LayoutGrid, section: 'work' },
   { to: '/services', label: 'Services', icon: Layers, section: 'services' },
   { to: '/about', label: 'Studio', icon: Sprout },
 ]
@@ -193,7 +193,7 @@ function NavigationLinks({
           to={to}
           aria-current={current === to ? 'page' : undefined}
         >
-          {mobile && <Icon strokeWidth={1.65} size={18} aria-hidden="true" />}
+          {mobile && <Icon strokeWidth={1.5} size={18} aria-hidden="true" />}
           {label}
           {mobile && !name && <ArrowUpRight className="menu-out" size={17} />}
         </Link>
@@ -219,7 +219,7 @@ function NavigationLinks({
               changeSection(expanded ? null : name, e.currentTarget)
             }
           >
-            {mobile ? <Highlight size={18} /> : <ChevronDown size={15} />}
+            {mobile ? <Highlight size={18} /> : <ChevronDown size={14} />}
           </button>
         )}
         {expanded && (
@@ -245,12 +245,15 @@ export default function Header({ openSearch, openGuide, projects, services }) {
   const { key, pathname, search } = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [section, setSection] = useState(null)
+  const [raised, setRaised] = useState(false)
+  const [heroTone, setHeroTone] = useState('dark')
   const toggle = useRef(null)
   const trigger = useRef(null)
   const header = useRef(null)
   const hoverTimer = useRef(null)
   const clearHover = () => clearTimeout(hoverTimer.current)
   useEffect(() => clearHover, [])
+
   const enquiry =
     pathname === '/' || pathname === '/contact'
       ? search + '#contact'
@@ -260,7 +263,7 @@ export default function Header({ openSearch, openGuide, projects, services }) {
   const savedPage =
     pathname === '/portfolio' &&
     new URLSearchParams(search).get('saved') === '1'
-  // Apply the saved-work query after hydration.
+
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
   const current =
@@ -290,7 +293,6 @@ export default function Header({ openSearch, openGuide, projects, services }) {
       clearHover()
       const entry = event.currentTarget
       if (next && entry.classList.contains('is-open')) return
-      // Allow a diagonal path from the label into the full-width panel.
       hoverTimer.current = setTimeout(
         () => {
           if (
@@ -314,16 +316,27 @@ export default function Header({ openSearch, openGuide, projects, services }) {
   useEffect(() => {
     close()
   }, [key])
+
   useEffect(() => {
-    const bar = header.current
+    const onTone = (event) => {
+      if (event.detail === 'light' || event.detail === 'dark') {
+        setHeroTone(event.detail)
+      }
+    }
+    window.addEventListener('auraleaf:hero-tone', onTone)
+    return () => window.removeEventListener('auraleaf:hero-tone', onTone)
+  }, [])
+
+  useEffect(() => {
     const update = () => {
       clearHover()
-      bar.classList.toggle('is-raised', window.scrollY > 18)
+      setRaised(window.scrollY > 36)
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
     return () => window.removeEventListener('scroll', update)
   }, [])
+
   useEffect(() => {
     if (!mobileOpen && !section) return
     const dismiss = (e) => {
@@ -354,10 +367,22 @@ export default function Header({ openSearch, openGuide, projects, services }) {
       document.removeEventListener('keydown', escape)
     }
   }, [mobileOpen, section])
+
+  const overHero = pathname === '/' && !raised && !section && !mobileOpen
+  const mastheadClass = [
+    'masthead',
+    raised && 'is-raised',
+    overHero && 'is-over-hero',
+    overHero && heroTone === 'light' && 'is-light-hero',
+    mobileOpen && 'is-menu-open',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
   return (
     <header
       ref={header}
-      className="masthead"
+      className={mastheadClass}
       onFocus={(e) => {
         if (!mobileOpen && section && !e.target.closest('.is-open'))
           setSection(null)
@@ -366,7 +391,7 @@ export default function Header({ openSearch, openGuide, projects, services }) {
         if (e.target.closest('a')) close()
       }}
     >
-      {(mobileOpen || section) && (
+      {section && !mobileOpen && (
         <div className="menu-shade" aria-hidden="true" onClick={close} />
       )}
       <div className="wrap mast-row">
@@ -378,15 +403,6 @@ export default function Header({ openSearch, openGuide, projects, services }) {
           />
         </nav>
         <div className="nav-actions">
-          <button
-            className="header-search"
-            aria-label="Search the site"
-            title="Search (Ctrl or ⌘ + K)"
-            aria-keyshortcuts="Control+k Meta+k"
-            onClick={() => runMenuAction(openSearch)}
-          >
-            <Search size={20} />
-          </button>
           <Link
             tabIndex={0}
             className="saved-nav"
@@ -399,39 +415,12 @@ export default function Header({ openSearch, openGuide, projects, services }) {
             }
             title="Saved work"
           >
-            <Heart size={20} fill={saved.length ? 'currentColor' : 'none'} />
+            <Heart size={19} fill={saved.length ? 'currentColor' : 'none'} />
             {saved.length > 0 && <span key={saved.length}>{saved.length}</span>}
           </Link>
-          <a
-            className="nav-chat"
-            aria-label="WhatsApp"
-            title="Chat on WhatsApp"
-            href={whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="21"
-              height="21"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.65"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M4.15 17.1a9.35 9.35 0 1 1 3 2.95L2.7 21.3z" />
-              <path
-                fill="currentColor"
-                stroke="none"
-                d="M8.4 6.9c-.7 0-1.6 1.2-1.6 2.4 0 2.5 4.4 7.8 8.1 7.7 1.3 0 2.4-1 2.4-2.2 0-.4-2.6-1.7-2.9-1.6-.3.1-1 1.3-1.3 1.3-.8 0-3.7-2.5-3.7-3.6 0-.2 1.1-1 1-1.4-.1-.4-1-2.5-1.3-2.6z"
-              />
-            </svg>
-            <span>WhatsApp</span>
-          </a>
           <Link className="nav-cta" to={enquiry}>
-            {savedPage ? 'Let’s talk' : 'Start a project'}
-            <ArrowUpRight size={17} aria-hidden="true" />
+            {savedPage ? 'Let’s talk' : 'Start a Project'}
+            <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
           <button
             ref={toggle}
@@ -456,35 +445,42 @@ export default function Header({ openSearch, openGuide, projects, services }) {
           className="mobile-nav"
           aria-label="Mobile navigation"
         >
-          <button
-            className="mobile-search"
-            onClick={() => runMenuAction(openSearch)}
-          >
-            <Search size={19} /> Search work and services
-          </button>
-          <NavigationLinks mobile {...menuProps} />
-          <div className="menu-contact">
-            <a href={whatsapp}>
-              <MessageCircle size={17} />
-              WhatsApp
-            </a>
-            <a href={callLink}>
-              <Phone size={17} />
-              Call
-            </a>
-            <a href={emailLink}>
-              <Mail size={17} />
-              Email
-            </a>
+          <div className="mobile-nav-inner">
+            <NavigationLinks mobile {...menuProps} />
+            <div className="mobile-drawer-footer">
+              <div className="mobile-utilities">
+                <button
+                  type="button"
+                  className="mobile-search"
+                  onClick={() => runMenuAction(openSearch)}
+                >
+                  <Search size={18} /> Search studio work
+                </button>
+                <button
+                  type="button"
+                  className="mobile-guide"
+                  onClick={() => runMenuAction(openGuide)}
+                >
+                  <Compass size={18} strokeWidth={1.6} />
+                  <span>Studio guide</span>
+                </button>
+              </div>
+              <div className="menu-contact">
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle size={16} />
+                  WhatsApp
+                </a>
+                <a href={callLink}>
+                  <Phone size={16} />
+                  Call
+                </a>
+                <a href={emailLink}>
+                  <Mail size={16} />
+                  Email
+                </a>
+              </div>
+            </div>
           </div>
-          <button
-            className="mobile-guide"
-            onClick={() => runMenuAction(openGuide)}
-          >
-            <Compass size={23} strokeWidth={1.5} />
-            <span>Ask the studio guide</span>
-            <ArrowUpRight size={18} />
-          </button>
         </nav>
       )}
       <div aria-hidden="true" className="nav-progress" />

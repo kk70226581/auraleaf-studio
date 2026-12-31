@@ -3,7 +3,7 @@
     {
       "title": "Website Design",
       "description": "Responsive studio and business websites designed around your identity, work and enquiries.",
-      "image": "/media/portfolio-studio-mood.webp",
+      "image": "/media/hero-digital-distinction.webp",
       "slug": "website-design",
       "displayOrder": 1,
       "isActive": true
@@ -11,7 +11,7 @@
     {
       "title": "Monthly Social Content",
       "description": "A monthly calendar of graphics, carousels and stories for your social channels.",
-      "image": "/media/jhbh-independence.webp",
+      "image": "/media/offer-social-content.webp",
       "slug": "social-media-creative-management",
       "displayOrder": 2,
       "isActive": true
@@ -27,7 +27,7 @@
     {
       "title": "Video Flyers & Short Films",
       "description": "Animated invitations, product films and campaign videos designed for phones.",
-      "image": "/media/jhbh-portrait.webp",
+      "image": "/media/offer-films-production.webp",
       "slug": "video-flyers-reels",
       "displayOrder": 4,
       "isActive": true
@@ -67,7 +67,7 @@
     {
       "title": "Business Automation",
       "description": "Enquiry routing, WhatsApp connections and follow-up workflows for your business.",
-      "image": "/media/studio-founder-desk.webp",
+      "image": "/media/offer-automation-workflow.webp",
       "slug": "business-automation",
       "displayOrder": 9,
       "isActive": true
@@ -222,8 +222,8 @@
   ],
   "founder": {
     "name": "Rekha Bukhredia",
-    "role": "Founder & Creative Designer",
-    "description": "Rekha Bukhredia founded Auraleaf Studio and leads creative direction. Designers, content creators and technical collaborators work together according to the brief.",
+    "role": "Founder & Creative Direction",
+    "description": "Auraleaf Studio works as a collaborative creative and technical team — bringing together brand strategists, visual designers, content creators, video producers and web and automation specialists around each brief. Founded by Rekha Bukhredia, who leads creative direction.",
     "linkedin": "https://www.linkedin.com/in/rekha-bukhredia-10944428b"
   },
   "testimonials": []

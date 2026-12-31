@@ -59,9 +59,9 @@
   margin: 22px 0 34px;
 }
 .work-filters button {
-  border-radius: 30px;
-  min-height: 42px;
-  padding: 6px 16px;
+  border-radius: 2px;
+  min-height: 40px;
+  padding: 6px 15px;
   gap: 10px;
   border: 1px solid var(--line);
   line-height: 1.2;
@@ -469,22 +469,23 @@
 }
 .plan-entry {
   padding: 12px 0 16px;
-  border-top: 1px solid #ffffff4a;
+  border-top: 1px solid #cfc6b2;
 }
 .plan-entry strong {
   font-weight: 500;
   font-size: 1.13rem;
-  color: var(--paper);
+  color: var(--forest);
 }
 .plan-entry p {
   font-size: 1rem;
-  color: #e3e3d6;
+  color: var(--muted);
   margin-top: 5px;
 }
 .plan-review > p {
-  color: #f2daaa;
+  color: var(--brass);
+  font-weight: 500;
   padding-top: 10px;
-  border-top: 1px solid #ffffff4a;
+  border-top: 1px solid #cfc6b2;
 }
 .plan-review .ink-link {
   margin-top: 8px;

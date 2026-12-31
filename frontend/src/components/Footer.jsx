@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { Brand, links } from './Header'
 import { channels } from '../sections/Contact'
+import { offerings } from '../sections/Offerings'
 
 function ContactLink({ channel }) {
   const [label, href, text, Icon] = channel
@@ -39,7 +40,7 @@ function ContactLink({ channel }) {
   return (
     <div className="contact-line">
       <a href={href}>
-        <Icon size={20} aria-hidden="true" />
+        <Icon size={18} aria-hidden="true" />
         <span ref={value}>{text}</span>
       </a>
       <button
@@ -47,7 +48,7 @@ function ContactLink({ channel }) {
         title={'Copy ' + label.toLowerCase()}
         onClick={copy}
       >
-        {notice === 'Copied' ? <Check size={17} /> : <Copy size={16} />}
+        {notice === 'Copied' ? <Check size={16} /> : <Copy size={15} />}
       </button>
       <span className="copy-notice" role="status" aria-atomic="true">
         {notice}
@@ -55,6 +56,7 @@ function ContactLink({ channel }) {
     </div>
   )
 }
+
 function StudioTime() {
   const [local, setLocal] = useState('')
   useEffect(() => {
@@ -75,7 +77,7 @@ function StudioTime() {
   const Icon = hour >= 6 && hour < 18 ? Sun : Moon
   return (
     <div className="studio-time">
-      <Icon size={16} aria-hidden="true" />
+      <Icon size={15} aria-hidden="true" />
       Studio time <span>{local} IST</span>
     </div>
   )
@@ -91,28 +93,35 @@ export default function Footer({ showInvite, founder, openGuide, openSearch }) {
     <footer id="footer" className="studio-footer">
       {showInvite && (
         <section className="wrap footer-talk" aria-labelledby="footer-invite">
-          <h2 id="footer-invite">
-            Have a project <em>in mind?</em>
-          </h2>
-          <div className="footer-engraving" aria-hidden="true" />
+          <div className="footer-talk-copy">
+            <p className="eyebrow">Next chapter</p>
+            <h2 id="footer-invite">
+              Let’s create something <em>meaningful.</em>
+            </h2>
+          </div>
           <Link to={contact} className="footer-start">
-            Start a project <ArrowUpRight size={25} aria-hidden="true" />
+            Start a Project <ArrowUpRight size={20} aria-hidden="true" />
           </Link>
         </section>
       )}
       <div className="wrap footer-main">
         <div className="footer-identity">
           <Brand />
+          <p className="footer-about">
+            An online creative studio aligning strategy, design, film and
+            automation for distinctive brands.
+          </p>
           <StudioTime />
           <nav className="footer-socials" aria-label="Social profiles">
             <a href={profile} aria-label={instagram} title={instagram}>
-              <Instagram size={19} />
+              <Instagram size={18} />
             </a>
             <a href={founder.linkedin} aria-label="LinkedIn" title="LinkedIn">
-              <Linkedin size={19} />
+              <Linkedin size={18} />
             </a>
           </nav>
         </div>
+
         <nav className="footer-links" aria-label="Explore Auraleaf">
           <p className="eyebrow">Explore</p>
           {links.map(({ to, label }) => (
@@ -122,40 +131,48 @@ export default function Footer({ showInvite, founder, openGuide, openSearch }) {
           ))}
           <NavLink to="/films">Films</NavLink>
           <NavLink to="/journal">Journal</NavLink>
+          <NavLink to="/plan">Plan a project</NavLink>
         </nav>
-        <nav className="footer-links" aria-label="Studio tools">
-          <p className="eyebrow">Resources</p>
-          <button onClick={openSearch} aria-haspopup="dialog">
-            Site search
-          </button>
-          <Link to="/portfolio?saved=1">
-            Saved work
-            {saved.length > 0 && (
-              <span className="footer-saved">{saved.length}</span>
-            )}
-          </Link>
-          <Link to="/about#study">Design study</Link>
-          <button onClick={openGuide} aria-haspopup="dialog">
-            Studio guide
-          </button>
-          <Link to="/faq">FAQs</Link>
+
+        <nav className="footer-links" aria-label="Services">
+          <p className="eyebrow">Services</p>
+          {offerings.map((item) => (
+            <NavLink key={item.slug} to={'/services/' + item.slug}>
+              {item.title}
+            </NavLink>
+          ))}
         </nav>
+
         <div className="footer-direct">
-          <p className="eyebrow">Get in touch</p>
+          <p className="eyebrow">Contact</p>
           {channels.slice(0, 2).map((c) => (
             <ContactLink key={c[0]} channel={c} />
           ))}
           <div className="footer-quick">
             <a className="footer-whatsapp" href={whatsapp}>
-              <Chat size={18} aria-hidden="true" /> WhatsApp
+              <Chat size={17} aria-hidden="true" /> WhatsApp
             </a>
-            <Link to={pathname === '/plan' ? contact : '/plan'}>
-              {pathname === '/plan' ? 'Enquire' : 'Plan a project'}{' '}
-              <ArrowUpRight size={16} />
-            </Link>
+            <Link to="/faq">FAQs</Link>
           </div>
         </div>
       </div>
+
+      <div className="wrap footer-tools" aria-label="Studio tools">
+        <button onClick={openSearch} aria-haspopup="dialog">
+          Site search
+        </button>
+        <button onClick={openGuide} aria-haspopup="dialog">
+          Studio guide
+        </button>
+        <Link to="/about#study">Design study</Link>
+        <Link to="/portfolio?saved=1">
+          Saved
+          {saved.length > 0 && (
+            <span className="footer-saved">{saved.length}</span>
+          )}
+        </Link>
+      </div>
+
       <div className="wrap footnote">
         <small>© {new Date().getFullYear()} Auraleaf Studio</small>
         <nav aria-label="Website information">
@@ -174,7 +191,7 @@ export default function Footer({ showInvite, founder, openGuide, openSearch }) {
             })
           }}
         >
-          Back to top <ArrowUp size={17} aria-hidden="true" />
+          Back to top <ArrowUp size={16} aria-hidden="true" />
         </button>
       </div>
     </footer>

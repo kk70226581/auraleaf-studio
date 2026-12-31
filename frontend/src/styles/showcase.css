@@ -96,7 +96,7 @@
 .service-mount {
   min-width: 0;
   position: relative;
-  --corner: clamp(82px, 10vw, 175px) 18px 18px 18px;
+  --corner: 2px;
   animation: service-in 0.75s 0.08s ease-out backwards;
 }
 .service-mount:before {

@@ -67,7 +67,7 @@ try {
       label,
     )
   }
-  const play = async (node) => {
+  const play = async (node, decorative = false) => {
     await node.scrollIntoViewIfNeeded()
     const info = await node.evaluate(async (v) => {
       v.muted = true
@@ -96,7 +96,7 @@ try {
       info[1] > 0 &&
         info[2] > 0 &&
         info[3] > 0 &&
-        info[5] &&
+        info[5] === !decorative &&
         info[6] &&
         !info[7],
     )
@@ -109,10 +109,47 @@ try {
   )
   await go('/')
   await check('home')
-  assert.equal(await p.locator('h1').textContent(), 'Design with character.')
   assert.equal(
-    await p.locator('.cover-description').textContent(),
-    'Auraleaf is an online creative studio bringing brand strategy, design and technology together.',
+    (await p.locator('h1').textContent()).trim(),
+    'Made to be remembered.',
+  )
+  assert.equal(await p.locator('.hero-slide-dots button').count(), 5)
+  assert.equal(
+    (await p.locator('.hero-counter').textContent()).replace(/\s+/g, ''),
+    '01/05',
+  )
+  await p.getByLabel('Next slide').tap()
+  await p.waitForFunction(
+    () =>
+      document.querySelector('main h1')?.textContent.trim() ===
+      'Stories worth sharing.',
+  )
+  await p.getByLabel('Next slide').tap()
+  await p.waitForFunction(
+    () =>
+      document.querySelector('main h1')?.textContent.trim() ===
+      'Stories in motion.',
+  )
+  await p.locator('.hero-slide-video').waitFor({ state: 'attached' })
+  await play(p.locator('.hero-slide-video'), true)
+  // Reduced motion starts the slideshow paused.
+  assert.equal(
+    await p.getByLabel('Play slideshow').getAttribute('aria-pressed'),
+    'true',
+  )
+  await p.getByLabel('Play slideshow').tap()
+  await p.getByLabel('Pause slideshow').tap()
+  await p.getByLabel('Previous slide').tap()
+  await p.getByLabel('Previous slide').tap()
+  await p.waitForFunction(
+    () =>
+      document.querySelector('main h1')?.textContent.trim() ===
+      'Made to be remembered.',
+  )
+  await p.locator('#introduction').scrollIntoViewIfNeeded()
+  assert.match(
+    await p.locator('#intro-heading').textContent(),
+    /Independent thinking\.\s+Meaningful experiences\./,
   )
   assert.equal(
     await p
@@ -124,28 +161,39 @@ try {
     await p.locator('.contact-actions a[href^="tel:"]').getAttribute('href'),
     'tel:+919101480274',
   )
-  const offers = p.locator('#services .offer-name')
-  assert.equal(await offers.count(), 5)
-  for (const offer of await offers.all()) {
-    await offer.tap()
-    const panel = p.locator('#' + (await offer.getAttribute('aria-controls')))
+  const serviceRows = p.locator('#services .service-row-trigger')
+  assert.equal(await serviceRows.count(), 5)
+  for (const row of await serviceRows.all()) {
+    await row.tap()
+    const panel = p.locator('#' + (await row.getAttribute('aria-controls')))
+    await panel.waitFor()
     await panel.getByText('What Your Brand Receives').waitFor()
-    assert.ok((await panel.locator('li').count()) >= 4)
-    const guide = await panel.locator('a').first().getAttribute('href')
-    assert.match(guide, /services\//)
+    assert.ok(
+      (await panel.locator('.service-deliverables-plain li').count()) >= 4,
+    )
+    const guide = await panel
+      .locator('a[href*="/services/"]')
+      .getAttribute('href')
     assert.ok(
       (
         await panel.locator('a[href*="contact?offering="]').getAttribute('href')
       ).endsWith('?offering=' + guide.split('/').at(-1)),
     )
-    await offer.tap()
-    assert.equal(await offer.getAttribute('aria-expanded'), 'false')
+    await row.tap()
+    assert.equal(await row.getAttribute('aria-expanded'), 'false')
   }
-  await p.locator('#choose-business-automation').tap()
+  await p.locator('.offers-footnote').waitFor()
+  await p.locator('#tab-business-automation').tap()
   await p
-    .locator('#scope-business-automation a[href*="contact?offering="]')
+    .locator('#panel-business-automation a[href*="contact?offering="]')
     .tap()
-  await p.locator('.project-enquiry').waitFor()
+  await p.waitForURL('**/contact?offering=business-automation')
+  await p
+    .locator('.contact .intro', { hasText: 'About AI & Business Automation' })
+    .waitFor()
+  await p
+    .locator('.project-enquiry input[name="service"]')
+    .waitFor({ state: 'attached' })
   assert.equal(
     await p.locator('.project-enquiry [name="service"]').inputValue(),
     'AI & Business Automation',
@@ -158,68 +206,70 @@ try {
   )
   await go('/')
   await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
-  assert.equal(await p.locator('#home + #services + #portfolio').count(), 1)
-  assert.ok((await p.locator('#services-title').boundingBox()).y < 844)
-  await p.locator('.cover-links a[href$="#services"]').tap()
+  assert.equal(
+    await p
+      .locator(
+        '#home + #introduction + #portfolio + #services + #about + #process + #showreel + #editorial-journal + #contact',
+      )
+      .count(),
+    1,
+  )
+  assert.equal(await p.locator('.studio-process li').count(), 5)
+  assert.equal(await p.locator('#editorial-journal article').count(), 3)
+  await p.locator('#introduction a[href$="#services"]').tap()
   await p.waitForFunction(
     () =>
       Math.abs(
         document.getElementById('services').getBoundingClientRect().top - 78,
-      ) < 10,
+      ) < 12,
   )
   const serviceTop = (await p.locator('#services').boundingBox()).y
   assert.ok(serviceTop >= 60 && serviceTop < 100)
   await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
   assert.equal(await p.locator('#portfolio a[href*=sawan-mela]').count(), 0)
   assert.equal(await p.locator('#journal, #films').count(), 0)
-  await p.locator('.cover-carousel').waitFor()
-  const slides = p.locator('.cover-print')
-  await p.locator('.work-index button').nth(1).tap()
-  assert.equal(await slides.nth(1).getAttribute('data-active'), 'true')
-  await p.locator('.work-index button').first().tap()
-  assert.equal(await slides.first().getAttribute('data-active'), 'true')
-  const mainLink = p.locator('.cover-project')
-  const source = p.locator('a.cover-source:visible')
+  await p.locator('.selected-list').waitFor()
+  const cases = p.locator('.selected-case')
   const destinations = [
     'jewellery-house-by-harshitah',
     'harmony-exhibition-2026',
     'the-plant-pantry',
   ]
-  assert.equal(await slides.count(), destinations.length)
-  await p.getByLabel('Play featured projects').waitFor()
-  assert.equal(await p.locator('.cover-controls button').count(), 3)
+  assert.equal(await cases.count(), destinations.length)
   for (const [i, slug] of destinations.entries()) {
-    if (i) await p.getByLabel('Next project', { exact: true }).tap()
-    assert.equal(await slides.nth(i).getAttribute('data-active'), 'true')
+    const item = cases.nth(i)
+    await item.scrollIntoViewIfNeeded()
     assert.ok(
-      (await mainLink.getAttribute('href')).endsWith('/portfolio/' + slug),
+      (await item.locator('.cover-project').getAttribute('href')).endsWith(
+        '/portfolio/' + slug,
+      ),
     )
-    await p
-      .locator('.cover-print[data-active="true"] img')
+    await item
+      .locator('.selected-prints img')
       .evaluateAll((images) => Promise.all(images.map((img) => img.decode())))
-    const frames = await p.locator('.cover-track').evaluate((track) => {
-      const area = track.getBoundingClientRect()
-      return [
-        ...track.querySelectorAll('.cover-print[data-active="true"] img'),
-      ].map((art) => {
+    const frames = await item.locator('.selected-stage').evaluate((stage) => {
+      const area = stage.getBoundingClientRect()
+      return [...stage.querySelectorAll('.selected-prints img')].map((art) => {
         const r = art.getBoundingClientRect()
         return (
           getComputedStyle(art).objectFit === 'contain' &&
           r.width > 0 &&
           r.height > 0 &&
-          r.left >= area.left &&
-          r.right <= area.right &&
-          r.top >= area.top &&
-          r.bottom <= area.bottom
+          r.left >= area.left - 1 &&
+          r.right <= area.right + 1 &&
+          r.top >= area.top - 1 &&
+          r.bottom <= area.bottom + 1
         )
       })
     })
-    assert.deepEqual(frames, [true, true, true])
+    assert.deepEqual(frames, [true, true])
     if (i === 1) {
-      const poster = p.locator('.cover-harmony .harmony-poster')
+      const poster = item.locator('.harmony-poster')
       const bounds = await poster.boundingBox()
-      const controls = await p.locator('.cover-bar').boundingBox()
-      assert.ok(bounds.y + bounds.height <= controls.y + 1)
+      const stageBounds = await item.locator('.selected-stage').boundingBox()
+      assert.ok(
+        bounds.y + bounds.height <= stageBounds.y + stageBounds.height + 1,
+      )
       assert.ok(Math.abs(bounds.width / bounds.height - 0.666) < 0.01)
       assert.equal(
         await poster.evaluate((el) => getComputedStyle(el).objectFit),
@@ -236,6 +286,7 @@ try {
       await p.getByLabel('Close preview').tap()
       await p.locator('.lightbox').waitFor({ state: 'detached' })
     }
+    const source = item.locator('a.cover-source')
     if (i === 2) {
       assert.equal(await source.getAttribute('target'), '_blank')
       assert.equal(
@@ -244,7 +295,7 @@ try {
       )
     } else {
       assert.equal(await source.count(), 0)
-      await p.locator('.cover-reel:visible').tap()
+      await item.locator('.cover-reel').tap()
       await p.waitForFunction(
         (file) =>
           document
@@ -256,7 +307,7 @@ try {
       await p.getByLabel('Close films').tap()
     }
   }
-  await mainLink.tap()
+  await cases.nth(2).locator('.cover-project').tap()
   await p.waitForURL('**/portfolio/the-plant-pantry')
   await go('/portfolio/jewellery-house-by-harshitah#journey')
   await p.locator('#journey').waitFor()
@@ -287,10 +338,13 @@ try {
   await p.keyboard.press('Escape')
   assert.equal(await p.locator('.cinema').count(), 0)
   await go('/about')
-  assert.deepEqual(
-    await p.locator('#process li h3').allTextContents(),
-    catalog.process.map((x) => x.title),
-  )
+  assert.deepEqual(await p.locator('#process li button').allTextContents(), [
+    'Discover',
+    'Define',
+    'Create',
+    'Refine',
+    'Deliver',
+  ])
   await go('/films')
   await check('Film Room')
   assert.equal(await p.locator('#films .screening-art').count(), 15)
@@ -333,14 +387,15 @@ try {
   await p.getByText('Tap a heart', { exact: false }).waitFor()
   await go('/')
 
-  await p.locator('.cover-links a[href$="#portfolio"]').tap()
+  await p.locator('#portfolio h2').scrollIntoViewIfNeeded()
   await p.waitForFunction(
-    () => Math.abs(document.getElementById('portfolio').getBoundingClientRect().top - 78) < 12,
+    () =>
+      document.getElementById('portfolio').getBoundingClientRect().top < 400,
   )
   await p.locator('.nav-cta[href$="#contact"]').tap()
   await p.waitForTimeout(220)
   assert.ok(Math.abs((await p.locator('#contact').boundingBox()).y - 78) < 12)
-  assert.deepEqual(await p.locator('.feature-text h3').allTextContents(), [
+  assert.deepEqual(await p.locator('.selected-story h3').allTextContents(), [
     'Jewellery House by Harshitah',
     'Harmony Exhibition',
     'The Plant Pantry',
@@ -881,7 +936,7 @@ try {
   await p.evaluate(() =>
     Promise.all(
       Array.from(
-        document.querySelectorAll('#portfolio .cover-print img'),
+        document.querySelectorAll('#portfolio .selected-prints img'),
         (i) => i.decode(),
       ),
     ),

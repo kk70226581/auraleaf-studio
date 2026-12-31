@@ -88,6 +88,10 @@ try {
           )
           // Allow the silk at the edges to crop, keeping the face, hair
           // and earring visible in both art-directed versions of the cover.
+          // Full-viewport hero slides adapt aspect ratio intentionally via art direction.
+          if (i.matches('.hero-slide-media')) {
+            continue
+          }
           if (i.matches('.cover-still') && cs.objectFit === 'cover') {
             const [x, y] = cs.objectPosition
               .split(' ')

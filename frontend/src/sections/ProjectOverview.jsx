@@ -14,47 +14,47 @@ const cases = {
   'jewellery-house-by-harshitah': [
     ['campaigns', 'films', 'social'],
     'How do you show the detail of a gemstone and the people behind the jewellery?',
-    'We paired close-up jewellery films with a founder’s photo diary and a client interview. For Royal Fables, the ring became the focus of both the invitation and the billboard.',
+    'Tourmaline on film, the founder’s photo diary, a client interview and the Royal Fables campaign.',
   ],
   'the-plant-pantry': [
     ['branding'],
     'A plant gift needs a mark that stays recognisable on a small label.',
-    'We drew the two initials around a growing sprig, then simplified the mark for a two-inch sticker and a round profile image.',
+    'A sprouting PP monogram for packaging, small stickers and social profiles.',
   ],
   'harmony-exhibition-2026': [
     ['events', 'campaigns', 'films'],
     'Give people a reason to visit the exhibition before the doors open.',
-    'We built a countdown around printed invitations, flowers and tea. The film follows a guest into the exhibition to meet the makers.',
+    'A countdown in print and a short film introducing the makers.',
   ],
   'amyra-turns-one': [
     ['invitations', 'films'],
     'Introduce a first birthday in a way that feels personal and makes the details easy to find.',
-    'A short film sets the scene. A matching reminder holds the time, date and venue in one frame that guests can save.',
+    'A birthday film and a matching reminder guests can save.',
   ],
   'animated-birthday-invitation': [
     ['invitations', 'films'],
     'Explore how a printed birthday invitation could move on screen.',
-    'The crescent moon lifts from the stationery into a night sky. The design keeps the plum and gold palette across both formats.',
+    'A gold crescent lifts off the printed invitation into a plum sky.',
   ],
   'nehra-parfum': [
     ['campaigns'],
     'Convey the warmth of a fragrance in a single still image.',
-    'We built this concept around champaka flowers and amber glass, using the light through the bottle to colour the set.',
+    'Light through amber glass casts a warm pattern across champaka flowers.',
   ],
   'bhajan-jamming-2026': [
     ['events', 'invitations'],
     'Give two devotional gatherings distinct identities while keeping the programme easy to read.',
-    'A tall sepia invitation sets the scene for Sivasagar. For Dibrugarh, we used a wide stage composition in midnight blue and gold.',
+    'Sepia for Sivasagar, midnight blue and gold for Dibrugarh.',
   ],
   'father-daughter-storytelling': [
     ['films'],
     'Turn a quiet exchange between a father and daughter into a short visual story.',
-    'We translated the moment into a sequence of black-and-white illustrations, letting each expression guide the pace of the edit.',
+    'A black-and-white film paced to the characters’ changing expressions.',
   ],
   '25th-anniversary-customised-t-shirt-design': [
     ['branding', 'films'],
     'Celebrate twenty-five years together through the places a couple has travelled.',
-    'We combined a monogram with a travel illustration for the shirts and showed the front and back designs in a short keepsake film.',
+    'A travel illustration and monogram for two T-shirts and a keepsake film.',
   ],
 }
 

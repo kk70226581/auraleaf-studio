@@ -1,9 +1,43 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Clapperboard, ListVideo, Play } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { ArrowUpRight, ListVideo, Play } from 'lucide-react'
 import { SaveButton } from '../components/SavedWork'
 import FilmPlayer, { films } from '../components/FilmPlayer'
 import { journalFilms } from './journalData'
+
+const ease = [0.22, 1, 0.36, 1]
+
+const spotlightReels = [
+  {
+    file: 'jhbh-tourmaline',
+    thumb: '-thumb',
+    title: 'Tourmaline',
+    category: 'Brand Film',
+    duration: '0:27',
+  },
+  {
+    file: 'harmony-campaign',
+    thumb: '',
+    title: 'Harmony Exhibition',
+    category: 'Campaign Reel',
+    duration: '0:18',
+  },
+  {
+    file: 'royal-fables-invitation',
+    thumb: '',
+    title: 'Royal Fables',
+    category: 'Invitation',
+    duration: '0:11',
+  },
+  {
+    file: 'auraleaf-studio',
+    thumb: '',
+    title: 'Inside Auraleaf',
+    category: 'Studio Film',
+    duration: '0:12',
+  },
+]
 
 const screenings = [
   ['jhbh-tourmaline', 'Tourmaline', 'Brands', '0:27', 'JHBH'],
@@ -118,6 +152,17 @@ export default function FilmRoom({ projects }) {
   const [category, setCategory] = useState(categories[0])
   const [start, setStart] = useState(null)
   const [preview, setPreview] = useState(null)
+  const [spotlightIndex, setSpotlightIndex] = useState(0)
+  const reduceMotion = useReducedMotion()
+
+  useEffect(() => {
+    if (reduceMotion) return
+    const interval = window.setInterval(() => {
+      setSpotlightIndex((n) => (n + 1) % spotlightReels.length)
+    }, 4400)
+    return () => window.clearInterval(interval)
+  }, [reduceMotion])
+
   const collection = projects.flatMap((project) =>
     (films[project.slug] || []).map((film) => ({ project, film })),
   )
@@ -131,6 +176,9 @@ export default function FilmRoom({ projects }) {
   const queue = playlist.filter(([, id]) =>
     visible.some(([file]) => file === id),
   )
+  const activeReel = spotlightReels[spotlightIndex]
+  const nextReel = spotlightReels[(spotlightIndex + 1) % spotlightReels.length]
+
   return (
     <section
       id="films"
@@ -138,46 +186,95 @@ export default function FilmRoom({ projects }) {
       aria-labelledby="film-room-heading"
     >
       <header className="film-marquee">
-        <div className="wrap">
-          <div>
-            <p className="eyebrow">
-              <Clapperboard size={18} aria-hidden="true" /> Film Room
-            </p>
+        <div className="wrap film-marquee-inner">
+          <div className="film-marquee-copy">
+            <p className="eyebrow ruled">Screening Room · Motion Archive</p>
             <h1 id="film-room-heading">
               Stories in <em>motion.</em>
             </h1>
-            <p>
-              Short films about the people, products and occasions behind our
-              designs.
+            <p className="film-marquee-lead">
+              Short films crafted around jewellery houses, cultural exhibitions,
+              invitations and personal milestones.
             </p>
+            <div className="film-marquee-meta" aria-hidden="true">
+              <span>
+                <em>{String(spotlightIndex + 1).padStart(2, '0')}</em> /{' '}
+                {String(spotlightReels.length).padStart(2, '0')}
+              </span>
+              <span>{activeReel.category}</span>
+              <strong>{activeReel.title}</strong>
+              <time>{activeReel.duration}</time>
+            </div>
+            <button
+              className="button light film-collection-cta"
+              aria-haspopup="dialog"
+              onClick={() => setStart({ index: 0, continuous: true })}
+            >
+              <ListVideo size={19} aria-hidden="true" /> Play collection{' '}
+              <span>{queue.length}</span>
+            </button>
           </div>
-          <button
-            className="button light"
-            aria-haspopup="dialog"
-            onClick={() => setStart({ index: 0, continuous: true })}
-          >
-            <ListVideo size={20} aria-hidden="true" /> Play collection{' '}
-            <span>{queue.length}</span>
-          </button>
+
+          <div className="film-marquee-stage" aria-hidden="true">
+            <figure className="film-stage-ghost">
+              <img
+                src={'/media/' + nextReel.file + '-still' + nextReel.thumb + '.webp'}
+                alt=""
+                width="432"
+                height="768"
+                decoding="async"
+              />
+            </figure>
+            <figure className="film-stage-primary">
+              <img
+                key={activeReel.file}
+                src={'/media/' + activeReel.file + '-still' + activeReel.thumb + '.webp'}
+                alt=""
+                width="432"
+                height="768"
+                decoding="async"
+              />
+              <figcaption>
+                <span>{activeReel.category}</span>
+                <strong>{activeReel.title}</strong>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </header>
+
       <div className="wrap film-library">
-        <div className="film-categories" role="group" aria-label="Filter films">
-          {categories.map((label) => (
-            <button
-              key={label}
-              aria-pressed={category === label}
-              onClick={() => setCategory(label)}
-            >
-              {label}
-            </button>
-          ))}
+        <div className="film-toolbar">
+          <div
+            className="film-categories"
+            role="group"
+            aria-label="Filter films"
+          >
+            {categories.map((label) => (
+              <button
+                key={label}
+                aria-pressed={category === label}
+                onClick={() => setCategory(label)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <p className="film-toolbar-note" aria-hidden="true">
+            <span>
+              Showing {String(visible.length).padStart(2, '0')} of{' '}
+              {String(screenings.length).padStart(2, '0')} reels
+            </span>
+            <span>Hover a poster on desktop to preview</span>
+          </p>
         </div>
+
         <p role="status" className="sr-only">
           {visible.length} films · {category}
         </p>
+
         <div className="screenings">
-          {visible.map(([file, title, , duration, credit], position) => {
+          {visible.map(([file, title, group, duration, credit], position) => {
             const index = queue.findIndex(([, id]) => id === file)
             if (index < 0) return null
             const project = collection.find(
@@ -187,7 +284,17 @@ export default function FilmRoom({ projects }) {
               ? '-thumb'
               : ''
             return (
-              <article key={file}>
+              <motion.article
+                key={file}
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{
+                  duration: 0.45,
+                  delay: Math.min((position % 4) * 0.05, 0.15),
+                  ease,
+                }}
+              >
                 <button
                   className="screening-art"
                   aria-label={'Play ' + title + ', ' + duration}
@@ -210,12 +317,18 @@ export default function FilmRoom({ projects }) {
                       height="768"
                     />
                     {preview === file && !start && <FilmPreview file={file} />}
+                    <span className="screening-index-tag" aria-hidden="true">
+                      {group} · {duration}
+                    </span>
+                    <span className="screening-hover-play" aria-hidden="true">
+                      <Play size={18} fill="currentColor" />
+                    </span>
                   </span>
                   <span className="screening-name">
                     <span className="film-play">
-                      <Play size={15} fill="currentColor" />
+                      <Play size={13} fill="currentColor" />
                     </span>
-                    {title}
+                    <span className="screening-title-text">{title}</span>
                   </span>
                 </button>
                 <div className="screening-credit">
@@ -240,7 +353,7 @@ export default function FilmRoom({ projects }) {
                   )}
                   {project && <SaveButton project={project} />}
                 </div>
-              </article>
+              </motion.article>
             )
           })}
         </div>

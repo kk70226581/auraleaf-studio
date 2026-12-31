@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { MotionConfig } from 'framer-motion'
 import {
   Routes,
   Route,
@@ -16,9 +17,12 @@ import { SavedWorkProvider } from './components/SavedWork'
 import FilmRoom from './sections/FilmRoom'
 import InstagramJournal from './sections/InstagramJournal'
 import Hero from './sections/Hero'
+import EditorialIntro from './sections/EditorialIntro'
 import SelectedWork from './sections/SelectedWork'
 import Portfolio, { ProjectPage } from './sections/Portfolio'
 import { About, FAQ, Process, Testimonials } from './sections/Studio'
+import HomeShowreel from './sections/HomeShowreel'
+import HomeJournal from './sections/HomeJournal'
 import { Services, ServicePage } from './sections/Services'
 import ProjectPlan from './sections/ProjectPlan'
 import Contact from './sections/Contact'
@@ -163,7 +167,8 @@ export default function App() {
       ?.setAttribute('href', new URL(pathname, origin).href)
   }, [pathname, catalog])
   return (
-    <SavedWorkProvider projects={projects}>
+    <MotionConfig reducedMotion="user">
+      <SavedWorkProvider projects={projects}>
       <div
         id="top"
         onPlay={(event) => {
@@ -188,10 +193,14 @@ export default function App() {
               element={
                 <>
                   <Hero />
-                  <Services services={services} />
+                  <EditorialIntro />
                   <SelectedWork projects={projects} />
+                  <Services services={services} />
                   <About founder={founder} />
                   <Process process={process} />
+                  <HomeShowreel projects={projects} />
+                  <Testimonials items={testimonials} />
+                  <HomeJournal />
                   <Contact services={services} projects={projects} />
                 </>
               }
@@ -250,11 +259,7 @@ export default function App() {
           </Routes>
         </main>
         <Footer
-          showInvite={
-            pathname !== '/' &&
-            pathname !== '/contact' &&
-            !pathname.startsWith('/services/')
-          }
+          showInvite={pathname !== '/contact'}
           founder={founder}
           openGuide={openGuide}
           openSearch={openSearch}
@@ -269,5 +274,6 @@ export default function App() {
         )}
       </div>
     </SavedWorkProvider>
+    </MotionConfig>
   )
 }

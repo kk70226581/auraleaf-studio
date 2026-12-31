@@ -12,8 +12,6 @@ try {
   })
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto(root + '/', { waitUntil: 'domcontentloaded' })
-  await page.locator('.cover-carousel').scrollIntoViewIfNeeded()
-  await page.locator('.cover-carousel.is-moving').waitFor()
   const first = page.locator('.project-image').first()
   await first.scrollIntoViewIfNeeded()
   await page.locator('.project-image.art-arrival').first().waitFor()
@@ -86,7 +84,7 @@ try {
   await page.waitForTimeout(650)
   assert.ok(!requests.some((url) => url.endsWith('/amyra.mp4')))
   await page.goto(root + '/')
-  await page.getByLabel('Play featured projects').waitFor()
+  await page.locator('.selected-list').waitFor()
   assert.equal(await page.locator('.art-arrival').count(), 0)
   assert.equal(
     await page

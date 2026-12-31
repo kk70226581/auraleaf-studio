@@ -123,8 +123,8 @@ async function test(engine) {
     await page.keyboard.press('Escape')
     await closed()
     assert.equal(
-      await link('.nav-chat').getAttribute('href'),
-      'https://wa.me/919101480274',
+      (await link('.nav-cta').textContent()).trim(),
+      'Start a Project',
     )
     assert.ok(
       (await link('.nav-cta').getAttribute('href')).endsWith('/contact'),
@@ -155,7 +155,7 @@ async function test(engine) {
     }
     await link('.footer-talk a[href$="/contact"]').tap()
     await link('.contact').waitFor()
-    await link('.footer-quick a[href$="/plan"]').tap()
+    await link('.footer-links a[href$="/plan"]').tap()
     await link('.plan-toggle').first().tap()
     await link('.nav-cta').tap()
     await link('.plan-entry').waitFor()

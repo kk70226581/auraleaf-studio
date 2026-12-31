@@ -67,10 +67,7 @@ function DesignStudy({ play }) {
     <section className="design-study" id="study">
       <div className="wrap">
         <div className="study-description">
-          <p className="eyebrow">
-            <PencilLine />
-            Invitation concept
-          </p>
+          <p className="eyebrow ruled">Invitation concept</p>
           <h2>
             From paper
             <br />
@@ -247,10 +244,7 @@ export default function StudioPage({ founder, process, openGuide }) {
     <article className="studio-page">
       <section className="wrap studio-opening">
         <div className="studio-hello">
-          <p className="eyebrow">
-            <Sprout />
-            About the studio
-          </p>
+          <p className="eyebrow ruled">About the studio</p>
           <h1>
             Inside
             <br />
