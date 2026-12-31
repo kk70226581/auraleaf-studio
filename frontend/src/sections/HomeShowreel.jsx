@@ -1,38 +1,51 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 
 const ease = [0.22, 1, 0.36, 1]
+const poster = '/media/golden-hourglass.webp'
 
 export default function HomeShowreel() {
-  const reduceMotion = useReducedMotion()
-  const sectionRef = useRef(null)
+  const [reduceMotion, setReduceMotion] = useState(true)
+  const frameRef = useRef(null)
   const videoRef = useRef(null)
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false)
   const [inView, setInView] = useState(false)
 
   useEffect(() => {
-    const el = sectionRef.current
+    const el = frameRef.current
     if (!el) return
-    const observer = new IntersectionObserver(([entry]) => {
-      setInView(entry.isIntersecting)
-      if (entry.isIntersecting) setShouldLoadVideo(true)
-    })
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const syncMotion = () => setReduceMotion(preference.matches)
+    syncMotion()
+    preference.addEventListener('change', syncMotion)
+    // On phones the copy can be visible a full screen before the film.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const visible = entry.intersectionRatio >= 0.1
+        setInView(visible)
+        if (visible) setShouldLoadVideo(true)
+      },
+      { threshold: 0.1 },
+    )
     observer.observe(el)
-    return () => observer.disconnect()
+    return () => {
+      preference.removeEventListener('change', syncMotion)
+      observer.disconnect()
+    }
   }, [])
 
   useEffect(() => {
     const video = videoRef.current
     if (!video || !inView || reduceMotion) return
+    video.muted = true
     video.play().catch(() => {})
     return () => video.pause()
   }, [shouldLoadVideo, reduceMotion, inView])
 
   return (
     <section
-      ref={sectionRef}
       id="showreel"
       className="home-showreel"
       aria-labelledby="showreel-heading"
@@ -40,7 +53,7 @@ export default function HomeShowreel() {
       <div className="wrap showreel-layout">
         <motion.div
           className="showreel-copy"
-          initial={{ opacity: 0, y: 20 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65, ease }}
@@ -56,25 +69,26 @@ export default function HomeShowreel() {
           </div>
         </motion.div>
 
-        <div className="showreel-media-frame" aria-hidden="true">
+        <div className="showreel-media-frame" aria-hidden="true" ref={frameRef}>
           {shouldLoadVideo && !reduceMotion ? (
             <video
               ref={videoRef}
               className="showreel-loop-video"
-              poster="/media/showreel-hourglass-still.webp"
+              poster={poster}
+              autoPlay={inView}
               muted
               playsInline
               loop
               preload="none"
-              src="/media/royal-fables-loop.mp4"
+              src="/media/golden-hourglass.mp4"
             />
           ) : (
             <img
               className="showreel-fallback-img"
-              src="/media/showreel-hourglass-still.webp"
+              src={poster}
               alt=""
-              width="1080"
-              height="1920"
+              width="1280"
+              height="720"
               loading="lazy"
               decoding="async"
             />

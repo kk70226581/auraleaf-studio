@@ -282,13 +282,6 @@
 .about-copy .about-actions {
   margin-top: 12px;
 }
-.process-editorial-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
 .studio-process ol.process-timeline-five {
   position: relative;
   display: grid;

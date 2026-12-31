@@ -105,7 +105,27 @@ async function test(engine) {
         .pathname,
       '/919101480274',
     )
+    const steps = page.locator('.studio-process')
+    assert.equal(await steps.locator('button').count(), 5)
+    await steps.locator('li button').last().tap()
+    await steps.locator('li:first-child button[aria-pressed=true]').waitFor({
+      timeout: 6000,
+    })
+    const showreel = page.locator('#showreel')
+    await showreel.scrollIntoViewIfNeeded()
+    await page.waitForFunction(() => {
+      const film = document.querySelector('#showreel video')
+      return (
+        film?.currentSrc.endsWith('/golden-hourglass.mp4') &&
+        film.muted &&
+        film.loop &&
+        film.playsInline &&
+        film.videoWidth > film.videoHeight &&
+        film.currentTime > 0.1
+      )
+    })
     await page.emulateMedia({ reducedMotion: 'reduce' })
+    await showreel.locator('img[src$="golden-hourglass.webp"]').waitFor()
     await page.goto(root)
     await hero.getByLabel('Play slideshow').waitFor()
     await hero.getByLabel('Slide 3:', { exact: false }).tap()

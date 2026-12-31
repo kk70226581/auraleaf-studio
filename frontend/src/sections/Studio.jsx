@@ -1,4 +1,3 @@
-import SlideClock from '../components/SlideClock'
 import { useTimedSlides } from '../hooks/useTimedSlides'
 import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -176,7 +175,7 @@ export function Process({ process, stages }) {
 function CreativeProcess() {
   const [step, setStep] = useState(0)
   const timer = useTimedSlides(step, setStep, editorialStages.length, {
-    duration: 6500,
+    duration: 4500,
   })
   return (
     <section
@@ -184,12 +183,9 @@ function CreativeProcess() {
       id="process"
       aria-labelledby="process-heading"
     >
-      <div className="process-editorial-head">
-        <h2 id="process-heading">
-          How we <em>work.</em>
-        </h2>
-        <SlideClock timer={timer} label="studio steps" />
-      </div>
+      <h2 id="process-heading">
+        How we <em>work.</em>
+      </h2>
       <div ref={timer.map}>
         <ol
           className="process-timeline-five"
@@ -201,10 +197,7 @@ function CreativeProcess() {
             <li key={title}>
               <button
                 type="button"
-                onClick={() => {
-                  timer.select(i)
-                  if (!timer.paused) timer.toggle()
-                }}
+                onClick={() => timer.select(i)}
                 aria-pressed={step === i}
                 aria-controls="process-caption"
               >

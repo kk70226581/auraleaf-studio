@@ -459,7 +459,7 @@
 .showreel-layout {
   width: min(90%, 1500px);
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   align-items: center;
   gap: clamp(32px, 5vw, 84px);
 }
@@ -470,7 +470,7 @@
   color: #f2cf91;
 }
 .showreel-copy h2 {
-  font-size: clamp(2.65rem, 4.9vw, 5.2rem);
+  font-size: clamp(2.55rem, 4.55vw, 4.9rem);
   line-height: 0.98;
   letter-spacing: -0.044em;
   color: #fcfaf4;
@@ -498,9 +498,9 @@
   border-color: rgba(242, 207, 145, 0.56);
 }
 .showreel-media-frame {
-  justify-self: center;
-  width: min(100%, 300px, calc(58svh * 0.5625));
-  aspect-ratio: 9 / 16;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   border-radius: 2px;
   overflow: hidden;
   border: 1px solid rgba(242, 207, 145, 0.28);
@@ -509,10 +509,12 @@
 }
 .showreel-loop-video,
 .showreel-fallback-img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .home-journal {
@@ -619,10 +621,6 @@
   .showreel-layout {
     grid-template-columns: 1fr;
     gap: 32px;
-  }
-  .showreel-media-frame {
-    justify-self: start;
-    width: min(100%, 260px);
   }
 }
 
