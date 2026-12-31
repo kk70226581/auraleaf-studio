@@ -124,6 +124,15 @@ async function test(engine) {
         film.currentTime > 0.1
       )
     })
+    await showreel.locator('video').evaluate((film) => {
+      film.currentTime = film.duration - 0.3
+    })
+    await page.waitForFunction(() => {
+      const film = document.querySelector('#showreel video')
+      return (
+        film && !film.paused && film.currentTime > 0.15 && film.currentTime < 2
+      )
+    })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await showreel.locator('img[src$="golden-hourglass.webp"]').waitFor()
     await page.goto(root)

@@ -40,8 +40,17 @@ export default function HomeShowreel() {
     const video = videoRef.current
     if (!video || !inView || reduceMotion) return
     video.muted = true
-    video.play().catch(() => {})
-    return () => video.pause()
+    const play = () => video.play().catch(() => {})
+    // Some WebKit builds seek to the first frame but pause at the loop boundary.
+    const resumeLoop = () => {
+      if (video.paused && video.currentTime < 0.1 && !document.hidden) play()
+    }
+    video.addEventListener('seeked', resumeLoop)
+    play()
+    return () => {
+      video.removeEventListener('seeked', resumeLoop)
+      video.pause()
+    }
   }, [shouldLoadVideo, reduceMotion, inView])
 
   return (
