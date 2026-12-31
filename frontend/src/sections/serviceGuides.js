@@ -401,8 +401,8 @@ export const guides = {
     group: 'Automation',
     label: 'Business Automation',
     illustration: 'automation',
-    image: 'offer-automation-workflow',
-    alt: 'Auraleaf automated enquiry capture, WhatsApp routing and AI follow-up workflow',
+    image: 'automation-path-detail',
+    alt: 'An AI workflow routes a new enquiry to a team member and schedules a reminder.',
     demo: 'flow',
     summary:
       'Send enquiries to the right person and set reminders to follow up.',

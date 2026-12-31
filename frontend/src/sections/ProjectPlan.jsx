@@ -70,7 +70,7 @@ export default function ProjectPlan() {
       </header>
       <div className="plan-layout">
         <div>
-          {offerings.map(({ title, slug, icon: Icon, deliverables }) => {
+          {offerings.map(({ title, slug, image, deliverables }) => {
             const item = items.find((i) => i.slug === slug)
             return (
               <div className="plan-service" key={slug}>
@@ -79,7 +79,7 @@ export default function ProjectPlan() {
                   aria-pressed={!!item}
                   onClick={() => change('plan', slug, !!item)}
                 >
-                  <Icon size={23} strokeWidth={1.55} />
+                  <img src={image} alt="" loading="lazy" />
                   {title}
                   {item ? <Check size={20} /> : <Plus size={20} />}
                 </button>

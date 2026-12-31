@@ -145,7 +145,11 @@ export default function StudioInfo({ page }) {
     <article className="wrap section page-start studio-info">
       <header>
         <p className="eyebrow">
-          <Icon size={18} aria-hidden="true" />
+          <svg className="info-stamp" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="36" />
+            <path d="M6 50A36 36 0 0 0 30 74M50 6A36 36 0 0 1 74 30M35 9h10M35 71h10" />
+            <Icon x="23" y="23" size={34} />
+          </svg>
           Auraleaf Studio
         </p>
         <h1>

@@ -36,7 +36,11 @@ async function test(engine) {
         await hero.locator('.hero-editorial-cta').getAttribute('href'),
         slide.to,
       )
-      await hero.locator('.is-active img').evaluate((img) => img.decode())
+      const images = hero.locator('.is-active img')
+      assert.equal(await images.count(), 1 + (slide.companions?.length ?? 0))
+      await images.evaluateAll((items) =>
+        Promise.all(items.map((img) => img.decode())),
+      )
     }
     await waitSlide(0)
     await page.evaluate(() => document.fonts.ready)

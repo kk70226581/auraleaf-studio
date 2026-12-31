@@ -321,7 +321,12 @@ try {
   await p.locator('.journey-link').tap()
   await p.locator('#journey').waitFor()
   await go('/films')
-  await p.locator('.film-room header button').tap()
+  await p.locator('.film-play-poster').tap()
+  await p.waitForFunction(() =>
+    document.querySelector('.cinema video')?.src.includes('jhbh-tourmaline'),
+  )
+  await p.keyboard.press('Escape')
+  await p.locator('.film-collection-cta').tap()
   await p.waitForFunction(
     () => document.querySelector('.cinema video')?.currentTime > 0,
   )
@@ -754,7 +759,9 @@ try {
   const view = p.getByRole('switch', { name: 'Show examples' })
   await view.tap()
   assert.equal(await directory.locator('.service-thumb').count(), serviceCount)
-  await automation.locator('.flow-diagram').waitFor()
+  await automation
+    .locator('.flow-study img[src$="automation-path-detail.webp"]')
+    .evaluate((image) => image.decode())
   await view.tap()
   assert.equal(await directory.locator('.preview-art').count(), serviceCount)
   await automation.locator('.preview-art img').evaluate((i) => i.decode())

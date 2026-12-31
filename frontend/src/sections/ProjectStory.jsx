@@ -159,6 +159,25 @@ export function ProjectHero({
               </button>
             )}
           </div>
+          {frames.length > 1 && (
+            <div
+              className="story-prints"
+              role="group"
+              aria-label="Choose a highlight"
+            >
+              {frames.map((frame, i) => (
+                <button
+                  key={frame[0]}
+                  type="button"
+                  aria-label={'Show ' + frame[0]}
+                  aria-pressed={i === active}
+                  onClick={() => select(i)}
+                >
+                  <img src={image(frame)} loading="lazy" alt="" />
+                </button>
+              ))}
+            </div>
+          )}
           {project.slug === 'the-plant-pantry' && (
             <div className="project-links">
               <a

@@ -39,14 +39,23 @@ export default function EditorialIntro() {
 
         <figure className="editorial-intro-visual">
           <img
-            src="/media/studio-wall-mobile.webp"
-            srcSet="/media/studio-wall-mobile.webp 640w, /media/studio-wall.webp 1536w"
-            sizes="(max-width: 900px) 92vw, 40vw"
-            width="1536"
-            height="1024"
+            src="/media/studio-jasmine-mobile.webp"
+            srcSet="/media/studio-jasmine-mobile.webp 640w, /media/studio-jasmine.webp 1122w"
+            sizes="(max-width: 900px) 34vw, 15vw"
+            width="1122"
+            height="1402"
             loading="lazy"
             decoding="async"
-            alt="Botanical sketches and colour samples pinned above a sunlit worktable."
+            alt="A jasmine sprig being sketched beside colour swatches in the studio."
+          />
+          <img
+            src="/media/studio-founder-desk-mobile.webp"
+            srcSet="/media/studio-founder-desk-mobile.webp 640w, /media/studio-founder-desk.webp 1152w"
+            sizes="(max-width: 900px) 52vw, 24vw"
+            width="1152"
+            height="864"
+            loading="lazy"
+            alt="Green linen, natural paper and a brass compass arranged for a material study."
           />
         </figure>
       </motion.div>

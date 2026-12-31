@@ -91,10 +91,10 @@ export const offerings = [
     title: 'AI & Business Automation',
     slug: 'business-automation',
     icon: Workflow,
-    image: '/media/offer-automation-workflow.webp',
-    imageRatio: '16 / 9',
+    image: '/media/automation-path-detail.webp',
+    imageRatio: '3 / 2',
     imageAlt:
-      'Auraleaf automated enquiry capture, WhatsApp handoff and AI follow-up workflow pipeline.',
+      'An AI workflow routes a new enquiry to a team member and schedules a reminder.',
     summary: 'Send enquiries to the right person and schedule follow-ups.',
     deliverables: [
       'Enquiry automation',

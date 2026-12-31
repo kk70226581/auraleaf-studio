@@ -3,7 +3,7 @@ import { readPlan } from './ProjectPlan'
 import EnquiryForm from './EnquiryForm'
 import { offerings } from './Offerings'
 import { stories } from './projectStories'
-import { choicesFor } from './serviceGuides'
+import { choicesFor, guides } from './serviceGuides'
 import { useState } from 'react'
 import { useSavedWork } from '../components/SavedWork'
 import { Link, useLocation } from 'react-router-dom'
@@ -48,6 +48,11 @@ export default function Contact({ services, projects, fullPage = false }) {
     offerings.find((s) => s.slug === params.get('offering')) ||
     services.find((s) => s.slug === params.get('service'))
   const project = projects.find((p) => p.slug === params.get('project'))
+  const guide = guides[service?.slug]
+  const sample =
+    project?.coverImage ||
+    offerings.find((item) => item.slug === service?.slug)?.image ||
+    (guide && '/media/' + guide.image + '.webp')
   const interests = (
     (!service && stories[project?.slug]?.prompts) ||
     []
@@ -105,8 +110,9 @@ export default function Contact({ services, projects, fullPage = false }) {
           </Heading>
           {planned ? (
             <div className="plan-review">
-              {items.map(({ slug, title, selected }) => (
+              {items.map(({ slug, title, selected, image }) => (
                 <div className="plan-entry" key={slug}>
+                  <img src={image} alt="" loading="lazy" />
                   <strong>{title}</strong>
                   {selected.length > 0 && <p>{selected.join(' · ')}</p>}
                 </div>
@@ -117,7 +123,9 @@ export default function Contact({ services, projects, fullPage = false }) {
               </Link>
             </div>
           ) : topic ? (
-            <p className="intro">About {topic}</p>
+            <p className="intro topic-sample">
+              {fullPage && sample && <img src={sample} alt="" />}About {topic}
+            </p>
           ) : (
             <p className="intro">
               Tell us what you’re planning and when you need it.

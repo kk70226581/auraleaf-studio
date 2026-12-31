@@ -100,23 +100,17 @@ function Example({ service, compact = false }) {
   if (guide?.demo === 'web')
     return (
       <div className="web-study">
-        <div
-          className={'device-frame' + (phone ? ' is-phone' : '')}
-          aria-label="Auraleaf responsive layout example"
-          role="img"
-        >
-          <div>
-            <span> Auraleaf </span>
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className="web-screen">
-            <span>
-              Design with <em>character.</em>
-            </span>
-            <img src="/media/studio-wall-mobile.webp" alt="" />
-          </div>
+        <div className={'device-frame' + (phone ? ' is-phone' : '')}>
+          <img
+            src={
+              phone
+                ? '/media/studio-screen-mobile.webp'
+                : '/media/studio-screen-desktop.webp'
+            }
+            alt={
+              'Auraleaf Studio homepage on ' + (phone ? 'mobile' : 'desktop')
+            }
+          />
         </div>
         {!compact && (
           <div
@@ -147,44 +141,43 @@ function Example({ service, compact = false }) {
       [ContactRound, 'Assign'],
       [BellRing, 'Remind'],
     ]
-    const state = compact ? 2 : step
+    const diagram = (
+      <img src={'/media/' + guide.image + '.webp'} alt={guide.alt} />
+    )
+    if (compact) return <div className="flow-study">{diagram}</div>
     return (
       <div className="flow-study">
-        {!compact && <p className="eyebrow">Sample workflow</p>}
+        {diagram}
         <div className="flow-diagram">
           {nodes.map(([Icon, label], i) => (
-            <div key={label} className={state >= i ? 'reached' : ''}>
+            <div key={label} className={step >= i ? 'reached' : ''}>
               <span>
                 <Icon strokeWidth={1.55} />
               </span>
-              {!compact && label}
+              {label}
             </div>
           ))}
         </div>
-        {!compact && (
-          <>
-            <p aria-live="polite">
-              {
-                [
-                  'A visitor asks about a new logo.',
-                  'The branding enquiry goes to the designer.',
-                  'If there’s no reply, the designer gets a reminder.',
-                ][step]
-              }
-            </p>
-            <button
-              className="button light"
-              onClick={() => setStep((step + 1) % 3)}
-            >
-              {step === 2 ? (
-                <RotateCcw size={17} />
-              ) : (
-                <MousePointerClick size={17} />
-              )}
-              {['Route enquiry', 'Preview reminder', 'Try again'][step]}
-            </button>
-          </>
-        )}
+        <p aria-live="polite">
+          {
+            [
+              'A visitor asks about a new logo.',
+              'The branding enquiry goes to the designer.',
+              'If there’s no reply, the designer gets a reminder.',
+            ][step]
+          }
+        </p>
+        <button
+          className="button light"
+          onClick={() => setStep((step + 1) % 3)}
+        >
+          {step === 2 ? (
+            <RotateCcw size={17} />
+          ) : (
+            <MousePointerClick size={17} />
+          )}
+          {['Route enquiry', 'Preview reminder', 'Try again'][step]}
+        </button>
       </div>
     )
   }

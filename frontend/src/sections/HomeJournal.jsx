@@ -26,13 +26,13 @@ const curatedStories = [
     alt: 'A young woman carrying a vintage suitcase along a quiet flower-lined path.',
   },
   {
-    id: 'gupta-sweets',
-    category: 'Brand Concept',
+    id: 'first-ganesh-chaturthi',
+    category: 'Animated short',
     date: '2026',
-    title: 'Gupta Sweets',
-    image: '/media/gupta-sweets-still.webp',
-    ratio: '360 / 640',
-    alt: 'Ivory and brushed-gold heritage packaging box concept for Gupta Sweets.',
+    title: 'A Little Friend',
+    image: '/media/first-ganesh-chaturthi-still.webp',
+    ratio: '9 / 16',
+    alt: 'A baby meets a tiny Ganesha on their first Ganesh Chaturthi.',
   },
 ]
 

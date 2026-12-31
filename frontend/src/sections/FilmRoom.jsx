@@ -4,6 +4,8 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, ListVideo, Play } from 'lucide-react'
 import { SaveButton } from '../components/SavedWork'
 import FilmPlayer, { films } from '../components/FilmPlayer'
+import SlideClock from '../components/SlideClock'
+import { useTimedSlides } from '../hooks/useTimedSlides'
 import { journalFilms } from './journalData'
 
 const ease = [0.22, 1, 0.36, 1]
@@ -20,7 +22,7 @@ const spotlightReels = [
     file: 'harmony-campaign',
     thumb: '',
     title: 'Harmony Exhibition',
-    category: 'Campaign Reel',
+    category: 'Campaign film',
     duration: '0:18',
   },
   {
@@ -155,13 +157,13 @@ export default function FilmRoom({ projects }) {
   const [spotlightIndex, setSpotlightIndex] = useState(0)
   const reduceMotion = useReducedMotion()
 
-  useEffect(() => {
-    if (reduceMotion) return
-    const interval = window.setInterval(() => {
-      setSpotlightIndex((n) => (n + 1) % spotlightReels.length)
-    }, 4400)
-    return () => window.clearInterval(interval)
-  }, [reduceMotion])
+  const [reading, setReading] = useState(false)
+  const spotlight = useTimedSlides(
+    spotlightIndex,
+    setSpotlightIndex,
+    spotlightReels.length,
+    { duration: 6000, suspended: start !== null || reading },
+  )
 
   const collection = projects.flatMap((project) =>
     (films[project.slug] || []).map((film) => ({ project, film })),
@@ -215,10 +217,16 @@ export default function FilmRoom({ projects }) {
             </button>
           </div>
 
-          <div className="film-marquee-stage" aria-hidden="true">
+          <div className="film-marquee-stage" ref={spotlight.map}>
             <figure className="film-stage-ghost">
               <img
-                src={'/media/' + nextReel.file + '-still' + nextReel.thumb + '.webp'}
+                src={
+                  '/media/' +
+                  nextReel.file +
+                  '-still' +
+                  nextReel.thumb +
+                  '.webp'
+                }
                 alt=""
                 width="432"
                 height="768"
@@ -228,7 +236,13 @@ export default function FilmRoom({ projects }) {
             <figure className="film-stage-primary">
               <img
                 key={activeReel.file}
-                src={'/media/' + activeReel.file + '-still' + activeReel.thumb + '.webp'}
+                src={
+                  '/media/' +
+                  activeReel.file +
+                  '-still' +
+                  activeReel.thumb +
+                  '.webp'
+                }
                 alt=""
                 width="432"
                 height="768"
@@ -238,7 +252,26 @@ export default function FilmRoom({ projects }) {
                 <span>{activeReel.category}</span>
                 <strong>{activeReel.title}</strong>
               </figcaption>
+              <button
+                className="film-play-poster"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label={'Watch featured film, ' + activeReel.title}
+                onFocus={() => setReading(true)}
+                onBlur={() => setReading(false)}
+                onClick={() =>
+                  setStart({
+                    spotlight: true,
+                    index: playlist.findIndex(
+                      ([, id]) => id === activeReel.file,
+                    ),
+                  })
+                }
+              >
+                <Play size={20} fill="currentColor" />
+              </button>
             </figure>
+            <SlideClock timer={spotlight} label="featured posters" />
           </div>
         </div>
       </header>
@@ -263,7 +296,7 @@ export default function FilmRoom({ projects }) {
           <p className="film-toolbar-note" aria-hidden="true">
             <span>
               Showing {String(visible.length).padStart(2, '0')} of{' '}
-              {String(screenings.length).padStart(2, '0')} reels
+              {String(screenings.length).padStart(2, '0')} films
             </span>
             <span>Hover a poster on desktop to preview</span>
           </p>
@@ -360,7 +393,7 @@ export default function FilmRoom({ projects }) {
       </div>
       {start !== null && (
         <FilmPlayer
-          playlist={queue}
+          playlist={start.spotlight ? playlist : queue}
           initialIndex={start.index}
           onClose={() => setStart(null)}
           continuous={start.continuous}

@@ -75,6 +75,15 @@ function Artwork({ slide, first, active, playing, onReady }) {
             onError={onReady}
           />
         </picture>
+        {slide.companions?.map((src) => (
+          <img
+            className="campaign-print"
+            key={src}
+            src={src}
+            alt=""
+            fetchPriority="low"
+          />
+        ))}
         {slide.video && active && <FilmLoop slide={slide} playing={playing} />}
       </div>
     </div>

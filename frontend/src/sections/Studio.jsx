@@ -127,14 +127,14 @@ export function About({ founder }) {
           onClick={() => setShowGallery(true)}
         >
           <img
-            src="/media/studio-founder-desk-mobile.webp"
-            srcSet="/media/studio-founder-desk-mobile.webp 640w, /media/studio-founder-desk.webp 1152w"
+            src="/media/studio-wall-mobile.webp"
+            srcSet="/media/studio-wall-mobile.webp 640w, /media/studio-wall.webp 1536w"
             sizes="(max-width:830px) 90vw, 45vw"
-            width="1152"
-            height="864"
+            width="1536"
+            height="1024"
             loading="lazy"
             decoding="async"
-            alt={scenes[3][2]}
+            alt={scenes[0][2]}
           />
           <span aria-hidden="true">
             <Expand size={16} />

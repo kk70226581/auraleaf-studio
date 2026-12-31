@@ -246,7 +246,9 @@ function Reader({ post, close }) {
                   aria-current={index === n ? 'step' : undefined}
                   onClick={() => turn(n)}
                   aria-label={'Page ' + (n + 1)}
-                />
+                >
+                  <img src={thumbnail(name)} loading="lazy" alt="" />
+                </button>
               ))}
             </div>
           </div>

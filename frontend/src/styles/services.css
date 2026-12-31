@@ -1058,65 +1058,10 @@
   background: #f9f6ed;
   transition: width 0.5s ease;
 }
-.device-frame > div:first-child {
-  display: flex;
-  align-items: center;
-  gap: 2cqw;
-  padding: 1cqw 2cqw 1.5cqw;
-  font: 500 3cqw/1 var(--serif);
-}
-.device-frame i {
-  width: 5cqw;
-  height: 1px;
-  background: #55665b;
-}
-.device-frame i:first-of-type {
-  margin-left: auto;
-}
-.web-screen {
-  display: grid;
-  grid-template-columns: 0.95fr 1.15fr;
-  gap: 2cqw;
-  align-items: center;
-  font: 500 5.2cqw/1 var(--serif);
-  letter-spacing: -0.055em;
-  padding: 3cqw 2cqw;
-  border-top: 1px solid var(--line);
-}
-.web-screen span::after {
-  content: '';
-  display: block;
-  margin-top: 2cqw;
-  width: 38%;
-  height: 3.6cqw;
-  border-radius: 0.4cqw;
-  background: var(--forest);
-}
-.web-screen em {
-  color: var(--brass);
-  display: block;
-}
-.web-screen img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
 .device-frame.is-phone {
   width: 28%;
   border-radius: 3cqw;
   outline: 0.65cqw solid #17231f;
-}
-.is-phone i {
-  display: none;
-}
-.is-phone .web-screen {
-  grid-template-columns: 1fr;
-  text-align: center;
-  font-size: 3.9cqw;
-  padding: 2cqw 0;
-}
-.is-phone .web-screen span::after {
-  margin-inline: auto;
 }
 .sample-toggle {
   padding: 4px;
@@ -1138,9 +1083,6 @@
   background: radial-gradient(ellipse at 20% 10%, #324b38, #122b24 75%);
   color: var(--paper);
   text-align: center;
-}
-.flow-study .eyebrow {
-  color: #efd396;
 }
 .flow-diagram {
   display: flex;

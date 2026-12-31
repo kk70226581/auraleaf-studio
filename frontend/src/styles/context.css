@@ -1,0 +1,309 @@
+/* Each slide has its own safe area. Keep all the workflow nodes and the
+   printed campaign edges in view, including on phones and square tablets. */
+.hero-slide-layer.ai-automation .hero-scene {
+  inset: 0 0 0 auto;
+  margin-block: auto;
+  width: min(85vw, 191svh);
+  height: min(100%, 47.8vw);
+  mask-image:
+    linear-gradient(to right, transparent, black 32%),
+    linear-gradient(transparent, black 18% 82%, transparent);
+  mask-composite: intersect;
+}
+.hero-slide-layer.social-content {
+  background: radial-gradient(
+    ellipse at 72% 50%,
+    #4d5035,
+    #172d22 39%,
+    #061911 76%
+  );
+}
+.hero-slide-layer.social-content .hero-scene {
+  width: min(49vw, 81svh);
+  height: auto;
+  aspect-ratio: 1.15;
+  inset: 0 5% 0 auto;
+  margin-block: auto;
+  mask-image: none;
+}
+.social-content .hero-scene picture {
+  z-index: 1;
+  inset: 8% 0;
+  margin-inline: auto;
+  height: 84%;
+  width: auto;
+  aspect-ratio: 9/16;
+}
+.campaign-print,
+.social-content .hero-scene picture {
+  box-shadow:
+    0 16px 35px #0006,
+    0 4px 10px #0003;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.social-content .hero-slide-media,
+.campaign-print {
+  object-fit: contain;
+}
+.campaign-print {
+  position: absolute;
+  left: 2%;
+  width: 26%;
+  height: auto;
+  top: 23%;
+  transform: rotate(-4deg);
+}
+.campaign-print:last-child {
+  left: auto;
+  right: 2%;
+  transform: rotate(4deg);
+}
+@media (max-aspect-ratio: 1/1) {
+  .hero-slide-layer.ai-automation .hero-scene,
+  .hero-slide-layer.social-content .hero-scene {
+    inset: max(76px, 10svh) 0 auto;
+    margin: 0 auto;
+  }
+  .hero-slide-layer.ai-automation .hero-scene {
+    width: min(100vw, 82svh);
+    height: min(76vw, 55svh);
+    mask-image:
+      linear-gradient(transparent, black 16% 78%, transparent),
+      linear-gradient(to right, transparent, black 7% 93%, transparent);
+  }
+  .hero-slide-layer.social-content {
+    background: radial-gradient(
+      ellipse at 50% 32%,
+      #50523a,
+      #172d22 42%,
+      #061911 70%
+    );
+  }
+  .hero-slide-layer.social-content .hero-scene {
+    width: min(93vw, 54svh);
+  }
+}
+@media (max-aspect-ratio: 3/5) and (min-height: 710px) {
+  .hero-slide-layer.ai-automation .hero-scene,
+  .hero-slide-layer.social-content .hero-scene {
+    top: calc(32svh - 35vw);
+  }
+}
+@media (max-height: 670px) and (max-aspect-ratio: 1/1) {
+  .hero-slide-layer.social-content .hero-scene {
+    width: 43svh;
+  }
+  .hero-slide-layer.ai-automation .hero-scene {
+    height: 42svh;
+    width: min(100vw, 64svh);
+  }
+}
+@media (4/5 < aspect-ratio <= 1/1) {
+  .hero-slide-layer.social-content .hero-scene {
+    width: 48svh;
+  }
+  .hero-slide-layer.ai-automation .hero-scene {
+    width: 75svh;
+    height: 50svh;
+  }
+}
+
+/* Working examples use actual screen layouts and the same artwork as the brief. */
+.web-study .device-frame {
+  padding: 0;
+  width: 88%;
+  background: var(--forest);
+  overflow: hidden;
+  outline: 0.55cqw solid #17231f;
+}
+.web-study .device-frame.is-phone {
+  width: 32%;
+}
+.device-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.service-mount .guide-example:has(.flow-study) {
+  aspect-ratio: auto;
+  height: auto;
+}
+.service-opening .flow-study {
+  background: #0c281b;
+  gap: 2cqw;
+  padding-bottom: 5cqw;
+}
+.flow-study > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.service-opening .flow-study > img {
+  height: auto;
+  aspect-ratio: 3/2;
+  margin-bottom: -8cqw;
+  mask-image: linear-gradient(black 71%, transparent 92%);
+}
+
+.flow-study .flow-diagram span {
+  width: 8cqw;
+  height: 8cqw;
+}
+.flow-study .flow-diagram svg {
+  width: 4cqw;
+  height: 4cqw;
+}
+.flow-study .flow-diagram div + div:before {
+  top: 4cqw;
+  right: calc(50% + 4cqw);
+  width: 22cqw;
+}
+.flow-study .flow-diagram > div {
+  gap: 1cqw;
+  font-size: clamp(0.82rem, 3.2cqw, 1rem);
+}
+.flow-study p[aria-live] {
+  margin-block: 0;
+  min-height: 3em;
+}
+.plan-toggle img,
+.plan-entry img,
+.topic-sample img {
+  width: clamp(68px, 8vw, 112px);
+  height: auto;
+  object-fit: contain;
+  border-radius: 3px;
+  flex: none;
+}
+.plan-entry img {
+  float: left;
+  margin-right: 14px;
+}
+.plan-entry {
+  display: flow-root;
+}
+.topic-sample {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.story-prints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.story-prints button {
+  box-sizing: border-box;
+  width: clamp(46px, 5.3vw, 76px);
+  height: clamp(52px, 5.8vw, 80px);
+  background: #ede8dc;
+  border-radius: 3px;
+  padding: 3px;
+  border: 1px solid transparent;
+}
+.story-prints img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.story-prints button:is(:hover, [aria-pressed='true']) {
+  border-color: var(--brass);
+  box-shadow: inset 0 0 0 1px var(--paper);
+}
+.film-play-poster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  color: var(--paper);
+}
+.film-play-poster svg {
+  display: block;
+  padding: 14px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #0a2019bf;
+  border: 1px solid #fff9;
+}
+.film-play-poster:hover svg {
+  background: var(--forest);
+}
+.film-play-poster:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: -4px;
+}
+.film-marquee-stage .study-clock {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--paper);
+  background: var(--forest);
+  border-radius: 50%;
+}
+@media (701px <= width <= 970px) {
+  .work-hero .work-scenes {
+    max-height: 55vw;
+    margin-block: auto;
+  }
+}
+.studio-info .info-stamp {
+  width: clamp(58px, 6vw, 86px);
+  height: auto;
+  flex: none;
+  display: block;
+}
+.studio-info .eyebrow {
+  gap: 14px;
+}
+.info-stamp circle {
+  fill: #eee7d8;
+  stroke: #b29055;
+  stroke-width: 0.75;
+}
+.info-stamp path {
+  stroke: #a07739;
+  stroke-width: 1;
+  fill: none;
+}
+.info-stamp svg * {
+  stroke: var(--forest);
+  stroke-width: 1.2;
+}
+.journal-reader .reader-segments {
+  margin-top: 4px;
+  justify-content: center;
+}
+.journal-reader .reader-segments button {
+  min-width: 0;
+  max-width: 44px;
+  height: 42px;
+  display: grid;
+  align-content: end;
+  gap: 3px;
+}
+.reader-segments img {
+  width: 100%;
+  height: 35px;
+  object-fit: contain;
+  display: block;
+}
+.reader-segments button:not(:hover, [aria-current]) img {
+  opacity: 0.64;
+}
+@media (max-height: 680px) {
+  .journal-reader .reader-segments img {
+    display: none;
+  }
+  .journal-reader .reader-segments button {
+    height: 24px;
+    align-content: center;
+  }
+}
