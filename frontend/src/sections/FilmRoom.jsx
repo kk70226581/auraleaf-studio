@@ -1,44 +1,45 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, ListVideo, Play } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Clock3,
+  Film,
+  ListVideo,
+  Play,
+  Search,
+  X,
+} from 'lucide-react'
 import { SaveButton } from '../components/SavedWork'
 import FilmPlayer, { films } from '../components/FilmPlayer'
 import SlideClock from '../components/SlideClock'
 import { useTimedSlides } from '../hooks/useTimedSlides'
+import { useSwipe } from '../hooks/useViewer'
+import { useRefinements } from '../hooks/useRefinements'
 import { journalFilms } from './journalData'
 
 const ease = [0.22, 1, 0.36, 1]
 
-const spotlightReels = [
-  {
-    file: 'jhbh-tourmaline',
-    thumb: '-thumb',
-    title: 'Tourmaline',
-    category: 'Brand Film',
-    duration: '0:27',
-  },
-  {
-    file: 'harmony-campaign',
-    thumb: '',
-    title: 'Harmony Exhibition',
-    category: 'Campaign film',
-    duration: '0:18',
-  },
-  {
-    file: 'royal-fables-invitation',
-    thumb: '',
-    title: 'Royal Fables',
-    category: 'Invitation',
-    duration: '0:11',
-  },
-  {
-    file: 'auraleaf-studio',
-    thumb: '',
-    title: 'Inside Auraleaf',
-    category: 'Studio Film',
-    duration: '0:12',
-  },
+const featured = [
+  [
+    'jhbh-tourmaline',
+    'Follow a tourmaline from rough crystal to finished jewel at Jewellery House by Harshitah.',
+  ],
+  [
+    'harmony-exhibition-film',
+    'Step inside Harmony Exhibition, from the opening reveal to the jewellery counters.',
+  ],
+  [
+    'first-ganesh-chaturthi',
+    'A baby meets a tiny Ganesha. A shared sweet and a smile mark their first festival together.',
+  ],
+  [
+    'royal-fables-invitation',
+    'A brass hourglass counts down to a jewellery showcase at Royal Fables.',
+  ],
 ]
 
 const screenings = [
@@ -150,133 +151,217 @@ function FilmPreview({ file }) {
   )
 }
 
+function FeaturedFilms({ onWatch, watching }) {
+  const [index, setIndex] = useState(0)
+  const [reading, setReading] = useState(false)
+  const timer = useTimedSlides(index, setIndex, featured.length, {
+    duration: 8000,
+    suspended: watching || reading,
+  })
+  const advance = (step) =>
+    timer.select((index + step + featured.length) % featured.length)
+  const swipe = useSwipe(advance, timer.map)
+  const [file] = featured[index]
+  const [, title, , duration] = screenings.find(([id]) => id === file)
+  const watch = () => onWatch(file)
+  return (
+    <header
+      className="film-marquee"
+      aria-label="Featured films"
+      aria-roledescription="carousel"
+      ref={timer.map}
+      {...swipe}
+      onKeyDown={(event) => {
+        if (event.key === 'ArrowLeft') advance(-1)
+        if (event.key === 'ArrowRight') advance(1)
+      }}
+    >
+      <div className="wrap film-marquee-inner">
+        <div
+          className="feature-copy"
+          onFocus={(e) => setReading(e.target.matches(':focus-visible'))}
+          onBlur={() => setReading(false)}
+        >
+          <p className="eyebrow">
+            <Film size={18} strokeWidth={1.6} /> Featured film
+          </p>
+          <div aria-live={timer.paused ? 'polite' : 'off'} aria-atomic="true">
+            <h1 id="film-room-heading">
+              <span
+                className={title.length >= 14 ? 'long-film-title' : undefined}
+              >
+                {title}
+                <em>.</em>
+              </span>
+            </h1>
+            <p className="feature-synopsis">
+              {featured.map(([id, description]) => (
+                <span key={id} aria-hidden={id !== file}>
+                  {description}
+                </span>
+              ))}
+            </p>
+          </div>
+          <div className="feature-actions">
+            <button
+              className="button light film-play-poster"
+              aria-haspopup="dialog"
+              onClick={watch}
+              aria-label={'Watch film, ' + title + ', ' + duration}
+            >
+              <Play fill="currentColor" size={16} /> Watch film{' '}
+              <time>{duration}</time>
+            </button>
+            <Link to="#library" className="ink-link">
+              Browse films <ArrowDown size={17} />
+            </Link>
+          </div>
+        </div>
+        <div className="feature-visual">
+          <button
+            className="feature-strip"
+            onClick={watch}
+            aria-haspopup="dialog"
+            aria-label={'Play featured film, ' + title}
+            onFocus={(e) => setReading(e.target.matches(':focus-visible'))}
+            onBlur={() => setReading(false)}
+          >
+            <span className="feature-frames">
+              {featured.map(([id], i) => (
+                <img
+                  key={id}
+                  src={'/media/filmstrip-' + id + '.webp'}
+                  width="1344"
+                  height="480"
+                  alt=""
+                  fetchPriority={i === 0 ? 'high' : 'low'}
+                  aria-hidden={i !== index}
+                />
+              ))}
+            </span>
+          </button>
+          <div className="feature-selector">
+            <button
+              onClick={() => advance(-1)}
+              aria-label="Previous featured film"
+            >
+              <ArrowLeft size={19} />
+            </button>
+            <div className="feature-markers">
+              {featured.map(([id], i) => (
+                <button
+                  key={id}
+                  aria-label={
+                    'Show ' + screenings.find(([key]) => key === id)[1]
+                  }
+                  aria-current={i === index ? 'true' : undefined}
+                  onClick={() => timer.select(i)}
+                />
+              ))}
+            </div>
+            <button onClick={() => advance(1)} aria-label="Next featured film">
+              <ArrowRight size={19} />
+            </button>
+            <SlideClock timer={timer} label="featured films" />
+          </div>
+        </div>
+      </div>
+    </header>
+  )
+}
+
 export default function FilmRoom({ projects }) {
-  const [category, setCategory] = useState(categories[0])
+  const [params, refine] = useRefinements()
+  const category =
+    categories.find((name) => name.toLowerCase() === params.get('category')) ||
+    categories[0]
+  const query = params.get('q') || ''
+  const search = useRef(null)
   const [start, setStart] = useState(null)
   const [preview, setPreview] = useState(null)
-  const [spotlightIndex, setSpotlightIndex] = useState(0)
   const reduceMotion = useReducedMotion()
-
-  const [reading, setReading] = useState(false)
-  const spotlight = useTimedSlides(
-    spotlightIndex,
-    setSpotlightIndex,
-    spotlightReels.length,
-    { duration: 6000, suspended: start !== null || reading },
-  )
-
+  const update = (label, text) => {
+    const next = new URLSearchParams()
+    if (label !== categories[0]) next.set('category', label.toLowerCase())
+    if (text) next.set('q', text)
+    setPreview(null)
+    refine(next)
+  }
   const collection = projects.flatMap((project) =>
     (films[project.slug] || []).map((film) => ({ project, film })),
   )
-  const playlist = collection.map((entry) => entry.film)
-  for (const film of journalFilms) {
-    if (!playlist.some(([, id]) => id === film[1])) playlist.push(film)
+  const byFile = new Map(journalFilms.map((film) => [film[1], { film }]))
+  for (const entry of collection) byFile.set(entry.film[1], entry)
+  const words = query.trim().toLowerCase().split(/\s+/)
+  const visible = screenings.filter(([file, title, group, , credit]) => {
+    if (category !== categories[0] && group !== category) return false
+    const { film, project } = byFile.get(file)
+    const terms = [
+      title,
+      group,
+      credit,
+      project?.title,
+      film[0],
+      file.replaceAll('-', ' '),
+    ]
+      .join(' ')
+      .toLowerCase()
+    return words.every((word) => terms.includes(word))
+  })
+  const queue = visible.map(([id]) => byFile.get(id).film)
+  const seconds = visible.reduce((total, [, , , duration]) => {
+    const [min, sec] = duration.split(':').map(Number)
+    return total + min * 60 + sec
+  }, 0)
+  const watchFeature = (file) => {
+    setPreview(null)
+    setStart({
+      index: screenings.findIndex(([id]) => file === id),
+      playlist: screenings.map(([id]) => byFile.get(id).film),
+    })
   }
-  const visible = screenings.filter(
-    ([, , group]) => category === categories[0] || group === category,
-  )
-  const queue = playlist.filter(([, id]) =>
-    visible.some(([file]) => file === id),
-  )
-  const activeReel = spotlightReels[spotlightIndex]
-  const nextReel = spotlightReels[(spotlightIndex + 1) % spotlightReels.length]
-
   return (
-    <section
-      id="films"
-      className="film-room"
-      aria-labelledby="film-room-heading"
-    >
-      <header className="film-marquee">
-        <div className="wrap film-marquee-inner">
-          <div className="film-marquee-copy">
-            <p className="eyebrow ruled">Screening Room · Motion Archive</p>
-            <h1 id="film-room-heading">
-              Stories in <em>motion.</em>
-            </h1>
-            <p className="film-marquee-lead">
-              Short films crafted around jewellery houses, cultural exhibitions,
-              invitations and personal milestones.
-            </p>
-            <div className="film-marquee-meta" aria-hidden="true">
-              <span>
-                <em>{String(spotlightIndex + 1).padStart(2, '0')}</em> /{' '}
-                {String(spotlightReels.length).padStart(2, '0')}
-              </span>
-              <span>{activeReel.category}</span>
-              <strong>{activeReel.title}</strong>
-              <time>{activeReel.duration}</time>
-            </div>
-            <button
-              className="button light film-collection-cta"
-              aria-haspopup="dialog"
-              onClick={() => setStart({ index: 0, continuous: true })}
-            >
-              <ListVideo size={19} aria-hidden="true" /> Play collection{' '}
-              <span>{queue.length}</span>
-            </button>
-          </div>
-
-          <div className="film-marquee-stage" ref={spotlight.map}>
-            <figure className="film-stage-ghost">
-              <img
-                src={
-                  '/media/' +
-                  nextReel.file +
-                  '-still' +
-                  nextReel.thumb +
-                  '.webp'
-                }
-                alt=""
-                width="432"
-                height="768"
-                decoding="async"
-              />
-            </figure>
-            <figure className="film-stage-primary">
-              <img
-                key={activeReel.file}
-                src={
-                  '/media/' +
-                  activeReel.file +
-                  '-still' +
-                  activeReel.thumb +
-                  '.webp'
-                }
-                alt=""
-                width="432"
-                height="768"
-                decoding="async"
-              />
-              <figcaption>
-                <span>{activeReel.category}</span>
-                <strong>{activeReel.title}</strong>
-              </figcaption>
+    <section id="films" className="film-room" aria-label="Film room">
+      <FeaturedFilms onWatch={watchFeature} watching={!!start} />
+      <div id="library" className="wrap film-library">
+        <div className="library-heading">
+          <h2>
+            Film <em>library.</em>
+          </h2>
+          <div className="film-search">
+            <Search size={18} aria-hidden="true" />
+            <input
+              ref={search}
+              type="search"
+              value={query}
+              placeholder="Search films"
+              aria-label="Search films"
+              onChange={(e) => update(category, e.target.value)}
+            />
+            {query && (
               <button
-                className="film-play-poster"
                 type="button"
-                aria-haspopup="dialog"
-                aria-label={'Watch featured film, ' + activeReel.title}
-                onFocus={() => setReading(true)}
-                onBlur={() => setReading(false)}
-                onClick={() =>
-                  setStart({
-                    spotlight: true,
-                    index: playlist.findIndex(
-                      ([, id]) => id === activeReel.file,
-                    ),
-                  })
-                }
+                aria-label="Clear search"
+                onClick={() => {
+                  update(category, '')
+                  search.current.focus()
+                }}
               >
-                <Play size={20} fill="currentColor" />
+                <X size={18} />
               </button>
-            </figure>
-            <SlideClock timer={spotlight} label="featured posters" />
+            )}
           </div>
+          <button
+            className="button dark film-collection-cta"
+            aria-haspopup="dialog"
+            disabled={!queue.length}
+            onClick={() => setStart({ index: 0, continuous: true })}
+          >
+            <ListVideo size={19} aria-hidden="true" />
+            {queue.length === 1 ? 'Play film' : 'Play all'}{' '}
+            <span>{queue.length}</span>
+          </button>
         </div>
-      </header>
-
-      <div className="wrap film-library">
         <div className="film-toolbar">
           <div
             className="film-categories"
@@ -287,32 +372,40 @@ export default function FilmRoom({ projects }) {
               <button
                 key={label}
                 aria-pressed={category === label}
-                onClick={() => setCategory(label)}
+                onClick={() => update(label, query)}
               >
                 {label}
               </button>
             ))}
           </div>
-          <p className="film-toolbar-note" aria-hidden="true">
-            <span>
-              Showing {String(visible.length).padStart(2, '0')} of{' '}
-              {String(screenings.length).padStart(2, '0')} films
-            </span>
-            <span>Hover a poster on desktop to preview</span>
+          <p role="status">
+            {visible.length} {visible.length === 1 ? 'film' : 'films'}
+            {seconds > 0 && (
+              <>
+                <Clock3 size={15} aria-hidden="true" />
+                {Math.floor(seconds / 60)}:
+                {String(seconds % 60).padStart(2, '0')} total
+              </>
+            )}
           </p>
         </div>
-
-        <p role="status" className="sr-only">
-          {visible.length} films · {category}
-        </p>
-
+        {!visible.length && (
+          <div className="empty-film-library">
+            <h3>No films found</h3>
+            <button
+              className="ink-link"
+              onClick={() => {
+                update(categories[0], '')
+                search.current.focus()
+              }}
+            >
+              Clear search and filters <X size={16} />
+            </button>
+          </div>
+        )}
         <div className="screenings">
-          {visible.map(([file, title, group, duration, credit], position) => {
-            const index = queue.findIndex(([, id]) => id === file)
-            if (index < 0) return null
-            const project = collection.find(
-              (entry) => entry.film[1] === file,
-            )?.project
+          {visible.map(([file, title, group, duration], position) => {
+            const { project } = byFile.get(file)
             const thumb = ['jhbh-tourmaline', 'birthday-star'].includes(file)
               ? '-thumb'
               : ''
@@ -338,7 +431,7 @@ export default function FilmRoom({ projects }) {
                   onPointerLeave={() => setPreview(null)}
                   onClick={() => {
                     setPreview(null)
-                    setStart({ index })
+                    setStart({ index: position })
                   }}
                 >
                   <span className="screening-poster">
@@ -351,7 +444,7 @@ export default function FilmRoom({ projects }) {
                     />
                     {preview === file && !start && <FilmPreview file={file} />}
                     <span className="screening-index-tag" aria-hidden="true">
-                      {group} · {duration}
+                      {duration}
                     </span>
                     <span className="screening-hover-play" aria-hidden="true">
                       <Play size={18} fill="currentColor" />
@@ -365,13 +458,13 @@ export default function FilmRoom({ projects }) {
                   </span>
                 </button>
                 <div className="screening-credit">
-                  <time>{duration}</time>
+                  <span>{group}</span>
                   {project ? (
                     <Link
                       to={'/portfolio/' + project.slug}
                       aria-label={'View ' + project.title + ' project'}
                     >
-                      <span className="credit-full">{credit}</span>
+                      <span className="credit-full">View project</span>
                       <span className="credit-short">Project</span>
                       <ArrowUpRight size={14} />
                     </Link>
@@ -393,7 +486,7 @@ export default function FilmRoom({ projects }) {
       </div>
       {start !== null && (
         <FilmPlayer
-          playlist={start.spotlight ? playlist : queue}
+          playlist={start.playlist || queue}
           initialIndex={start.index}
           onClose={() => setStart(null)}
           continuous={start.continuous}

@@ -214,40 +214,6 @@
   border-color: var(--brass);
   box-shadow: inset 0 0 0 1px var(--paper);
 }
-.film-play-poster {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  background: transparent;
-  color: var(--paper);
-}
-.film-play-poster svg {
-  display: block;
-  padding: 14px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #0a2019bf;
-  border: 1px solid #fff9;
-}
-.film-play-poster:hover svg {
-  background: var(--forest);
-}
-.film-play-poster:focus-visible {
-  outline: 2px solid var(--paper);
-  outline-offset: -4px;
-}
-.film-marquee-stage .study-clock {
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--paper);
-  background: var(--forest);
-  border-radius: 50%;
-}
 @media (701px <= width <= 970px) {
   .work-hero .work-scenes {
     max-height: 55vw;

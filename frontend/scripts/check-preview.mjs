@@ -332,7 +332,7 @@ try {
   )
   await p.getByLabel('Next film').tap()
   await p.waitForFunction(() =>
-    document.querySelector('.cinema video')?.src.includes('client-shoot'),
+    document.querySelector('.cinema video')?.src.includes('harmony-campaign'),
   )
   await p
     .getByLabel('Choose film')

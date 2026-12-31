@@ -89,10 +89,22 @@ try {
   assert.equal(await page.locator('.cover .watch').count(), 0)
   await page.getByLabel('Open menu').tap()
   await page.locator('#mobile-nav a[href="/films"]').tap()
-  await page.locator('.film-room header button').tap()
-  assert.ok((await page.locator('.cinema option').count()) >= titles.length)
-  for (const file of titles) {
-    if (file !== titles[0]) await page.getByLabel('Next film').tap()
+  await page.locator('.film-collection-cta').waitFor()
+  const listed = await page
+    .locator('.screening-poster img')
+    .evaluateAll((images) =>
+      images.map((image) =>
+        image.src
+          .split('/')
+          .pop()
+          .replace(/-still(-thumb)?\.webp$/, ''),
+      ),
+    )
+  await page.locator('.film-collection-cta').tap()
+  assert.equal(listed.length, 15)
+  assert.equal(await page.locator('.cinema option').count(), listed.length)
+  for (const file of listed) {
+    if (file !== listed[0]) await page.getByLabel('Next film').tap()
     await play(file)
   }
   await page.getByLabel('Close films').tap()
