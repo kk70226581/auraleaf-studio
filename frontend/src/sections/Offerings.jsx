@@ -75,9 +75,10 @@ export const offerings = [
     title: 'Website Design & Development',
     slug: 'website-design',
     icon: Monitor,
-    image: '/media/hero-digital-distinction.webp',
-    imageRatio: '1344 / 756',
-    imageAlt: 'Auraleaf bespoke dark-emerald web design architecture.',
+    image: '/media/flora-web-detail.webp',
+    imageRatio: '1672 / 941',
+    imageAlt:
+      'Flora website concept with a responsive botanical gallery on a tablet and phone.',
     summary: 'Websites that help visitors explore your work and get in touch.',
     deliverables: [
       'Custom website design',

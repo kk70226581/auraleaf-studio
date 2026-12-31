@@ -33,6 +33,7 @@ const root = document.getElementById('root')
 const params = new URLSearchParams(location.search)
 const customView =
   location.hash.startsWith('#story-') ||
+  (location.pathname === '/' && params.has('slide')) ||
   [
     'plan',
     'timing',

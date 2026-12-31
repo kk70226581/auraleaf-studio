@@ -48,7 +48,22 @@
   object-position: 65% 48%;
 }
 .website-design .hero-slide-media {
-  object-position: 66% center;
+  object-position: 79% center;
+}
+/* Keep both displays intact as the viewport approaches square or ultrawide. */
+@media (1/1 < aspect-ratio < 3/2) {
+  .website-design .hero-scene {
+    height: 66vw;
+    margin-block: auto;
+    mask-image: linear-gradient(transparent, black 14% 86%, transparent);
+  }
+}
+@media (min-aspect-ratio: 21/10) {
+  .website-design .hero-scene {
+    width: 210svh;
+    left: auto;
+    mask-image: linear-gradient(to right, transparent, black 30%);
+  }
 }
 .films-production :is(img, video) {
   object-position: 50% 49%;
@@ -296,6 +311,14 @@
   .hero-slide-layer .hero-scene .hero-slide-media {
     object-position: 50% 26%;
   }
+  .hero-slide-layer.website-design .hero-scene {
+    top: 4%;
+    height: min(94%, 177vw);
+    mask-image: linear-gradient(transparent, black 10% 70%, transparent);
+  }
+  .website-design .hero-scene .hero-slide-media {
+    object-position: center 24%;
+  }
   .hero-stage-copy {
     margin-bottom: clamp(24px, 5svh, 68px);
   }
@@ -304,6 +327,17 @@
   }
   .hero-editorial-cta {
     margin-top: clamp(16px, 2.8svh, 32px);
+  }
+}
+@media (4/5 < aspect-ratio <= 1/1) {
+  .hero-slide-layer.website-design .hero-scene {
+    width: 66svh;
+    top: 2%;
+    margin-inline: auto;
+    mask-image:
+      linear-gradient(transparent, black 10% 60%, transparent 82%),
+      linear-gradient(to right, transparent, black 7% 95%, transparent);
+    mask-composite: intersect;
   }
 }
 @media (max-width: 700px) {

@@ -354,8 +354,8 @@ export const guides = {
     group: 'Brand & web',
     label: 'Website Design',
     illustration: 'website',
-    image: 'hero-digital-distinction',
-    alt: 'Auraleaf bespoke dark-emerald website showcased on a minimalist laptop',
+    image: 'flora-web-detail',
+    alt: 'The Flora website concept adapts a magnolia gallery to tablet and phone screens.',
     demo: 'web',
     summary: 'Help visitors explore your work and get in touch on any device.',
     intro:

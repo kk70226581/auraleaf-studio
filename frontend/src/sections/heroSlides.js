@@ -44,9 +44,9 @@ export const heroSlides = [
     ctaLabel: 'Explore website design',
     to: '/services/website-design',
     tone: 'dark',
-    desktopImage: '/media/hero-digital-distinction.webp',
-    mobileImage: '/media/hero-digital-distinction-mobile.webp',
-    alt: 'A website study for Auraleaf on a laptop beside paper samples.',
+    desktopImage: '/media/flora-web.webp',
+    mobileImage: '/media/flora-web-mobile.webp',
+    alt: 'Flora, a botanical gallery website concept shown on a tablet and phone against green silk.',
   },
   {
     id: 'ai-automation',

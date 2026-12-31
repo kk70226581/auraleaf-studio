@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import {
   motion,
   useReducedMotion,
@@ -83,10 +83,16 @@ function Artwork({ slide, first, active, playing, onReady }) {
 
 export default function Hero() {
   const reduce = useReducedMotion()
-  const [index, setIndex] = useState(0)
+  const { search } = useLocation()
+  const requested = new URLSearchParams(search).get('slide')
+  const firstSlide = Math.max(
+    0,
+    heroSlides.findIndex((item) => item.id === requested),
+  )
+  const [index, setIndex] = useState(firstSlide)
   const [ready, setReady] = useState(() => heroSlides.map(() => false))
   const [focused, setFocused] = useState(false)
-  const [loadedIndex, setLoadedIndex] = useState(0)
+  const [loadedIndex, setLoadedIndex] = useState(firstSlide)
   const shown = ready[index] ? index : loadedIndex
   const touch = useRef(null)
   const timer = useTimedSlides(index, setIndex, count, {
@@ -100,6 +106,10 @@ export default function Hero() {
   const parallax = useTransform(scrollYProgress, [0, 1], ['0%', '10%'])
   const slide = heroSlides[shown]
   const step = (by) => timer.select((index + by + count) % count)
+
+  useEffect(() => {
+    setIndex(firstSlide)
+  }, [firstSlide])
 
   useEffect(() => {
     if (ready[index]) setLoadedIndex(index)
@@ -159,7 +169,7 @@ export default function Hero() {
             <Artwork
               key={item.id}
               slide={item}
-              first={i === 0}
+              first={i === firstSlide}
               active={active}
               playing={timer.running && !reduce}
               onReady={() => {
