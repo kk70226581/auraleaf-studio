@@ -108,14 +108,16 @@
     margin: 0 auto;
   }
 }
-@media (3/5 < aspect-ratio <= 1/1) and (max-height: 900px) {
-  .films-production .hero-scene {
-    width: min(54svh, 53vw);
-  }
-}
 @media (max-aspect-ratio: 1/1) and (max-height: 700px) {
   .films-production .hero-scene {
-    width: min(90vw, 50svh);
+    top: 16svh;
+    width: min(90vw, 49svh);
+  }
+}
+@media (7/10 <= aspect-ratio <= 1/1) and (max-height: 900px) {
+  .films-production .hero-scene {
+    top: clamp(90px, 15svh, 112px);
+    width: clamp(38svh, 110svh - 510px, 52svh);
   }
 }
 @media (orientation: landscape) and (max-height: 550px) {
