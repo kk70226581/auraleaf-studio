@@ -6,6 +6,12 @@ import { offerings } from './Offerings'
 
 const timelines = ['Flexible', 'Within a month', '1–3 months', 'Urgent launch']
 
+function showReceipt(node) {
+  if (!node) return
+  node.focus({ preventScroll: true })
+  node.scrollIntoView({ block: 'center', behavior: 'instant' })
+}
+
 export default function EnquiryForm({ service, context, showTimeline = true }) {
   const [status, setStatus] = useState('idle')
   const [error, setError] = useState('')
@@ -61,9 +67,11 @@ export default function EnquiryForm({ service, context, showTimeline = true }) {
       {status === 'saved' ? (
         <motion.div
           key="saved"
+          ref={showReceipt}
+          tabIndex={-1}
           className="enquiry-receipt"
           role="status"
-          initial={{ opacity: 0, y: 12 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.28 }}

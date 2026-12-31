@@ -259,7 +259,7 @@ export default function App() {
           </Routes>
         </main>
         <Footer
-          showInvite={pathname !== '/contact'}
+          showInvite={pathname !== '/' && pathname !== '/contact'}
           founder={founder}
           openGuide={openGuide}
           openSearch={openSearch}
