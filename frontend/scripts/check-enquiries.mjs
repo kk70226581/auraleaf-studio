@@ -20,7 +20,7 @@ const visitor = {
   context: 'Timeline: Within a month',
   service: 'Website Design & Development',
 }
-const submit = async (overrides = {}) => {
+const submit = async (overrides = {}, ip = '127.0.0.1') => {
   const req = {
     method: 'POST',
     headers: {
@@ -28,7 +28,7 @@ const submit = async (overrides = {}) => {
       origin: 'https://example.com',
       host: 'example.com',
     },
-    socket: { remoteAddress: '127.0.0.1' },
+    socket: { remoteAddress: ip },
     body: { ...visitor, ...overrides },
   }
   const res = {
@@ -45,10 +45,11 @@ const submit = async (overrides = {}) => {
 }
 delete process.env.RESEND_API_KEY
 delete process.env.ENQUIRY_FROM
+delete process.env.ENQUIRY_TO
 process.env.VERCEL_ENV = 'preview'
 globalThis.fetch = async (url, opts) => {
   mail.push({ url, body: JSON.parse(opts.body), opts })
-  return mail.length === 1
+  return mail.length <= 2
     ? Response.json({ id: 'test-acceptance' })
     : new Response(null, { status: 503 })
 }
@@ -76,14 +77,27 @@ assert.equal(mail[0].body.reply_to, visitor.email)
 assert.ok(mail[0].body.subject.includes(sent.reference.slice(0, 8)))
 for (const value of Object.values(visitor))
   assert.ok(mail[0].body.text.includes(value))
-const delayed = await submit()
+process.env.ENQUIRY_TO = 'temporary@example.com'
+const routed = await submit({
+  to: 'ignored@example.com',
+  recipient: 'ignored@example.com',
+})
+assert.equal(routed.notified, true)
+assert.deepEqual(mail[1].body.to, ['temporary@example.com'])
+assert.equal(mail[1].body.reply_to, visitor.email)
+assert.ok(!JSON.stringify(routed).includes(process.env.ENQUIRY_TO))
+process.env.ENQUIRY_TO = 'first@example.com,second@example.com'
+assert.equal((await submit()).notified, false)
+assert.equal(mail.length, 2)
+delete process.env.ENQUIRY_TO
+assert.equal((await submit()).code, 429)
+const delayed = await submit({}, '127.0.0.2')
 assert.equal(delayed.code, 201)
 assert.equal(delayed.notified, false)
-assert.equal(writes[2].data.id, delayed.reference)
+assert.equal(writes[4].data.id, delayed.reference)
 storeDown = true
-assert.equal((await submit()).code, 503)
-assert.equal(mail.length, 2)
-assert.equal((await submit()).code, 429)
+assert.equal((await submit({}, '127.0.0.2')).code, 503)
+assert.equal(mail.length, 3)
 console.log(
   'Mock checks passed for validation, private storage, fixed recipient, reply address, mail outage, storage failure and throttling.',
 )

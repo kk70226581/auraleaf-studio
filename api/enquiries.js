@@ -16,8 +16,11 @@ function throttled(ip) {
 
 // Always save first. A mail outage must never discard a brief or prompt a duplicate submission.
 async function notifyStudio({ id, name, email, service, brief, context }) {
-  const { RESEND_API_KEY, ENQUIRY_FROM } = process.env
+  const { RESEND_API_KEY, ENQUIRY_FROM, ENQUIRY_TO } = process.env
   if (!RESEND_API_KEY || !ENQUIRY_FROM) return false
+  // Only deployment settings can override the studio's notification address.
+  const recipient = ENQUIRY_TO?.trim() || studioEmail
+  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(recipient)) return false
   try {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -28,7 +31,7 @@ async function notifyStudio({ id, name, email, service, brief, context }) {
       },
       body: JSON.stringify({
         from: ENQUIRY_FROM,
-        to: [studioEmail],
+        to: [recipient],
         reply_to: email,
         subject: 'Auraleaf Studio · Project enquiry ' + id.slice(0, 8),
         text: [

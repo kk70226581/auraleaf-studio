@@ -34,6 +34,8 @@ The built website and API share http://127.0.0.1:5000. Set `PORT` to use another
 
 Include the root `api/` and `shared/` directories in every Vercel deployment. Both the homepage and `/contact` post to `api/enquiries.js`. A receipt confirms a private write to Vercel Blob. When configured, the function also forwards each brief to the studio address in `shared/contact.json`, with the visitor as Reply-To.
 
+For temporary routing, set the server-only `ENQUIRY_TO` to one authorised mailbox. This leaves public email links unchanged. The Resend test sender only works for the registered account address. To restore studio delivery, set `ENQUIRY_FROM` to an approved sender on a verified domain, remove `ENQUIRY_TO`, redeploy and test both environments.
+
 Set `RESEND_API_KEY` (sending permission only) and `ENQUIRY_FROM` (an approved sender on a verified domain) as server-only Vercel variables for the intended environment, then redeploy. Never put either value in client-side code. Submit one marked test brief and match the first eight characters of its reference to the email subject. A response of `notified: true` indicates provider acceptance. Verify receipt separately in the studio mailbox. If forwarding is unavailable, the form still saves the brief and offers an optional email draft. Check storage for any unforwarded enquiries.
 
 1. In the studio’s Vercel dashboard open **Storage → auraleaf-enquiries**.
