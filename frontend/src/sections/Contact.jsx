@@ -7,31 +7,30 @@ import { choicesFor, guides } from './serviceGuides'
 import { useState } from 'react'
 import { useSavedWork } from '../components/SavedWork'
 import { Link, useLocation } from 'react-router-dom'
-import {
-  ArrowUpRight,
-  MessageCircle,
-  Mail,
-  Phone,
-  Instagram,
-} from 'lucide-react'
+import { ArrowUpRight, MessageCircle, Mail, Phone } from 'lucide-react'
 import {
   callNumber,
   callLink,
+  businessNumber,
   whatsapp,
   email,
   emailLink,
 } from '../contactDetails'
 
 export const channels = [
-  ['Email', emailLink, email, Mail],
-  ['Phone', callLink, callNumber, Phone],
-  ['WhatsApp', whatsapp, 'WhatsApp', MessageCircle],
-  [
-    'Instagram',
-    'https://www.instagram.com/auraleafstudio/',
-    'Instagram',
-    Instagram,
-  ],
+  {
+    label: 'Business enquiries & WhatsApp',
+    href: whatsapp,
+    text: businessNumber,
+    Icon: MessageCircle,
+  },
+  {
+    label: 'Direct calls to Rekha Bukhredia',
+    href: callLink,
+    text: callNumber,
+    Icon: Phone,
+  },
+  { label: 'Email', href: emailLink, text: email, Icon: Mail },
 ]
 
 export default function Contact({ services, projects, fullPage = false }) {
@@ -180,31 +179,31 @@ export default function Contact({ services, projects, fullPage = false }) {
               </label>
             )}
             <div className="contact-actions">
-              <a
-                className="button dark whatsapp-cta"
-                href={whatsapp + '?text=' + encodeURIComponent(message)}
-              >
-                <MessageCircle size={18} /> WhatsApp
-              </a>
-              <div className="direct-links">
-                {channels.slice(0, 2).map(([label, href, display]) => (
-                  <a
-                    key={label}
-                    className="contact-line-link"
-                    href={
-                      label === 'Email'
+              {channels.map(({ label, href, text, Icon }) => (
+                <a
+                  key={href}
+                  className={
+                    'contact-line-link' +
+                    (href === whatsapp ? ' whatsapp-cta' : '')
+                  }
+                  href={
+                    href === whatsapp
+                      ? href + '?text=' + encodeURIComponent(message)
+                      : href === emailLink
                         ? href +
                           '?subject=Project%20enquiry&body=' +
                           encodeURIComponent(message)
                         : href
-                    }
-                    title={display}
-                  >
-                    <span>{label === 'Phone' ? 'Call' : label}</span>
-                    <strong>{display}</strong>
-                  </a>
-                ))}
-              </div>
+                  }
+                >
+                  <Icon size={20} aria-hidden="true" />
+                  <span>
+                    <small>{label}</small>
+                    <strong>{text}</strong>
+                  </span>
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              ))}
             </div>
           </div>
         </div>

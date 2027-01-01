@@ -136,7 +136,7 @@ async function test(engine) {
       ),
       [
         'https://wa.me/919101480274',
-        'tel:+919101480274',
+        'tel:+919435680217',
         'mailto:studioauraleaf@gmail.com',
       ],
     )

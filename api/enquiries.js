@@ -1,6 +1,7 @@
 // This endpoint only accepts submissions. Reading the private inbox requires
 // access to the studio's Vercel project.
 const { randomUUID } = require('node:crypto')
+const { email: studioEmail } = require('../shared/contact.json')
 const attempts = new Map()
 
 function throttled(ip) {
@@ -11,6 +12,49 @@ function throttled(ip) {
   const entry = attempts.get(ip) || { count: 0, until: now + 60000 }
   attempts.set(ip, entry)
   return ++entry.count > 6
+}
+
+// Always save first. A mail outage must never discard a brief or prompt a duplicate submission.
+async function notifyStudio({ id, name, email, service, brief, context }) {
+  const { RESEND_API_KEY, ENQUIRY_FROM } = process.env
+  if (!RESEND_API_KEY || !ENQUIRY_FROM) return false
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + RESEND_API_KEY,
+        'Content-Type': 'application/json',
+        'Idempotency-Key': 'enquiry/' + id,
+      },
+      body: JSON.stringify({
+        from: ENQUIRY_FROM,
+        to: [studioEmail],
+        reply_to: email,
+        subject: 'Auraleaf Studio · Project enquiry ' + id.slice(0, 8),
+        text: [
+          'From: ' + name + ' <' + email + '>',
+          'Service: ' + (service || 'Help me choose'),
+          brief,
+          context,
+          'Reference: ' + id,
+        ]
+          .filter(Boolean)
+          .join('\n\n'),
+      }),
+      signal: AbortSignal.timeout(6500),
+    })
+    if (response.ok) {
+      const { id: messageId } = await response.json()
+      if (messageId) {
+        console.info('Enquiry notification accepted', id, messageId)
+        return true
+      }
+    }
+    console.error('Enquiry notification rejected', id, response.status)
+  } catch {
+    console.error('Enquiry notification unconfirmed', id)
+  }
+  return false
 }
 
 module.exports = async function enquiries(req, res) {
@@ -48,10 +92,10 @@ module.exports = async function enquiries(req, res) {
     context = clean('context')
   if (
     clean('company_url') ||
-    !name ||
+    name.length < 2 ||
     name.length > 100 ||
     /[\r\n]/.test(name) ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email) ||
     email.length > 254 ||
     brief.length < 10 ||
     brief.length > 2000 ||
@@ -62,28 +106,26 @@ module.exports = async function enquiries(req, res) {
 
   const createdAt = new Date().toISOString()
   const id = randomUUID()
+  const enquiry = { id, createdAt, name, email, service, brief, context }
   const folder =
     process.env.VERCEL_ENV === 'production' ? 'enquiries' : 'preview'
   try {
     const { put } = await import('@vercel/blob')
     await put(
       folder + '/' + createdAt.slice(0, 10) + '/' + id + '.json',
-      JSON.stringify(
-        { id, createdAt, name, email, service, brief, context },
-        null,
-        2,
-      ),
+      JSON.stringify(enquiry, null, 2),
       {
         access: 'private',
         contentType: 'application/json',
         addRandomSuffix: false,
       },
     )
-    return res.status(201).json({ reference: id })
   } catch {
     return fail(
       503,
       'We couldn’t save your enquiry. Please try again or contact us directly.',
     )
   }
+  const notified = await notifyStudio(enquiry)
+  return res.status(201).json({ reference: id, notified })
 }

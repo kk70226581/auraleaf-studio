@@ -26,12 +26,24 @@ async function test(engine) {
     })
     assert.equal(response.status(), 200)
     const hero = page.locator('#home')
+    const intro = hero.locator('.hero-intro')
+    const introduction = await intro.textContent()
+    assert.match(
+      introduction,
+      /branding, social media content, films, websites and AI-powered business automation/,
+    )
+    assert.equal(
+      await page.locator('#introduction + #services + #portfolio').count(),
+      1,
+    )
     const waitSlide = async (i) => {
       const slide = heroSlides[i]
       await hero
         .locator('h1')
         .filter({ hasText: slide.lead + ' ' + slide.accent })
         .waitFor()
+      assert.equal(await intro.textContent(), introduction)
+      assert.ok(await intro.isVisible())
       assert.equal(
         await hero.locator('.hero-editorial-cta').getAttribute('href'),
         slide.to,
@@ -163,6 +175,10 @@ async function test(engine) {
             Math.abs(rect('.hero-slide-layer.is-active').width - innerWidth) <
               2,
             rect('h1').bottom < rect('.hero-editorial-cta').top,
+            rect('.hero-intro').bottom <= rect('.hero-editorial-cta').top + 1,
+            innerWidth > innerHeight ||
+              rect('.hero-backdrop-stage').bottom <=
+                rect('.hero-discipline').top,
           ]
         })
         assert.ok(

@@ -62,50 +62,26 @@
 @media (max-aspect-ratio: 1/1) {
   .hero-slide-layer.ai-automation .hero-scene,
   .hero-slide-layer.social-content .hero-scene {
-    inset: max(76px, 10svh) 0 auto;
-    margin: 0 auto;
+    inset: 0;
+    margin: auto;
   }
   .hero-slide-layer.ai-automation .hero-scene {
-    width: min(100vw, 82svh);
-    height: min(76vw, 55svh);
+    width: min(100vw, 145cqh);
+    height: min(76vw, 100%);
     mask-image:
       linear-gradient(transparent, black 16% 78%, transparent),
       linear-gradient(to right, transparent, black 7% 93%, transparent);
   }
   .hero-slide-layer.social-content {
     background: radial-gradient(
-      ellipse at 50% 32%,
+      ellipse at 50% 50%,
       #50523a,
       #172d22 42%,
       #061911 70%
     );
   }
   .hero-slide-layer.social-content .hero-scene {
-    width: min(93vw, 54svh);
-  }
-}
-@media (max-aspect-ratio: 3/5) and (min-height: 710px) {
-  .hero-slide-layer.ai-automation .hero-scene,
-  .hero-slide-layer.social-content .hero-scene {
-    top: calc(32svh - 35vw);
-  }
-}
-@media (max-height: 670px) and (max-aspect-ratio: 1/1) {
-  .hero-slide-layer.social-content .hero-scene {
-    width: 43svh;
-  }
-  .hero-slide-layer.ai-automation .hero-scene {
-    height: 42svh;
-    width: min(100vw, 64svh);
-  }
-}
-@media (4/5 < aspect-ratio <= 1/1) {
-  .hero-slide-layer.social-content .hero-scene {
-    width: 48svh;
-  }
-  .hero-slide-layer.ai-automation .hero-scene {
-    width: 75svh;
-    height: 50svh;
+    width: min(93vw, 104cqh);
   }
 }
 

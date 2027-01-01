@@ -148,7 +148,7 @@ try {
     ),
   )
   await phone.tap()
-  assert.equal(await phone.getAttribute('data-dialled'), 'tel:+919101480274')
+  assert.equal(await phone.getAttribute('data-dialled'), 'tel:+919435680217')
   const wa = page.locator('.contact a[href*="wa.me"]')
   const request = page.waitForRequest('https://wa.me/**')
   await context.route('https://wa.me/**', (route) =>
@@ -162,7 +162,7 @@ try {
     /Jewellery House by Harshitah/,
   )
   console.log(
-    'Call +919101480274, intercepted WhatsApp handoff',
+    'Call +919435680217, intercepted WhatsApp handoff',
     destination.pathname,
     'with JHBH enquiry',
   )

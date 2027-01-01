@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { offerings } from './Offerings'
+import { emailLink } from '../contactDetails'
 
 const timelines = ['Flexible', 'Within a month', '1–3 months', 'Urgent launch']
 
@@ -16,6 +17,7 @@ export default function EnquiryForm({ service, context, showTimeline = true }) {
   const [status, setStatus] = useState('idle')
   const [error, setError] = useState('')
   const [timeline, setTimeline] = useState('')
+  const [copyLink, setCopyLink] = useState('')
   const sending = status === 'sending'
 
   async function submit(event) {
@@ -44,6 +46,26 @@ export default function EnquiryForm({ service, context, showTimeline = true }) {
       })
       const result = await response.json()
       if (response.status === 201 && result.reference) {
+        if (result.notified === false) {
+          const body = [
+            values.name,
+            values.email,
+            values.service,
+            values.brief,
+            fullContext,
+          ]
+            .filter(Boolean)
+            .join('\n\n')
+          setCopyLink(
+            emailLink +
+              '?subject=' +
+              encodeURIComponent(
+                'Project enquiry ' + result.reference.slice(0, 8),
+              ) +
+              '&body=' +
+              encodeURIComponent(body),
+          )
+        }
         setStatus('saved')
         return
       }
@@ -78,11 +100,19 @@ export default function EnquiryForm({ service, context, showTimeline = true }) {
         >
           <CheckCircle2 size={34} aria-hidden="true" />
           <h3>Thank you for your enquiry.</h3>
-          <p>We’ve received your brief and will reply by email.</p>
+          <p>Your brief is saved in the studio’s private inbox.</p>
+          {copyLink && (
+            <p>
+              <a className="ink-link" href={copyLink}>
+                Email a copy to the studio <ArrowUpRight size={16} />
+              </a>
+            </p>
+          )}
           <button
             className="ink-link"
             onClick={() => {
               setTimeline('')
+              setCopyLink('')
               setStatus('idle')
             }}
           >

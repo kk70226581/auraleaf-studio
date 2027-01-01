@@ -103,21 +103,9 @@
     background: radial-gradient(ellipse at 52% 30%, #766144, #183829 38%, #061812 74%);
   }
   .films-production .hero-scene {
-    inset: max(79px, 10svh, 35svh - 28vw) 0 auto;
-    width: min(91vw, 58svh);
-    margin: 0 auto;
-  }
-}
-@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
-  .films-production .hero-scene {
-    top: 16svh;
-    width: min(90vw, 49svh);
-  }
-}
-@media (7/10 <= aspect-ratio <= 1/1) and (max-height: 900px) {
-  .films-production .hero-scene {
-    top: clamp(90px, 15svh, 112px);
-    width: clamp(38svh, 110svh - 510px, 52svh);
+    inset: 0;
+    width: min(91vw, 127cqh);
+    margin: auto;
   }
 }
 @media (orientation: landscape) and (max-height: 550px) {
@@ -153,7 +141,7 @@
 .hero-stage-copy {
   width: fit-content;
   max-width: 100%;
-  margin-bottom: clamp(44px, 9svh, 145px);
+  margin-bottom: clamp(24px, 5svh, 86px);
 }
 .hero-discipline {
   font-size: clamp(0.94rem, 1.2vw, 1.3rem);
@@ -184,8 +172,16 @@
   color: #f6d79c;
   font-weight: 500;
 }
+.hero-intro {
+  margin: clamp(16px, 2.8svh, 32px) 0 0;
+  max-width: min(41vw, 44ch);
+  font-size: clamp(1rem, 1.34vw, 1.375rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+  text-shadow: 0 1px 8px #00140e80;
+}
 .hero-editorial-cta {
-  margin-top: clamp(24px, 4svh, 48px);
+  margin-top: clamp(12px, 2.4svh, 28px);
   display: inline-flex;
   align-items: center;
   gap: 18px;
@@ -340,57 +336,50 @@
   }
 }
 @media (max-aspect-ratio: 1/1) {
+  /* Let the copy take the space it needs, then size each scene to the
+     remaining area between the navigation and the permanent introduction. */
+  .hero-cinema {
+    display: grid;
+    grid-template-rows: minmax(155px, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: clamp(69px, 9svh, 94px);
+  }
+  .hero-cinema .hero-backdrop-stage {
+    position: relative;
+    container-type: size;
+    mask-image: linear-gradient(transparent, black 10% 88%, transparent);
+    transform: none !important;
+  }
+  .hero-cinema .hero-foreground {
+    padding-top: 10px;
+  }
   .hero-scrim {
-    background: linear-gradient(
-      0deg,
-      #061812 0%,
-      rgb(6 24 18 / 0.92) 23%,
-      rgb(6 24 18 / 0.54) 40%,
-      transparent 64%,
-      rgb(6 24 18 / 0.45) 100%
-    );
+    display: none;
   }
-  .hero-slide-layer:not(.films-production) .hero-scene {
-    height: 82%;
-    top: 4%;
-    mask-image: linear-gradient(
-      to bottom,
-      transparent,
-      #000 10%,
-      #000 70%,
-      transparent
-    );
+  .hero-slide-layer:is(.branding-identity, .website-design) .hero-scene {
+    width: min(100%, 125cqh);
+    margin: auto;
+    mask-image: linear-gradient(to right, transparent, black 9% 91%, transparent);
   }
-  .hero-slide-layer .hero-scene .hero-slide-media {
-    object-position: 50% 26%;
-  }
-  .hero-slide-layer.website-design .hero-scene {
-    top: 4%;
-    height: min(94%, 177vw);
-    mask-image: linear-gradient(transparent, black 10% 70%, transparent);
+  .branding-identity .hero-scene .hero-slide-media {
+    object-position: center 20%;
   }
   .website-design .hero-scene .hero-slide-media {
-    object-position: center 24%;
+    object-position: center 15%;
   }
   .hero-stage-copy {
-    margin-bottom: clamp(24px, 5svh, 68px);
+    margin-bottom: clamp(10px, 2.3svh, 34px);
   }
   .hero-cinema h1 {
-    font-size: clamp(3rem, 14.9vw, 6.5rem);
+    font-size: clamp(2.7rem, min(14.9vw, 8svh), 6.5rem);
+  }
+  .hero-intro {
+    margin-top: 14px;
+    max-width: 43ch;
+    font-size: clamp(1rem, 2.4vw, 1.25rem);
   }
   .hero-editorial-cta {
-    margin-top: clamp(16px, 2.8svh, 32px);
-  }
-}
-@media (4/5 < aspect-ratio <= 1/1) {
-  .hero-slide-layer.website-design .hero-scene {
-    width: 66svh;
-    top: 2%;
-    margin-inline: auto;
-    mask-image:
-      linear-gradient(transparent, black 10% 60%, transparent 82%),
-      linear-gradient(to right, transparent, black 7% 95%, transparent);
-    mask-composite: intersect;
+    margin-top: 8px;
   }
 }
 @media (max-width: 700px) {
@@ -430,17 +419,23 @@
     padding-block: 82px 8px;
   }
   .hero-stage-copy {
-    margin-bottom: 10px;
+    margin-bottom: 2px;
   }
   .hero-cinema h1 {
-    font-size: min(12svh, 7vw);
+    font-size: min(10svh, 7vw);
   }
   .hero-discipline {
     font-size: 0.9rem;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
+  }
+  .hero-intro {
+    font-size: 0.9rem;
+    line-height: 1.28;
+    margin-top: 8px;
+    max-width: min(45vw, 45ch);
   }
   .hero-editorial-cta {
-    margin-top: 8px;
+    margin-top: 2px;
   }
 }
 .editorial-intro {

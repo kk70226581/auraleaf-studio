@@ -6,16 +6,18 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  Instagram,
   Linkedin,
   Sun,
   Moon,
 } from 'lucide-react'
 import { Brand, links } from './Header'
 import { channels } from '../sections/Contact'
+import { instagram, whatsapp } from '../contactDetails'
 import { offerings } from '../sections/Offerings'
 
 function ContactLink({ channel }) {
-  const [label, href, text, Icon] = channel
+  const { label, href, text, Icon } = channel
   const value = useRef(null)
   const [notice, setNotice] = useState('')
   useEffect(() => {
@@ -39,15 +41,17 @@ function ContactLink({ channel }) {
   }
   return (
     <div className="contact-line">
-      <a href={href}>
-        <Icon size={18} aria-hidden="true" />
-        <span ref={value}>{text}</span>
-      </a>
-      <button
-        aria-label={'Copy ' + label.toLowerCase()}
-        title={'Copy ' + label.toLowerCase()}
-        onClick={copy}
+      <a
+        href={href}
+        className={href === whatsapp ? 'footer-whatsapp' : undefined}
       >
+        <Icon size={18} aria-hidden="true" />
+        <span>
+          <small>{label}</small>
+          <span ref={value}>{text}</span>
+        </span>
+      </a>
+      <button aria-label={'Copy ' + text} title={'Copy ' + text} onClick={copy}>
         {notice === 'Copied' ? <Check size={16} /> : <Copy size={15} />}
       </button>
       <span className="copy-notice" role="status" aria-atomic="true">
@@ -85,8 +89,6 @@ function StudioTime() {
 
 export default function Footer({ showInvite, founder, openGuide, openSearch }) {
   const { saved } = useSavedWork()
-  const [, whatsapp, , Chat] = channels[2]
-  const [instagram, profile, , Instagram] = channels[3]
   const { pathname, search } = useLocation()
   const contact = pathname === '/plan' ? '/contact' + search : '/contact'
   return (
@@ -113,7 +115,7 @@ export default function Footer({ showInvite, founder, openGuide, openSearch }) {
           </p>
           <StudioTime />
           <nav className="footer-socials" aria-label="Social profiles">
-            <a href={profile} aria-label={instagram} title={instagram}>
+            <a href={instagram} aria-label="Instagram" title="Instagram">
               <Instagram size={18} />
             </a>
             <a href={founder.linkedin} aria-label="LinkedIn" title="LinkedIn">
@@ -145,13 +147,10 @@ export default function Footer({ showInvite, founder, openGuide, openSearch }) {
 
         <div className="footer-direct">
           <p className="eyebrow">Contact</p>
-          {channels.slice(0, 2).map((c) => (
-            <ContactLink key={c[0]} channel={c} />
+          {channels.map((c) => (
+            <ContactLink key={c.href} channel={c} />
           ))}
           <div className="footer-quick">
-            <a className="footer-whatsapp" href={whatsapp}>
-              <Chat size={17} aria-hidden="true" /> WhatsApp
-            </a>
             <Link to="/faq">FAQs</Link>
           </div>
         </div>

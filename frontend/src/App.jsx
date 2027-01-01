@@ -194,8 +194,8 @@ export default function App() {
                 <>
                   <Hero />
                   <EditorialIntro />
-                  <SelectedWork projects={projects} />
                   <Services services={services} />
+                  <SelectedWork projects={projects} />
                   <About founder={founder} />
                   <Process process={process} />
                   <HomeShowreel projects={projects} />

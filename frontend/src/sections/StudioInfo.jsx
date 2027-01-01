@@ -82,7 +82,7 @@ const information = {
       ],
       [
         'Information you send',
-        'The website form saves your name, email and brief in a private Vercel storage area for the studio. The studio uses the contact information, files and project details you send to reply, prepare a proposal and work with you. Share only what the project needs. Please leave out passwords, payment details and private documents.',
+        'The website form saves your name, email and brief in private Vercel storage. When email notifications are enabled, Resend also forwards your enquiry to the studio’s Gmail inbox. We use these details to reply, prepare a proposal and work with you. Please leave out passwords, payment details and private documents.',
       ],
       [
         'Other websites',

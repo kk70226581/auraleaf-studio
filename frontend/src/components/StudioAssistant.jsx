@@ -55,7 +55,7 @@ function reply(text, { founder, services, projects }) {
     }
   return {
     text:
-      'Share your brief with the studio at studioauraleaf@gmail.com or call ' +
+      'Share your brief with the studio at studioauraleaf@gmail.com or call Rekha Bukhredia on ' +
       callNumber +
       '.',
     label: 'Start an enquiry',

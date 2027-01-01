@@ -159,7 +159,7 @@ try {
   )
   assert.equal(
     await p.locator('.contact-actions a[href^="tel:"]').getAttribute('href'),
-    'tel:+919101480274',
+    'tel:+919435680217',
   )
   const serviceRows = p.locator('#services .service-row-trigger')
   assert.equal(await serviceRows.count(), 5)
@@ -209,7 +209,7 @@ try {
   assert.equal(
     await p
       .locator(
-        '#home + #introduction + #portfolio + #services + #about + #process + #showreel + #editorial-journal + #contact',
+        '#home + #introduction + #services + #portfolio + #about + #process + #showreel + #editorial-journal + #contact',
       )
       .count(),
     1,
@@ -721,7 +721,7 @@ try {
     await item.locator('button').tap()
     assert.equal(
       await p.evaluate(() => window.testCopy),
-      await item.locator('a span').textContent(),
+      await item.locator('a span span').textContent(),
     )
   }
   await p.locator('.footnote button').tap()

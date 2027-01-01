@@ -52,7 +52,7 @@ Bora Assam Tea was a fictional sample created for the earlier preview. The packa
 
 The nine media IDs in the supplied Instagram carousel match the saved slide order. It has five photos followed by four videos. The supplied Drive download matches the local podcast file byte for byte. The homepage links to the published Tourmaline reel and My IIM Journey. All preview media is served from the build.
 
-The [contact page](https://auraleaf-studio-showcase.lovable.app/contact) lists +91 91014 80274 for calls. The [WhatsApp profile](https://wa.me/919101480274) for that number identifies Auraleaf Studio | Creative & Digital. Keep the two destinations independently configurable. A physical iPhone check of the app handoffs remains outstanding.
+The studio confirmed separate destinations on 1 January 2027. Use [WhatsApp](https://wa.me/919101480274) at +91 91014 80274 for business enquiries and +91 94356 80217 for direct calls to Rekha Bukhredia. Both numbers are maintained in `shared/contact.json`. A physical iPhone check of the app handoffs remains outstanding.
 
 The invitation uses the labelled Make a Wish concept. The three client video masters and full-resolution Instagram exports are still needed for final delivery.
 

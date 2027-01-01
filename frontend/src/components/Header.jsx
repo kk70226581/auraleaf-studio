@@ -470,7 +470,7 @@ export default function Header({ openSearch, openGuide, projects, services }) {
                   <MessageCircle size={16} />
                   WhatsApp
                 </a>
-                <a href={callLink}>
+                <a href={callLink} aria-label="Call Rekha Bukhredia">
                   <Phone size={16} />
                   Call
                 </a>

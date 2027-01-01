@@ -24,7 +24,7 @@ import {
 } from 'lucide-react'
 import { SaveButton } from '../components/SavedWork'
 import { useTimedSlides } from '../hooks/useTimedSlides'
-import { channels } from './Contact'
+import { emailLink, whatsapp } from '../contactDetails'
 import { films } from '../components/FilmPlayer'
 import Artwork from '../components/Artwork'
 
@@ -276,7 +276,6 @@ export function ProjectConversation({ project, story }) {
         '. '
       : '') +
     (story.enquiry || 'Could we discuss a similar project?')
-  const [email, , whatsapp] = channels
   return (
     <section id="your-project" className="wrap work-conversation">
       <div>
@@ -324,7 +323,7 @@ export function ProjectConversation({ project, story }) {
         <div className="work-channels">
           <a
             className="button dark"
-            href={whatsapp[1] + '?text=' + encodeURIComponent(message)}
+            href={whatsapp + '?text=' + encodeURIComponent(message)}
           >
             <MessageCircle size={18} />
             WhatsApp
@@ -332,7 +331,7 @@ export function ProjectConversation({ project, story }) {
           <a
             className="ink-link"
             href={
-              email[1] +
+              emailLink +
               '?subject=' +
               encodeURIComponent('Inspired by ' + project.title) +
               '&body=' +

@@ -191,17 +191,19 @@ export default function Hero() {
       </motion.div>
       <div className="hero-scrim" aria-hidden="true" />
       <div className="hero-foreground">
-        <div
-          className="hero-stage-copy"
-          aria-live={timer.running ? 'off' : 'polite'}
-          aria-atomic="true"
-        >
-          <div className="hero-slide-text" key={slide.id}>
-            <p className="hero-discipline">{slide.discipline}</p>
-            <h1>
-              <span>{slide.lead}</span> <em>{slide.accent}</em>
-            </h1>
+        <div className="hero-stage-copy">
+          <div aria-live={timer.running ? 'off' : 'polite'} aria-atomic="true">
+            <div className="hero-slide-text" key={slide.id}>
+              <p className="hero-discipline">{slide.discipline}</p>
+              <h1>
+                <span>{slide.lead}</span> <em>{slide.accent}</em>
+              </h1>
+            </div>
           </div>
+          <p className="hero-intro">
+            We’re an online studio for branding, social media content, films,
+            websites and AI-powered business automation.
+          </p>
           <Link
             className="hero-editorial-cta"
             to={slide.to}
