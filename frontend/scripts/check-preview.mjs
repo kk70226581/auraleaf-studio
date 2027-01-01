@@ -581,6 +581,10 @@ try {
     await founder.getByLabel('Next study').tap()
   }
   await founder.getByLabel('Close moodboard').tap()
+  await p.emulateMedia({ reducedMotion: 'no-preference' })
+  await p.locator('#showreel').scrollIntoViewIfNeeded()
+  await play(p.locator('#showreel video'), true)
+  await p.emulateMedia({ reducedMotion: 'reduce' })
   await go('/journal')
   await check('Studio Journal')
   await p
@@ -591,6 +595,16 @@ try {
     await entry.locator('.journal-media button').tap()
     await play(entry.locator('video'))
   }
+  // The old Royal Fables hero edit is still distributed as an archive asset.
+  // Exercise it separately without reintroducing it to the public slideshow.
+  await p.evaluate(() => {
+    const video = document.createElement('video')
+    video.id = 'archive-playback-check'
+    video.playsInline = true
+    video.src = new URL('media/royal-fables-loop.mp4', document.baseURI).href
+    document.body.append(video)
+  })
+  await play(p.locator('#archive-playback-check'), true)
   assert.deepEqual(
     [...played].sort(),
     (await readdir('dist/media')).filter((f) => f.endsWith('.mp4')).sort(),
