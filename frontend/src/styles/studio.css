@@ -204,8 +204,6 @@
 
 .gallery-head,
 .studio-actions,
-.compare-controls,
-.compare-controls button,
 .studio-page .eyebrow,
 .search-head,
 .search-matches a {
@@ -548,85 +546,111 @@
 .study-description h2 + p {
   color: #eeede4;
 }
-.sketch-compare {
-  isolation: isolate;
-  position: relative;
-  aspect-ratio: 1.5;
-  overflow: hidden;
-  border-radius: 2px;
-  background: var(--sand);
+.study-description h2 {
+  text-wrap: balance;
 }
-.sketch-compare > img,
-.sketch-compare > input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.sketch-compare > img:first-child {
-  object-fit: contain;
-  background: #371427;
-}
-.sketch-layer {
-  clip-path: inset(0 calc(100% - var(--split)) 0 0);
-}
-.sketch-compare input {
-  margin: 0;
-  cursor: ew-resize;
-  opacity: 0;
-  touch-action: pan-y;
-}
-.sketch-compare:has(:focus-visible) {
-  outline: 3px solid #deb97d;
-  outline-offset: 5px;
-}
-.compare-handle {
-  position: absolute;
-  left: var(--split);
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: white;
-  transform: translateX(-50%);
-  box-shadow: 0 2px 9px #30230e55;
-}
-.compare-handle span {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+.study-copy {
   display: grid;
-  place-items: center;
-  background: var(--paper);
-  color: var(--forest);
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  box-shadow: 0 1px 9px #1a150a38;
+  text-wrap: pretty;
 }
-.sketch-compare:has(input:is([value='0'], [value='100'])) .compare-handle {
+.study-copy span {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+.study-copy [aria-hidden='true'] {
   opacity: 0;
+  visibility: hidden;
 }
-.compare-controls {
-  justify-content: center;
-  margin-top: 16px;
-  gap: 6px;
+.study-visual {
+  min-width: 0;
 }
-.compare-controls button {
+.study-window {
+  overflow: hidden;
+  border-radius: var(--image-radius);
+  background-color: #203529;
+  aspect-ratio: 3 / 2;
+}
+.study-scene {
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Both original logo files stay registered to the 3:2 stationery photograph. */
+.study-scene > img:first-child {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.study-card,
+.study-tag {
+  position: absolute;
+  translate: -50% -50%;
+  mix-blend-mode: multiply;
+}
+.study-card {
+  left: 30.25%;
+  top: 50.4%;
+  width: 35%;
+}
+.study-tag {
+  left: 73.7%;
+  top: 57.4%;
+  width: 19%;
+  clip-path: circle(50%);
+  rotate: 11deg;
+}
+.study-window[data-view='card'] .study-scene {
+  transform: translate(22%, 0) scale(1.45);
+}
+.study-window[data-view='tag'] .study-scene {
+  transform: translate(-52%, -16%) scale(2.2);
+}
+.study-views {
+  display: flex;
   justify-content: center;
-  border-radius: 2px;
+  gap: clamp(8px, 2vw, 30px);
+  margin-top: 14px;
+}
+.study-views button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   gap: 8px;
+  color: #f9f6e8;
+  font-size: clamp(0.89rem, 1.1vw, 1.05rem);
+  padding-inline: clamp(6px, 1vw, 15px);
   min-height: 44px;
-  padding: 9px 16px;
-  font-size: 0.96rem;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
 }
-.compare-controls button:hover {
-  background: #ffffff12;
+.study-views button:is(:hover, [aria-pressed='true']) {
+  color: #f2d397;
+  border-color: currentColor;
 }
-.compare-controls button[aria-pressed='true'] {
-  background: #efd29a;
-  color: var(--forest);
+.design-study :focus-visible {
+  outline: 2px solid #f2d397;
+  outline-offset: 4px;
+}
+@media (max-width: 700px) {
+  .design-study .study-description {
+    display: contents;
+  }
+  .design-study .eyebrow {
+    margin: 0;
+  }
+  .design-study .study-visual {
+    grid-row: 3;
+  }
+  .study-views {
+    margin: 8px auto 18px;
+  }
+  .design-study .studio-actions {
+    margin-top: 16px;
+  }
 }
 .studio-page .process {
   padding-top: var(--studio-space);
@@ -693,10 +717,6 @@
   .design-study > .wrap {
     grid-template-columns: 0.87fr 1.13fr;
   }
-  .compare-controls button {
-    font-size: 0.9rem;
-    padding-inline: 10px;
-  }
   .founder-section > .wrap {
     grid-template-columns: 0.9fr 1.1fr;
   }
@@ -711,6 +731,9 @@
   .design-study > .wrap {
     grid-template-columns: minmax(0, 1fr);
     gap: 30px;
+  }
+  .design-study > .wrap {
+    row-gap: 0;
   }
   .studio-opening {
     padding-block: 38px 44px;
@@ -754,14 +777,6 @@
   .studio-gallery .pager {
     gap: 6px;
   }
-  .compare-controls {
-    gap: 4px;
-  }
-  .compare-controls button {
-    font-size: 0.92rem;
-    padding-inline: 11px;
-    gap: 6px;
-  }
   .studio-page :is(#founder, #study, #questions) {
     scroll-margin-top: 67px;
   }
@@ -789,13 +804,6 @@
   }
   .studio-actions .button {
     padding-inline: 14px;
-  }
-  .compare-controls button {
-    padding-inline: 8px;
-    font-size: 0.87rem;
-  }
-  .compare-controls svg {
-    width: 14px;
   }
   .search-matches small {
     display: none;

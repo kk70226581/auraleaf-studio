@@ -60,10 +60,10 @@ const pages = [
     'copyright permissions licences credits',
   ],
   [
-    'Make a Wish comparison',
+    'The Plant Pantry · Design study',
     '/about#study',
     BookOpen,
-    'studio invitation paper film',
+    'studio brand identity monogram plant gift set card tag logo',
   ],
   [
     'My IIM Journey',

@@ -667,30 +667,21 @@ try {
       ) < 4,
   )
   await p.locator('footer a[href*="study"]').tap()
-  const comparison = p.locator('.sketch-compare input')
-  for (const [i, n] of [100, 50, 0].entries()) {
-    await p.locator('.compare-controls button').nth(i).tap()
-    assert.equal(await comparison.inputValue(), String(n))
+  const study = p.locator('#study')
+  for (const [i, view] of ['set', 'card', 'tag'].entries()) {
+    const choice = study.locator('.study-views button').nth(i)
+    await choice.tap()
+    assert.equal(await choice.getAttribute('aria-pressed'), 'true')
+    assert.equal(
+      await study.locator('#identity-art').getAttribute('data-view'),
+      view,
+    )
+    assert.equal(await study.locator('.study-copy span:visible').count(), 1)
   }
-  await comparison.focus()
-  await p.keyboard.press('ArrowRight')
-  assert.equal(await comparison.inputValue(), '1')
-  const sliderBox = await comparison.boundingBox()
-  await p.touchscreen.tap(
-    sliderBox.x + sliderBox.width * 0.75,
-    sliderBox.y + sliderBox.height / 2,
+  assert.equal(
+    await study.locator('a.button').getAttribute('href'),
+    '/portfolio/the-plant-pantry',
   )
-  assert(Number(await comparison.inputValue()) > 65)
-  await p.locator('.design-study button.button').tap()
-  await p.waitForFunction(
-    () => document.querySelector('.cinema video')?.currentTime > 0,
-  )
-  assert(
-    (await p.locator('.cinema video').getAttribute('src')).includes(
-      'make-a-wish',
-    ),
-  )
-  await p.keyboard.press('Escape')
   await p.locator('.studio-next button').tap()
   await p.locator('.guide-prompts button').getByText('Founder').tap()
   await p.locator('.guide-history a').tap()
@@ -741,7 +732,7 @@ try {
   await p.locator('.footnote button').tap()
   await p.waitForFunction(() => window.scrollY < 4)
   console.log(
-    'Passed studio gallery, films, invitation slider, guide, search, contact copy and back to top',
+    'Passed studio gallery, films, identity study, guide, search, contact copy and back to top',
   )
   await go('/services')
   await check('services')

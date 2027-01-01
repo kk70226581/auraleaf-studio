@@ -1,0 +1,9 @@
+# The Plant Pantry gift set
+
+[Saved WebP](../frontend/public/media/plant-gift-mockup.webp) at `frontend/public/media/plant-gift-mockup.webp`.
+
+The built-in ImageGen tool created the blank stationery and botanical setting. The browser overlays the existing Plant Pantry artwork from `plant-pantry.webp` and `plant-stamp.webp`. This is a packaging mockup.
+
+## Final prompt
+
+Use case: product-mockup. Create a single landscape 3:2 editorial stationery photograph for a boutique botanical gifting brand, viewed straight down with absolutely no perspective distortion. Two blank pieces of paper in one carefully art-directed composition, filling the frame. Left of centre, a large, totally unprinted warm ivory SQUARE cotton letterpress card resting level on a small stack of identical cards, edges parallel to image borders, occupying 45% of the frame WIDTH. On the right, a textured deep forest green gift box beautifully tied with narrow dark moss grosgrain ribbon, slightly turned, with a separate flat blank CIRCULAR cream hangtag on top that takes up about 23% of the total frame WIDTH. Fine natural twine attached only to the topmost edge of the circle. Keep both paper faces fully visible, completely blank and untouched by other objects. They are the two hero subjects and will receive print artwork later. Warm travertine limestone tabletop, beautiful diagonal morning sunlight from upper left, dappled shadows, a lush dark glossy real leafy branch growing in from the upper left, hint of delicate small jasmine blossoms near the bottom edge, quiet atmosphere, tactile textures and realistic natural paper fibres, warm champagne and olive tones. Sophisticated authentic art direction, subtle film grain, high detail. Full-bleed photograph. No letters, no text, no logos, no designs, no images or drawing on either piece of paper, no watermark, no pens, no people, no layout panels or borders.

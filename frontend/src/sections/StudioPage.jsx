@@ -4,17 +4,15 @@ import { journalFilms } from './journalData'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Sprout,
+  Gift,
+  Tag,
+  Square,
   Play,
   UserRound,
   Maximize2,
   Linkedin,
   MessageCircle,
-  GalleryHorizontalEnd,
-  GripVertical,
-  Sparkles,
   Compass,
-  PencilLine,
   Layers,
   ChevronLeft,
   ChevronRight,
@@ -61,85 +59,88 @@ export const studioQuestions = [
   ],
 ]
 
-function DesignStudy({ play }) {
-  const [split, setSplit] = useState(100)
+const identityViews = [
+  {
+    id: 'set',
+    title: 'Gift set',
+    Icon: Gift,
+    copy: 'How small can a logo go? In this packaging mockup, the same sprig connects the full logo on the card to a single letter on the tag.',
+  },
+  {
+    id: 'card',
+    title: 'Card',
+    Icon: Square,
+    copy: 'Two interlocking Ps frame a leafy sprig and a gold pot. The card leaves room for the full name and the line “Give something that grows.”',
+  },
+  {
+    id: 'tag',
+    title: 'Tag',
+    Icon: Tag,
+    copy: 'On the round tag, one P is enough. The sprig and its gold pot stay in place, so even the smallest mark feels familiar.',
+  },
+]
+
+function DesignStudy() {
+  const [view, setView] = useState('set')
   return (
-    <section className="design-study" id="study">
+    <section className="design-study" id="study" aria-labelledby="study-title">
       <div className="wrap">
         <div className="study-description">
-          <p className="eyebrow ruled">Invitation concept</p>
-          <h2>
-            From paper
-            <br />
-            to <em>motion.</em>
+          <p className="eyebrow ruled">Brand identity study</p>
+          <h2 id="study-title">
+            The Plant <em>Pantry.</em>
           </h2>
-          <p>
-            In Make a Wish, a gold crescent frames the invitation. Slide across
-            to see how the moon and stars carry the design from a printed card
-            into a short film.
+          <p className="study-copy" aria-live="polite" aria-atomic="true">
+            {identityViews.map(({ id, copy }) => (
+              <span key={id} aria-hidden={view !== id}>
+                {copy}
+              </span>
+            ))}
           </p>
           <div className="studio-actions">
-            <button className="button light" onClick={play}>
-              <Play size={16} fill="currentColor" />
-              Play the film
-            </button>
-            <Link
-              className="ink-link"
-              to="/portfolio/animated-birthday-invitation"
-            >
-              <Layers size={17} />
-              View concept
+            <Link className="button light" to="/portfolio/the-plant-pantry">
+              View project <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
         </div>
         <div className="study-visual">
-          <div className="sketch-compare" style={{ '--split': split + '%' }}>
-            <img
-              loading="lazy"
-              src="/media/make-a-wish-still.webp"
-              alt="A still from the Make a Wish birthday invitation film"
-            />
-            <img
-              loading="lazy"
-              className="sketch-layer"
-              src="/media/concept-paper.webp"
-              srcSet="/media/concept-paper-preview.webp 960w, /media/concept-paper.webp 1536w"
-              sizes="(max-width: 700px) 90vw, 48vw"
-              alt="The invitation card on a plum envelope"
-            />
-            <span className="compare-handle">
-              <span>
-                <GripVertical size={21} />
-              </span>
-            </span>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              aria-label="Compare the invitation with the film still"
-              aria-valuetext={split + '% card, ' + (100 - split) + '% film'}
-              value={split}
-              onChange={(e) => setSplit(Number(e.target.value))}
-            />
+          <div className="study-window" id="identity-art" data-view={view}>
+            <div className="study-scene">
+              <img
+                loading="lazy"
+                width="1536"
+                height="1024"
+                src="/media/plant-gift-mockup.webp"
+                alt="Stationery and gift box mockup for The Plant Pantry"
+              />
+              <img
+                loading="lazy"
+                className="study-card"
+                src="/media/plant-pantry.webp"
+                alt="The full double-P logo on an ivory card"
+              />
+              <img
+                loading="lazy"
+                className="study-tag"
+                src="/media/plant-stamp.webp"
+                alt="The single-P stamp on a round gift tag"
+              />
+            </div>
           </div>
           <div
-            className="compare-controls"
+            className="study-views"
             role="group"
-            aria-label="Choose an invitation view"
+            aria-label="Explore the identity"
           >
-            {[
-              [100, 'Card', PencilLine],
-              [50, 'Compare', GalleryHorizontalEnd],
-              [0, 'Film', Sparkles],
-            ].map(([value, title, Icon]) => (
+            {identityViews.map(({ id, title, Icon }) => (
               <button
-                key={title}
-                onClick={() => setSplit(value)}
-                aria-pressed={
-                  value === 50 ? split > 0 && split < 100 : split === value
-                }
+                type="button"
+                key={id}
+                aria-controls="identity-art"
+                aria-pressed={view === id}
+                onClick={() => setView(id)}
               >
-                <Icon size={17} />
+                <Icon size={17} strokeWidth={1.6} aria-hidden="true" />
                 {title}
               </button>
             ))}
@@ -149,6 +150,7 @@ function DesignStudy({ play }) {
     </section>
   )
 }
+
 const palettes = [
   ['#293325', '#90603f', '#bb905b', '#ddbe95', '#f7e7ca'],
   ['#394329', '#ad6f4e', '#d19b69', '#dbbea0', '#faf1df'],
@@ -319,7 +321,7 @@ export default function StudioPage({ founder, process, openGuide }) {
           </div>
         </div>
       </section>
-      <DesignStudy play={() => setViewer('invitation')} />
+      <DesignStudy />
       <Process process={process} />
       <div id="questions">
         <FAQ items={studioQuestions} />
@@ -342,16 +344,7 @@ export default function StudioPage({ founder, process, openGuide }) {
       {viewer === 'gallery' ? (
         <StudioGallery close={close} initialIndex={scene} onChange={setScene} />
       ) : (
-        viewer && (
-          <FilmPlayer
-            playlist={
-              viewer === 'invitation'
-                ? films['animated-birthday-invitation']
-                : playlist
-            }
-            onClose={close}
-          />
-        )
+        viewer && <FilmPlayer playlist={playlist} onClose={close} />
       )}
     </article>
   )

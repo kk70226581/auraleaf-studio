@@ -2,18 +2,7 @@ import { useTimedSlides } from '../hooks/useTimedSlides'
 import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import {
-  Search,
-  Compass,
-  PenTool,
-  SlidersHorizontal,
-  PackageCheck,
-  Pause,
-  Play,
-  Plus,
-  ArrowUpRight,
-  Expand,
-} from 'lucide-react'
+import { Pause, Play, Plus, ArrowUpRight, Expand } from 'lucide-react'
 import { StudioGallery, scenes } from './StudioGallery'
 
 const ease = [0.22, 1, 0.36, 1]
@@ -38,32 +27,68 @@ const studioCapabilities = [
   },
 ]
 
+// The drawings share a 56-unit grid, with one small detail in the accent colour.
 const editorialStages = [
-  [
-    'Discover',
-    Search,
-    'We listen to your goals and get to know your audience.',
-  ],
-  [
-    'Define',
-    Compass,
-    'Together, we choose a direction, a scope and a timeline.',
-  ],
-  [
-    'Create',
-    PenTool,
-    'You see the first designs, film edit or working prototype.',
-  ],
-  [
-    'Refine',
-    SlidersHorizontal,
-    'We test the details and work through your feedback.',
-  ],
-  [
-    'Deliver',
-    PackageCheck,
-    'You receive the final files, launch support and a handover.',
-  ],
+  {
+    title: 'Discover',
+    text: 'We turn your goals and audience into a clear brief.',
+    art: (
+      <>
+        <circle cx="23" cy="23" r="16" />
+        <path d="m35 35 3 1 11 11-3 3-11-11-1-4" />
+        <path
+          className="detail"
+          d="M15 31c7-2 12-7 15-14M18 29C14 17 25 17 32 14c0 10-2 17-14 15Z"
+        />
+      </>
+    ),
+  },
+  {
+    title: 'Define',
+    text: 'Together, we choose a direction and set the timeline.',
+    art: (
+      <>
+        <circle cx="28" cy="28" r="20" />
+        <path d="M28 5v7m0 32v7M5 28h7m32 0h7M16 40l6-18 18-6-6 18Z" />
+        <path className="detail" d="m22 22 18-6-6 18Z" />
+      </>
+    ),
+  },
+  {
+    title: 'Create',
+    text: 'You see a first design, film edit or working prototype.',
+    art: (
+      <>
+        <path d="m8 8 29 9 4 14-10 10-14-4ZM8 8l16 16" />
+        <circle className="detail" cx="27" cy="27" r="4" />
+        <path d="m29 43 14-14 5 5-14 14zM39 43l6 6m-2-10 6 6" />
+        <path className="detail" d="M42 4q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7Z" />
+      </>
+    ),
+  },
+  {
+    title: 'Refine',
+    text: 'We test the details and make changes with your feedback.',
+    art: (
+      <>
+        <path d="M6 14h10m8 0h11M6 28h25m8 0h11M6 42h15m8 0h21" />
+        <circle cx="20" cy="14" r="4" />
+        <circle cx="35" cy="28" r="4" />
+        <circle cx="25" cy="42" r="4" />
+        <path className="detail" d="M45 4q0 8 7 8-7 0-7 8 0-8-7-8 7 0 7-8Z" />
+      </>
+    ),
+  },
+  {
+    title: 'Deliver',
+    text: 'We hand over the final files and walk you through launch.',
+    art: (
+      <>
+        <path d="m7 18 20-11 20 11-20 11ZM7 18v21l20 11 7-4M27 29v21M47 18v9M17 12l20 11v6" />
+        <path className="detail" d="m35 38 5 5 11-12" />
+      </>
+    ),
+  },
 ]
 
 export function Disciplines() {
@@ -175,7 +200,7 @@ export function Process({ process, stages }) {
 function CreativeProcess() {
   const [step, setStep] = useState(0)
   const timer = useTimedSlides(step, setStep, editorialStages.length, {
-    duration: 4500,
+    duration: 3500,
   })
   return (
     <section
@@ -187,31 +212,75 @@ function CreativeProcess() {
         How we <em>work.</em>
       </h2>
       <div ref={timer.map}>
-        <ol
-          className="process-timeline-five"
-          style={{
-            '--progress': (step / (editorialStages.length - 1)) * 100 + '%',
-          }}
-        >
-          {editorialStages.map(([title, Icon], i) => (
-            <li key={title}>
+        <ol className="process-timeline-five">
+          {editorialStages.map(({ title, art, text }, i) => (
+            <li key={title} data-reached={i <= step}>
+              {i > 0 && (
+                <svg
+                  className="process-thread"
+                  viewBox="0 0 100 28"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path d="M0 14C36 -12 64 40 100 14" />
+                  <path d="M0 14C36 -12 64 40 100 14" />
+                </svg>
+              )}
               <button
                 type="button"
                 onClick={() => timer.select(i)}
                 aria-pressed={step === i}
                 aria-controls="process-caption"
+                aria-description={text}
               >
-                <span>
-                  <Icon aria-hidden="true" strokeWidth={1.4} />
+                <span className="process-medallion">
+                  <svg
+                    className="process-drawing"
+                    viewBox="0 0 56 56"
+                    aria-hidden="true"
+                  >
+                    {art}
+                  </svg>
+                  {i === step && (
+                    <svg
+                      className="process-time"
+                      viewBox="0 0 100 100"
+                      aria-hidden="true"
+                    >
+                      <circle cx="50" cy="50" r="48" />
+                      <circle
+                        ref={timer.ring}
+                        cx="50"
+                        cy="50"
+                        r="48"
+                        pathLength="100"
+                        strokeDasharray="100"
+                        strokeDashoffset="100"
+                      />
+                    </svg>
+                  )}
                 </span>
                 {title}
               </button>
             </li>
           ))}
         </ol>
-        <p id="process-caption" aria-live={timer.paused ? 'polite' : 'off'}>
-          <span key={step}>{editorialStages[step][2]}</span>
-        </p>
+        <div
+          id="process-caption"
+          aria-live={timer.paused ? 'polite' : 'off'}
+          aria-atomic="true"
+        >
+          <span className="process-count" aria-hidden="true">
+            <b>0{step + 1}</b> / 0{editorialStages.length}
+          </span>
+          <p>
+            {editorialStages.map(({ title, text }, i) => (
+              <span key={title} aria-hidden={i !== step}>
+                {text}
+              </span>
+            ))}
+          </p>
+        </div>
       </div>
     </section>
   )
