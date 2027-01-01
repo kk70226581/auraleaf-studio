@@ -2,7 +2,7 @@
 
 [Saved WebP](../frontend/public/media/plant-gift-mockup.webp) at `frontend/public/media/plant-gift-mockup.webp`.
 
-The built-in ImageGen tool created the blank stationery and botanical setting. The browser overlays the existing Plant Pantry artwork from `plant-pantry.webp` and `plant-stamp.webp`. This is a packaging mockup.
+The built-in ImageGen tool created the blank stationery and botanical setting. Run `node frontend/scripts/render-plant-study.mjs` from the repository root to export the web layout with the existing `plant-pantry.webp` and `plant-stamp.webp` logos. The site serves the [single responsive WebP](../frontend/public/media/plant-gift-set.webp) so both marks load together. This is a packaging mockup.
 
 ## Final prompt
 

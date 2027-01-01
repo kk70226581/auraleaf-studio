@@ -1,7 +1,8 @@
 import { useTimedSlides } from '../hooks/useTimedSlides'
 import SlideClock from '../components/SlideClock'
 import { journalFilms } from './journalData'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { useSwipe } from '../hooks/useViewer'
 import { Link } from 'react-router-dom'
 import {
   Gift,
@@ -64,24 +65,32 @@ const identityViews = [
     id: 'set',
     title: 'Gift set',
     Icon: Gift,
-    copy: 'How small can a logo go? In this packaging mockup, the same sprig connects the full logo on the card to a single letter on the tag.',
+    copy: 'In this gift set mockup, a leafy sprig ties the full logo on the card to the smaller stamp on the tag.',
+    alt: 'The Plant Pantry gift set with the PP monogram on an ivory card and a botanical P on the tag',
   },
   {
     id: 'card',
     title: 'Card',
     Icon: Square,
-    copy: 'Two interlocking Ps frame a leafy sprig and a gold pot. The card leaves room for the full name and the line “Give something that grows.”',
+    copy: 'Two interlocking Ps frame a sprig in a gold pot above the line “Give something that grows.”',
+    alt: 'Close-up of the double-P monogram and The Plant Pantry name on the card',
   },
   {
     id: 'tag',
     title: 'Tag',
     Icon: Tag,
-    copy: 'On the round tag, one P is enough. The sprig and its gold pot stay in place, so even the smallest mark feels familiar.',
+    copy: 'The round tag uses a single P. The sprig and gold pot make the smaller mark easy to recognise.',
+    alt: 'Close-up of the single-P stamp on the round gift tag',
   },
 ]
 
 function DesignStudy() {
-  const [view, setView] = useState('set')
+  const [index, setIndex] = useState(0)
+  const { id: view, copy, alt } = identityViews[index]
+  const surface = useRef(null)
+  const move = (step) =>
+    setIndex((i) => (i + step + identityViews.length) % identityViews.length)
+  const swipe = useSwipe(move, surface)
   return (
     <section className="design-study" id="study" aria-labelledby="study-title">
       <div className="wrap">
@@ -91,11 +100,7 @@ function DesignStudy() {
             The Plant <em>Pantry.</em>
           </h2>
           <p className="study-copy" aria-live="polite" aria-atomic="true">
-            {identityViews.map(({ id, copy }) => (
-              <span key={id} aria-hidden={view !== id}>
-                {copy}
-              </span>
-            ))}
+            <span>{copy}</span>
           </p>
           <div className="studio-actions">
             <Link className="button light" to="/portfolio/the-plant-pantry">
@@ -104,41 +109,34 @@ function DesignStudy() {
           </div>
         </div>
         <div className="study-visual">
-          <div className="study-window" id="identity-art" data-view={view}>
-            <div className="study-scene">
-              <img
-                loading="lazy"
-                width="1536"
-                height="1024"
-                src="/media/plant-gift-mockup.webp"
-                alt="Stationery and gift box mockup for The Plant Pantry"
-              />
-              <img
-                loading="lazy"
-                className="study-card"
-                src="/media/plant-pantry.webp"
-                alt="The full double-P logo on an ivory card"
-              />
-              <img
-                loading="lazy"
-                className="study-tag"
-                src="/media/plant-stamp.webp"
-                alt="The single-P stamp on a round gift tag"
-              />
-            </div>
+          <div
+            className="study-window"
+            id="identity-art"
+            data-view={view}
+            ref={surface}
+            {...swipe}
+          >
+            <img
+              className="study-scene"
+              loading="lazy"
+              width="1536"
+              height="1024"
+              src="/media/plant-gift-set.webp"
+              alt={alt}
+            />
           </div>
           <div
             className="study-views"
             role="group"
             aria-label="Explore the identity"
           >
-            {identityViews.map(({ id, title, Icon }) => (
+            {identityViews.map(({ id, title, Icon }, i) => (
               <button
                 type="button"
                 key={id}
                 aria-controls="identity-art"
                 aria-pressed={view === id}
-                onClick={() => setView(id)}
+                onClick={() => setIndex(i)}
               >
                 <Icon size={17} strokeWidth={1.6} aria-hidden="true" />
                 {title}

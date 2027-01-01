@@ -552,76 +552,12 @@
     display: none;
   }
 }
-@media (min-width: 701px) and (max-width: 840px) {
-  .mast-row {
-    gap: 6px;
-  }
-  .mast-row .brand {
-    gap: 6px;
-  }
-  .mast-row .brand > span {
-    font-size: 1.46rem;
-  }
-  .mast-row .brand img {
-    width: 28px;
-  }
-  .desktop-nav {
-    gap: 0;
-  }
-  .desktop-nav .nav-destination svg {
-    display: none;
-  }
-  .nav-destination {
-    font-size: 0.86rem;
-    padding-inline: 8px;
-  }
-  .nav-disclosure {
-    width: 26px;
-  }
-  .nav-cta {
-    margin-left: 2px;
-    padding-inline: 11px;
-    font-size: 0.84rem;
-  }
-  .menu-services {
-    gap: 3px;
-  }
-  .menu-services a {
-    padding: 8px;
-    gap: 8px;
-    font-size: 0.91rem;
-  }
-  .menu-feature {
-    padding: 15px;
-  }
-  .menu-feature span {
-    font-size: 1.62rem;
-  }
-  .menu-feature small {
-    font-size: 0.82rem;
-    gap: 4px;
-  }
-  .menu-projects strong {
-    font-size: 0.9rem;
-  }
-}
-@media (min-width: 701px) and (max-width: 745px) {
-  .nav-destination {
-    font-size: 0.83rem;
-    padding-inline: 6px;
-  }
-  .nav-disclosure {
-    width: 22px;
-  }
-  .nav-cta {
-    padding-inline: 10px;
-    font-size: 0.82rem;
-  }
-}
 @media (max-width: 700px) {
   .masthead {
     --bar: 67px;
   }
+}
+@media (max-width: 900px) {
   .masthead.is-menu-open {
     background: transparent;
     color: #fcfaf4;
@@ -665,7 +601,7 @@
     right: -1px;
   }
   .nav-cta {
-    min-height: 40px;
+    min-height: 44px;
     gap: 6px;
     font-size: 0.85rem;
     padding-inline: 12px;
@@ -676,8 +612,8 @@
     justify-content: center;
     flex-direction: column;
     gap: 4px;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     background: #efebdf;
     color: var(--forest);
   }

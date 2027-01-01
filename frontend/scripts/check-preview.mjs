@@ -687,6 +687,9 @@ try {
   )
   await p.locator('footer a[href*="study"]').tap()
   const study = p.locator('#study')
+  const art = study.locator('#identity-art img')
+  await art.evaluate((img) => img.decode())
+  assert.equal(await art.getAttribute('src'), '/media/plant-gift-set.webp')
   for (const [i, view] of ['set', 'card', 'tag'].entries()) {
     const choice = study.locator('.study-views button').nth(i)
     await choice.tap()
@@ -697,6 +700,19 @@ try {
     )
     assert.equal(await study.locator('.study-copy span:visible').count(), 1)
   }
+  const frame = await art.locator('..').boundingBox()
+  for (const [type, x] of [
+    ['touchStart', 260],
+    ['touchMove', 190],
+    ['touchMove', 90],
+    ['touchEnd', 0],
+  ]) {
+    await cdp.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: x ? [{ x, y: frame.y + frame.height / 2 }] : [],
+    })
+  }
+  await study.locator('#identity-art[data-view="set"]').waitFor()
   assert.equal(
     await study.locator('a.button').getAttribute('href'),
     '/portfolio/the-plant-pantry',

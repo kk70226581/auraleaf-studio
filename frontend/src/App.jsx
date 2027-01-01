@@ -135,7 +135,7 @@ export default function App() {
       if (hash === '#main') target.focus({ preventScroll: true })
       // On a cold visit, swapping in the studio fonts can move a deep link
       // behind the fixed header. Restore it unless the visitor has moved on.
-      if (loadingFonts) {
+      if (loadingFonts || action === 'POP') {
         const controller = new AbortController()
         const cancel = () => controller.abort()
         for (const event of ['wheel', 'touchstart', 'keydown', 'pointerdown'])
@@ -143,10 +143,16 @@ export default function App() {
             passive: true,
             signal: controller.signal,
           })
-        document.fonts.ready.then(() => {
-          if (!controller.signal.aborted)
-            target.scrollIntoView({ behavior: 'instant' })
-          cancel()
+        // On mobile, the browser may also scroll to the fragment on its
+        // first paint. Wait for that frame and the final font metrics.
+        requestAnimationFrame(async () => {
+          if (controller.signal.aborted) return
+          await document.fonts.ready
+          requestAnimationFrame(() => {
+            if (!controller.signal.aborted)
+              target.scrollIntoView({ behavior: 'instant' })
+            cancel()
+          })
         })
         return cancel
       }

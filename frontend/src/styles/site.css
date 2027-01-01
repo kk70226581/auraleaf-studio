@@ -1515,3 +1515,33 @@ cite {
 .process {
   scroll-margin-top: 115px;
 }
+/* Give compact text actions a finger-sized hit area without changing desktop spacing. */
+@media (max-width: 900px), (pointer: coarse) {
+  main .ink-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .faq details {
+    padding-block: 8px;
+  }
+  .faq summary {
+    min-height: 48px;
+    padding-block: 6px;
+  }
+  .guide-search input {
+    min-height: 44px;
+  }
+  .service-opening .lead-eyebrow a {
+    min-height: 44px;
+  }
+  .journal-edition .journal-filters button {
+    min-width: 44px;
+  }
+  .enquiry-send p a,
+  .journey-link {
+    display: inline-block;
+    padding-block: 10px;
+    margin-block: -10px;
+  }
+}

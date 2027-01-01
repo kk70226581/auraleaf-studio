@@ -350,7 +350,7 @@ export default function Header({ openSearch, openGuide, projects, services }) {
         target?.focus({ preventScroll: true })
       }
     }
-    const desktop = matchMedia('(min-width:701px)')
+    const desktop = matchMedia('(min-width:901px)')
     const reset = () => close()
     if (mobileOpen) document.documentElement.classList.add('menu-showing')
     if (!mobileOpen) window.addEventListener('scroll', reset, { passive: true })

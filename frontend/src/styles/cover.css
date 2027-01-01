@@ -66,7 +66,12 @@
   }
 }
 .hero-slide-layer.films-production {
-  background: radial-gradient(ellipse at 74% 48%, #746448, #193729 40%, #061812 78%);
+  background: radial-gradient(
+    ellipse at 74% 48%,
+    #746448,
+    #193729 40%,
+    #061812 78%
+  );
 }
 /* Frame the entire film edit, including the still poster on low-power devices. */
 .films-production .hero-scene {
@@ -78,7 +83,9 @@
   rotate: -4deg;
   background: #100f0e;
   border-radius: 3px;
-  box-shadow: 0 24px 50px -12px #0009, inset 0 0 0 1px #ffeac830;
+  box-shadow:
+    0 24px 50px -12px #0009,
+    inset 0 0 0 1px #ffeac830;
 }
 .films-production .hero-scene::before,
 .films-production .hero-scene::after {
@@ -86,7 +93,11 @@
   position: absolute;
   inset: 1.8% 1% auto;
   height: 2.8%;
-  background: repeating-linear-gradient(90deg, #cfb78b 0 1.55%, transparent 1.55% 3.45%);
+  background: repeating-linear-gradient(
+    90deg,
+    #cfb78b 0 1.55%,
+    transparent 1.55% 3.45%
+  );
 }
 .films-production .hero-scene::after {
   inset-block: auto 1.8%;
@@ -100,7 +111,12 @@
 }
 @media (max-aspect-ratio: 1/1) {
   .hero-slide-layer.films-production {
-    background: radial-gradient(ellipse at 52% 30%, #766144, #183829 38%, #061812 74%);
+    background: radial-gradient(
+      ellipse at 52% 30%,
+      #766144,
+      #183829 38%,
+      #061812 74%
+    );
   }
   .films-production .hero-scene {
     inset: 0;
@@ -359,7 +375,12 @@
   .hero-slide-layer:is(.branding-identity, .website-design) .hero-scene {
     width: min(100%, 125cqh);
     margin: auto;
-    mask-image: linear-gradient(to right, transparent, black 9% 91%, transparent);
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 9% 91%,
+      transparent
+    );
   }
   .branding-identity .hero-scene .hero-slide-media {
     object-position: center 20%;
@@ -412,6 +433,20 @@
   }
   .hero-discipline::before {
     width: 22px;
+  }
+}
+@media (max-width: 475px) {
+  .hero-counter {
+    display: none;
+  }
+  .hero-controls-rail {
+    gap: 6px;
+  }
+  .hero-slide-dots {
+    gap: 0;
+  }
+  .hero-dot {
+    padding-inline: 2px;
   }
 }
 @media (max-height: 550px) and (orientation: landscape) {
