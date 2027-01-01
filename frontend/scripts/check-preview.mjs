@@ -46,6 +46,25 @@ try {
     await p.evaluate(() => document.fonts.ready)
     await p.waitForTimeout(110)
   }
+  if (!portable) {
+    // Reproduce a cold visit where the studio fonts arrive mid-scroll.
+    await p.emulateMedia({ reducedMotion: 'no-preference' })
+    await p.route('**/*.woff2', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 250))
+      await route.continue()
+    })
+    for (const id of ['study', 'process']) {
+      await p.goto('about:blank')
+      await go('/about#' + id)
+      const offset = await p.locator('#' + id).evaluate((section) => {
+        const margin = parseFloat(getComputedStyle(section).scrollMarginTop)
+        return section.getBoundingClientRect().top - margin
+      })
+      assert.ok(Math.abs(offset) < 2, id + ' anchor offset ' + offset)
+    }
+    await p.unroute('**/*.woff2')
+    await p.emulateMedia({ reducedMotion: 'reduce' })
+  }
   const check = async (label) => {
     assert.equal(await p.locator('h1').count(), 1, label)
     assert.equal(

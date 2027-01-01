@@ -126,11 +126,16 @@ export default function App() {
     }
     const target = hash ? document.getElementById(hash.slice(1)) : null
     if (target) {
-      target.scrollIntoView()
+      // A smooth scroll can keep moving after the font correction below.
+      // Animate in-page links only once the page has settled.
+      const loadingFonts = document.fonts.status === 'loading'
+      target.scrollIntoView({
+        behavior: action === 'POP' || loadingFonts ? 'instant' : 'auto',
+      })
       if (hash === '#main') target.focus({ preventScroll: true })
       // On a cold visit, swapping in the studio fonts can move a deep link
       // behind the fixed header. Restore it unless the visitor has moved on.
-      if (document.fonts.status === 'loading') {
+      if (loadingFonts) {
         const controller = new AbortController()
         const cancel = () => controller.abort()
         for (const event of ['wheel', 'touchstart', 'keydown', 'pointerdown'])
