@@ -27,7 +27,6 @@
 .work-views,
 .work-filters,
 .work-filters button,
-.directory-actions,
 .offer-actions,
 .plan-toggle,
 .plan-options button,
@@ -162,14 +161,7 @@
   color: inherit;
   min-height: 40px;
 }
-.directory-actions {
-  flex-wrap: wrap;
-  gap: 8px 24px;
-}
-.directory-actions .ink-link {
-  color: var(--paper);
-  min-height: 42px;
-}
+
 .offer-actions {
   column-gap: clamp(16px, 1.75vw, 32px);
 }
@@ -446,21 +438,11 @@
   .portfolio.page-start .project-grid:not(.work-list) {
     row-gap: 32px;
   }
-  .directory-actions {
-    column-gap: 16px;
-  }
 }
 @media (max-width: 380px) {
   .work-filters button {
     font-size: 0.88rem;
     padding-inline: 9px;
-  }
-  .directory-actions .button {
-    padding-inline: 12px;
-  }
-  .directory-actions .ink-link {
-    font-size: 0.91rem;
-    gap: 4px;
   }
 }
 .plan-review {

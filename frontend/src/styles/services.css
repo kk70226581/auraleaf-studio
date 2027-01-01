@@ -241,59 +241,425 @@
   align-items: center;
   gap: 9px;
 }
-/* The banner shares the same left edge as the catalogue. */
-.directory-hero {
-  display: grid;
-  isolation: isolate;
-  overflow: hidden;
-  position: relative;
-  background: #0b241c;
-  color: var(--paper);
-}
-.directory-hero .wrap {
+/* The service selector and its preview share a single reading order. */
+.wrap.service-explorer {
   width: min(92%, 1580px);
-  padding-block: clamp(34px, 3.1vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: clamp(40px, 6vw, 110px);
+  padding-block: clamp(38px, 4.1vw, 76px);
+  color: var(--forest);
+  scroll-margin-top: 78px;
 }
-.directory-hero picture {
-  display: contents;
+.explorer-heading,
+.explorer-tools,
+.explorer-links,
+.guide-search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
 }
-.directory-hero img {
-  position: absolute;
-  right: 0;
-  top: 0;
-  z-index: -1;
+.explorer-heading {
+  flex-wrap: wrap;
+  margin-bottom: clamp(22px, 2vw, 38px);
+}
+.explorer-heading h1 {
+  font-size: clamp(3.4rem, 5.4vw, 5.9rem);
+  line-height: 1.04;
+}
+.service-explorer em,
+.guide-search-row em {
+  color: var(--brass);
+}
+.choose-service {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+.choose-service svg,
+.explorer-tools svg,
+.explorer-links .ink-link svg {
+  color: var(--brass);
+}
+.choose-service:hover {
+  color: var(--brass);
+}
+.explorer-options {
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+.explorer-options button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: clamp(14px, 1.35vw, 24px);
+  align-items: center;
+  text-align: left;
+  padding: 14px clamp(12px, 1.55vw, 28px);
+  border-top: 1px solid var(--line);
+  color: var(--forest);
+  transition:
+    background-color 0.24s,
+    color 0.24s;
+}
+.explorer-options svg {
+  color: var(--brass);
+  transition: transform 0.24s;
+}
+.explorer-options .option-arrow {
+  opacity: 0;
+  transform: translateX(-5px);
+}
+.explorer-options button:hover {
+  background: var(--sand);
+}
+.explorer-options button:is(:hover, [aria-pressed='true']) .option-arrow {
+  opacity: 1;
+  transform: none;
+}
+.explorer-options button[aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--forest);
+  border-color: var(--forest);
+  border-radius: var(--image-radius);
+}
+.explorer-options button[aria-pressed='true'] svg {
+  color: #efcd8b;
+}
+.option-copy {
+  font: 500 clamp(1.48rem, 2.1vw, 2.18rem)/1.08 var(--serif);
+  letter-spacing: -0.037em;
+}
+.option-copy small {
+  display: block;
+  margin-top: 6px;
+  font: 400 clamp(0.94rem, 1.09vw, 1.12rem)/1.32 var(--sans);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+[aria-pressed='true'] .option-copy small {
+  color: #e6e9df;
+}
+.option-short {
+  display: none;
+}
+.explorer-tools,
+.explorer-links {
+  justify-content: flex-start;
+  gap: clamp(20px, 2.5vw, 48px);
+  margin-top: clamp(18px, 1.9vw, 32px);
+  flex-wrap: wrap;
+}
+.explorer-preview {
+  grid-area: 1/2/4/3;
+  display: flex;
+  flex-direction: column;
+}
+.explorer-image {
+  aspect-ratio: 16/9;
+  border-radius: var(--image-radius);
+  overflow: hidden;
+  background: var(--sand);
+}
+.explorer-image img {
+  width: 100%;
   height: 100%;
-  width: auto;
-  max-width: none;
-  aspect-ratio: 1.5;
-  object-fit: contain;
-  object-position: right center;
-  mask-image: linear-gradient(90deg, transparent, #000 32%);
+  object-fit: cover;
 }
-.directory-hero h1 {
-  font-size: clamp(4.5rem, 6.4vw, 6.9rem);
+.explorer-image .explorer-brand-identity-logo-design {
+  object-position: 77% center;
 }
-.directory-hero em {
-  color: #efcc8d;
+.explorer-copy h2 {
+  display: none;
 }
-.directory-hero p {
-  max-width: min(41ch, 44%);
-  color: #f5f3e9;
-  font-size: clamp(1.04rem, 1.3vw, 1.3rem);
-  line-height: 1.45;
-  margin: 14px 0 22px;
+.explorer-copy p {
+  margin-block: clamp(16px, 1.55vw, 26px);
+  font-size: clamp(1.05rem, 1.3vw, 1.3rem);
+  color: var(--muted);
+  line-height: 1.4;
   text-wrap: pretty;
 }
-.directory-hero .button {
-  min-height: 45px;
-  padding: 0.65em 1.25em;
+.explorer-copy h3 {
+  font: 500 0.8rem/1.4 var(--sans);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 12px;
+}
+.explorer-copy ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  list-style: none;
+  gap: 8px 18px;
+  padding: 0;
+  font-size: clamp(1rem, 1.12vw, 1.17rem);
+}
+.explorer-copy li {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  line-height: 1.32;
+}
+.explorer-copy li svg {
+  transform: translateY(2px);
+  flex: none;
+  color: var(--brass);
+}
+.explorer-links {
+  margin-top: auto;
+  padding-top: 24px;
+}
+.explorer-links .button,
+.directory-end .button {
+  min-height: 46px;
+  gap: 18px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .explorer-image img,
+  .explorer-copy {
+    animation: service-in 0.32s ease-out;
+  }
+}
+.guide-search-row {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(34px, 3.4vw, 60px);
+}
+.guide-search-row h2 {
+  font-size: clamp(2.55rem, 4vw, 4.45rem);
+}
+.guide-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  width: min(100%, 340px);
+  min-height: 46px;
+  color: var(--forest);
+  border: 1px solid #c4bead;
+  border-radius: 3px;
+}
+.guide-search:focus-within {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+.guide-search input {
+  flex: 1;
+  min-width: 0;
   font-size: 1rem;
+  outline: none;
+  background: none;
 }
-.directory-hero .button:hover svg {
-  transform: rotate(35deg);
+.guide-search input::-webkit-search-cancel-button {
+  display: none;
 }
-.directory-hero .button svg {
-  transition: transform 0.3s;
+.guide-search input::placeholder {
+  color: var(--muted);
+}
+.guide-search button {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  width: 44px;
+  margin-right: -12px;
+}
+.guides-empty {
+  text-align: center;
+  padding: 30px 0;
+}
+.guides-empty h3,
+.directory-scope h2 {
+  font-size: clamp(2rem, 2.6vw, 3rem);
+}
+.guides-empty p,
+.directory-scope p {
+  margin-top: 8px;
+  line-height: 1.5;
+  font-size: 1.06rem;
+}
+.guides-empty .ink-link {
+  margin-top: 16px;
+}
+.directory-scope {
+  color: var(--paper);
+  background: var(--forest);
+  padding-block: clamp(30px, 3vw, 54px);
+}
+.directory-scope h2 {
+  color: var(--paper);
+}
+.directory-scope p {
+  max-width: 58ch;
+  color: #ebe9dd;
+}
+@media (max-width: 1150px) and (min-width: 901px) {
+  .wrap.service-explorer {
+    column-gap: 30px;
+    grid-template-columns: 1fr 1.13fr;
+  }
+  .explorer-heading h1 {
+    font-size: clamp(2.95rem, 5.2vw, 3.5rem);
+  }
+  .explorer-options button {
+    padding: 13px 12px;
+    gap: 12px;
+  }
+  .option-copy {
+    font-size: 1.4rem;
+  }
+  .option-copy small {
+    font-size: 0.91rem;
+  }
+  .explorer-options .option-arrow {
+    width: 16px;
+  }
+  .explorer-copy ul {
+    font-size: 0.98rem;
+  }
+  .choose-service {
+    font-size: 0.95rem;
+    gap: 5px;
+  }
+}
+@media (max-width: 900px) {
+  .wrap.service-explorer {
+    display: block;
+    padding-block: 32px;
+  }
+  .explorer-heading h1 {
+    font-size: clamp(2.65rem, 8vw, 4.3rem);
+  }
+  .explorer-heading {
+    gap: 5px;
+    margin-bottom: 18px;
+  }
+  .explorer-options {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 5px;
+    border: none;
+    margin-bottom: 18px;
+  }
+  .explorer-options button {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 7px;
+    padding: 13px 0 10px;
+    background: #f1ede3;
+    border: 0;
+    border-radius: 3px;
+  }
+  .option-copy,
+  .explorer-options .option-arrow {
+    display: none;
+  }
+  .option-short {
+    display: inline;
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+  .explorer-copy h2 {
+    display: block;
+    margin-top: 20px;
+    font-size: clamp(1.86rem, 5.6vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+  .explorer-copy p {
+    margin: 9px 0 18px;
+  }
+  .explorer-tools {
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+  }
+  .explorer-links {
+    padding-top: 20px;
+  }
+}
+@media (max-width: 700px) {
+  .wrap.service-explorer {
+    width: 90%;
+    padding-block: 24px 26px;
+  }
+  .guide-search-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .guide-search {
+    width: 100%;
+  }
+  .choose-service {
+    font-size: 0.93rem;
+    gap: 5px;
+  }
+  .explorer-options button {
+    padding: 10px 0 9px;
+    gap: 6px;
+  }
+  .explorer-options svg {
+    width: 21px;
+    height: 21px;
+  }
+  .option-short {
+    font-size: clamp(0.82rem, 3.35vw, 1rem);
+  }
+  .explorer-options {
+    grid-template-columns: 1.18fr 1fr 0.92fr 0.87fr 1.44fr;
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+  .explorer-copy ul {
+    gap: 9px 12px;
+    font-size: 0.97rem;
+  }
+  .explorer-copy li {
+    gap: 5px;
+  }
+  .explorer-copy li svg {
+    width: 14px;
+  }
+  .explorer-copy h3 {
+    margin-bottom: 10px;
+    font-size: 0.74rem;
+  }
+  .explorer-links .button {
+    font-size: 1rem;
+    gap: 12px;
+    padding-inline: 18px;
+  }
+  .explorer-tools {
+    gap: 8px;
+  }
+  .explorer-tools .ink-link {
+    min-height: 44px;
+    font-size: 0.94rem;
+    gap: 6px;
+  }
+}
+@media (max-width: 380px) {
+  .explorer-heading h1 {
+    font-size: 2.28rem;
+  }
+  .choose-service {
+    font-size: 0.88rem;
+  }
+  .choose-service svg {
+    width: 16px;
+  }
+  .explorer-tools .ink-link {
+    font-size: 0.88rem;
+    gap: 4px;
+  }
+  .explorer-tools .ink-link svg {
+    width: 13px;
+  }
+  .explorer-links {
+    gap: 16px;
+  }
 }
 .directory-toolbar,
 .category-list,
@@ -452,36 +818,8 @@
     justify-self: end;
     pointer-events: none;
   }
-  .directory-hero img {
-    mask-image: linear-gradient(90deg, transparent 40%, #000 65%);
-  }
 }
 @media (max-width: 700px) {
-  .directory-hero .wrap {
-    width: 90%;
-    padding-block: 29px;
-  }
-  .directory-hero h1 {
-    font-size: clamp(3.15rem, 12vw, 4.4rem);
-  }
-  .directory-hero p {
-    max-width: min(32ch, 74%);
-    font-size: 1rem;
-    margin: 10px 0 20px;
-  }
-  .directory-hero img {
-    width: min(56%, 220px);
-    height: auto;
-    aspect-ratio: 1.5;
-    top: auto;
-    bottom: 0;
-    object-position: right bottom;
-    mask-image: linear-gradient(90deg, transparent, #000 72%);
-    opacity: 0.48;
-  }
-  .directory-hero .button {
-    font-size: 0.97rem;
-  }
   .directory-toolbar {
     padding-block: 12px 18px;
     gap: 10px;

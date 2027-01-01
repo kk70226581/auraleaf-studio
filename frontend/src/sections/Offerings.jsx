@@ -20,6 +20,8 @@ export const offerings = [
     title: 'Branding & Visual Identity',
     slug: 'brand-identity-logo-design',
     icon: PenTool,
+    short: 'Branding',
+    focus: 'Logos, colour and brand guidelines',
     image: '/media/auraleaf-identity.webp',
     imageRatio: '1983 / 793',
     imageAlt:
@@ -38,6 +40,8 @@ export const offerings = [
     title: 'Social Media & Content',
     slug: 'social-media-creative-management',
     icon: Layers,
+    short: 'Social',
+    focus: 'Monthly planning, design and publishing',
     image: '/media/offer-social-content.webp',
     imageRatio: '1344 / 756',
     imageAlt:
@@ -57,6 +61,8 @@ export const offerings = [
     title: 'Films & Creative Production',
     slug: 'video-flyers-reels',
     icon: Clapperboard,
+    short: 'Films',
+    focus: 'Brand films, product videos and podcast edits',
     image: '/media/offer-films-production.webp',
     imageRatio: '1344 / 756',
     imageAlt:
@@ -75,6 +81,8 @@ export const offerings = [
     title: 'Website Design & Development',
     slug: 'website-design',
     icon: Monitor,
+    short: 'Web',
+    focus: 'Responsive websites, SEO and enquiries',
     image: '/media/flora-web-detail.webp',
     imageRatio: '1672 / 941',
     imageAlt:
@@ -91,6 +99,8 @@ export const offerings = [
     title: 'AI & Business Automation',
     slug: 'business-automation',
     icon: Workflow,
+    short: 'Automation',
+    focus: 'Enquiry routing and WhatsApp follow-ups',
     image: '/media/automation-path-detail.webp',
     imageRatio: '3 / 2',
     imageAlt:
@@ -121,7 +131,7 @@ function ServiceImage({ item }) {
   )
 }
 
-export default function Offerings({ directory = false }) {
+export default function Offerings() {
   const [active, setActive] = useState(0)
   const [mobileOpen, setMobileOpen] = useState(-1)
   const [compact, setCompact] = useState(false)
@@ -150,9 +160,7 @@ export default function Offerings({ directory = false }) {
 
   return (
     <section
-      className={
-        'wrap section editorial-services' + (directory ? ' is-directory' : '')
-      }
+      className="wrap section editorial-services"
       id="services"
       aria-labelledby="services-title"
     >
@@ -168,12 +176,8 @@ export default function Offerings({ directory = false }) {
             What we <em>offer.</em>
           </h2>
         </div>
-        <Link
-          className="ink-link"
-          to={directory ? '#service-guides' : '/services'}
-        >
-          {directory ? 'Browse all guides' : 'All services'}{' '}
-          <ArrowUpRight size={17} aria-hidden="true" />
+        <Link className="ink-link" to="/services">
+          All services <ArrowUpRight size={17} aria-hidden="true" />
         </Link>
       </motion.header>
 

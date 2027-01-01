@@ -755,8 +755,46 @@ try {
   )
   await go('/services')
   await check('services')
+  const explorer = p.locator('.service-explorer')
+  const options = explorer.locator('.explorer-options button')
+  assert.equal(await options.count(), 5)
+  for (const option of await options.all()) {
+    await option.tap()
+    const url = new URL(p.url())
+    const route = portable ? new URL(url.hash.slice(1), url) : url
+    const slug = route.searchParams.get('offering')
+    assert.equal(await option.getAttribute('aria-pressed'), 'true')
+    assert.ok(catalog.services.some((s) => s.slug === slug))
+    await explorer
+      .locator('.explorer-image img')
+      .evaluate((img) => img.decode())
+    assert.ok((await explorer.locator('li').count()) >= 4)
+    for (const href of [
+      '/services/' + slug,
+      '/contact?offering=' + slug,
+      '/plan?plan=' + slug,
+    ]) {
+      assert.equal(await explorer.locator('a[href$="' + href + '"]').count(), 1)
+    }
+  }
+  await explorer.getByText('Enquire', { exact: true }).tap()
+  const topic = p.locator('.contact input[name=service]')
+  assert.equal(await topic.inputValue(), 'AI & Business Automation')
+  await p.goBack()
+  await explorer.locator('button[aria-pressed="true"]').waitFor()
+  assert.equal(await options.last().getAttribute('aria-pressed'), 'true')
+  await explorer.getByText('Browse all guides').tap()
   const directory = p.locator('.directory-grid')
   const serviceCount = catalog.services.length
+  const guideSearch = p.getByRole('searchbox', {
+    name: 'Search service guides',
+  })
+  await guideSearch.fill('podcast')
+  await directory.locator('a[href$="/video-flyers-reels"]').waitFor()
+  assert.ok((await directory.locator('.service-tile').count()) < serviceCount)
+  await guideSearch.fill('no-result-test')
+  await p.getByRole('button', { name: 'Reset filters' }).tap()
+  assert.equal(await guideSearch.inputValue(), '')
   const automation = directory.locator('a[href$="/business-automation"]')
   assert.equal(
     await automation.locator('h2').textContent(),

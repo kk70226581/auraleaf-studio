@@ -1,10 +1,13 @@
-import Offerings from './Offerings'
+import Offerings, { offerings } from './Offerings'
+import { useRefinements } from '../hooks/useRefinements'
 import InstagramJournal from './InstagramJournal'
 import { serviceFeatures } from './journalData'
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { Link, useParams, useLocation } from 'react-router-dom'
 import {
   ArrowUpRight,
+  ArrowDown,
+  Search,
   ArrowRight,
   Sparkles,
   ChevronDown,
@@ -261,57 +264,191 @@ function ServiceTile({ service, examples = false }) {
   )
 }
 
-function ServiceDirectory({ services, process }) {
-  const [category, setCategory] = useState(categories[0])
-  const [examples, setExamples] = useState(false)
-  const [finding, setFinding] = useState(false)
-  const visible = services.filter(
-    (s) => category === categories[0] || guides[s.slug]?.group === category,
+function ServiceExplorer({ current, choose, onHelp }) {
+  const { search } = useLocation()
+  return (
+    <section
+      className="wrap service-explorer"
+      id="services"
+      aria-labelledby="explore-heading"
+    >
+      <div className="explorer-heading">
+        <h1 id="explore-heading">
+          Our <em>services.</em>
+        </h1>
+        <button
+          className="choose-service"
+          aria-haspopup="dialog"
+          onClick={onHelp}
+        >
+          <Compass size={19} aria-hidden="true" /> Help me choose
+        </button>
+      </div>
+      <div
+        className="explorer-options"
+        role="group"
+        aria-label="Choose a service"
+      >
+        {offerings.map(({ slug, title, icon: Icon, short, focus }) => (
+          <button
+            key={slug}
+            type="button"
+            aria-pressed={slug === current.slug}
+            aria-label={title}
+            aria-controls="offering-preview"
+            onClick={() => choose(slug)}
+          >
+            <Icon aria-hidden="true" strokeWidth={1.5} />
+            <span className="option-copy">
+              {title}
+              <small>{focus}</small>
+            </span>
+            <span className="option-short">{short}</span>
+            <ArrowRight className="option-arrow" size={20} aria-hidden="true" />
+          </button>
+        ))}
+      </div>
+      <article
+        className="explorer-preview"
+        id="offering-preview"
+        aria-label={current.title}
+      >
+        <div className="explorer-image">
+          <img
+            key={current.slug}
+            src={current.image}
+            alt={current.imageAlt}
+            fetchPriority="high"
+            className={'explorer-' + current.slug}
+          />
+        </div>
+        <div className="explorer-copy" key={current.slug}>
+          <h2>{current.title}</h2>
+          <p>{current.summary}</p>
+          <h3>What your brand receives</h3>
+          <ul>
+            {current.deliverables.map((item) => (
+              <li key={item}>
+                <Check size={16} aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="explorer-links">
+          <Link className="button dark" to={'/services/' + current.slug}>
+            Explore service <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+          <Link className="ink-link" to={'/contact?offering=' + current.slug}>
+            <MessageCircle size={17} aria-hidden="true" /> Enquire
+          </Link>
+        </div>
+      </article>
+      <div className="explorer-tools">
+        <Link className="ink-link" to={{ search, hash: '#service-guides' }}>
+          Browse all guides <ArrowDown size={16} aria-hidden="true" />
+        </Link>
+        <Link className="ink-link" to={'/plan?plan=' + current.slug}>
+          Combine services <Plus size={16} aria-hidden="true" />
+        </Link>
+      </div>
+    </section>
   )
+}
+
+function matchesGuide(service, query) {
+  if (!query.trim()) return true
+  const guide = guides[service.slug]
+  const offer = offerings.find((item) => item.slug === service.slug)
+  const text = [
+    service.title,
+    service.description,
+    guide?.shortTitle,
+    guide?.summary,
+    guide?.group,
+    offer?.focus,
+    service.slug === 'bespoke-invitations' ? 'birthday wedding invite' : '',
+    service.slug.startsWith('social-media') ? 'instagram' : '',
+    ...(guide?.options?.flat() || []),
+    offer?.title,
+    ...(offer?.deliverables || []),
+  ]
+    .join(' ')
+    .toLowerCase()
+  return query
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .every((word) =>
+      word === 'ai' ? /\bai\b/.test(text) : text.includes(word),
+    )
+}
+
+function ServiceDirectory({ services, process }) {
+  const [params, refine] = useRefinements()
+  const category =
+    categories.find((label) => label === params.get('type')) || categories[0]
+  const examples = params.get('view') === 'examples'
+  const current =
+    offerings.find((item) => item.slug === params.get('offering')) ||
+    offerings[0]
+  const query = params.get('q') || ''
+  const [finding, setFinding] = useState(false)
+  const searchField = useRef(null)
+  const visible = services.filter(
+    (s) =>
+      (category === categories[0] || guides[s.slug]?.group === category) &&
+      matchesGuide(s, query),
+  )
+  function update(changes) {
+    const next = new URLSearchParams(params)
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) next.set(key, value)
+      else next.delete(key)
+    }
+    refine(next)
+  }
+  const setCategory = (label) =>
+    update({ type: label === categories[0] ? null : label })
   return (
     <div className="service-directory">
-      <header className="directory-hero">
-        <div className="wrap">
-          <h1>
-            Our <em>services.</em>
-          </h1>
-          <p>
-            Explore the work, see what’s included and put together a brief for
-            your project.
-          </p>
-          <div className="directory-actions">
-            <button
-              className="button light"
-              aria-haspopup="dialog"
-              onClick={() => setFinding(true)}
-            >
-              <Compass size={19} aria-hidden="true" /> Help me choose
-            </button>
-            <Link className="ink-link" to="/plan">
-              Plan a project <ArrowUpRight size={17} />
-            </Link>
-          </div>
-        </div>
-        <picture>
-          <source
-            media="(max-width:700px)"
-            srcSet="/media/services-atelier-mobile.webp"
-          />
-          <img
-            src="/media/services-atelier.webp"
-            srcSet="/media/services-atelier-mobile.webp 640w, /media/services-atelier.webp 1536w"
-            sizes="(max-width: 700px) 100vw, 62vw"
-            alt=""
-            fetchPriority="high"
-          />
-        </picture>
-      </header>
-      <Offerings directory />
+      <ServiceExplorer
+        current={current}
+        choose={(slug) => update({ offering: slug })}
+        onHelp={() => setFinding(true)}
+      />
       <section
         id="service-guides"
         className="wrap directory-choices"
-        aria-label="Explore our services"
+        aria-labelledby="guides-title"
       >
+        <div className="guide-search-row">
+          <h2 id="guides-title">
+            Service <em>guides.</em>
+          </h2>
+          <div className="guide-search">
+            <Search size={19} aria-hidden="true" />
+            <input
+              type="search"
+              aria-label="Search service guides"
+              placeholder="Search by service or deliverable"
+              value={query}
+              ref={searchField}
+              onChange={(e) => update({ q: e.target.value })}
+            />
+            {query && (
+              <button
+                aria-label="Clear search"
+                onClick={() => {
+                  update({ q: null })
+                  searchField.current.focus()
+                }}
+              >
+                <X size={17} />
+              </button>
+            )}
+          </div>
+        </div>
         <div className="directory-toolbar">
           <div
             className="category-list"
@@ -346,7 +483,7 @@ function ServiceDirectory({ services, process }) {
             role="switch"
             aria-label="Show examples"
             aria-checked={examples}
-            onClick={() => setExamples(!examples)}
+            onClick={() => update({ view: examples ? null : 'examples' })}
           >
             <span aria-hidden="true" />{' '}
             <span className="switch-label">
@@ -358,12 +495,42 @@ function ServiceDirectory({ services, process }) {
           {visible.length} services in {category}. Showing{' '}
           {examples ? 'work examples' : 'illustrations'}.
         </p>
+        {visible.length === 0 && (
+          <div className="guides-empty">
+            <h3>No matching guides</h3>
+            <p>Try another word or browse all services.</p>
+            <button
+              className="ink-link"
+              onClick={() => {
+                update({ q: null, type: null })
+                searchField.current.focus()
+              }}
+            >
+              <RotateCcw size={16} />
+              Reset filters
+            </button>
+          </div>
+        )}
         <div className="directory-grid">
           {visible.map((s) => (
             <ServiceTile service={s} key={s.slug} examples={examples} />
           ))}
         </div>
       </section>
+      <aside className="directory-scope">
+        <div className="wrap directory-end">
+          <div>
+            <h2>Need more than one service?</h2>
+            <p>
+              Combine services in a single brief. We’ll agree on the
+              deliverables and timeline with you.
+            </p>
+          </div>
+          <Link className="button light" to="/plan">
+            Plan a project <ArrowUpRight size={17} />
+          </Link>
+        </div>
+      </aside>
       <div className="directory-process">
         <Process process={process} />
       </div>
